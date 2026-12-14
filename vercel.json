@@ -1,0 +1,116 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "public",
+  "cleanUrls": false,
+  "functions": {
+    "api/clarity.js": {
+      "maxDuration": 30
+    },
+    "api/clarity-feedback.js": {
+      "maxDuration": 10
+    },
+    "api/subscribe.js": {
+      "maxDuration": 10
+    },
+    "api/member.js": {
+      "maxDuration": 10
+    },
+    "api/tearing-room.js": {
+      "maxDuration": 10
+    },
+    "api/chat.js": {
+      "maxDuration": 10
+    },
+    "api/chat-ops.js": {
+      "maxDuration": 10
+    },
+    "api/testimony.js": {
+      "maxDuration": 10
+    },
+    "api/translate.js": {
+      "maxDuration": 30
+    },
+    "api/send-daily.js": {
+      "maxDuration": 60
+    },
+    "api/unsubscribe.js": {
+      "maxDuration": 10
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        }
+      ]
+    },
+    {
+      "source": "/assets/video/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/service-worker.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/counsellor-desk.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/soul-and-reason_whole.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tearing-room.html",
+      "destination": "/edifying-room.html",
+      "permanent": true
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/send-daily",
+      "schedule": "0 4 * * *"
+    }
+  ]
+}

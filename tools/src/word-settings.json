@@ -1,0 +1,4 @@
+{
+  "reveal": "day",
+  "_help": "How much of The Word is open on the site. \"day\" = only today's reading; \"week\" = the current Monday-to-Sunday week; \"all\" = every reading. Everything else stays closed until its own day. Change one word, then run: python3 tools/build_site.py"
+}

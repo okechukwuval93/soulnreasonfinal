@@ -1,0 +1,997 @@
+{
+ "month": 4,
+ "volume": 4,
+ "period": "April 2027",
+ "theme": "The Architecture of Wisdom",
+ "translation": "KJV",
+ "about": "April explores wisdom as the architecture of a well-lived life. It asks how knowledge becomes understanding, how understanding becomes discernment, and how discernment becomes conduct. Wisdom is not treated as cleverness or a collection of memorable sayings, but as the practical art of living truthfully before God and responsibly among people. The month moves through reverence, listening, learning, counsel, humility, self-control, stewardship, fair judgement, conflict, priorities and obedience. It also recognises the limits of human knowledge: wise people can plan, seek counsel and act diligently while remaining humble about what they cannot know or control.",
+ "movements": [
+  {
+   "name": "Discovery",
+   "text": "wisdom's source, value and relationship to reverence for God."
+  },
+  {
+   "name": "Examination",
+   "text": "listening, discernment, counsel, humility and the limits of certainty."
+  },
+  {
+   "name": "Confrontation",
+   "text": "pride, anger, impulsiveness, partiality, careless speech and misplaced priorities."
+  },
+  {
+   "name": "Integration",
+   "text": "stewardship, peace, daily practice, obedience and an eternal perspective."
+  }
+ ],
+ "pillars": [
+  {
+   "name": "Philosophy of Life",
+   "about": "examining meaning, purpose, judgement and the consequences of choices."
+  },
+  {
+   "name": "Human Psychology",
+   "about": "considering attention, habits, emotion, motivation and the limits of perception without pseudo-clinical claims."
+  },
+  {
+   "name": "Morality",
+   "about": "exploring justice, integrity, restraint, responsibility and the ethical use of knowledge."
+  },
+  {
+   "name": "Metaphysics",
+   "about": "reflecting on human limitation, divine reality and the order of existence."
+  },
+  {
+   "name": "Spirituality",
+   "about": "examining reverence, dependence on God, prayer and the formation of a wise life."
+  },
+  {
+   "name": "Biblical Integration",
+   "about": "reading Scripture in context and translating its teaching into faithful practice."
+  }
+ ],
+ "days": [
+  {
+   "day": 91,
+   "date": "2027-04-01",
+   "weekday": "Thursday",
+   "title": "Wisdom Begins with Reverence",
+   "ref": "Proverbs 1:1–7",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "The opening of Proverbs identifies its purpose: to impart wisdom, instruction, understanding, sound judgement and discernment. Its foundation is the fear of the Lord, while the book also addresses the young and the inexperienced."
+   ],
+   "reflection": [
+    "Biblical wisdom is more than intelligence or accumulated information. It is skill in living rightly before God. The fear of the Lord is not a paralysing terror but reverent recognition that life is accountable to the Creator. It places the self beneath truth and gives learning a moral direction."
+   ],
+   "connection": [
+    "A person can be highly educated and still make destructive decisions. Knowledge may explain what can be done; wisdom asks what ought to be done, why it matters and whom it affects."
+   ],
+   "practice": [
+    "Before making one important decision today, ask not only whether it is possible or profitable, but whether it is truthful, just and consistent with reverence for God."
+   ],
+   "examination": "Do I seek wisdom to live rightly, or merely knowledge to become more impressive?",
+   "study": [
+    "Job 28:28",
+    "Psalm 111:10",
+    "James 3:13–18"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, give me a reverent heart and a teachable mind. Let my knowledge become sound judgement and my judgement produce a life that honours You."
+  },
+  {
+   "day": 92,
+   "date": "2027-04-02",
+   "weekday": "Friday",
+   "title": "The Value of Asking",
+   "ref": "James 1:5–8",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "James writes to believers scattered among the nations and addresses trials, endurance and practical faith. He urges anyone lacking wisdom to ask God, who gives generously, while warning against divided allegiance."
+   ],
+   "reflection": [
+    "To ask for wisdom is to admit that our perspective is limited. This is not weakness; it is intellectual and spiritual honesty. Yet James connects asking with trust and commitment. Wisdom is not a tool we request while remaining determined to follow only our own preferences."
+   ],
+   "connection": [
+    "People often seek advice only after deciding what they want to hear. They may consult friends, mentors or Scripture as a way to validate a settled choice. Genuine counsel requires openness to an answer that may challenge our plans."
+   ],
+   "practice": [
+    "Bring one unresolved decision to God. Write down the assumptions behind it and identify what information or counsel you still need."
+   ],
+   "examination": "Am I genuinely seeking wisdom, or searching for permission to do what I have already chosen?",
+   "study": [
+    "Proverbs 2:1–6",
+    "Matthew 7:7–11",
+    "James 3:17"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Father, teach me to ask with sincerity. Give me wisdom to recognise truth and the courage to follow it when it unsettles my preferences."
+  },
+  {
+   "day": 93,
+   "date": "2027-04-03",
+   "weekday": "Saturday",
+   "title": "Wisdom Is More Than Information",
+   "ref": "Proverbs 2:1–11",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Proverbs presents wisdom as something to be sought diligently, like hidden treasure. The passage links attentive reception of instruction with understanding, discretion and protection from destructive paths."
+   ],
+   "reflection": [
+    "Information becomes wisdom when it is understood, weighed and rightly applied. A person may know many facts yet lack judgement about timing, motive, consequence or proportion. Wisdom connects insight with conduct. It does not merely fill the mind; it guides the life."
+   ],
+   "connection": [
+    "The digital age makes information abundant but attention scarce. We can consume advice all day and still avoid the one difficult decision that requires maturity. More content does not automatically produce clearer judgement."
+   ],
+   "practice": [
+    "Choose one subject relevant to a current responsibility. Study it carefully, compare reliable perspectives and decide what practical action the knowledge should inform."
+   ],
+   "examination": "What do I know in theory that I have not yet learned to practise?",
+   "study": [
+    "Proverbs 4:5–7",
+    "Ecclesiastes 7:12",
+    "Colossians 1:9–10"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "God of wisdom, help me move beyond collecting information. Give me understanding that produces discernment and action that reflects what is true."
+  },
+  {
+   "day": 94,
+   "date": "2027-04-04",
+   "weekday": "Sunday",
+   "title": "The First Work of Wisdom: Listening",
+   "ref": "Proverbs 18:13",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Proverbs 18 gathers observations about speech, relationships, conflict and judgement. Verse 13 warns against answering a matter before hearing it fully, describing such haste as folly and shame."
+   ],
+   "reflection": [
+    "Listening is not passive silence. It is the disciplined effort to understand what is being said before deciding what it means. Wisdom resists the urge to complete another person's sentence, defend itself prematurely or treat a partial account as the whole truth."
+   ],
+   "connection": [
+    "In arguments, people often listen for an opening to reply rather than for the meaning beneath the words. Misunderstandings grow when assumptions are mistaken for evidence. Sometimes the most intelligent contribution is a clarifying question."
+   ],
+   "practice": [
+    "In one conversation today, summarise what the other person means before offering your opinion. Ask whether you have understood correctly."
+   ],
+   "examination": "Do I listen to understand, or listen only long enough to prepare my response?",
+   "study": [
+    "James 1:19",
+    "Proverbs 'écoute"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, slow my reactions and deepen my attention. Help me hear carefully, interpret fairly and speak only after I have understood."
+  },
+  {
+   "day": 95,
+   "date": "2027-04-05",
+   "weekday": "Monday",
+   "title": "The Discipline of Discernment",
+   "ref": "Hebrews 5:12–14",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "The writer of Hebrews rebukes believers who have remained immature in their understanding. Solid food belongs to those whose faculties have been exercised through use to discern good and evil."
+   ],
+   "reflection": [
+    "Discernment develops through practice. It is not merely an instinct or a claim to spiritual sensitivity. The passage connects maturity with trained judgement: learning truth, applying it and becoming more capable of distinguishing what is sound from what is harmful."
+   ],
+   "connection": [
+    "People may outsource judgement to charismatic voices, online trends or group consensus. Guidance is valuable, but no one should surrender responsibility for testing what they hear. Maturity involves learning how to evaluate claims rather than simply choosing whom to trust."
+   ],
+   "practice": [
+    "Take one opinion you have accepted recently. Examine its evidence, assumptions, consistency with Scripture and likely consequences."
+   ],
+   "examination": "Which part of my judgement needs deliberate exercise rather than passive dependence?",
+   "study": [
+    "1 Thessalonians 5:21–22",
+    "Philippians 1:9–10",
+    "1 John 4:1"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, train my discernment. Keep me from gullibility and cynicism, and teach me to recognise what is good and hold fast to it."
+  },
+  {
+   "day": 96,
+   "date": "2027-04-06",
+   "weekday": "Tuesday",
+   "title": "The Beginning of Understanding",
+   "ref": "Proverbs 4:1–9",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "A fatherly voice in Proverbs urges children to receive instruction and acquire wisdom. The passage presents wisdom as precious and protective, calling the hearer not to abandon it."
+   ],
+   "reflection": [
+    "Wisdom is often inherited through instruction, observation and correction. We do not begin life with a complete understanding of consequences. The willingness to learn from those who have walked before us can save us from avoidable harm. But inherited advice must still be tested against truth and the realities of the present."
+   ],
+   "connection": [
+    "Some reject guidance because it comes from an older generation; others obey tradition without examining whether it is wise. Respect and discernment belong together. Not everything old is good, and not everything new is progress."
+   ],
+   "practice": [
+    "Identify one lesson from a trustworthy person whose experience deserves attention. Ask how it applies to your present circumstances, and where it needs careful adaptation."
+   ],
+   "examination": "Where might humility before experience protect me from avoidable mistakes?",
+   "study": [
+    "Proverbs 13:20",
+    "Proverbs 19:20",
+    "2 Timothy 3:14–15"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Father, make me humble enough to learn and wise enough to test what I receive. Help me honour sound instruction and reject what is harmful."
+  },
+  {
+   "day": 97,
+   "date": "2027-04-07",
+   "weekday": "Wednesday",
+   "title": "The Cost of Foolish Confidence",
+   "ref": "Proverbs 14:12",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "This proverb warns that a way may appear right to a person while its end leads to death. It belongs to a collection of sayings contrasting wisdom and folly in everyday conduct."
+   ],
+   "reflection": [
+    "Confidence is not proof of correctness. Human beings can reason from incomplete information, defend self-interest and mistake desire for conviction. Wisdom therefore asks about outcomes, evidence and moral direction, not merely the strength of our feelings."
+   ],
+   "connection": [
+    "People sometimes say, \"I know what I am doing,\" when they have not considered the risks or listened to those affected. A decision can feel right because it is convenient, familiar or emotionally satisfying."
+   ],
+   "practice": [
+    "Review one decision you are strongly inclined to make. List the best evidence for it, the strongest objection and the possible long-term consequences."
+   ],
+   "examination": "Am I calling something right because it is true, or because it is what I want?",
+   "study": [
+    "Proverbs 16:25",
+    "Jeremiah 17:9",
+    "Proverbs 3:5–7"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, expose the blind spots in my confidence. Give me courage to reconsider a path before its consequences become costly."
+  },
+  {
+   "day": 98,
+   "date": "2027-04-08",
+   "weekday": "Thursday",
+   "title": "The Wisdom of Preparation",
+   "ref": "Proverbs 21:5",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Proverbs contrasts the plans of the diligent with the haste of those who act impulsively. The saying concerns practical wisdom in work and provision, not a guarantee that every careful plan will produce wealth."
+   ],
+   "reflection": [
+    "Preparation is an expression of respect for reality. It recognises that time, resources and opportunities have limits. Planning cannot control every outcome, but it can reduce avoidable confusion and make responsible action more likely."
+   ],
+   "connection": [
+    "Some people confuse spontaneity with freedom and planning with fear. Others plan endlessly because they are afraid to begin. Wisdom holds preparation and action together: think carefully, then move."
+   ],
+   "practice": [
+    "Choose one task you have been approaching casually. Define the outcome, the resources required, the first step and a realistic time for beginning."
+   ],
+   "examination": "Where is a little preparation likely to prevent a great deal of avoidable stress?",
+   "study": [
+    "Luke 14:28–30",
+    "Proverbs 24:27",
+    "Ecclesiastes 11:4"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "God, teach me to plan diligently without presumption. Help me prepare faithfully and remain flexible when circumstances change."
+  },
+  {
+   "day": 99,
+   "date": "2027-04-09",
+   "weekday": "Friday",
+   "title": "A Time to Speak and a Time to Be Silent",
+   "ref": "Ecclesiastes 3:1, 7",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Ecclesiastes reflects on the seasons and limits of human life. Its poem names contrasting times, including a time to keep silence and a time to speak, placing human action within the larger movement of time."
+   ],
+   "reflection": [
+    "Wisdom includes timing. Truth matters, but the manner and moment of speaking can affect whether it is understood. Silence may be thoughtful restraint, or it may become cowardice and complicity. Speech may be courageous, or it may be impulsive and destructive. Discernment considers both."
+   ],
+   "connection": [
+    "In families and workplaces, people sometimes speak because they cannot tolerate discomfort. Others remain silent to preserve approval while harm continues. Neither habit is automatically wise."
+   ],
+   "practice": [
+    "Think of a conversation you need to have. Decide what must be said, what should be left unsaid and what timing would make honest dialogue more constructive."
+   ],
+   "examination": "Is my silence wise restraint or avoidance? Is my speech courageous truth or uncontrolled reaction?",
+   "study": [
+    "Proverbs 15:23",
+    "Proverbs 17:27–28",
+    "Ephesians 4:15"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, govern my tongue. Give me courage to speak when truth requires it and restraint when silence is the wiser service."
+  },
+  {
+   "day": 100,
+   "date": "2027-04-10",
+   "weekday": "Saturday",
+   "title": "The Wisdom of Counsel",
+   "ref": "Proverbs 15:22",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "This proverb observes that plans fail without counsel but are established through many advisers. It reflects the biblical value of communal wisdom and the limits of isolated judgement."
+   ],
+   "reflection": [
+    "Seeking counsel does not mean surrendering responsibility. It means recognising that other people may see risks, motives or options we have overlooked. Good counsel should be honest, informed and willing to challenge us; popularity alone does not make advice wise."
+   ],
+   "connection": [
+    "People sometimes ask only those who agree with them, or gather so many opinions that they avoid making a decision. Counsel is useful when it improves judgement, not when it becomes a substitute for responsibility."
+   ],
+   "practice": [
+    "Identify one decision that would benefit from outside perspective. Seek counsel from someone with relevant wisdom, integrity and no obvious incentive to flatter you."
+   ],
+   "examination": "Whose counsel do I trust, and have I chosen them for wisdom or for agreement?",
+   "study": [
+    "Proverbs 11:14",
+    "Proverbs 20:18",
+    "Acts 15:6–22"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, lead me to wise counsel and give me humility to receive it. Keep me from flattery, confusion and the pride of thinking I need no one."
+  },
+  {
+   "day": 101,
+   "date": "2027-04-11",
+   "weekday": "Sunday",
+   "title": "When Knowledge Makes Us Proud",
+   "ref": "1 Corinthians 8:1–3",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul addresses food associated with idols and disagreements within the Corinthian church. He observes that knowledge can puff up, while charity edifies. His concern is how freedom and understanding affect fellow believers."
+   ],
+   "reflection": [
+    "Knowledge is a gift, but it can become a platform for superiority. The purpose of understanding is not to humiliate those who know less. Truth and love are not rivals; Christian knowledge should be governed by concern for people and by awareness of our own limits."
+   ],
+   "connection": [
+    "Expertise can make a person impatient with beginners. Religious knowledge can become a weapon in arguments. Professional competence can turn into contempt for those still learning. The test of knowledge is not only accuracy but also the character with which it is used."
+   ],
+   "practice": [
+    "Explain one thing you know well to someone who is learning. Do it patiently, without making their lack of knowledge an occasion for self-display."
+   ],
+   "examination": "Has what I know made me more helpful, or merely more impressed with myself?",
+   "study": [
+    "1 Corinthians 13:2",
+    "Romans 14:13–19",
+    "James 3:13"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, let knowledge deepen my love. Remove arrogance from my learning and make my understanding a source of edification."
+  },
+  {
+   "day": 102,
+   "date": "2027-04-12",
+   "weekday": "Monday",
+   "title": "Wisdom and the Management of Anger",
+   "ref": "Proverbs 19:11",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "This proverb teaches that discretion makes a person slow to anger and that it is a glory to overlook a transgression. It commends restraint, not the denial of serious wrongdoing or the abandonment of justice."
+   ],
+   "reflection": [
+    "Wisdom creates space between offence and response. Not every irritation deserves confrontation; not every mistake requires a lasting record. Yet overlooking an offence is not the same as permitting ongoing harm. Discernment distinguishes minor friction from patterns that require boundaries or accountability."
+   ],
+   "connection": [
+    "Anger can make small matters feel enormous. It can also alert us to genuine injustice. The wise response neither worships anger nor suppresses it automatically; it asks what happened, what matters and what response is proportionate."
+   ],
+   "practice": [
+    "When anger rises today, pause long enough to identify the actual issue. Decide whether it needs a conversation, a boundary, forgiveness or simply release."
+   ],
+   "examination": "Do I respond to every offence as though it deserves the same weight?",
+   "study": [
+    "James 1:19–20",
+    "Proverbs 14:29",
+    "Ephesians 4:26–27"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, make me slow to anger and quick to discern. Teach me when to overlook, when to speak and when to establish a necessary boundary."
+  },
+  {
+   "day": 103,
+   "date": "2027-04-13",
+   "weekday": "Tuesday",
+   "title": "The Wisdom of Humility",
+   "ref": "Proverbs 11:2",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Proverbs links pride with shame and humility with wisdom. Across the book, humility is not self-hatred but a truthful recognition of one's limits and dependence on God."
+   ],
+   "reflection": [
+    "Humility makes learning possible because it does not require the self to be right at all costs. It allows a person to acknowledge strengths without exaggeration and weaknesses without despair. It is compatible with confidence, competence and leadership when these are held without superiority."
+   ],
+   "connection": [
+    "False humility can become another performance: denying ability to appear modest or refusing responsibility because visibility feels uncomfortable. Genuine humility tells the truth about what one can do and remains accountable for how one uses it."
+   ],
+   "practice": [
+    "Give credit accurately to someone who contributed to your work. If you made an error, acknowledge it plainly without excuses or self-dramatisation."
+   ],
+   "examination": "Can I tell the truth about my strengths and limitations without either boasting or diminishing myself?",
+   "study": [
+    "Micah 6:8",
+    "Philippians 2:3–5",
+    "1 Peter 5:5–6"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "God, clothe me with humility. Let me be honest about my gifts, accountable for my failures and generous in recognising others."
+  },
+  {
+   "day": 104,
+   "date": "2027-04-14",
+   "weekday": "Wednesday",
+   "title": "The Wisdom of Patience",
+   "ref": "Proverbs 14:29",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Proverbs contrasts the person who is slow to anger and has great understanding with one who is hasty in spirit and exalts folly. The saying connects patience with comprehension."
+   ],
+   "reflection": [
+    "Patience is not simply waiting without complaint. It is the ability to resist premature conclusions and uncontrolled reactions while a situation becomes clearer. Understanding often requires time: time to hear, investigate, reflect and recognise what cannot yet be known."
+   ],
+   "connection": [
+    "Immediacy has become a habit. We expect instant replies, quick results and immediate emotional resolution. Yet important matters—trust, grief, learning, reconciliation and character—cannot be rushed without damage."
+   ],
+   "practice": [
+    "Choose one situation where you feel pressure to force an outcome. Identify what can be done now and what genuinely requires time."
+   ],
+   "examination": "What might become clearer if I stopped demanding an immediate conclusion?",
+   "study": [
+    "Ecclesiastes 7:8–9",
+    "James 5:7–8",
+    "Romans 12:12"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, cultivate patience in me. Help me act where action is needed and wait where wisdom requires time."
+  },
+  {
+   "day": 105,
+   "date": "2027-04-15",
+   "weekday": "Thursday",
+   "title": "Wisdom in Handling Money",
+   "ref": "Proverbs 27:23–24",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Proverbs urges careful attention to the condition of one's flocks and herds, recognising that riches do not endure forever and resources require oversight. The agricultural image teaches diligence and awareness."
+   ],
+   "reflection": [
+    "Financial wisdom begins with attention. It requires knowing what comes in, what goes out, what is owed, what is needed and what risks are being carried. Scripture does not present wealth as permanent security. Stewardship is more durable than the illusion of control."
+   ],
+   "connection": [
+    "People may avoid looking at their finances because the numbers are uncomfortable. Others spend to manage emotion or status. Ignorance does not protect resources; it often makes loss harder to prevent."
+   ],
+   "practice": [
+    "Review one part of your finances honestly: a recurring expense, debt, savings plan or household budget. Choose one practical adjustment."
+   ],
+   "examination": "Am I managing what has been entrusted to me, or avoiding the truth about it?",
+   "study": [
+    "Luke 14:28",
+    "Proverbs 21:20",
+    "1 Timothy 6:6–10"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, grant me discipline and honesty in the use of money. Teach me contentment, generosity and responsible stewardship."
+  },
+  {
+   "day": 106,
+   "date": "2027-04-16",
+   "weekday": "Friday",
+   "title": "The Wisdom of Fair Judgement",
+   "ref": "John 7:14–24",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "During the Feast of Tabernacles, Jesus teaches in the temple and responds to questions about His authority and the law. He challenges superficial judgement and calls His hearers to judge righteous judgement rather than by appearance."
+   ],
+   "reflection": [
+    "Fair judgement requires more than a quick impression. Jesus exposes inconsistency in how His critics apply their standards. Wisdom examines context, evidence and motive, and applies principles without favouritism. It does not mean refusing to make moral distinctions; it means making them justly."
+   ],
+   "connection": [
+    "People judge by accent, appearance, status, tribe, education or a single reported incident. First impressions may provide information, but they are not a complete verdict. Fairness demands a willingness to revise our view when new evidence emerges."
+   ],
+   "practice": [
+    "Before forming a judgement about someone today, identify what you know directly, what you have heard and what you are assuming. Keep those categories separate."
+   ],
+   "examination": "Do I apply the same standard to people I like and people I dislike?",
+   "study": [
+    "Leviticus 19:15",
+    "Proverbs 18:17",
+    "James 2:1–9"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Righteous Judge, deliver me from partiality. Teach me to examine evidence fairly and treat every person with dignity."
+  },
+  {
+   "day": 107,
+   "date": "2027-04-17",
+   "weekday": "Saturday",
+   "title": "The Wisdom of Self-Control",
+   "ref": "Proverbs 25:28",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Proverbs compares a person without self-control to a city broken down and without walls. The image describes vulnerability when impulses are left without restraint."
+   ],
+   "reflection": [
+    "Self-control is not the suppression of every desire. It is the ability to govern impulses in service of what is good. Freedom without restraint can become another form of captivity, because immediate appetite begins to dictate long-term choices."
+   ],
+   "connection": [
+    "Uncontrolled speech, spending, eating, anger, sexual behaviour or digital consumption can gradually narrow a person's freedom. Change often begins by noticing the situations that make a harmful pattern more likely and creating practical safeguards."
+   ],
+   "practice": [
+    "Identify one recurring impulse that has been costly. Change one part of the environment that makes it easier to act on that impulse."
+   ],
+   "examination": "Which desire has been exercising more authority over me than it should?",
+   "study": [
+    "Galatians 5:22–23",
+    "1 Corinthians 9:24–27",
+    "2 Peter 1:5–8"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, strengthen my self-control. Help me govern my desires with wisdom and use freedom in ways that lead to life."
+  },
+  {
+   "day": 108,
+   "date": "2027-04-18",
+   "weekday": "Sunday",
+   "title": "When the Wise Admit They Do Not Know",
+   "ref": "Job 38:1–7",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "After Job and his friends have debated the meaning of his suffering, the Lord answers from the whirlwind with questions about creation. The passage exposes the limits of human knowledge and challenges the assumption that people can fully explain God's governance."
+   ],
+   "reflection": [
+    "Wisdom includes the ability to recognise the boundary of understanding. Job's friends spoke with confidence beyond their knowledge and wrongly interpreted his suffering. God's questions do not provide Job with a neat explanation of every event; they reveal the vastness of reality beyond human control."
+   ],
+   "connection": [
+    "People often invent explanations because uncertainty is uncomfortable. We may assign motives, diagnose situations or offer religious formulas where we lack sufficient knowledge. Saying \"I do not know\" can be an act of intellectual integrity."
+   ],
+   "practice": [
+    "Think of one situation you have been explaining with certainty. Identify what is known, what is inferred and what remains beyond your knowledge."
+   ],
+   "examination": "Where would honesty improve if I admitted that I do not know?",
+   "study": [
+    "Job 42:1–6",
+    "Ecclesiastes 8:16–17",
+    "Romans 11:33–36"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, humble my certainty before Your greatness. Help me speak truthfully about what I know and remain reverent about what I do not understand."
+  },
+  {
+   "day": 109,
+   "date": "2027-04-19",
+   "weekday": "Monday",
+   "title": "The Wisdom of Correction",
+   "ref": "Proverbs 15:31–33",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "These sayings commend the person who listens to life-giving reproof and connect humility with honour. Proverbs presents correction as one of the instruments through which wisdom is acquired."
+   ],
+   "reflection": [
+    "Correction can be uncomfortable because it touches the gap between our self-image and our actual conduct. Yet a person who cannot be corrected becomes difficult to teach and dangerous to trust. The wise do not accept every criticism uncritically; they examine it without reflexive defensiveness."
+   ],
+   "connection": [
+    "Some criticism is unfair, manipulative or poorly informed. Other criticism is accurate but delivered clumsily. Maturity separates the possible truth of a message from the imperfection of its delivery, while maintaining boundaries against abuse."
+   ],
+   "practice": [
+    "Recall a piece of feedback you dismissed. Revisit it calmly and decide whether any part deserves action. If it was unjust, release it without allowing it to define you."
+   ],
+   "examination": "Can I distinguish the discomfort of being corrected from the harm of being mistreated?",
+   "study": [
+    "Proverbs 9:8–9",
+    "Psalm 141:5",
+    "Hebrews 12:11"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Father, make me receptive to correction that leads to life. Give me discernment to reject manipulation and humility to change when I am wrong."
+  },
+  {
+   "day": 110,
+   "date": "2027-04-20",
+   "weekday": "Tuesday",
+   "title": "The Wisdom of Keeping Promises",
+   "ref": "Ecclesiastes 5:1–7",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Ecclesiastes warns worshippers to approach the house of God carefully, to listen rather than offer foolish sacrifices and to avoid careless vows. The passage treats words spoken before God as serious commitments."
+   ],
+   "reflection": [
+    "Words create obligations. A promise is not merely an expression of present enthusiasm; it gives another person reason to rely on us. Wisdom therefore speaks carefully and follows through faithfully. It is better to make a modest commitment and honour it than to promise extravagantly and disappear."
+   ],
+   "connection": [
+    "People overpromise to avoid disappointing others, to appear capable or to secure immediate approval. Repeated failure to keep commitments erodes trust, even when the original intention was sincere."
+   ],
+   "practice": [
+    "Review one promise or responsibility you have left unresolved. Communicate honestly, fulfil it if possible or renegotiate it responsibly."
+   ],
+   "examination": "Do my commitments reflect what I can faithfully carry, or what I wish people to believe about me?",
+   "study": [
+    "Matthew 5:33–37",
+    "Psalm 15:1–4",
+    "James 5:12"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, make my words dependable. Teach me to promise carefully, communicate honestly and honour the commitments I make."
+  },
+  {
+   "day": 111,
+   "date": "2027-04-21",
+   "weekday": "Wednesday",
+   "title": "Wisdom in Conflict",
+   "ref": "Proverbs 15:1",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Proverbs observes that a soft answer turns away wrath, while grievous words stir up anger. The saying describes the power of speech in tense relationships."
+   ],
+   "reflection": [
+    "A gentle answer is not weakness or surrender. It is disciplined speech that refuses to add unnecessary fuel to conflict. The verse does not promise that calm words will always change another person's behaviour; it teaches responsibility for our own contribution to the exchange."
+   ],
+   "connection": [
+    "Conflict often escalates because people respond to tone rather than substance. Sarcasm, public humiliation and contempt can turn a solvable disagreement into a battle over dignity. In unsafe situations, however, disengagement and protection may be wiser than continued conversation."
+   ],
+   "practice": [
+    "In a disagreement, state the issue without insult. If emotions are too high for a useful exchange, propose a pause and return when calm is possible."
+   ],
+   "examination": "Am I trying to resolve the issue, or trying to win the moment?",
+   "study": [
+    "Proverbs 12:18",
+    "Romans 12:18",
+    "Ephesians 4:29–32"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, govern my words in conflict. Give me gentleness without cowardice and firmness without cruelty."
+  },
+  {
+   "day": 112,
+   "date": "2027-04-22",
+   "weekday": "Thursday",
+   "title": "The Wisdom of Seeing Consequences",
+   "ref": "Galatians 6:7–10",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul warns the Galatians that God is not mocked and that people reap what they sow. He contrasts sowing to the flesh with sowing to the Spirit and encourages perseverance in doing good."
+   ],
+   "reflection": [
+    "Choices have trajectories. Not every consequence arrives immediately, and not every outcome is fully within our control, but patterns of conduct shape the future. Wisdom looks beyond immediate relief to the kind of harvest a repeated action is likely to produce."
+   ],
+   "connection": [
+    "Small compromises can become habits; small acts of faithfulness can also accumulate into character. The point is not to reduce life to a mechanical formula. It is to take seriously the direction in which repeated choices are carrying us."
+   ],
+   "practice": [
+    "Choose one repeated behaviour. Trace its likely consequences if continued for a year, then decide what change would redirect its trajectory."
+   ],
+   "examination": "What am I sowing repeatedly, and what kind of harvest should I realistically expect?",
+   "study": [
+    "Proverbs 22:8",
+    "Hosea 10:12–13",
+    "James 3:18"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, help me see beyond immediate gratification. Strengthen me to sow what is good and persevere when the harvest is not immediate."
+  },
+  {
+   "day": 113,
+   "date": "2027-04-23",
+   "weekday": "Friday",
+   "title": "The Wisdom of Contentment",
+   "ref": "Philippians 4:10–13",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul thanks the Philippians for their renewed concern and explains that he has learned contentment in varied circumstances, including abundance and need. His strength is located in Christ, not in unlimited personal capacity."
+   ],
+   "reflection": [
+    "Contentment is learned; it is not the denial of ambition or the acceptance of injustice. Paul describes a steadiness that is not controlled by either plenty or lack. The often-quoted statement about strength in Christ belongs in this context of endurance through changing circumstances."
+   ],
+   "connection": [
+    "Comparison can make adequate provision feel like failure. Conversely, contentment can be misused to discourage people from seeking fair wages, safety or improvement. Wisdom distinguishes gratitude from passivity and ambition from endless dissatisfaction."
+   ],
+   "practice": [
+    "Practise gratitude for what is genuinely good in your present circumstances. Then identify one responsible improvement you can pursue without despising what you already have."
+   ],
+   "examination": "Can I pursue growth without making dissatisfaction the engine of my life?",
+   "study": [
+    "1 Timothy 6:6–8",
+    "Hebrews 13:5–6",
+    "Proverbs 30:7–9"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, teach me contentment without complacency. Let gratitude steady my heart and wisdom guide my efforts."
+  },
+  {
+   "day": 114,
+   "date": "2027-04-24",
+   "weekday": "Saturday",
+   "title": "Wisdom and the Use of Influence",
+   "ref": "Proverbs 16:12",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Proverbs associates the throne of a king with righteousness and warns against wickedness in the exercise of rule. The saying reflects the moral obligations attached to authority."
+   ],
+   "reflection": [
+    "Influence magnifies responsibility. A person's decisions may affect people who have little power to challenge them. Wisdom therefore asks not only whether a leader can act, but whether the action is just, proportionate and accountable."
+   ],
+   "connection": [
+    "Authority appears in homes, teams, churches, businesses and public institutions. It can protect and develop people, or silence them for the convenience of those in charge. Good intentions do not remove the need for accountability."
+   ],
+   "practice": [
+    "If you hold responsibility over others, review one decision from the perspective of the person most affected by it. Invite honest feedback where appropriate."
+   ],
+   "examination": "Do people become safer and more capable under my influence, or merely more compliant?",
+   "study": [
+    "Micah 6:8",
+    "Mark 10:42–45",
+    "James 3:1"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "God, make me responsible with every measure of influence entrusted to me. Let justice, humility and care govern the way I lead."
+  },
+  {
+   "day": 115,
+   "date": "2027-04-25",
+   "weekday": "Sunday",
+   "title": "The Wisdom of Priorities",
+   "ref": "Matthew 6:25–34",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "In the Sermon on the Mount, Jesus addresses anxiety about food, drink and clothing. He points to God's care for creation and calls His hearers to seek first God's kingdom and righteousness, while acknowledging the concerns of daily provision."
+   ],
+   "reflection": [
+    "Priorities reveal what we believe is ultimate. Jesus does not call people to neglect work or practical responsibilities; He challenges anxiety that makes material provision the centre of life. Seeking the kingdom means ordering life around God's rule and righteousness rather than allowing fear to govern every decision."
+   ],
+   "connection": [
+    "Modern life offers endless demands on attention. A person can be busy without being purposeful, and anxious without being prepared. Some worries require practical action; others arise from trying to control what cannot be controlled."
+   ],
+   "practice": [
+    "Write down the three demands consuming most of your attention. Compare them with your deepest responsibilities and adjust one commitment accordingly."
+   ],
+   "examination": "What is receiving the best of my attention, and does it deserve that place?",
+   "study": [
+    "Psalm 37:3–7",
+    "Luke 12:22–34",
+    "Colossians 3:1–2"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Father, order my priorities. Help me work responsibly, resist needless anxiety and seek Your kingdom above competing demands."
+  },
+  {
+   "day": 116,
+   "date": "2027-04-26",
+   "weekday": "Monday",
+   "title": "Wisdom That Builds Peace",
+   "ref": "James 3:13–18",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "James contrasts earthly wisdom marked by envy and strife with wisdom from above, described as pure, peaceable, gentle, open to reason, full of mercy and good fruits, without partiality or hypocrisy."
+   ],
+   "reflection": [
+    "True wisdom is recognised by its character and fruit. A person may sound clever while creating division, manipulating others or protecting selfish ambition. Wisdom from above is not passive agreement; it is morally serious and committed to truth, mercy and peace."
+   ],
+   "connection": [
+    "In public debate and private relationships, people can confuse aggression with strength and certainty with insight. Peace is not the absence of disagreement. It is the pursuit of what is right without the needless destruction of people."
+   ],
+   "practice": [
+    "Before joining a heated discussion, ask whether your contribution will clarify, repair or merely intensify hostility. Choose the response that serves truth and constructive peace."
+   ],
+   "examination": "Does the way I pursue truth produce the qualities James calls wisdom from above?",
+   "study": [
+    "Matthew 5:9",
+    "Romans 14:17–19",
+    "Galatians 5:22–23"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, form Your wisdom in me. Make me pure in motive, gentle in manner, fair in judgement and committed to peace grounded in truth."
+  },
+  {
+   "day": 117,
+   "date": "2027-04-27",
+   "weekday": "Tuesday",
+   "title": "The Wisdom of Remembering",
+   "ref": "Deuteronomy 8:2–6",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Moses reminds Israel of the wilderness journey and the way God humbled and tested them, providing manna and teaching dependence. The wider chapter warns Israel not to forget God when prosperity comes."
+   ],
+   "reflection": [
+    "Memory is part of moral wisdom. Remembering where we came from can cultivate gratitude, humility and perspective. Yet memory must be truthful: hardship should not be romanticised, and the past should not be used to excuse present wrongdoing. Israel is called to remember God's provision and remain obedient."
+   ],
+   "connection": [
+    "Success can make people forget the help, sacrifice and circumstances that made progress possible. Pain can also distort memory until the whole past appears hopeless. Wise remembrance acknowledges both difficulty and grace."
+   ],
+   "practice": [
+    "Recall one difficult season and one source of help you received. Identify what the memory should teach you about gratitude, dependence or responsibility today."
+   ],
+   "examination": "What do I risk forgetting when life becomes easier or more successful?",
+   "study": [
+    "Psalm 77:11–14",
+    "Deuteronomy 6:10–12",
+    "1 Corinthians 10:1–12"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, keep my memory honest. Let gratitude guard me from pride and let the lessons of the past guide me towards faithful living."
+  },
+  {
+   "day": 118,
+   "date": "2027-04-28",
+   "weekday": "Wednesday",
+   "title": "The Wisdom of a Well-Ordered Life",
+   "ref": "1 Corinthians 14:26–33",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul addresses disorder in the Corinthian assembly and gives instructions for the responsible use of spiritual gifts. He emphasises edification, intelligibility and order, explaining that God is not the author of confusion but of peace."
+   ],
+   "reflection": [
+    "Order is not the same as rigidity. Paul's concern is that worship should build up the gathered community rather than become a display of competing voices. Wisdom considers the purpose of an activity and arranges its parts to serve that purpose."
+   ],
+   "connection": [
+    "Disorganisation often burdens the people who must compensate for it. In homes, teams and ministries, unclear roles and careless preparation can turn good intentions into frustration. Structure should support people and purpose, not become an idol."
+   ],
+   "practice": [
+    "Choose one recurring responsibility that creates confusion. Clarify the desired outcome, who is responsible and what simple process would make it more reliable."
+   ],
+   "examination": "Does the way I organise my responsibilities help others flourish, or make them carry avoidable disorder?",
+   "study": [
+    "Proverbs 24:3–4",
+    "Ecclesiastes 3:1",
+    "Colossians 2:5"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "God of peace, teach me to bring order to what I have been entrusted with. Let structure serve love, clarity and the good of others."
+  },
+  {
+   "day": 119,
+   "date": "2027-04-29",
+   "weekday": "Thursday",
+   "title": "The Wisdom of Knowing When to Stop",
+   "ref": "Ecclesiastes 7:16–18",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Ecclesiastes warns against being excessively righteous or wise in one's own eyes and also against wickedness and folly. The passage is difficult and should not be read as permission for moral compromise; it cautions against self-righteous excess and the illusion of control."
+   ],
+   "reflection": [
+    "Wisdom includes proportion and humility. A person can turn moral seriousness into harshness, or pursue certainty so intensely that life becomes governed by fear. The Teacher challenges simplistic formulas and calls the reader to recognise human limits before God."
+   ],
+   "connection": [
+    "Perfectionism can disguise itself as excellence while making people afraid to act. On the other hand, \"good enough\" can become an excuse for negligence. Discernment asks what faithfulness requires in this situation, not what satisfies ego or fear."
+   ],
+   "practice": [
+    "Identify one area where you are either demanding impossible perfection or tolerating avoidable carelessness. Make a proportionate adjustment."
+   ],
+   "examination": "Where do I need to replace perfectionism or negligence with faithful, realistic responsibility?",
+   "study": [
+    "Romans 12:3",
+    "Philippians 3:12–16",
+    "Ecclesiastes 12:13"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, give me wisdom to pursue what is right without pride or paralysis. Teach me the difference between faithful excellence and impossible perfection."
+  },
+  {
+   "day": 120,
+   "date": "2027-04-30",
+   "weekday": "Friday",
+   "title": "The Architecture of Wisdom: A Month-End Review",
+   "ref": "Matthew 7:24–27",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "At the close of the Sermon on the Mount, Jesus compares the person who hears His sayings and does them to a wise man who builds on rock. The person who hears but does not practise is like one who builds on sand. Both houses face the storm; their foundations differ."
+   ],
+   "reflection": [
+    "Jesus locates wisdom in obedience, not admiration. Hearing truth is necessary, but the foundation is tested by whether it becomes practice. The storm does not prove that the builder was careless in every respect; it reveals the difference between a life grounded in Christ's teaching and one that merely encountered it."
+   ],
+   "connection": [
+    "People can collect sermons, books, notes and advice while leaving habits unchanged. The test of learning is not how much we can repeat, but what our choices reveal when pressure arrives."
+   ],
+   "practice": [
+    "Review this month. Choose one teaching you understand more clearly and translate it into a specific habit or decision that you will practise through May."
+   ],
+   "examination": "What truth have I heard repeatedly that now requires a concrete act of obedience?",
+   "study": [
+    "Luke 6:46–49",
+    "James 1:22–25",
+    "Proverbs 10:8"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord Jesus, make me a doer of Your word. Build my life on obedience that endures, and let wisdom become visible in the way I live."
+  }
+ ],
+ "review": {
+  "summary": "Use these questions to examine the relationship between what you have learned and how you are living. The purpose is honest formation, not self-condemnation.",
+  "questions": [
+   "What is the difference between knowledge and wisdom in the passages studied this month?",
+   "Where did I discover that my confidence was stronger than my evidence?",
+   "Whose counsel do I need to seek, and what makes that person trustworthy?",
+   "Which habit of speech, anger, spending, attention or reaction needs greater restraint?",
+   "How can I make one responsibility or relationship more orderly and life-giving?",
+   "What teaching have I heard that now requires a specific act of obedience?"
+  ],
+  "next": "May 2027 — Purpose and Existence. Having considered how wisdom shapes the way we live, the next volume asks why we are here, what gives life meaning and how purpose is discovered, tested and expressed through responsibility.",
+  "closing": "",
+  "prayer": ""
+ }
+}

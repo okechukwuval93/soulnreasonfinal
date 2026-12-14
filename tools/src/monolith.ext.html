@@ -1,0 +1,2827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B132B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Soul & Reason">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Soul &amp; Reason — Where the Mind Meets the Soul</title>
+<meta name="description" content="Soul & Reason is an institution devoted to wisdom, philosophy, psychology, biblical integration, leadership, and human flourishing — through publishing, education, and research.">
+<link rel="canonical" href="https://www.soulandreason.com/">
+<!-- Social preview: data-URI images are not read by crawlers. Replace this with a hosted 1200x630 image before launch. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Soul and Reason">
+<meta property="og:title" content="Soul and Reason — Where the Mind Meets the Soul">
+<meta property="og:description" content="An institution devoted to wisdom, philosophy, psychology, biblical integration, leadership, and human flourishing.">
+<meta property="og:url" content="https://www.soulandreason.com/">
+<meta property="og:image" content="https://www.soulandreason.com/assets/img/og-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Soul and Reason — Where the Mind Meets the Soul">
+<meta name="twitter:description" content="An institution devoted to wisdom, philosophy, psychology, biblical integration, leadership, and human flourishing.">
+<meta name="twitter:image" content="https://www.soulandreason.com/assets/img/og-banner.jpg">
+<link rel="icon" href="assets/img/icon-mark.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Soul and Reason",
+  "alternateName": "Soul & Reason",
+  "url": "https://www.soulandreason.com/",
+  "slogan": "Where the Mind Meets the Soul",
+  "description": "An institution devoted to wisdom, philosophy, psychology, biblical integration, leadership, and human flourishing through publishing, education, and research.",
+  "founder": { "@type": "Person", "name": "Okechukwu Valentine O." }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     PRODUCTION NOTES (read before launch)
+     - Extract all base64 images to /assets/ and reference by URL.
+       Current single-file size (~0.8 MB) harms LCP and caching.
+     - Host a real 1200×630 OG image at the path declared below.
+     - Replace the newsletter mailto: fallback with a real form
+       endpoint (Formspree, Buttondown, ConvertKit, etc.).
+     - Membership / accounts are intentionally waitlist-only until
+       the platform ships; keep CTA language honest.
+     ============================================================ */
+  /* ============================================================
+     SOUL & REASON — OFFICIAL DESIGN SYSTEM
+     This is the permanent visual language of the institution.
+     Every future page, product, and application should inherit
+     these tokens rather than introduce new ones.
+
+     LOGO USAGE RULES
+     - Never redesign, recolor, distort, or rotate the mark.
+     - Maintain generous clear space: minimum 1× the mark's own
+       height on all sides (enforced via .brand / .emblem padding).
+     - Approved contexts: nav (light glow only, no recolor),
+       footer, watermark, favicon. Any new context (print,
+       merchandise, certificates, email signature, slides) must
+       reuse the same unmodified asset.
+
+     COLOR SYSTEM
+     Primary   Deep Navy   #0B132B — headers, nav, footer, hero
+     Secondary Crimson Red #B22222 — used sparingly: buttons, CTAs
+     Accent    Soft Gold   #D2B570 — premium highlights, dividers
+     Neutral   Warm Ivory  #F8F6F2 — light-section backgrounds
+     Text      Primary #222222 / Secondary #555555 / Muted #888888
+       (on-ivory / light contexts only — dark sections use --ivory)
+
+     TYPOGRAPHY
+     Headings: Cormorant Garamond   Body: Inter
+     Quotes:   EB Garamond Italic   Code/Labels: JetBrains Mono
+     Scale: Display 72 / Page 60 / Section 48 / Subtitle 36 /
+            Body 18 / Small 16 / Caption 14
+     (implemented via fluid clamp() for responsiveness)
+
+     GRID & SPACING
+     Max content width 1440px · Reading width 760px
+     Spacing tokens: 8 / 16 / 24 / 32 / 48 / 64 / 96 / 128
+     ============================================================ */
+  :root{
+    --navy:#0B132B;
+    --navy-deep:#070D1E;
+    --navy-raised:#101A38;
+    --crimson:#B22222;
+    --crimson-bright:#C93636;
+    --crimson-label:#E05555;
+    --gold:#D2B570;
+    --gold-soft:#D2B57066;
+    --ivory:#F8F6F2;
+    --charcoal:#222222;
+    --text-primary:#222222;
+    --text-secondary:#555555;
+    --text-muted:#888888;
+    --line:#D2B5702E;
+    --serif:'Cormorant Garamond',serif;
+    --quote:'EB Garamond',serif;
+    --body:'Inter',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+    /* Typography scale */
+    --fs-display:clamp(42px,7vw,72px);
+    --fs-page:clamp(34px,5.5vw,60px);
+    --fs-section:clamp(30px,4vw,48px);
+    --fs-subtitle:clamp(24px,3vw,36px);
+    --fs-body:18px;
+    --fs-small:16px;
+    --fs-caption:14px;
+    /* Grid */
+    --content-max:1440px;
+    --reading-width:760px;
+    /* Spacing scale */
+    --sp-1:8px; --sp-2:16px; --sp-3:24px; --sp-4:32px;
+    --sp-5:48px; --sp-6:64px; --sp-7:96px; --sp-8:128px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy);
+    color:var(--ivory);
+    font-family:var(--body);
+    font-weight:300;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--content-max);margin:0 auto;padding:0 var(--sp-4);}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold);opacity:0.6;}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:0.01em;}
+  .quote{font-family:var(--quote);font-style:italic;}
+  ::selection{background:var(--crimson);color:var(--ivory);}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 40px;
+    background:linear-gradient(to bottom, rgba(7,13,30,0.92), rgba(7,13,30,0));
+    backdrop-filter:blur(6px);
+    transition:padding 0.4s ease, background 0.4s ease;
+  }
+  .scroll-progress{
+    position:fixed;top:0;left:0;right:0;height:3px;z-index:101;
+    background:rgba(255,255,255,0.06);
+  }
+  .scroll-progress-fill{
+    height:100%;width:0%;
+    background:linear-gradient(90deg, var(--crimson-bright), var(--gold));
+    transition:width 0.1s linear;
+  }
+  .back-to-top{
+    position:fixed;right:24px;bottom:24px;z-index:90;
+    width:46px;height:46px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(16,26,56,0.9);backdrop-filter:blur(6px);
+    border:1px solid var(--gold-soft);color:var(--gold);
+    box-shadow:0 14px 32px -12px rgba(0,0,0,0.55);
+    opacity:0;transform:translateY(10px);pointer-events:none;
+    transition:opacity 0.3s ease, transform 0.3s ease, background 0.25s ease, border-color 0.25s ease;
+  }
+  .back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:auto;}
+  .back-to-top:hover{background:var(--navy-raised);border-color:var(--gold);}
+  @media (max-width:600px){
+    .back-to-top{right:16px;bottom:16px;width:42px;height:42px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .back-to-top{transition:opacity 0.2s ease;}
+  }
+  header.site-nav.scrolled{
+    padding:12px 40px;
+    background:rgba(7,13,30,0.86);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(10px);
+  }
+  .brand{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+  .brand img{height:34px;width:auto;filter:drop-shadow(0 0 10px rgba(210,181,112,0.25));flex-shrink:0;}
+  .brand span{font-family:var(--serif);font-size:19px;letter-spacing:0.05em;color:var(--ivory);white-space:nowrap;}
+  .brand span em{color:var(--crimson-bright);font-style:normal;}
+  nav.links{display:flex;gap:22px;font-size:12.5px;letter-spacing:0.03em;}
+  nav.links a{position:relative;color:#EDEAE2cc;transition:color 0.25s;padding:4px 0;white-space:nowrap;}
+  nav.links a:hover{color:var(--gold);}
+  nav.links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--gold);transition:width 0.3s;}
+  nav.links a.nav-tearing,.mobile-panel-links a.nav-tearing{color:#B9A6A6;font-style:italic;}
+  nav.links a.nav-tearing:hover{color:var(--crimson-label);}
+  nav.links a.nav-tearing::after{background:var(--crimson-label);}
+  nav.links a:hover::after{width:100%;}
+  .nav-cta{
+    font-family:var(--mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+    border:1px solid var(--gold-soft);color:var(--gold);padding:9px 20px;border-radius:2px;
+    transition:all 0.3s;white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--gold);color:var(--navy-deep);border-color:var(--gold);}
+  .nav-right{display:flex;align-items:center;gap:18px;}
+  .nav-icon-btn{background:none;border:none;color:#EDEAE2cc;cursor:pointer;padding:4px;display:flex;transition:color 0.25s;}
+  .nav-icon-btn:hover{color:var(--gold);}
+  .nav-text-link{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#EDEAE2cc;transition:color 0.25s;white-space:nowrap;}
+  .nav-text-link:hover{color:var(--gold);}
+  .nav-search-panel{
+    position:fixed;top:0;left:0;right:0;z-index:101;
+    background:rgba(7,13,30,0.97);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:22px 0;transform:translateY(-100%);opacity:0;transition:transform 0.35s ease, opacity 0.35s ease;
+    pointer-events:none;
+  }
+  .nav-search-panel.open{transform:translateY(0);opacity:1;pointer-events:auto;}
+  .nav-search-panel .wrap{display:flex;align-items:center;gap:16px;}
+  .nav-search-panel input{
+    flex:1;background:none;border:none;border-bottom:1px solid var(--gold-soft);
+    font-family:var(--serif);font-size:22px;color:var(--ivory);padding:8px 2px;outline:none;
+  }
+  .nav-search-panel input::placeholder{color:#8B877D;}
+  .nav-search-panel input:focus{border-bottom-color:var(--gold);}
+  .nav-search-close{background:none;border:none;color:var(--ivory);font-size:26px;cursor:pointer;}
+  .nav-search-results{
+    list-style:none;margin:0;padding:0;max-height:0;overflow:hidden;
+    transition:max-height 0.25s ease;
+  }
+  .nav-search-results.has-results{max-height:340px;overflow-y:auto;margin-top:8px;}
+  .nav-search-results li{border-top:1px solid rgba(255,255,255,0.08);}
+  .nav-search-results li:first-child{border-top:none;}
+  .nav-search-results a{
+    display:block;padding:12px 2px;text-decoration:none;
+  }
+  .nav-search-results .r-title{
+    font-family:var(--serif);font-size:16px;color:var(--ivory);
+  }
+  .nav-search-results .r-desc{
+    font-family:var(--mono);font-size:11px;color:#8B877D;margin-top:3px;
+  }
+  .nav-search-results a:hover .r-title,
+  .nav-search-results a:focus .r-title{color:var(--gold);}
+  .nav-search-empty{
+    font-family:var(--mono);font-size:12px;color:#8B877D;padding:10px 2px;
+  }
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .menu-toggle{display:none;background:none;border:none;color:var(--ivory);font-size:22px;cursor:pointer;}
+  .mobile-panel{
+    position:fixed;inset:0;background:var(--navy-deep);z-index:99;
+    display:flex;flex-direction:column;justify-content:flex-start;
+    transform:translateY(-100%);transition:transform 0.4s ease;
+    overflow-y:auto;padding:96px 28px 40px;
+  }
+  .mobile-panel.open{transform:translateY(0);}
+  .mobile-panel-links{
+    display:grid;grid-template-columns:1fr 1fr;column-gap:20px;row-gap:8px;
+    width:100%;max-width:420px;margin:0 auto;
+  }
+  .mobile-panel a{font-family:var(--serif);font-size:19px;color:var(--ivory);padding:10px 2px;}
+  .mobile-panel a.nav-cta{
+    font-family:var(--mono);font-size:13px;grid-column:1 / -1;text-align:center;
+    margin-top:20px;padding:16px 2px;border-top:1px solid var(--line);
+  }
+  .mobile-close{position:absolute;top:24px;right:32px;font-size:28px;background:none;border:none;color:var(--ivory);cursor:pointer;}
+
+  @media (max-width:1640px){
+    nav.links,.nav-right{display:none;}
+    .menu-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(210,181,112,0.14), transparent 60%),
+      linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-raised) 100%);
+  }
+  .colonnade{
+    position:absolute;inset:0;display:flex;justify-content:space-between;
+    padding:0 2%;opacity:0.5;pointer-events:none;
+  }
+  .col{
+    width:1.6%;height:100%;
+    background:linear-gradient(180deg, transparent, rgba(210,181,112,0.16) 40%, rgba(210,181,112,0.05) 100%);
+    box-shadow:0 0 24px rgba(210,181,112,0.06);
+  }
+  .halo-glow{
+    position:absolute;top:-10%;left:50%;transform:translateX(-50%);
+    width:900px;height:900px;
+    background:radial-gradient(circle, rgba(178,34,34,0.16), rgba(210,181,112,0.08) 45%, transparent 70%);
+    filter:blur(10px);pointer-events:none;
+  }
+  .emblem-watermark{
+    position:absolute;top:50%;left:50%;
+    transform:translate(-50%,-52%);
+    width:min(70vw,760px);
+    opacity:0.07;pointer-events:none;
+    filter:drop-shadow(0 0 60px rgba(210,181,112,0.3));
+  }
+
+  /* ---------- LOGO IMPRINT (decorative full-logo watermark, reused across sections) ---------- */
+  .logo-imprint{
+    position:absolute;
+    pointer-events:none;
+    user-select:none;
+    z-index:0;
+  }
+  #about-founder{position:relative;overflow:hidden;}
+  #about-founder .wrap{position:relative;z-index:1;}
+  #about-founder .logo-imprint{
+    top:50%;right:clamp(-180px,-14vw,-60px);
+    transform:translateY(-50%) rotate(-4deg);
+    width:min(58vw,560px);
+    opacity:0.12;
+  }
+  #belong{position:relative;overflow:hidden;}
+  #belong .wrap{position:relative;z-index:1;}
+  #belong .logo-imprint{
+    bottom:clamp(-140px,-12vw,-70px);left:clamp(-140px,-12vw,-70px);
+    transform:rotate(6deg);
+    width:min(50vw,480px);
+    opacity:0.11;
+  }
+  footer{position:relative;overflow:hidden;}
+  footer .wrap{position:relative;z-index:1;}
+  footer .logo-imprint{
+    bottom:clamp(-160px,-14vw,-90px);left:50%;
+    transform:translateX(-50%);
+    width:min(64vw,640px);
+    opacity:0.10;
+  }
+
+  .hero-content{
+    position:relative;z-index:2;width:100%;text-align:center;
+    padding:180px 24px 120px;
+  }
+  .hero-content .eyebrow{justify-content:center;margin-bottom:26px;}
+  .hero-content .eyebrow::before,.hero-content .eyebrow::after{content:"";width:28px;height:1px;background:var(--gold);opacity:0.6;}
+  h1.hero-title{
+    font-size:clamp(42px,7vw,88px);
+    line-height:1.06;
+    color:var(--ivory);
+    margin-bottom:8px;
+  }
+  h1.hero-title .accent{color:var(--crimson-bright);font-style:italic;font-weight:500;}
+  .hero-sub{
+    max-width:640px;margin:26px auto 0;
+    font-size:17px;font-weight:300;color:#D9D5CC;
+  }
+  .hero-ctas{display:flex;gap:20px;justify-content:center;margin-top:46px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;
+    padding:16px 32px;border-radius:2px;transition:all 0.3s;display:inline-block;
+  }
+  .btn-primary{background:var(--crimson);color:var(--ivory);border:1px solid var(--crimson);}
+  .btn-primary:hover{background:var(--crimson-bright);box-shadow:0 8px 26px rgba(178,34,34,0.35);}
+  .btn-ghost{border:1px solid var(--gold-soft);color:var(--gold);}
+  .btn-ghost:hover{border-color:var(--gold);background:rgba(210,181,112,0.08);}
+  .scroll-cue{
+    position:absolute;bottom:38px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:10px;letter-spacing:0.2em;color:var(--gold);opacity:0.7;
+  }
+  .scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{position:relative;padding:130px 0;}
+  .section-head{max-width:680px;margin-bottom:64px;}
+  .section-head h2{font-size:clamp(30px,4vw,46px);margin-top:18px;color:var(--ivory);}
+  .section-head p.lede{margin-top:20px;font-size:16px;color:#D9D5CC;max-width:560px;}
+  .on-ivory .section-head h2{color:var(--charcoal);}
+  .on-ivory .section-head p.lede{color:var(--text-secondary);}
+
+  .divider{height:1px;max-width:1180px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--gold-soft),transparent);}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.9s ease, transform 0.9s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- MISSION ---------- */
+  .mission{background:var(--navy);}
+  .mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;}
+  .mission-grid-4{row-gap:44px;}
+  .mission-grid-4 > div:nth-child(n+3){padding-top:40px;border-top:1px solid var(--line);}
+  .mission blockquote{
+    font-family:var(--quote);font-size:clamp(20px,2.2vw,26px);line-height:1.5;color:var(--ivory);
+    border-left:2px solid var(--crimson);padding-left:28px;margin-top:2px;
+  }
+  .vision-block p{color:#D9D5CC;font-size:15.5px;margin-bottom:22px;}
+  .vision-block .label{font-family:var(--mono);font-size:11px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:block;}
+  .pillars-row{display:flex;gap:42px;margin-top:8px;flex-wrap:wrap;}
+  .pillars-row div{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--gold);text-transform:uppercase;}
+  .vision-block p{color:#D9D5CC;font-size:15.5px;margin-bottom:22px;}
+  .vision-block .label{font-family:var(--mono);font-size:11px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:block;}
+
+  /* ---------- FEATURED BOOK ---------- */
+  .book{background:var(--ivory);color:var(--charcoal);}
+  .book-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:80px;align-items:center;}
+  .book-cover{
+    aspect-ratio:3/4.4;background:linear-gradient(160deg,var(--navy) 0%, var(--navy-raised) 60%, var(--navy-deep) 100%);
+    border-radius:2px;position:relative;overflow:hidden;
+    box-shadow:0 40px 80px -30px rgba(11,19,43,0.55), 0 0 0 1px rgba(210,181,112,0.35);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .book-cover .emblem-mini{width:46%;opacity:0.9;}
+  .founder-photo{
+    aspect-ratio:2/3;border-radius:2px;position:relative;overflow:hidden;
+    box-shadow:0 40px 80px -30px rgba(11,19,43,0.55), 0 0 0 1px rgba(210,181,112,0.35);
+  }
+  .founder-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .book-cover .cover-title{
+    position:absolute;bottom:34px;left:0;right:0;text-align:center;
+    font-family:var(--serif);color:var(--ivory);letter-spacing:0.12em;font-size:15px;
+  }
+  .book-cover .cover-title strong{display:block;font-size:34px;color:var(--gold);letter-spacing:0.06em;margin-bottom:6px;}
+  .book-copy .eyebrow{color:var(--crimson);}
+  .book-copy .eyebrow::before{background:var(--crimson);}
+  .book-copy h2{color:var(--charcoal);}
+  .book-copy p.lede{color:var(--text-secondary);}
+  .book-copy .quote{display:block;margin:26px 0 30px;font-size:19px;color:#3A3630;}
+  .format-row{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 34px;}
+  .format-chip{
+    font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+    border:1px solid #22222226;color:var(--charcoal);padding:9px 16px;border-radius:2px;
+  }
+  .book-copy .btn-primary{background:var(--crimson);}
+
+  /* ---------- PHILOSOPHY / PILLARS ---------- */
+  .philosophy{background:var(--navy-deep);}
+  .pillar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);}
+  .pillar{background:var(--navy-deep);padding:34px 26px;transition:background 0.3s;}
+  .pillar:hover{background:var(--navy-raised);}
+  .pillar .num{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;}
+  .pillar h3{font-size:22px;margin:14px 0 8px;color:var(--ivory);}
+  .pillar p{font-size:13.5px;color:#B9B5AC;margin-bottom:14px;}
+  .pillar a.learn-more{font-family:var(--mono);font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold-soft);padding-bottom:2px;}
+  .pillar a.learn-more:hover{border-color:var(--gold);}
+
+  /* ---------- INSTITUTION GRID (Publishing/Academy/Research/Journal/Community) ---------- */
+  .institutions{background:var(--navy);}
+  .inst-list{display:flex;flex-direction:column;}
+  .inst-row{
+    display:grid;grid-template-columns:80px 1fr 1.4fr auto;gap:32px;align-items:center;
+    padding:38px 0;border-top:1px solid var(--line);
+    transition:background 0.3s;
+  }
+  .inst-row:hover{background:rgba(210,181,112,0.04);}
+  .inst-row:last-child{border-bottom:1px solid var(--line);}
+  .inst-row .codex{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:0.08em;}
+  .inst-row h3{font-size:26px;color:var(--ivory);}
+  .inst-row p{font-size:14.5px;color:#D9D5CC;max-width:460px;}
+  .inst-row .arrow{font-family:var(--mono);font-size:13px;color:var(--gold);border:1px solid var(--gold-soft);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;transition:all 0.3s;}
+  .inst-row:hover .arrow{background:var(--gold);color:var(--navy-deep);transform:translateX(4px);}
+  @media (max-width:760px){
+    .inst-row{grid-template-columns:1fr;gap:10px;text-align:left;}
+    .inst-row .arrow{display:none;}
+  }
+
+  /* ---------- JOURNAL ---------- */
+  .journal{background:var(--navy-raised);}
+  .journal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;}
+  .journal-card{border:1px solid var(--line);padding:32px 28px;transition:border-color 0.3s, transform 0.3s;background:var(--navy);}
+  .journal-card:hover{border-color:var(--gold-soft);transform:translateY(-4px);}
+  .journal-card .tag{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;color:var(--crimson-label);text-transform:uppercase;}
+  .journal-card h3{font-size:20px;margin:14px 0 10px;color:var(--ivory);line-height:1.3;}
+  .journal-card p{font-size:13.5px;color:#B9B5AC;}
+  .journal-card .meta{margin-top:20px;font-family:var(--mono);font-size:11px;color:var(--gold);}
+  @media (max-width:880px){.journal-grid{grid-template-columns:1fr;}}
+
+  /* ---------- COMMUNITY / QUOTE BAND ---------- */
+  .community{
+    background:linear-gradient(160deg,var(--navy-deep),var(--navy) 60%);
+    text-align:center;
+  }
+  .community .quote{font-size:clamp(24px,3.4vw,38px);max-width:800px;margin:0 auto 30px;color:var(--ivory);}
+  .community .attrib{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;color:var(--gold);text-transform:uppercase;}
+  .stat-row{display:flex;justify-content:center;gap:80px;margin-top:70px;flex-wrap:wrap;}
+  .stat{text-align:center;}
+  .stat .n{font-family:var(--serif);font-size:44px;color:var(--gold);}
+  .stat .l{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:#B9B5AC;text-transform:uppercase;margin-top:6px;}
+
+  /* ---------- THE EDIFYING ROOM ---------- */
+  .tearing-room{
+    background:linear-gradient(180deg,var(--navy-deep) 0%,#050810 100%);
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+    padding:180px 0;
+  }
+  .tearing-room::before{
+    content:"";position:absolute;top:-10%;left:50%;transform:translateX(-50%);
+    width:900px;height:900px;border-radius:50%;
+    background:radial-gradient(circle,rgba(178,34,34,0.10) 0%,rgba(178,34,34,0) 70%);
+    pointer-events:none;
+  }
+  .tearing-room .mark{
+    width:34px;height:34px;margin:0 auto 30px;opacity:0.55;
+    color:var(--crimson-label);
+  }
+  .tearing-room .wrap{max-width:640px;position:relative;z-index:1;}
+  .tearing-room .threshold{
+    font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:#7A766D;
+    text-transform:uppercase;line-height:1.9;margin-bottom:36px;
+  }
+  .tearing-room .eyebrow{justify-content:center;color:var(--crimson-label);margin-bottom:22px;}
+  .tearing-room .eyebrow::before,.tearing-room .eyebrow::after{background:var(--crimson-label);opacity:0.5;}
+  .tearing-room h2{font-size:clamp(30px,4vw,44px);color:var(--ivory);margin-bottom:14px;}
+  .tearing-room .sub{font-family:var(--quote);font-style:italic;color:#8B877D;font-size:15.5px;margin-bottom:140px;}
+  .tearing-room .line{
+    font-family:var(--quote);font-style:italic;color:var(--ivory);
+    font-size:clamp(19px,2.4vw,27px);line-height:1.65;margin:0 auto 150px;
+  }
+  .tearing-room .line:last-of-type{margin-bottom:0;}
+  .tearing-room .close{margin-top:150px;padding-top:60px;border-top:1px solid #1A2340;}
+  .tearing-room .close p{color:#B9B5AC;font-size:15px;line-height:1.85;margin-bottom:28px;}
+  .tearing-room .close-actions{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;}
+
+  .tearing-faq{
+    text-align:left;max-width:520px;margin:0 auto 140px;
+    border-top:1px solid #1A2340;
+  }
+  .tearing-faq details{
+    border-bottom:1px solid #1A2340;padding:18px 2px;
+  }
+  .tearing-faq summary{
+    cursor:pointer;list-style:none;
+    font-family:var(--body);font-size:14.5px;color:#D8D4CB;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  .tearing-faq summary::-webkit-details-marker{display:none;}
+  .tearing-faq summary::after{
+    content:"+";font-family:var(--mono);color:var(--crimson-label);font-size:16px;flex-shrink:0;
+    transition:transform 0.25s;
+  }
+  .tearing-faq details[open] summary::after{transform:rotate(45deg);}
+  .tearing-faq details[open] summary{color:var(--ivory);}
+  .tearing-faq p{
+    font-size:13.5px;line-height:1.75;color:#9B9789;margin-top:12px;padding-right:24px;
+  }
+  @media (max-width:640px){
+    .tearing-faq{margin-bottom:90px;}
+  }
+  .tearing-room a.link{
+    font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--gold);
+    text-transform:uppercase;border-bottom:1px solid var(--gold-soft);padding-bottom:3px;
+  }
+  .tearing-room a.link:hover{border-color:var(--gold);}
+  @media (max-width:640px){
+    .tearing-room{padding:120px 0;}
+    .tearing-room .line{margin-bottom:100px;}
+    .tearing-room .sub{margin-bottom:100px;}
+    .tearing-room .close{margin-top:100px;}
+  }
+
+  /* ---------- NEWSLETTER ---------- */
+  .newsletter{
+    background:var(--crimson);
+    padding:100px 0;
+    text-align:center;
+  }
+  .newsletter h2{color:var(--ivory);font-size:clamp(28px,4vw,42px);}
+  .newsletter p{color:#F4E3E3;margin:16px auto 34px;max-width:480px;font-size:15px;}
+  .news-form{display:flex;max-width:440px;margin:0 auto;border-bottom:1px solid rgba(248,246,242,0.5);padding-bottom:10px;gap:12px;}
+  .news-form input{
+    flex:1;background:transparent;border:none;color:var(--ivory);font-family:var(--body);font-size:15px;outline:none;
+  }
+  .news-form input::placeholder{color:#F0D3D3;}
+  .news-form button{
+    font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ivory);
+    background:none;border:none;border-bottom:1px solid var(--ivory);cursor:pointer;padding-bottom:2px;
+  }
+  .news-note{margin:16px auto 0;max-width:480px;font-size:13px;line-height:1.55;color:#F4E3E3;opacity:0;transition:opacity 0.3s;min-height:20px;}
+  .news-note.show{opacity:1;}
+  .news-note.ok{color:#fff;font-weight:500;}
+  .news-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden;}
+  .news-lists{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto 0;max-width:480px;border:0;padding:0;}
+  .news-lists legend{position:absolute;left:-9999px;}
+  .news-opt{display:flex;align-items:center;gap:9px;padding:10px 16px;border:1px solid rgba(248,246,242,.45);border-radius:2px;color:var(--ivory);font-size:13.5px;cursor:pointer;transition:background .2s,border-color .2s;}
+  .news-opt input{width:16px;height:16px;accent-color:var(--ivory);margin:0;flex:none;}
+  .news-opt:has(input:checked){background:rgba(248,246,242,.14);border-color:var(--ivory);}
+  .news-opt:focus-within{outline:2px solid var(--ivory);outline-offset:2px;}
+  .news-fine{margin:14px auto 0!important;max-width:480px;font-size:12px!important;line-height:1.55;color:#F4E3E3;opacity:.8;}
+  .news-fine a{color:#fff;text-decoration:underline;}
+  .news-form button:disabled{opacity:.55;cursor:wait;}
+  .news-form button{white-space:nowrap;align-self:flex-end;}
+  .news-form input{min-width:0;}
+  @media (max-width:900px){.news-form input{font-size:16px;}}
+  .news-form button:focus-visible,.news-form input:focus-visible{outline:2px solid var(--ivory);outline-offset:3px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--navy-deep);padding:80px 0 30px;}
+  .footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;padding-bottom:60px;border-bottom:1px solid var(--line);}
+  .footer-brand img{height:44px;width:auto;margin-bottom:18px;}
+  .footer-brand p{font-size:13.5px;color:#9C988E;max-width:280px;}
+  .footer-col h4{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;color:var(--gold);text-transform:uppercase;margin-bottom:18px;}
+  .footer-col a{display:block;font-size:14px;color:#D9D5CC;margin-bottom:12px;transition:color 0.25s;}
+  .footer-col a:hover{color:var(--gold);}
+  .footer-bottom{display:flex;justify-content:space-between;padding-top:30px;font-family:var(--mono);font-size:11px;color:#8B877D;flex-wrap:wrap;gap:12px;}
+  @media (max-width:880px){.footer-top{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){
+    .footer-top{grid-template-columns:1fr;gap:36px;padding-bottom:40px;}
+    .footer-col h4{margin-bottom:14px;}
+    .footer-col a{margin-bottom:9px;}
+  }
+
+  /* Generic responsive */
+  @media (max-width:880px){
+    .mission-grid,.book-grid{grid-template-columns:1fr;gap:44px;}
+    .mission-grid-4 > div:nth-child(n+2){padding-top:36px;border-top:1px solid var(--line);}
+    .book-grid{gap:50px;}
+  }
+
+  .note-banner{
+    background:var(--navy-raised);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:16px 0;text-align:center;font-family:var(--mono);font-size:11.5px;letter-spacing:0.03em;color:#B9B5AC;
+  }
+  .note-banner a{color:var(--gold);border-bottom:1px dotted var(--gold);}
+
+  /* ---------- SKIP LINK ---------- */
+  .skip-link{
+    position:absolute;left:-999px;top:auto;
+    background:var(--gold);color:var(--navy-deep);
+    font-family:var(--mono);font-size:12px;letter-spacing:0.08em;
+    padding:10px 18px;z-index:200;border-radius:2px;
+  }
+  .skip-link:focus{left:16px;top:16px;}
+  main:focus{outline:none;}
+  main:focus-visible{outline:2px solid var(--gold);outline-offset:4px;}
+
+  /* ---------- FOUNDER'S LETTER ---------- */
+  .letter{background:var(--navy);}
+  .letter-grid{display:grid;grid-template-columns:0.9fr 1.6fr;gap:70px;}
+  .letter-mark{display:flex;flex-direction:column;align-items:flex-start;gap:18px;}
+  .letter-mark img{width:64px;opacity:0.9;}
+  .letter-mark .sig{font-family:var(--quote);font-size:20px;color:var(--gold);font-style:italic;}
+  .letter-body p{color:#D9D5CC;font-size:16px;margin-bottom:20px;max-width:620px;}
+  .letter-body p.drop::first-letter{
+    font-family:var(--serif);font-size:60px;line-height:0.7;float:left;
+    color:var(--crimson-bright);padding:6px 10px 0 0;
+  }
+
+  /* ---------- SIGNATURE FRAMEWORK ---------- */
+  .framework{background:var(--navy-raised);}
+  .framework-flow{
+    display:flex;align-items:stretch;gap:0;flex-wrap:wrap;
+    border:1px solid var(--line);
+  }
+  .stage{
+    flex:1;min-width:150px;padding:30px 20px;position:relative;
+    border-right:1px solid var(--line);background:var(--navy-raised);
+    transition:background 0.3s;
+  }
+  .stage:last-child{border-right:none;}
+  .stage:hover{background:var(--navy);}
+  .stage .badge{
+    width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:11px;color:var(--gold);margin-bottom:16px;
+  }
+  .stage h3{font-size:18px;color:var(--ivory);margin-bottom:8px;}
+  .stage p{font-size:13px;color:#B9B5AC;}
+  .stage::after{
+    content:"\2192";position:absolute;top:30px;right:-11px;z-index:2;
+    color:var(--gold);font-size:14px;background:var(--navy-raised);width:20px;text-align:center;
+  }
+  .stage:last-child::after{content:"\21BA";right:-14px;}
+  @media (max-width:900px){
+    .stage{border-right:none;border-bottom:1px solid var(--line);}
+    .stage::after{display:none;}
+  }
+  .framework-loop-note{
+    font-family:var(--mono);font-size:11.5px;color:var(--gold);letter-spacing:0.04em;
+    margin-top:22px;text-align:center;
+  }
+
+  /* ---------- ROADMAP ---------- */
+  .roadmap{background:var(--navy-deep);}
+  .roadmap-line{position:relative;padding-left:28px;border-left:1px solid var(--line);}
+  .road-step{position:relative;padding:0 0 44px 30px;}
+  .road-step:last-child{padding-bottom:0;}
+  .road-step::before{
+    content:"";position:absolute;left:-35.5px;top:2px;width:9px;height:9px;
+    border-radius:50%;background:var(--navy-deep);border:2px solid var(--gold);
+  }
+  .road-step.done::before{background:var(--gold);}
+  .road-step .phase{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;}
+  .road-step h3{font-size:20px;color:var(--ivory);margin:6px 0 6px;}
+  .road-step p{font-size:14px;color:#B9B5AC;max-width:520px;}
+  .roadmap-caption{font-family:var(--mono);font-size:11.5px;color:#8B877D;margin-top:-10px;margin-bottom:50px;}
+
+  /* ---------- WAYS TO BELONG ---------- */
+  .belong{background:var(--navy);}
+  .belong-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:transparent;border:1px solid var(--line);}
+  .belong-card{background:var(--navy);padding:30px 24px;transition:background 0.3s;box-shadow:inset -1px 0 0 var(--line),inset 0 -1px 0 var(--line);}
+  .belong-card:hover{background:var(--navy-raised);}
+  .belong-card .k{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;color:var(--crimson-label);text-transform:uppercase;}
+  .belong-card h3{font-size:19px;color:var(--ivory);margin:12px 0 8px;}
+  .belong-card p{font-size:13.5px;color:#B9B5AC;margin-bottom:16px;}
+  .belong-card a.link{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--gold);text-transform:uppercase;border-bottom:1px solid var(--gold-soft);padding-bottom:2px;}
+  .belong-card a.link:hover{border-color:var(--gold);}
+  .sub-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;color:var(--gold);text-transform:uppercase;}
+  .path-pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;}
+  .path-pill{font-family:var(--mono);font-size:12px;letter-spacing:0.04em;color:#E7E3D9;background:var(--navy-raised);border:1px solid var(--gold-soft);border-radius:999px;padding:9px 18px;transition:border-color 0.3s,color 0.3s;}
+  .path-pill:hover{border-color:var(--gold);color:var(--gold);}
+
+  /* ===== CLARITY DESK ===== */
+  .cd{background:var(--navy-deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .cd h2{margin:14px 0 14px;}
+  .cd-lede{max-width:640px;color:#B9B5AC;}
+  .cd-shell{margin-top:44px;max-width:820px;background:var(--navy-raised);border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+  .cd-notice{padding:26px 28px;border-bottom:1px solid var(--line);}
+  .cd-notice h3{font-family:var(--serif);font-size:21px;color:var(--ivory);margin:0 0 12px;font-weight:400;}
+  .cd-notice ul{margin:0 0 18px;padding-left:18px;color:#B9B5AC;font-size:14.5px;display:flex;flex-direction:column;gap:8px;}
+  .cd-check{display:flex;gap:12px;align-items:flex-start;color:var(--ivory);font-size:14.5px;margin-bottom:18px;cursor:pointer;}
+  .cd-check input{margin-top:4px;width:18px;height:18px;accent-color:var(--crimson);flex:none;}
+  .cd-topics{display:flex;flex-wrap:wrap;gap:8px;padding:18px 28px 0;}
+  .cd-chip{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border:1px solid var(--gold-soft);color:var(--gold);background:transparent;border-radius:2px;cursor:pointer;transition:all .2s;}
+  .cd-chip:hover,.cd-chip[aria-pressed="true"]{background:rgba(210,181,112,.12);border-color:var(--gold);}
+  .cd-chip:focus-visible,.cd-send:focus-visible,.cd-input:focus-visible,.cd-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .cd-log{padding:22px 28px;display:flex;flex-direction:column;gap:16px;min-height:220px;max-height:560px;overflow-y:auto;}
+  .cd-msg{max-width:88%;padding:14px 18px;border-radius:3px;font-size:15.5px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;}
+  .cd-msg.ai{background:rgba(248,246,242,.05);color:var(--ivory);border-left:2px solid var(--gold);align-self:flex-start;}
+  .cd-msg.me{background:rgba(178,34,34,.18);color:var(--ivory);align-self:flex-end;}
+  .cd-msg.sys{align-self:stretch;max-width:100%;background:rgba(210,181,112,.07);border:1px solid var(--gold-soft);color:#D9D4C8;font-size:14.5px;}
+  .cd-msg.crisis{align-self:stretch;max-width:100%;background:rgba(178,34,34,.12);border:1px solid var(--crimson);color:var(--ivory);}
+  .cd-msg.crisis ul{margin:12px 0 0;padding-left:18px;white-space:normal;display:flex;flex-direction:column;gap:6px;font-size:14.5px;}
+  .cd-who{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+  .cd-typing{align-self:flex-start;color:#9C988F;font-size:14px;font-style:italic;}
+  .cd-follow{display:flex;flex-wrap:wrap;gap:8px;padding:0 28px 14px;}
+  .cd-follow .cd-chip{text-transform:none;letter-spacing:0;font-family:var(--body);font-size:13.5px;text-align:left;}
+  .cd-compose{display:flex;gap:10px;padding:16px 28px 8px;border-top:1px solid var(--line);align-items:flex-end;}
+  .cd-input{flex:1;resize:none;min-height:52px;max-height:160px;background:var(--navy-deep);color:var(--ivory);border:1px solid var(--line);border-radius:2px;padding:14px;font:inherit;font-size:16px;line-height:1.5;}
+  .cd-send,.cd-btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:15px 22px;border-radius:2px;cursor:pointer;border:1px solid var(--crimson);background:var(--crimson);color:var(--ivory);}
+  .cd-btn.ghost{background:transparent;border-color:var(--gold-soft);color:var(--gold);}
+  .cd-send:disabled,.cd-btn:disabled,.cd-input:disabled{opacity:.5;cursor:not-allowed;}
+  .cd-meta{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;padding:6px 28px 20px;font-size:12.5px;color:#9C988F;}
+  .cd-meta button{background:none;border:0;color:var(--gold);font:inherit;cursor:pointer;text-decoration:underline;padding:4px 0;}
+  .cd-actions{display:flex;flex-wrap:wrap;gap:10px;padding:0 28px 18px;}
+  .cd-plan{margin:0 28px 22px;border:1px solid var(--gold-soft);border-radius:3px;padding:26px;background:rgba(210,181,112,.04);}
+  .cd-plan h3{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--ivory);margin:0 0 10px;}
+  .cd-plan h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px;font-weight:400;}
+  .cd-plan p,.cd-plan li{color:#D9D4C8;font-size:15px;line-height:1.65;}
+  .cd-plan ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;}
+  .cd-plan ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:s;}
+  .cd-plan ol li{counter-increment:s;padding-left:38px;position:relative;}
+  .cd-plan ol li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+  .cd-when{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-soft);padding:2px 8px;margin-left:8px;border-radius:2px;white-space:nowrap;}
+  .cd-why{display:block;color:#9C988F;font-size:13.5px;}
+  .cd-fb{padding:0 28px 22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13.5px;color:#B9B5AC;}
+  .cd-fb textarea{flex:1 1 100%;background:var(--navy-deep);color:var(--ivory);border:1px solid var(--line);border-radius:2px;padding:10px;font:inherit;font-size:14px;min-height:64px;}
+  .cd-status{font-size:13px;color:var(--gold);min-height:18px;padding:0 28px 14px;}
+  .cd-off{padding:30px 28px;color:#D9D4C8;}
+  .cd-foot{margin-top:18px;max-width:820px;font-size:13px;color:#9C988F;line-height:1.6;}
+  .cd-banner{padding:12px 28px;background:rgba(210,181,112,.12);border-bottom:1px solid var(--gold-soft);color:var(--ivory);font-size:14px;}
+  .cd-counter{font-family:var(--mono);font-size:11px;color:#9C988F;}
+  .cd-counter.warn{color:#E8A0A0;}
+  .cd-send.stop{background:transparent;color:var(--ivory);border-color:var(--gold);}
+  .cd-quick{color:#E8B4B4!important;}
+  .cd-hint{font-size:12px;color:#7F7B73;}
+  @media (pointer:coarse){.cd-hint{display:none;}}
+  @media (prefers-reduced-motion:reduce){.cd *{transition:none!important;scroll-behavior:auto!important;}}
+  [hidden]{display:none!important;}
+  @media (max-width:640px){
+    .cd-notice,.cd-log,.cd-topics,.cd-follow,.cd-compose,.cd-meta,.cd-actions,.cd-fb,.cd-status,.cd-banner{padding-left:18px;padding-right:18px;}
+    .cd-plan{margin-left:18px;margin-right:18px;padding:20px;}
+    .cd-msg{max-width:96%;}
+    .cd-compose{flex-direction:column;align-items:stretch;}
+  }
+  @media print{body>*:not(#clarity-desk){display:none!important}#clarity-desk .cd-shell>*:not(.cd-planwrap){display:none!important}.cd{background:#fff}.cd-plan,.cd-plan *{color:#000!important}}
+</style>
+</head>
+<body>
+<noscript>
+  <div style="background:#B22222;color:#F8F6F2;text-align:center;padding:12px 16px;font-family:system-ui,sans-serif;font-size:14px;">
+    JavaScript is disabled. The site still works for reading, but search, mobile menu, and newsletter confirmation need JS. <a href="mailto:soulandreason2026@gmail.com" style="color:#F8F6F2;text-decoration:underline;">Email us</a> to stay in touch.
+  </div>
+</noscript>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="scroll-progress" id="scrollProgress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="scroll-progress-fill" id="scrollProgressFill"></div>
+</div>
+
+<a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5"></path>
+    <path d="M5 12l7-7 7 7"></path>
+  </svg>
+</a>
+
+<!-- ================= NAV ================= -->
+<header class="site-nav" id="siteNav">
+  <a href="#top" class="brand">
+    <img src="assets/img/brand-mark.png" alt="Soul and Reason emblem">
+    <span>SOUL <em>and</em> REASON</span>
+  </a>
+  <nav class="links">
+    <a href="#top">Home</a>
+    <a href="#mission">About</a>
+    <a href="#book">Books</a>
+    <a href="#academy">Academy</a>
+    <a href="#research">Research</a>
+    <a href="#journal">Journal</a>
+    <a href="#belong">Community</a>
+    <a href="#care-team">Team</a>
+    <a href="#clarity-desk" class="nav-clarity" title="An AI thinking partner">Clarity Desk</a>
+    <a href="#edifying-room" class="nav-tearing" title="A quiet space for what you're carrying">Edifying Room</a>
+    <a href="#membership">Membership</a>
+    <a href="#support">Support</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <button class="nav-icon-btn" id="navSearchToggle" aria-label="Search" aria-expanded="false" aria-controls="navSearchPanel">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm9 2l-5.2-5.2"/></svg>
+    </button>
+    <a href="#membership" class="nav-text-link" title="Accounts open in a later phase">Membership</a>
+    <a href="#newsletter" class="nav-cta">Join the Waitlist</a>
+  </div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobilePanel">&#9776;</button>
+</header>
+
+<div class="nav-search-panel" id="navSearchPanel" role="search">
+  <div class="wrap">
+    <label for="navSearchInput" class="sr-only">Search Soul and Reason</label>
+    <input type="search" id="navSearchInput" placeholder="Search books, journal, courses, research…" autocomplete="off">
+    <button class="nav-search-close" id="navSearchClose" aria-label="Close search">&times;</button>
+  </div>
+  <div class="wrap" style="padding-top:0;">
+    <ul id="navSearchResults" class="nav-search-results" role="listbox" aria-label="Search results" aria-live="polite"></ul>
+  </div>
+</div>
+
+<div class="mobile-panel" id="mobilePanel">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">&times;</button>
+  <div class="mobile-panel-links">
+    <a href="#top">Home</a>
+    <a href="#mission">About</a>
+    <a href="#letter">Founder's Letter</a>
+    <a href="#book">Books</a>
+    <a href="#academy">Academy</a>
+    <a href="#research">Research</a>
+    <a href="#journal">Journal</a>
+    <a href="#belong">Community</a>
+    <a href="#care-team">Team</a>
+    <a href="#clarity-desk" class="nav-clarity">Clarity Desk</a>
+    <a href="#edifying-room" class="nav-tearing">The Edifying Room</a>
+    <a href="#membership">Membership</a>
+    <a href="#support">Support</a>
+    <a href="#contact">Contact</a>
+    <a href="#faq">FAQ</a>
+    <a href="#newsletter" class="nav-cta">Join the Waitlist</a>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<main id="main"><section class="hero" id="top" tabindex="-1">
+  <div class="colonnade" id="colonnade"></div>
+  <div class="halo-glow"></div>
+  <img class="emblem-watermark" id="emblemMarkSrc" src="assets/img/emblem.png" alt="">
+  <div class="hero-content">
+    <div class="eyebrow">RENEWED MINDS. AWAKENED SOULS.</div>
+    <p style="font-family:var(--quote);font-style:italic;color:var(--gold);font-size:15px;letter-spacing:0.02em;margin-bottom:18px;">"...be transformed by the renewing of your mind..." — Romans 12:2</p>
+    <h1 class="hero-title">Where the Mind<br>Meets the <span class="accent">Soul</span></h1>
+    <p class="hero-sub">What is real? Who am I? What is right, and who gets to decide? These aren't academic questions — they're the ones we carry into every decision, every heartbreak, every quiet hour we can't explain. Soul and Reason exists to answer them together, not apart: a philosophy of life tested by reason, a psychology that takes the human mind seriously, a metaphysics unafraid of what lies beneath appearances, a spirituality rooted in Scripture rather than sentiment, a morality examined rather than assumed. Here, faith is never set aside for intellect, and intellect is never silenced by faith — they meet, and the whole person is renewed.</p>
+    <div class="hero-ctas">
+      <a href="#institutions" class="btn btn-primary">Explore the Library</a>
+      <a href="#belong" class="btn btn-ghost">Begin the Journey</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
+</section>
+
+<!-- ================= START HERE ================= -->
+<section class="belong" id="start" style="padding-top:100px;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">START HERE</div>
+      <h2>Five kinds of people find their way here.</h2>
+      <p class="lede">Tell us which one is you, and skip straight to what matters.</p>
+    </div>
+    <div class="belong-grid reveal">
+      <div class="belong-card">
+        <div class="k">Readers</div>
+        <h3>New to Soul &amp; Reason</h3>
+        <p>Start with Y.O.U. — the clearest door into everything else.</p>
+        <a class="link" href="#book">Start with the book &rarr;</a>
+      </div>
+      <div class="belong-card">
+        <div class="k">Students</div>
+        <h3>Want structured learning</h3>
+        <p>See where the Academy stands and how to get in early.</p>
+        <a class="link" href="#roadmap">See the Academy &rarr;</a>
+      </div>
+      <div class="belong-card">
+        <div class="k">Researchers &amp; Educators</div>
+        <h3>Working in this field already</h3>
+        <p>Read our thinking in the Journal and the Framework behind it.</p>
+        <a class="link" href="#framework">Read the framework &rarr;</a>
+      </div>
+      <div class="belong-card">
+        <div class="k">Churches &amp; Organizations</div>
+        <h3>Considering Soul &amp; Reason for your community</h3>
+        <p>See the pillars and the philosophy that shape everything we make.</p>
+        <a class="link" href="#philosophy">See the pillars &rarr;</a>
+      </div>
+      <div class="belong-card">
+        <div class="k">Partners &amp; Supporters</div>
+        <h3>Want to help build this</h3>
+        <p>See the road ahead and where founding support is most needed.</p>
+        <a class="link" href="#belong">Ways to belong &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= MISSION ================= -->
+<section class="mission" id="mission">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">MISSION &amp; VISION</div>
+      <h2>An institution built to outlast us.</h2>
+    </div>
+    <div class="mission-grid mission-grid-4">
+      <div class="vision-block reveal">
+        <span class="label">Our Mission</span>
+        <blockquote class="quote">"To cultivate wisdom, strengthen character, pursue truth, and inspire purposeful living through publishing, education, research, and service."</blockquote>
+      </div>
+      <div class="vision-block reveal">
+        <span class="label">Our Vision</span>
+        <p>To become one of the world's most respected institutions for wisdom, philosophy, psychology, leadership, education, publishing, research, and human flourishing — a place where reason sharpens the mind, and the soul is given room to grow.</p>
+      </div>
+      <div class="vision-block reveal">
+        <span class="label">Core Values</span>
+        <div class="pillars-row" style="margin-top:2px;">
+          <div>TRUTH</div><div>WISDOM</div><div>CHARACTER</div><div>PURPOSE</div><div>LEADERSHIP</div><div>FLOURISHING</div>
+        </div>
+      </div>
+      <div class="vision-block reveal">
+        <span class="label">Founder's Note</span>
+        <p>Soul &amp; Reason began as a conviction: that the examined life and the examined faith are not enemies. Every book, course, and page we build stands on that foundation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= FOUNDER'S LETTER ================= -->
+<section class="letter" id="letter">
+  <div class="wrap letter-grid">
+    <div class="letter-mark reveal">
+      <img src="assets/img/letter-portrait.jpg" alt="Portrait of Okechukwu Valentine O., founder of Soul and Reason" style="width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:top center;border:2px solid var(--gold-soft);">
+      <div class="eyebrow">A LETTER</div>
+      <span class="sig">Okechukwu Valentine O.</span>
+      <span style="font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:#B9B5AC;text-transform:uppercase;">Founder, Soul &amp; Reason</span>
+    </div>
+    <div class="letter-body reveal">
+      <p class="drop">Soul and Reason began as a question born of imbalance. I kept meeting brilliant minds that had neglected the soul, and devoted souls that had neglected the mind, and I could not accept that anyone should have to choose. So the question became a quest: a quest for balance, and for a way to inform people of the totality of what it means to be human.</p>
+      <p>That quest could not be hurried or half-done. It meant thorough research, and then deeper research; discovery, and then the discipline of testing what had been discovered. It meant crossing the t&rsquo;s and dotting the i&rsquo;s long after it would have been easier to stop. Out of it came six pillars: Philosophy of Life, Human Psychology, Morality, Metaphysics, Spirituality and Biblical Integration. Each is a whole field. Held apart, each is partial. Brought together, they consolidate into one answer, an answer meant to outlast trends and seasons, because it speaks to the whole person and not to a fragment of one.</p>
+      <p>The first fruit was <a href="#book" style="color:var(--gold);border-bottom:1px dotted var(--gold-soft);">Y.O.U.</a>, a book for anyone unclear about identity, purpose and relevance. What you are reading now grew from it: a publishing house, an academy, a research institute and a community built on the belief that reason and faith strengthen each other.</p>
+      <p>And it continues. Learning does not end; it expands. Nothing here is finished. It is meant to be built with you, not just read by you.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= INSTITUTIONAL TIMELINE ================= -->
+<section class="roadmap" id="timeline">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">THE LONG VIEW</div>
+      <h2>Built to outlast us.</h2>
+      <p class="lede">Soul &amp; Reason isn't a campaign — it's an institution under construction, one phase at a time.</p>
+    </div>
+    <div class="roadmap-line reveal">
+      <div class="road-step done">
+        <div class="phase">2018</div>
+        <h3>Foundation</h3>
+        <p>The first seeds of the mission — an intellectual initiative built to inspire deeper reflection and a lifelong pursuit of wisdom.</p>
+      </div>
+      <div class="road-step done">
+        <div class="phase">2026</div>
+        <h3>Institution</h3>
+        <p>Soul &amp; Reason takes shape as a publishing house, academy, research institute, and community — one foundation, several houses.</p>
+      </div>
+      <div class="road-step">
+        <div class="phase">2035</div>
+        <h3>University</h3>
+        <p>The Academy matures into a full institution of learning, with faculties, structured degrees, and a physical campus.</p>
+      </div>
+      <div class="road-step">
+        <div class="phase">2050</div>
+        <h3>Global Research Network</h3>
+        <p>Institutes and fellows across continents, producing scholarship that shapes how a generation thinks, believes, and lives.</p>
+      </div>
+    </div>
+    <p style="margin-top:32px;font-size:14px;color:#B9B5AC;">Curious about the person behind it? <a href="#about-founder" style="color:var(--gold);border-bottom:1px solid var(--gold-soft);">Read the Founder's story &rarr;</a></p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= LITERARY WORKS & MINISTRY ================= -->
+<section class="letter" id="works" style="background:var(--navy-raised);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">WRITINGS &amp; SERVICE</div>
+      <h2>Books, and a life of quiet service.</h2>
+    </div>
+    <div class="mission-grid">
+      <div class="vision-block reveal">
+        <span class="label">Literary Contributions</span>
+        <p>Valentine has authored numerous books exploring identity, philosophy, psychology, spirituality, morality, leadership, and purposeful living. Among them is <a href="#book" style="color:var(--gold);border-bottom:1px dotted var(--gold-soft);">Y.O.U.</a>, an invitation to the lifelong journey of self-discovery that challenges readers to understand themselves before attempting to change the world around them.</p>
+        <p>He is also the author of <em style="color:var(--ivory);font-style:italic;">God's Plan for Revival</em>, a compelling call for authentic biblical renewal and spiritual awakening. Together with his other writings, these works seek not merely to inform but to transform.</p>
+        <span class="label" style="margin-top:6px;">Educator &amp; Systems Thinker</span>
+        <p>Beyond authorship, Valentine is an educator, curriculum architect, and systems thinker who designs discipleship pathways, philosophical frameworks, leadership models, and educational systems intended to cultivate individuals who combine intellectual rigor with spiritual maturity and moral excellence.</p>
+      </div>
+      <div class="reveal">
+        <blockquote class="quote" style="border-left:2px solid var(--gold);padding-left:28px;font-size:clamp(20px,2.2vw,26px);">His ministry also finds expression through faithful service at RCCG Dominion Connect Centre, his current place of ministerial service, where he has contributed to discipleship, leadership development, youth empowerment, education, administration, media strategy, prayer coordination, and community outreach.</blockquote>
+        <p style="margin-top:22px;color:#D9D5CC;font-size:15.5px;">Whether mentoring young people, teaching practical skills, organizing ministry programs, or serving quietly behind the scenes, he regards every assignment as an opportunity to glorify God through excellence. His intellectual interests span philosophy, psychology, theology, ethics, metaphysics, leadership, technology, artificial intelligence, literature, communication, music, and the arts — understood not as isolated fields, but as interconnected expressions of humanity's search for truth and God's revelation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= CONVICTIONS ================= -->
+<section class="community" id="convictions">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;margin-bottom:26px;">WHAT HE BELIEVES</div>
+    <p class="quote reveal">"Knowledge without wisdom becomes dangerous. Intelligence without character becomes destructive. Faith without understanding becomes fragile. Reason without God becomes incomplete. And every lasting transformation in society begins with the transformation of the individual."</p>
+    <div class="attrib reveal">— The Governing Philosophy of Okechukwu Valentine O.</div>
+    <div class="stat-row reveal" style="max-width:900px;margin-left:auto;margin-right:auto;flex-wrap:wrap;">
+      <div class="stat" style="max-width:220px;"><div class="l" style="font-size:13px;line-height:1.6;text-transform:none;letter-spacing:normal;font-family:var(--body);color:#D9D5CC;">Wisdom is not merely accumulated knowledge, but truth faithfully lived.</div></div>
+      <div class="stat" style="max-width:220px;"><div class="l" style="font-size:13px;line-height:1.6;text-transform:none;letter-spacing:normal;font-family:var(--body);color:#D9D5CC;">Education should shape character as much as intellect.</div></div>
+      <div class="stat" style="max-width:220px;"><div class="l" style="font-size:13px;line-height:1.6;text-transform:none;letter-spacing:normal;font-family:var(--body);color:#D9D5CC;">Faith should illuminate reason rather than silence it.</div></div>
+      <div class="stat" style="max-width:220px;"><div class="l" style="font-size:13px;line-height:1.6;text-transform:none;letter-spacing:normal;font-family:var(--body);color:#D9D5CC;">The renewal of civilization begins with the renewal of the human mind.</div></div>
+    </div>
+    <p class="quote reveal" style="margin-top:56px;font-size:clamp(20px,2.6vw,28px);">"The greatest contribution anyone can make to the world is to become the person God created them to be — and to help others do the same."</p>
+    <p style="margin-top:28px;max-width:640px;margin-left:auto;margin-right:auto;text-align:center;color:#D9D5CC;font-size:15px;line-height:1.7;">His life's work is therefore not merely the writing of books, the founding of initiatives, or the delivery of messages. It is the raising of a generation — one that thinks deeply, reasons wisely, believes faithfully, lives purposefully, and transforms the world through truth.</p>
+    <div class="attrib reveal" style="margin-top:18px;">BUILDING MINDS. SHAPING SOULS. TRANSFORMING LIVES.</div>
+  </div>
+</section>
+
+<div class="divider" style="background:linear-gradient(90deg,transparent,rgba(224,85,85,0.55),transparent);opacity:0.5;"></div>
+
+<!-- ================= THE EDIFYING ROOM ================= -->
+<section class="tearing-room" id="tearing-room">
+  <div class="wrap">
+    <p class="threshold reveal">This is a different kind of room.<br>Slow down before you go in.</p>
+    <svg class="mark reveal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      <g stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M12 17v-5.2M9.4 14.2 12 11.6l2.6 2.6"/></g>
+    </svg>
+    <div class="eyebrow reveal">A PLACE FOR WHAT YOU'VE BEEN CARRYING</div>
+    <h2 class="reveal">The Edifying Room</h2>
+    <p class="sub reveal">Not everything can be reasoned through. Some things have to be felt, and released, before they can be healed.</p>
+
+    <div class="tearing-faq reveal">
+      <details>
+        <summary>Is this therapy or counseling?</summary>
+        <p>No. This is a spiritual and mental support room — a space to help renew your mind and keep your soul right again. It is not clinical treatment. If you're already working with a therapist or doctor, please keep that relationship going — this is meant to sit alongside it, not replace it.</p>
+      </details>
+      <details>
+        <summary>Who actually reads what I send?</summary>
+        <p>A member of the Soul and Reason team reads it personally — someone who has walked with people through pain before, not a stranger or a bot. Nothing is automated, and nothing is ever shared or posted publicly. <a href="#care-team" style="color:var(--gold);border-bottom:1px dotted var(--gold-soft);">Meet the team &rarr;</a></p>
+      </details>
+      <details>
+        <summary>Do I have to explain everything?</summary>
+        <p>No. One line is enough. "I don't know how to say this yet" is a complete message.</p>
+      </details>
+      <details>
+        <summary>How soon will I hear back?</summary>
+        <p>Every message gets a personal reply — not an autoresponder. WhatsApp is usually the fastest way to reach someone directly.</p>
+      </details>
+      <details>
+        <summary>Is what I share private?</summary>
+        <p>Yes. It stays between you and the person who responds — never posted, published, or shared with anyone else without your permission. Full details in our <a href="#privacy-policy" style="color:var(--gold);border-bottom:1px dotted var(--gold-soft);">Privacy Policy &rarr;</a></p>
+      </details>
+      <details>
+        <summary>What if I'm in crisis right now?</summary>
+        <p>Please contact your local emergency services or a crisis line first — this inbox isn't monitored in real time and shouldn't be your first call in an emergency.</p>
+      </details>
+    </div>
+
+    <p class="line reveal">You have been holding this together for a long time.</p>
+    <p class="line reveal">The version of you that had to be strong cannot also be the version that gets to heal.</p>
+    <p class="line reveal">There is no audience here. No performance to keep up.</p>
+    <p class="line reveal">Some doors only open with honesty — and honesty, sometimes, opens with tears.</p>
+    <p class="line reveal">Let what is true come to the surface. It is safe to stop holding it alone.</p>
+
+    <div class="close reveal">
+      <p>Tears are not the opposite of strength — they are often where real healing begins. If something in you needs to be spoken, prayed over, or simply witnessed, this is a real conversation with a real person, not a form that disappears into a queue.</p>
+      <div class="close-actions">
+        <a class="link" href="#contact">Write to us privately &rarr;</a>
+        <a class="link" href="https://wa.me/2348039776450?text=I%20came%20from%20the%20Edifying%20Room." target="_blank" rel="noopener">Or reach out on WhatsApp &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= CLARITY DESK ================= -->
+<section class="cd" id="clarity-desk" aria-labelledby="cd-title">
+  <div class="wrap">
+    <p class="eyebrow reveal">AI thinking partner</p>
+    <h2 id="cd-title" class="reveal">The Clarity Desk.</h2>
+    <p class="cd-lede reveal">Bring one situation that is weighing on you. An AI will listen, ask the questions that matter, and help you turn the fog into a short, practical plan you can copy and keep.</p>
+
+    <div class="cd-shell reveal" id="cd-shell">
+      <div class="cd-notice" id="cd-notice">
+        <h3>Before you begin: how this works</h3>
+        <ul>
+          <li><strong>You are talking to an AI, not a person.</strong> It is not a pastor, therapist, doctor, lawyer or financial adviser, and it can be wrong.</li>
+          <li>What you type is sent securely to our server and on to an AI provider (Anthropic) to write a reply. <strong>Soul and Reason does not save your conversation.</strong> It disappears when you close or reset this page. Our host keeps routine technical logs without your messages.</li>
+          <li>Please do not share passwords, ID or card numbers, or private details about other people.</li>
+          <li>If you are in danger or thinking of harming yourself or someone else, contact emergency services or someone near you now. The Desk will point you to help but cannot give it.</li>
+          <li>On a shared or watched device? <strong>Quick exit</strong> clears everything and leaves this page. Pressing Esc three times does the same. An unattended conversation also clears itself after 15 minutes.</li>
+          <li>For a human conversation, the <a href="#edifying-room" style="color:var(--gold)">Edifying Room</a> is read by a real member of the team.</li>
+        </ul>
+        <label class="cd-check"><input type="checkbox" id="cd-ack"><span>I understand I am talking to an AI and have read the <a href="#privacy-policy" data-open="privacy-policy" style="color:var(--gold)">privacy notice</a>.</span></label>
+        <button type="button" class="cd-btn" id="cd-begin" disabled>Begin</button>
+      </div>
+
+      <div id="cd-off" class="cd-off" hidden>
+        <strong>The Clarity Desk is not switched on yet.</strong>
+        <p style="margin:10px 0 0">It is being prepared and will open here soon. In the meantime, the <a href="#edifying-room" style="color:var(--gold)">Edifying Room</a> is open for a real, human reply.</p>
+      </div>
+
+      <div id="cd-app" hidden>
+        <div class="cd-banner" id="cd-banner" role="status" aria-live="polite" hidden></div>
+        <div class="cd-topics" id="cd-topics" role="group" aria-label="What is this about? (optional)"></div>
+        <div class="cd-log" id="cd-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <div class="cd-follow" id="cd-follow" aria-label="Suggested follow-up questions"></div>
+        <div class="cd-status" id="cd-status" role="status" aria-live="polite"></div>
+        <div class="cd-actions" id="cd-actions" hidden>
+          <button type="button" class="cd-btn" id="cd-plan-btn">Build my action plan</button>
+        </div>
+        <div class="cd-planwrap" id="cd-planwrap" hidden></div>
+        <form class="cd-compose" id="cd-form" autocomplete="off">
+          <label for="cd-input" class="sr-only">Your message</label>
+          <textarea class="cd-input" id="cd-input" rows="2" maxlength="1200" aria-describedby="cd-hint cd-counter" placeholder="Describe the situation in your own words…"></textarea>
+          <button type="submit" class="cd-send" id="cd-send">Send</button>
+        </form>
+        <div class="cd-meta">
+          <span><span id="cd-usage" aria-live="polite"></span> <span class="cd-counter" id="cd-counter"></span></span>
+          <span id="cd-hint" class="cd-hint">Enter to send · Shift+Enter for a new line</span>
+          <span><button type="button" id="cd-quick" class="cd-quick">Quick exit</button> &nbsp;·&nbsp; <button type="button" id="cd-reset">Start over &amp; clear</button></span>
+        </div>
+        <div class="cd-fb" id="cd-fb" hidden>
+          <span id="cd-fb-q">Was this helpful?</span>
+          <button type="button" class="cd-chip" data-r="up">Yes</button>
+          <button type="button" class="cd-chip" data-r="down">Not really</button>
+          <textarea id="cd-fb-text" aria-label="What would make the Clarity Desk better? Optional" maxlength="500" placeholder="Optional: what would make it better? (Please don't include personal details.)" hidden></textarea>
+          <button type="button" class="cd-btn ghost" id="cd-fb-send" hidden>Send feedback</button>
+        </div>
+      </div>
+    </div>
+    <p class="cd-foot reveal">AI-generated and for reflection only; not a substitute for professional, medical, legal, financial or pastoral advice.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= FEATURED BOOK ================= -->
+<section class="book" id="book">
+  <div class="wrap book-grid">
+    <div class="book-cover reveal" style="background:none;box-shadow:0 40px 80px -30px rgba(11,19,43,0.35), 0 0 0 1px rgba(210,181,112,0.35);">
+      <img src="assets/img/book-cover.jpg" alt="Y.O.U. — Unveiling Your Identity, Purpose and Infinite Potential, book cover" style="width:100%;height:100%;object-fit:cover;border-radius:2px;">
+    </div>
+    <div class="book-copy reveal">
+      <div class="eyebrow">THE FIRST BOOK</div>
+      <h2>Y.O.U.</h2>
+      <p style="font-family:var(--serif);font-size:17px;color:var(--crimson);margin-top:-6px;margin-bottom:16px;">Unveiling Your Identity, Purpose, and Infinite Potential</p>
+      <p class="lede">A journey into identity, purpose, wisdom, and infinite potential — by Okechukwu Valentine O.</p>
+      <span class="quote">"The greatest tragedy isn't dying without success. It's living without knowing who you are."</span>
+      <div style="display:flex;gap:28px;margin:26px 0 8px;flex-wrap:wrap;">
+        <div><strong style="font-family:var(--serif);font-size:26px;color:var(--charcoal);">5</strong><div style="font-family:var(--mono);font-size:10.5px;letter-spacing:0.08em;color:#635D52;text-transform:uppercase;">Chapters</div></div>
+        <div><strong style="font-family:var(--serif);font-size:26px;color:var(--charcoal);">45</strong><div style="font-family:var(--mono);font-size:10.5px;letter-spacing:0.08em;color:#635D52;text-transform:uppercase;">Minute Read</div></div>
+        <div><strong style="font-family:var(--serif);font-size:26px;color:var(--charcoal);">1</strong><div style="font-family:var(--mono);font-size:10.5px;letter-spacing:0.08em;color:#635D52;text-transform:uppercase;">Question That Changes Everything</div></div>
+      </div>
+      <div class="format-row">
+        <span class="format-chip">Instant PDF Download</span>
+        <span class="format-chip">EPUB on request</span>
+        <span class="format-chip" style="border-color:var(--crimson);color:var(--crimson);">Now $5 <s style="opacity:0.6;"><span class="sr-only">was </span>$8</s></span>
+      </div>
+      <div class="hero-ctas" style="justify-content:flex-start;">
+        <a href="https://payhip.com/b/LA3g1" target="_blank" rel="noopener" class="btn btn-primary">Read Y.O.U. — $5</a>
+        <a class="sel-link" href="https://selar.com/7176e63066" target="_blank" rel="noopener">or on Selar<span class="sr-only"> (opens in a new tab)</span> &#8599;</a>
+        <a href="you.html#preview" class="btn btn-ghost" style="color:#7A1E1E;border-color:#22222233;">Read a Sample</a>
+      </div>
+      <p style="font-family:var(--mono);font-size:11px;color:#8B877D;margin-top:16px;">Secure checkout via Payhip or <a href="https://selar.com/7176e63066" target="_blank" rel="noopener" style="color:inherit">Selar</a> · Delivered instantly · <a href="you.html#preview" style="color:#7A1E1E;border-bottom:1px dotted #7A1E1E;">Five chapters, previewed in full &rarr;</a></p>
+      <p style="font-size:14px;color:#635D52;margin-top:18px;line-height:1.7;">Several more titles by Okechukwu Valentine are print-ready and awaiting a release date — more depth from the same voice, coming soon.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= INSIDE Y.O.U. ================= -->
+<section class="book" id="inside-you" style="padding-top:0;">
+  <div class="wrap">
+    <div class="divider" style="margin-bottom:70px;"></div>
+    <div class="section-head reveal">
+      <div class="eyebrow">INSIDE THE BOOK</div>
+      <h2>The problem Y.O.U. exists to solve.</h2>
+      <p class="lede">Most people move through life running on borrowed definitions of who they are — from family, culture, comparison, or achievement. Y.O.U. exists to interrupt that, and hand identity back to the reader.</p>
+    </div>
+    <div class="belong-grid reveal" style="background:#22222218;border-color:#22222226;">
+      <div class="belong-card" style="background:var(--ivory);">
+        <div class="k" style="color:var(--crimson);">What You'll Learn</div>
+        <h3 style="color:var(--charcoal);">Identity before achievement</h3>
+        <p style="color:#4A4640;">Why chasing success without knowing who you are quietly hollows a life out.</p>
+      </div>
+      <div class="belong-card" style="background:var(--ivory);">
+        <div class="k" style="color:var(--crimson);">What You'll Learn</div>
+        <h3 style="color:var(--charcoal);">Purpose as discovery, not invention</h3>
+        <p style="color:#4A4640;">A framework for uncovering purpose rather than manufacturing one under pressure.</p>
+      </div>
+      <div class="belong-card" style="background:var(--ivory);">
+        <div class="k" style="color:var(--crimson);">What You'll Learn</div>
+        <h3 style="color:var(--charcoal);">Potential without the noise</h3>
+        <p style="color:#4A4640;">How to hear your own convictions again after years of other people's opinions.</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px;" class="reveal">
+      <div>
+        <div class="eyebrow" style="color:var(--crimson);">WHO THIS BOOK IS FOR</div>
+        <p style="color:#4A4640;margin-top:12px;font-size:15px;line-height:1.7;">Anyone in a season of transition — after a loss, a graduation, a burnout, or simply a quiet sense that something's off — who's ready to sit with hard questions instead of scrolling past them.</p>
+      </div>
+      <div>
+        <div class="eyebrow" style="color:var(--crimson);">WHO THIS BOOK IS NOT FOR</div>
+        <p style="color:#4A4640;margin-top:12px;font-size:15px;line-height:1.7;">Readers looking for a quick motivational hit or a formula promising success in seven days. This is a slower book, meant to be sat with, not skimmed.</p>
+      </div>
+    </div>
+    <div class="reveal" style="margin-top:56px;border-top:1px solid #22222226;padding-top:40px;">
+      <div class="eyebrow" style="color:var(--crimson);">A NOTE FROM THE AUTHOR</div>
+      <p class="quote" style="display:block;margin-top:16px;font-size:19px;max-width:640px;">"I didn't write this book because I had it all figured out. I wrote it because I didn't, and writing it was how I found my way back to myself. I hope it does the same for you."</p>
+      <p style="margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:#635D52;text-transform:uppercase;">— Okechukwu Valentine O., Author</p>
+    </div>
+    <p style="margin-top:40px;font-size:14px;color:#4A4640;">Y.O.U. is the first step into the wider Soul &amp; Reason ecosystem — the ideas here are unpacked further in the <a href="#academy" style="color:var(--crimson);border-bottom:1px dotted var(--crimson);">Academy</a> and in the <a href="#journal" style="color:var(--crimson);border-bottom:1px dotted var(--crimson);">Journal</a>.</p>
+  </div>
+</section>
+
+<!-- ================= READER REVIEWS ================= -->
+<section class="book" id="reviews" style="padding-top:0;">
+  <div class="wrap">
+    <div class="divider" style="margin-bottom:70px;"></div>
+    <div class="section-head reveal">
+      <div class="eyebrow" style="color:var(--crimson);">READER REVIEWS</div>
+      <h2>Be among the first to review.</h2>
+      <p class="lede">Y.O.U. has just launched, so there are no reviews yet. Read it, then tell us what it stirred in you — your words could be the first thing the next reader sees.</p>
+    </div>
+    <div class="reveal" style="border:1px solid #22222226;padding:36px;text-align:center;max-width:640px;">
+      <p class="quote" style="font-size:19px;">"This space is waiting for your review."</p>
+      <div style="margin-top:20px;">
+        <a href="https://wa.me/2348039776450?text=Hi%2C%20I%27d%20like%20to%20share%20my%20review%20of%20Y.O.U." target="_blank" rel="noopener" class="btn btn-primary" style="background:var(--crimson);">Share Your Review</a>
+      </div>
+      <p style="font-family:var(--mono);font-size:11.5px;color:#635D52;margin-top:16px;">Or email <a href="mailto:soulandreason2026@gmail.com" style="color:#7A1E1E;">soulandreason2026@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOKS BY OKECHUKWU VALENTINE ================= -->
+<section class="belong" id="bibliography" style="background:var(--navy-raised);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">THE BIBLIOGRAPHY</div>
+      <h2>Books by Okechukwu Valentine.</h2>
+      <p class="lede">The writings of Okechukwu Valentine reflect a lifelong pursuit of wisdom, biblical truth, philosophy, psychology, and human transformation. Each work is designed to challenge the mind, strengthen the soul, and inspire purposeful living.</p>
+    </div>
+
+    <div class="reveal" style="margin-bottom:48px;">
+      <span class="label" style="color:var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">Now Available</span>
+      <div class="belong-card" style="margin-top:16px;background:var(--navy);border:1px solid var(--line);padding:30px 24px;max-width:640px;">
+        <div class="k">✅ Published &amp; Available Now</div>
+        <h3>Y.O.U.</h3>
+        <p>A profound guide to identity, purpose, and self-discovery, helping readers understand who they are, why they exist, and how to live intentionally according to God's design.</p>
+        <a class="link" href="#book">Read more &rarr;</a>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <span class="label" style="color:var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">Coming Soon</span>
+      <p style="margin-top:12px;margin-bottom:20px;color:#D9D5CC;font-size:14.5px;max-width:640px;">These forthcoming titles will continue the Soul &amp; Reason mission of cultivating wisdom, character, and spiritual maturity.</p>
+      <div class="belong-grid">
+        <div class="belong-card"><div class="k">Coming Soon</div><h3>God's Plan for Revival</h3></div>
+        <div class="belong-card"><div class="k">Coming Soon</div><h3>The Soul</h3></div>
+        <div class="belong-card"><div class="k">Coming Soon</div><h3>The Essence of Manhood</h3></div>
+        <div class="belong-card"><div class="k">Coming Soon</div><h3>The Dragon Within</h3></div>
+        <div class="belong-card"><div class="k">Coming Soon</div><h3>The Unseen Battle</h3></div>
+        <div class="belong-card"><div class="k">Coming Soon</div><h3>You Are the Poem</h3></div>
+        <div class="belong-card"><div class="k">Coming Soon</div><h3>Dying to Live</h3></div>
+        <div class="belong-card"><div class="k">Coming Soon</div><h3>The Lord Is My Shepherd</h3></div>
+        <div class="belong-card"><div class="k">Coming Soon</div><h3>Bedlam in Adullam</h3></div>
+        <div class="belong-card"><div class="k">Coming Soon</div><h3>The Sling</h3></div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:56px;text-align:center;max-width:720px;margin-left:auto;margin-right:auto;">
+      <span class="label" style="color:var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">More Than Books</span>
+      <p style="margin-top:16px;color:#D9D5CC;font-size:15.5px;line-height:1.8;">These works are not merely publications — they are invitations to think more deeply, live more wisely, love more faithfully, and walk more closely with God. Each title explores a different dimension of the human experience, bringing together Scripture, philosophy, psychology, and practical wisdom to shape lives of lasting purpose and eternal significance.</p>
+      <p style="margin-top:18px;font-family:var(--mono);font-size:12px;letter-spacing:0.06em;color:var(--gold);text-transform:uppercase;">One book is now available. Many more are on the horizon. The journey has only just begun.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHILOSOPHY / PILLARS ================= -->
+<section class="philosophy" id="philosophy">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">THE SIX PILLARS</div>
+      <h2>The Soul &amp; Reason Philosophy</h2>
+      <p class="lede">Six disciplines, one pursuit &mdash; a mind sharpened by reason, and a soul attentive to truth.</p>
+    </div>
+    <div class="pillar-grid reveal">
+      <div class="pillar"><div class="num">01</div><h3>Philosophy of Life</h3><p>What is a life well lived?</p><a class="learn-more" href="subject-philosophy-of-life.html">Open the subject &rarr;</a></div>
+      <div class="pillar"><div class="num">02</div><h3>Human Psychology</h3><p>Why do we think, feel and choose the way we do?</p><a class="learn-more" href="subject-human-psychology.html">Open the subject &rarr;</a></div>
+      <div class="pillar"><div class="num">03</div><h3>Morality and Ethics</h3><p>What is right, and what does it cost?</p><a class="learn-more" href="subject-morality-and-ethics.html">Open the subject &rarr;</a></div>
+      <div class="pillar"><div class="num">04</div><h3>Metaphysics</h3><p>What is real?</p><a class="learn-more" href="subject-metaphysics.html">Open the subject &rarr;</a></div>
+      <div class="pillar"><div class="num">05</div><h3>Spirituality</h3><p>How does a person live before God?</p><a class="learn-more" href="subject-spirituality.html">Open the subject &rarr;</a></div>
+      <div class="pillar"><div class="num">06</div><h3>Biblical Integration</h3><p>What happens when the whole person is read through Scripture?</p><a class="learn-more" href="subject-biblical-integration.html">Open the subject &rarr;</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DIGITAL LIBRARY ================= -->
+<section class="belong" id="library" style="background:var(--navy-raised);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">THE DIGITAL LIBRARY</div>
+      <h2>One shelf today. A library in time.</h2>
+      <p class="lede">Every collection starts somewhere. Here's what's on the shelf right now, and how it's organized as it grows.</p>
+    </div>
+    <div class="belong-grid reveal">
+      <div class="belong-card">
+        <div class="k">Featured</div>
+        <h3>Y.O.U.</h3>
+        <p>Our founding title — on identity, purpose, and relevance.</p>
+        <a class="link" href="#book">Read more &rarr;</a>
+      </div>
+      <div class="belong-card">
+        <div class="k">Category</div>
+        <h3>Philosophy &amp; Ethics</h3>
+        <p>Titles on reasoning well and living rightly. First additions coming with the Academy.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Category</div>
+        <h3>Psychology &amp; Character</h3>
+        <p>Understanding the mind well enough to actually change how you live in it.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Category</div>
+        <h3>Faith &amp; Scripture</h3>
+        <p>Biblical thought read seriously, alongside reason rather than instead of it.</p>
+      </div>
+    </div>
+    <p style="margin-top:32px;font-size:14px;color:#B9B5AC;">Want first access as new titles are added? <a href="#newsletter" style="color:var(--gold);border-bottom:1px solid var(--gold-soft);">Subscribe &rarr;</a></p>
+  </div>
+</section>
+
+<!-- ================= SIGNATURE FRAMEWORK ================= -->
+<section class="framework" id="framework">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">THE FRAMEWORK</div>
+      <h2>The Circle of Human Flourishing</h2>
+      <p class="lede">The model underneath every book, course, and page we build. It's a circle, not a ladder — you don't graduate out of any stage, you return to it at a deeper level.</p>
+    </div>
+    <div class="framework-flow reveal">
+      <div class="stage"><div class="badge">I</div><h3>Awareness</h3><p>Seeing yourself and your assumptions clearly.</p></div>
+      <div class="stage"><div class="badge">II</div><h3>Inquiry</h3><p>Asking the questions you've been avoiding.</p></div>
+      <div class="stage"><div class="badge">III</div><h3>Formation</h3><p>Letting truth reshape conviction, not just opinion.</p></div>
+      <div class="stage"><div class="badge">IV</div><h3>Practice</h3><p>Character tested in ordinary days.</p></div>
+      <div class="stage"><div class="badge">V</div><h3>Community</h3><p>Wisdom held accountable by other people.</p></div>
+      <div class="stage"><div class="badge">VI</div><h3>Legacy</h3><p>Passing it on before you feel ready to.</p></div>
+    </div>
+    <p class="framework-loop-note">VI RETURNS TO I — FLOURISHING IS REVISITED, NOT FINISHED</p>
+  </div>
+</section>
+
+<!-- ================= INSTITUTIONS ================= -->
+<section class="institutions" id="institutions">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">THE INSTITUTION</div>
+      <h2>Five houses, one foundation.</h2>
+      <p class="lede">Soul &amp; Reason is built to grow the way a university grows — one faculty at a time.</p>
+    </div>
+    <div class="inst-list reveal">
+      <a class="inst-row" href="#book">
+        <span class="codex">01</span>
+        <h3>Publishing House</h3>
+        <p>Books, journals, and long-form writing — carrying ideas from page to permanence.</p>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="inst-row" href="#academy">
+        <span class="codex">02</span>
+        <h3>Academy</h3>
+        <p>Ten schools of courses and mentorship — philosophy, psychology, leadership, faith, and more.</p>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="inst-row" href="#research">
+        <span class="codex">03</span>
+        <h3>Research Institute</h3>
+        <p>Ten institutes of original scholarship, from philosophy and ethics to technology and society.</p>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="inst-row" href="#library">
+        <span class="codex">04</span>
+        <h3>Digital Library</h3>
+        <p>A growing collection of texts, essays, and primary sources.</p>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="inst-row" href="#belong">
+        <span class="codex">05</span>
+        <h3>Community</h3>
+        <p>A gathering place for readers becoming lifelong learners.</p>
+        <span class="arrow">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACADEMY ================= -->
+<section class="belong" id="academy">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">THE ACADEMY</div>
+      <h2>Not a course platform. An institution of learning.</h2>
+      <p class="lede">The Academy is Phase III on our roadmap — meant to feel like a university, a library, and a mentorship program at once, not a checklist of video lessons. It isn't open yet, but here's the shape it's taking.</p>
+    </div>
+
+    <div class="reveal" style="margin:8px 0 44px;">
+      <div class="pillars-row" style="margin-top:0;">
+        <div>THINK CLEARLY</div><div>LIVE WISELY</div><div>LEAD FAITHFULLY</div><div>SERVE EFFECTIVELY</div>
+      </div>
+      <p style="margin-top:16px;font-size:14.5px;color:#B9B5AC;max-width:640px;">Education is the formation of character, not just the transfer of information. Knowledge without character is incomplete — so every course being built is meant to hold knowledge, reflection, practice, and application together, not deliver one and skip the rest.</p>
+    </div>
+
+    <div class="reveal" style="margin-bottom:16px;">
+      <span class="sub-eyebrow">Ten Schools</span>
+    </div>
+    <div class="belong-grid reveal">
+      <div class="belong-card">
+        <div class="k">School</div>
+        <h3>Philosophy</h3>
+        <p>Foundational thinking — logic, ethics, and the questions every generation has to answer for itself.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">School</div>
+        <h3>Psychology</h3>
+        <p>Understanding the mind well enough to actually change how you live in it.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">School</div>
+        <h3>Leadership</h3>
+        <p>Wisdom made useful to others.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">School</div>
+        <h3>Purpose</h3>
+        <p>Identity and calling, examined rather than assumed.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">School</div>
+        <h3>Character</h3>
+        <p>Formation before performance — becoming, not just achieving.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">School</div>
+        <h3>Faith</h3>
+        <p>Scripture read seriously, alongside — not instead of — the mind's other tools.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">School</div>
+        <h3>Communication</h3>
+        <p>Saying true things well, to people who actually need to hear them.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">School</div>
+        <h3>Civilization Studies</h3>
+        <p>How ideas built the world you live in, and where they're taking it next.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">School</div>
+        <h3>Publishing</h3>
+        <p>Turning study into work that outlives the person who did it.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">School</div>
+        <h3>Research</h3>
+        <p>Original scholarship at the intersection of reason and faith.</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin:48px 0 4px;">
+      <span class="sub-eyebrow">Learning Paths</span>
+      <p style="margin-top:10px;font-size:14.5px;color:#B9B5AC;max-width:640px;">Structured routes through the schools above. Each will carry its own difficulty, estimated duration, prerequisites, expected outcomes, and reading list once the Academy opens.</p>
+    </div>
+    <div class="path-pills reveal">
+      <span class="path-pill">Foundations of Wisdom</span>
+      <span class="path-pill">Identity &amp; Purpose</span>
+      <span class="path-pill">Leadership Development</span>
+      <span class="path-pill">Human Psychology</span>
+      <span class="path-pill">Biblical Worldview</span>
+      <span class="path-pill">Critical Thinking</span>
+      <span class="path-pill">Writing &amp; Publishing</span>
+      <span class="path-pill">Character Formation</span>
+      <span class="path-pill">Research &amp; Scholarship</span>
+      <span class="path-pill">Civilization &amp; Culture</span>
+    </div>
+
+    <p style="margin-top:40px;font-size:14px;color:#B9B5AC;">Founding subscribers get first word when enrollment opens. <a href="#newsletter" style="color:var(--gold);border-bottom:1px solid var(--gold-soft);">Subscribe &rarr;</a></p>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section class="belong" id="research" style="background:var(--navy-raised);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">THE RESEARCH INSTITUTE</div>
+      <h2>Not a blog. An intellectual engine.</h2>
+      <p class="lede">The Research Institute is Phase IV on our roadmap — a think tank and digital archive, not a place to simply publish articles. This is the shape it's taking.</p>
+    </div>
+
+    <div class="reveal" style="margin:8px 0 44px;">
+      <blockquote class="quote" style="font-size:22px;">"Research exists to illuminate truth, not merely accumulate information."</blockquote>
+      <p style="margin-top:16px;font-size:14.5px;color:#B9B5AC;max-width:640px;">Every publication is meant to prioritize intellectual honesty, clarity, evidence, and practical relevance — rigorous enough to hold up, and written to still be readable by an educated non-specialist.</p>
+    </div>
+
+    <div class="reveal" style="margin-bottom:16px;">
+      <span class="sub-eyebrow">Ten Institutes</span>
+    </div>
+    <div class="belong-grid reveal">
+      <div class="belong-card">
+        <div class="k">Institute</div>
+        <h3>Philosophy</h3>
+        <p>Rigor applied to the questions that outlast every trend.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Institute</div>
+        <h3>Psychology</h3>
+        <p>The mind studied carefully enough to actually help someone.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Institute</div>
+        <h3>Theology &amp; Biblical Studies</h3>
+        <p>Scripture read with the same seriousness as any other discipline it engages.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Institute</div>
+        <h3>Leadership</h3>
+        <p>What actually holds up under pressure, examined rather than assumed.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Institute</div>
+        <h3>Ethics</h3>
+        <p>How to decide well, not just feel resolved.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Institute</div>
+        <h3>Civilization Studies</h3>
+        <p>The long arc of ideas, and where it's bending next.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Institute</div>
+        <h3>Education</h3>
+        <p>How wisdom is actually transferred, not just delivered.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Institute</div>
+        <h3>Human Flourishing</h3>
+        <p>What a good life requires, studied rather than sold.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Institute</div>
+        <h3>Publishing</h3>
+        <p>Scholarship built to outlast the news cycle that inspired it.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Institute</div>
+        <h3>Technology &amp; Society</h3>
+        <p>What new tools are doing to old questions.</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin:48px 0 4px;">
+      <span class="sub-eyebrow">Publication Types</span>
+      <p style="margin-top:10px;font-size:14.5px;color:#B9B5AC;max-width:640px;">Each institute will publish across several formats, from short opinion pieces to fully peer-reviewed papers, each carrying its own citation information and metadata.</p>
+    </div>
+    <div class="path-pills reveal">
+      <span class="path-pill">Research Papers</span>
+      <span class="path-pill">White Papers</span>
+      <span class="path-pill">Policy Papers</span>
+      <span class="path-pill">Essays</span>
+      <span class="path-pill">Working Papers</span>
+      <span class="path-pill">Case Studies</span>
+      <span class="path-pill">Book Reviews</span>
+      <span class="path-pill">Position Papers</span>
+      <span class="path-pill">Conference Proceedings</span>
+    </div>
+
+    <div class="reveal" style="margin:48px 0 4px;">
+      <span class="sub-eyebrow">The Think Tank</span>
+      <p style="margin-top:10px;font-size:14.5px;color:#B9B5AC;max-width:640px;">A standing space for current issues, strategic analysis, and policy recommendations — roundtables and public conversation, not just archived papers.</p>
+    </div>
+
+    <p style="margin-top:40px;font-size:14px;color:#B9B5AC;">Want to contribute writing or research? <a href="#contact" style="color:var(--gold);border-bottom:1px solid var(--gold-soft);">Reach out &rarr;</a> &middot; <a href="#institutes" style="color:var(--gold);border-bottom:1px solid var(--gold-soft);">See the full Research Institute breakdown &rarr;</a></p>
+  </div>
+</section>
+
+
+<!-- ================= RESEARCH INSTITUTE — FULL DETAIL (condensed) ================= -->
+<section class="belong" id="institutes" style="background:var(--navy-raised);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">THE RESEARCH INSTITUTE, IN DETAIL</div>
+      <h2>Illuminating truth, not accumulating information.</h2>
+      <p class="lede">Rigorous thinking that stays accessible to educated non-specialists — scholarship that bridges academic excellence with practical wisdom, and strengthens character, leadership, and society rather than sitting apart from it. Everything below is the shape it's taking, expandable if you want the full breakdown.</p>
+    </div>
+
+    <div class="reveal" style="max-width:820px;">
+      <details style="padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+        <summary style="cursor:pointer;font-family:var(--serif);font-size:19px;color:var(--ivory);">The Ten Institutes</summary>
+        <div style="margin-top:18px;">
+          <div class="belong-grid">
+            <div class="belong-card"><div class="k">Institute</div><h3>Philosophy</h3><p>Rigor applied to the questions that outlast every trend.</p></div>
+            <div class="belong-card"><div class="k">Institute</div><h3>Psychology</h3><p>The mind studied carefully enough to actually help someone.</p></div>
+            <div class="belong-card"><div class="k">Institute</div><h3>Theology &amp; Biblical Studies</h3><p>Scripture read with the same seriousness as any other discipline it engages.</p></div>
+            <div class="belong-card"><div class="k">Institute</div><h3>Leadership</h3><p>What actually holds up under pressure, examined rather than assumed.</p></div>
+            <div class="belong-card"><div class="k">Institute</div><h3>Ethics</h3><p>How to decide well, not just feel resolved.</p></div>
+            <div class="belong-card"><div class="k">Institute</div><h3>Civilization Studies</h3><p>The long arc of ideas, and where it's bending next.</p></div>
+            <div class="belong-card"><div class="k">Institute</div><h3>Education</h3><p>How wisdom is actually transferred, not just delivered.</p></div>
+            <div class="belong-card"><div class="k">Institute</div><h3>Human Flourishing</h3><p>What a good life requires, studied rather than sold.</p></div>
+            <div class="belong-card"><div class="k">Institute</div><h3>Publishing</h3><p>Scholarship built to outlast the news cycle that inspired it.</p></div>
+            <div class="belong-card"><div class="k">Institute</div><h3>Technology &amp; Society</h3><p>What new tools are doing to old questions.</p></div>
+          </div>
+          <p style="margin-top:24px;font-size:14px;color:#B9B5AC;">Future research centers will be added as the Institute grows — this list is the foundation, not the ceiling.</p>
+        </div>
+      </details>
+
+      <details style="padding:20px 0;border-bottom:1px solid var(--line);">
+        <summary style="cursor:pointer;font-family:var(--serif);font-size:19px;color:var(--ivory);">Publication Types &amp; How Work Moves</summary>
+        <div style="margin-top:18px;color:#B9B5AC;font-size:14.5px;">
+          <p>From short opinion pieces to fully peer-reviewed papers, each carrying its own abstract, author, citation information, and references once the archive is built.</p>
+          <div class="path-pills" style="margin-top:18px;">
+            <span class="path-pill">Research Papers</span>
+            <span class="path-pill">White Papers</span>
+            <span class="path-pill">Policy Papers</span>
+            <span class="path-pill">Essays</span>
+            <span class="path-pill">Working Papers</span>
+            <span class="path-pill">Case Studies</span>
+            <span class="path-pill">Book Reviews</span>
+            <span class="path-pill">Conference Proceedings</span>
+            <span class="path-pill">Research Reports</span>
+            <span class="path-pill">Position Papers</span>
+            <span class="path-pill">Editorials</span>
+          </div>
+          <p style="margin-top:24px;">Once the Institute is open, every publication is intended to pass through the same six stages before it's published:</p>
+          <p style="margin-top:10px;"><strong style="color:var(--ivory);">I. Draft</strong> — the first honest version of an idea &middot; <strong style="color:var(--ivory);">II. Internal Review</strong> — a first check for soundness and clarity &middot; <strong style="color:var(--ivory);">III. Editorial Review</strong> — shaped for readers outside the specialty &middot; <strong style="color:var(--ivory);">IV. Peer Review</strong> — tested against people who know the field &middot; <strong style="color:var(--ivory);">V. Revision &amp; Approval</strong> — sharpened, then signed off &middot; <strong style="color:var(--ivory);">VI. Publication &amp; Archive</strong> — released, cited, and kept.</p>
+        </div>
+      </details>
+
+      <details style="padding:20px 0;border-bottom:1px solid var(--line);">
+        <summary style="cursor:pointer;font-family:var(--serif);font-size:19px;color:var(--ivory);">The Think Tank</summary>
+        <div style="margin-top:18px;color:#B9B5AC;font-size:14.5px;">
+          <p>Where the Institutes look at what's timeless, the Think Tank is meant for what's current — read alongside the archive, not instead of it.</p>
+          <div class="belong-grid" style="margin-top:18px;">
+            <div class="belong-card"><div class="k">Planned</div><h3>Current Issues &amp; Strategic Analysis</h3><p>Sober takes on what's actually happening, written quickly but not carelessly.</p></div>
+            <div class="belong-card"><div class="k">Planned</div><h3>Policy Recommendations</h3><p>Where research points toward a specific, arguable position.</p></div>
+            <div class="belong-card"><div class="k">Planned</div><h3>Roundtables &amp; Public Conversations</h3><p>Several voices on one question, not one voice performing certainty.</p></div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHAT'S STILL AHEAD ================= -->
+<section class="belong" id="whats-ahead">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">STILL AHEAD</div>
+      <h2>What the Institute doesn't have yet.</h2>
+      <p class="lede">Featured publications, a fellows roster, a searchable archive, and public events are all part of the plan. None of them exist yet — here's what's still ahead, honestly.</p>
+    </div>
+    <div class="belong-grid reveal">
+      <div class="belong-card" id="featured">
+        <div class="k">Featured Work</div>
+        <h3>Nothing published yet</h3>
+        <p>Featured papers and reports will appear here once the Institute opens.</p>
+        <a href="#journal" class="link">Read the Journal instead &rarr;</a>
+      </div>
+      <div class="belong-card" id="fellows">
+        <div class="k">Research Fellows</div>
+        <h3>Not yet appointed</h3>
+        <p>Fellow and researcher profiles will be added as people join the Institute. There's no roster to show yet.</p>
+      </div>
+      <div class="belong-card" id="archive">
+        <div class="k">Research Archive</div>
+        <h3>Planned, not built</h3>
+        <p>A searchable archive by title, author, topic, and year — once there's something to search.</p>
+      </div>
+      <div class="belong-card" id="events">
+        <div class="k">Events</div>
+        <h3>Eventually</h3>
+        <p>Conferences, seminars, and roundtables, once the Institute has fellows and finished work to gather around.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUPPORT ================= -->
+<section class="belong" id="support" style="background:var(--navy-raised);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">WAYS TO SUPPORT</div>
+      <h2>Support the work, however fits.</h2>
+      <p class="lede">Scholarship funding is Phase V on our roadmap. Today, the simplest ways to support Soul &amp; Reason are these.</p>
+    </div>
+    <div class="belong-grid reveal">
+      <div class="belong-card">
+        <div class="k">Available Now</div>
+        <h3>Buy the Book</h3>
+        <p>Every copy of Y.O.U. funds the next thing we build.</p>
+        <a class="link" href="#book">Get the book &rarr;</a>
+      </div>
+      <div class="belong-card">
+        <div class="k">Available Now</div>
+        <h3>Spread the Word</h3>
+        <p>Share Soul &amp; Reason with one person who'd actually read it.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Coming — Phase V</div>
+        <h3>Scholarships</h3>
+        <p>Funding serious study for people who couldn't otherwise afford it.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Available Now</div>
+        <h3>Become a Partner</h3>
+        <p>Soul and Reason is funded in part by partners and NGOs worldwide who share the vision — the emphasis is on partnership, not transaction. Reach out to discuss how an organization can stand with the movement.</p>
+        <a class="link" href="https://wa.me/2348039776450?text=I%27m%20reaching%20out%20about%20partnering%20with%20Soul%20and%20Reason." target="_blank" rel="noopener">WhatsApp us &rarr;</a>
+        <a class="link" href="mailto:soulandreason2026@gmail.com?subject=Partnership%20Inquiry" style="margin-left:16px;">Or email &rarr;</a>
+        <p style="margin-top:10px;font-size:12px;color:#9B9789;">Account details for direct giving are being finalized and will be added here soon.</p>
+      </div>
+    </div>
+    <p style="margin-top:32px;font-size:14px;color:#B9B5AC;">Have a specific way you'd like to help? <a href="#contact" style="color:var(--gold);border-bottom:1px solid var(--gold-soft);">Reach out &rarr;</a></p>
+  </div>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section class="roadmap" id="roadmap">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">THE ROAD AHEAD</div>
+      <h2>This is the beginning.</h2>
+      <p class="lede">Soul &amp; Reason is a movement first. Everything below is the intended path — some of it built, most of it still ahead of us.</p>
+    </div>
+    <div class="roadmap-line reveal">
+      <div class="road-step">
+        <div class="phase">PHASE I</div>
+        <h3>Movement</h3>
+        <p>The philosophy, the pillars, the first readers.</p>
+      </div>
+      <div class="road-step">
+        <div class="phase">PHASE II</div>
+        <h3>Publishing House</h3>
+        <p>Y.O.U. and the books that follow it.</p>
+      </div>
+      <div class="road-step">
+        <div class="phase">PHASE III</div>
+        <h3>Academy</h3>
+        <p>Ten schools of structured courses, from philosophy and psychology to leadership and faith.</p>
+      </div>
+      <div class="road-step">
+        <div class="phase">PHASE IV</div>
+        <h3>Research Institute</h3>
+        <p>A ten-institute think tank and archive spanning philosophy, theology, ethics, and society.</p>
+      </div>
+      <div class="road-step">
+        <div class="phase">PHASE V</div>
+        <h3>Scholarship Programs</h3>
+        <p>Funding serious study for people who couldn't otherwise afford it.</p>
+      </div>
+      <div class="road-step">
+        <div class="phase">PHASE VI</div>
+        <h3>Annual Global Conference</h3>
+        <p>One gathering a year for the whole community.</p>
+      </div>
+      <div class="road-step">
+        <div class="phase">PHASE VII</div>
+        <h3>Physical Campus &amp; International Centres</h3>
+        <p>A permanent home, and outposts wherever the community grows.</p>
+      </div>
+      <div class="road-step">
+        <div class="phase">PHASE VIII</div>
+        <h3>A Global Intellectual Community</h3>
+        <p>Not a following. A network of people building the same thing, together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOURNAL ================= -->
+<section class="journal" id="journal">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">THE JOURNAL</div>
+      <h2>Recent writing.</h2>
+    </div>
+    <div class="journal-grid reveal">
+      <div class="journal-card">
+        <span class="tag">Philosophy</span>
+        <h3>On the Discipline of Slow Thought</h3>
+        <p>Why the examined life resists the pace of the timeline.</p>
+        <div class="meta">6 MIN READ</div>
+      </div>
+      <div class="journal-card">
+        <span class="tag">Faith &amp; Reason</span>
+        <h3>The Soul Is Not a Metaphor</h3>
+        <p>Reconciling biblical anthropology with the modern mind.</p>
+        <div class="meta">8 MIN READ</div>
+      </div>
+      <div class="journal-card">
+        <span class="tag">Leadership</span>
+        <h3>Character Before Competence</h3>
+        <p>What ancient virtue ethics still teaches modern leaders.</p>
+        <div class="meta">5 MIN READ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMUNITY / QUOTE ================= -->
+<section class="community" id="community">
+  <div class="wrap">
+    <p class="quote reveal">"Books become movements. Readers become lifelong learners. Ideas become institutions. And wisdom is preserved and passed from one generation to the next."</p>
+    <div class="attrib reveal">— The Soul &amp; Reason Manifesto</div>
+    <div class="stat-row reveal">
+      <div class="stat"><div class="n">VII</div><div class="l">Founding Pillars</div></div>
+      <div class="stat"><div class="n">I</div><div class="l">Founding Book</div></div>
+      <div class="stat"><div class="n">∞</div><div class="l">Generations Intended</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="belong" id="faq" style="background:var(--navy-raised);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">QUESTIONS</div>
+      <h2>Before you begin.</h2>
+    </div>
+    <div class="reveal" style="max-width:760px;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);">
+      <details style="padding:24px 0;border-bottom:1px solid var(--line);">
+        <summary style="cursor:pointer;font-family:var(--serif);font-size:19px;color:var(--ivory);">Is Soul &amp; Reason tied to a specific church or denomination?</summary>
+        <p style="margin-top:14px;color:#B9B5AC;font-size:14.5px;">No. Soul &amp; Reason draws on biblical thought alongside philosophy and psychology, but it isn't a church and doesn't require any particular affiliation to take part.</p>
+      </details>
+      <details style="padding:24px 0;border-bottom:1px solid var(--line);">
+        <summary style="cursor:pointer;font-family:var(--serif);font-size:19px;color:var(--ivory);">Is the Academy open yet?</summary>
+        <p style="margin-top:14px;color:#B9B5AC;font-size:14.5px;">Not yet — it's Phase III on our roadmap. The plan is ten schools and a set of structured learning paths, built as a digital academy rather than a conventional course platform. Subscribers get first word when founding enrollment opens.</p>
+      </details>
+      <details style="padding:24px 0;border-bottom:1px solid var(--line);">
+        <summary style="cursor:pointer;font-family:var(--serif);font-size:19px;color:var(--ivory);">Can I contribute writing or research?</summary>
+        <p style="margin-top:14px;color:#B9B5AC;font-size:14.5px;">Yes — the Journal is meant to grow beyond one voice. Reach out through the contact link in the footer with a sample of your work.</p>
+      </details>
+      <details style="padding:24px 0;border-bottom:1px solid var(--line);">
+        <summary style="cursor:pointer;font-family:var(--serif);font-size:19px;color:var(--ivory);">How is Soul &amp; Reason funded?</summary>
+        <p style="margin-top:14px;color:#B9B5AC;font-size:14.5px;">Primarily through book sales and founding member support. As the Academy and Research Institute launch, course fees and scholarships will follow.</p>
+      </details>
+      <details style="padding:24px 0;border-bottom:1px solid var(--line);">
+        <summary style="cursor:pointer;font-family:var(--serif);font-size:19px;color:var(--ivory);">What format does Y.O.U. come in, and can I get a refund?</summary>
+        <p style="margin-top:14px;color:#B9B5AC;font-size:14.5px;">Y.O.U. is delivered as an instant PDF download the moment your payment is confirmed (EPUB available on request). Because it's an instant digital download, all sales are final. Full details are on the <a href="you.html#preview" style="color:var(--gold);">Y.O.U. book page</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WAYS TO BELONG ================= -->
+<section class="belong" id="belong">
+  <img class="logo-imprint" id="logoImprintSrc" src="assets/img/logo-imprint.png" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">WAYS TO BELONG</div>
+      <h2>There's no single door in.</h2>
+      <p class="lede">Come in as a reader. Stay as whatever fits.</p>
+    </div>
+    <div class="belong-grid reveal">
+      <div class="belong-card">
+        <div class="k">Read</div>
+        <h3>Start with Y.O.U.</h3>
+        <p>The founding book — the clearest entry point into the whole philosophy.</p>
+        <a class="link" href="#book">Preview the book &rarr;</a>
+      </div>
+      <div class="belong-card">
+        <div class="k">Study</div>
+        <h3>Join the Academy</h3>
+        <p>Structured courses when they open, with early access for subscribers.</p>
+        <a class="link" href="#roadmap">See the roadmap &rarr;</a>
+      </div>
+      <div class="belong-card">
+        <div class="k">Follow</div>
+        <h3>Read the Journal</h3>
+        <p>Essays on philosophy, faith, and leadership, published regularly.</p>
+        <a class="link" href="#journal">Start reading &rarr;</a>
+      </div>
+      <div class="belong-card">
+        <div class="k">Support</div>
+        <h3>Become a Founding Member</h3>
+        <p>Early support that funds the Academy and Research Institute as they're built.</p>
+        <a class="link" href="#newsletter">Get founding updates &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= MEMBERSHIP ECOSYSTEM ================= -->
+<section class="belong" id="membership" style="background:var(--navy-raised);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">THE MEMBERSHIP ECOSYSTEM</div>
+      <h2>Not an account. An invitation.</h2>
+      <p class="lede">Membership here isn't sign-up-and-forget. It's a standing invitation into a lifelong community built around wisdom, truth, character, learning, and service &mdash; and every member gets a personal home inside it, not just a login screen.</p>
+    </div>
+
+    <div class="reveal" style="margin:8px 0 44px;">
+      <p style="font-size:14.5px;color:#B9B5AC;max-width:680px;">The platform is built to reward thoughtful participation and steady learning rather than the scroll-and-notify habits of ordinary apps. No infinite feed, no manufactured urgency &mdash; the design intentionally avoids addictive engagement loops in favor of interaction you actually chose to have.</p>
+    </div>
+
+    <div class="reveal" style="margin-bottom:16px;">
+      <span class="sub-eyebrow">Your Digital Home</span>
+      <p style="margin-top:10px;font-size:14.5px;color:#B9B5AC;max-width:640px;">Once membership opens, every account becomes a personalized dashboard &mdash; the hub for everything else on this page.</p>
+    </div>
+    <div class="belong-grid reveal">
+      <div class="belong-card">
+        <div class="k">Track</div>
+        <h3>Reading Dashboard</h3>
+        <p>Books purchased and read, highlights, notes, reading streaks, and a running wishlist.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Grow</div>
+        <h3>Learning Dashboard</h3>
+        <p>Course progress, assignments, certificates, and faculty feedback in one place once the Academy opens.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Contribute</div>
+        <h3>Research Dashboard</h3>
+        <p>Draft and published papers, collaborators, peer reviews, and citation metrics for the Research Institute.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Publish</div>
+        <h3>Author Dashboard</h3>
+        <p>Manuscripts, publishing schedule, reader feedback, and media resources for contributing writers.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Belong</div>
+        <h3>Community Spaces</h3>
+        <p>Reading groups, discussion forums, mentorship, and regional chapters, moderated for respectful dialogue.</p>
+      </div>
+      <div class="belong-card">
+        <div class="k">Control</div>
+        <h3>Privacy &amp; Notifications</h3>
+        <p>Granular control over what's public, what's private, and which updates reach your inbox at all.</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin:48px 0 4px;">
+      <span class="sub-eyebrow">Membership Roles</span>
+      <p style="margin-top:10px;font-size:14.5px;color:#B9B5AC;max-width:640px;">A role-based structure designed to grow with the institution &mdash; from first-time guest to institutional partner &mdash; without ever needing to be rebuilt.</p>
+    </div>
+    <div class="path-pills reveal">
+      <span class="path-pill">Guest</span>
+      <span class="path-pill">Subscriber</span>
+      <span class="path-pill">Reader</span>
+      <span class="path-pill">Student</span>
+      <span class="path-pill">Researcher</span>
+      <span class="path-pill">Author</span>
+      <span class="path-pill">Faculty</span>
+      <span class="path-pill">Mentor</span>
+      <span class="path-pill">Moderator</span>
+      <span class="path-pill">Editor</span>
+      <span class="path-pill">Administrator</span>
+      <span class="path-pill">Institutional Partner</span>
+    </div>
+
+    <div class="reveal" style="margin:48px 0 4px;">
+      <span class="sub-eyebrow">Secure By Design</span>
+      <p style="margin-top:10px;font-size:14.5px;color:#B9B5AC;max-width:640px;">When accounts open, sign-in is built on modern standards rather than a single password box.</p>
+    </div>
+    <div class="path-pills reveal">
+      <span class="path-pill">Email &amp; Password</span>
+      <span class="path-pill">Magic Link</span>
+      <span class="path-pill">Google Sign-In</span>
+      <span class="path-pill">Apple Sign-In</span>
+      <span class="path-pill">Two-Factor Authentication</span>
+      <span class="path-pill">Passkeys (Future)</span>
+      <span class="path-pill">Trusted Devices</span>
+      <span class="path-pill">Encrypted Sessions</span>
+    </div>
+
+    <p style="margin-top:40px;font-size:14px;color:#B9B5AC;">Accounts, dashboards, and portals are the next phase of engineering. Founding subscribers get first access when membership opens. <a href="#newsletter" style="color:var(--gold);border-bottom:1px solid var(--gold-soft);">Subscribe &rarr;</a></p>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<!-- ================= ABOUT THE FOUNDER ================= -->
+<section class="roadmap" id="about-founder">
+  <img class="logo-imprint" id="logoImprint2" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div class="book-grid reveal" style="align-items:start;margin-bottom:56px;">
+      <div class="founder-photo">
+        <img src="assets/img/founder-photo.jpg" alt="Okechukwu Valentine Onwudiachi, founder of Soul and Reason" loading="lazy" decoding="async" width="900" height="1350">
+      </div>
+      <div class="section-head" style="margin-bottom:0;">
+        <div class="eyebrow">ABOUT THE AUTHOR</div>
+        <h2>Okechukwu Valentine.</h2>
+        <p class="au-role">Author | Writer | Independent Intellectual Contributor</p>
+        <p class="lede">Okechukwu Valentine is a Nigerian writer whose work explores human existence, identity, consciousness, spirituality, faith, reason and the processes through which individuals are formed.</p>
+      </div>
+    </div>
+    <div class="reveal" style="max-width:680px;">
+      <p style="font-size:16px;line-height:1.8;color:#D9D5CC;">His intellectual interests centre on understanding the human person beyond fragmented descriptions, examining the influences that shape human thought and behaviour, and exploring the relationship between personal identity, spiritual understanding, purpose and human development.</p>
+      <p style="font-size:16px;line-height:1.8;color:#D9D5CC;margin-top:16px;">Working across philosophical inquiry, Christian thought, reflective observation and interdisciplinary perspectives, he seeks to examine fundamental questions, challenge unexamined assumptions and encourage a more integrated understanding of human existence.</p>
+      <p style="font-size:16px;line-height:1.8;color:#D9D5CC;margin-top:16px;">His writing is characterised by an interest in connecting ideas that are frequently examined separately, bringing together questions of the mind, soul, character, belief, responsibility and transformation.</p>
+      <p style="font-size:16px;line-height:1.8;color:#D9D5CC;margin-top:16px;">His published works include <em style="color:var(--ivory);">The Human Continuum</em>, <em style="color:var(--ivory);">Y.O.U.</em> and <em style="color:var(--ivory);">The Mind Declutter Codex</em>. Each explores a different dimension of his broader intellectual interests: the nature of the human person, the discovery of identity and the intentional formation of the individual.</p>
+      <p style="font-size:16px;line-height:1.8;color:#D9D5CC;margin-top:16px;">He is also the founder of <strong style="color:var(--ivory);">Soul &amp; Reason</strong>, an intellectual and human development initiative dedicated to the exploration of human existence, the cultivation of sound thinking, spiritual understanding and purposeful living.</p>
+      <p style="font-size:16px;line-height:1.8;color:#D9D5CC;margin-top:16px;">His broader aspiration is to contribute meaningful ideas, frameworks and educational resources that encourage individuals to understand themselves, examine their beliefs, develop sound judgment and live with greater intentionality.</p>
+    </div>
+    <div class="mission-grid" style="margin-top:64px;">
+      <div class="vision-block reveal">
+        <span class="label">Today</span>
+        <p>Soul and Reason now serves as the principal expression of Valentine's life's work. More than a brand, organization, or educational platform, it is a growing movement committed to cultivating thoughtful leaders, restoring wisdom to public discourse, strengthening moral conviction, and inspiring people to live with clarity, integrity, and eternal perspective.</p>
+        <span class="label" style="margin-top:6px;">Founder &amp; Visionary</span>
+        <p>As Founder and Visionary of Soul and Reason, he develops philosophical frameworks, biblical teachings, psychological insights, educational curricula, leadership resources, and transformative learning experiences that challenge people to wrestle with life's greatest questions.</p>
+        <span class="label" style="margin-top:6px;">Areas of enquiry</span>
+        <ul class="au-areas"><li>Philosophy of human existence</li><li>Human identity and consciousness</li><li>Theology and Christian thought</li><li>Psychology and human development</li><li>Ethics, purpose and transformation</li><li>The relationship between faith, reason and knowledge</li></ul>
+      </div>
+      <div class="reveal">
+        <blockquote class="quote" style="border-left:2px solid var(--gold);padding-left:28px;font-size:clamp(20px,2.2vw,26px);">Who am I? Why was I created? What is truth? How should a meaningful life be lived?</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= THE CARE TEAM ================= -->
+<section class="roadmap" id="care-team">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">WHO'S BEHIND SOUL AND REASON</div>
+      <h2>The Care Team</h2>
+      <p class="lede">Every message sent through the Edifying Room or Soul and Reason's contact channels is read by a real person — never a bot, never a queue. (The Clarity Desk is different: it is clearly labelled as an AI, and it is not a substitute for a person.)</p>
+    </div>
+    <div class="reveal" style="max-width:680px;">
+      <p style="font-size:16px;line-height:1.8;color:#D9D5CC;">Today, that person is most often Valentine himself. As Soul and Reason grows, additional team members will be personally selected and prepared by him to carry this same standard of care — and this page will be updated with their names and backgrounds as they join. Nothing in the Care Team or the Edifying Room is outsourced, automated, or anonymous.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="newsletter" id="newsletter" aria-labelledby="news-title">
+  <div class="wrap">
+    <h2 id="news-title">Get the latest carousel in your inbox.</h2>
+    <p>Add your email and every new Soul and Reason carousel is sent straight to you. Add the monthly letter too if you want essays, new publications and reflections worth keeping.</p>
+    <form class="news-form" id="newsForm" novalidate>
+      <input type="email" name="email" id="newsEmail" placeholder="Your email address" required aria-label="Email address" autocomplete="email" inputmode="email" maxlength="254">
+      <button type="submit" id="newsBtn">Sign me up</button>
+      <div class="news-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" id="newsHp" tabindex="-1" autocomplete="off"></label></div>
+    </form>
+    <fieldset class="news-lists">
+      <legend>What would you like to receive?</legend>
+      <label class="news-opt"><input type="checkbox" name="lists" value="carousel" checked> New carousels</label>
+      <label class="news-opt"><input type="checkbox" name="lists" value="letter"> The monthly letter</label>
+    </fieldset>
+    <div class="news-note" id="newsNote" role="status" aria-live="polite"></div>
+    <p class="news-fine">By signing up you agree to receive these emails. We use your address only for this, never sell it, and you can unsubscribe at any time by replying &ldquo;unsubscribe&rdquo; to any email. <a href="#privacy-policy" data-open="privacy-policy">Privacy notice</a></p>
+  </div>
+</section>
+
+<!-- ================= LEGAL: PRIVACY / TERMS / ACCESSIBILITY ================= -->
+<section class="belong" id="legal-notice" style="background:var(--navy-raised);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">LEGAL</div>
+      <h2>Privacy, Terms &amp; Accessibility.</h2>
+      <p style="max-width:640px;">Soul &amp; Reason is a small, growing site. These notices describe things plainly and will expand as the Academy, Membership, and Research Institute launch with accounts and payments of their own.</p>
+    </div>
+    <div class="reveal" style="max-width:760px;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);">
+
+      <details id="privacy-policy" style="padding:24px 0;border-bottom:1px solid var(--line);">
+        <summary style="cursor:pointer;font-family:var(--serif);font-size:19px;color:var(--ivory);">Privacy Policy</summary>
+        <div style="margin-top:14px;color:#B9B5AC;font-size:14.5px;display:flex;flex-direction:column;gap:12px;">
+          <p><strong style="color:var(--ivory);">What we collect.</strong> If you use the newsletter form, it opens your own email app with a pre-addressed message to soulandreason2026@gmail.com — your email address only reaches us if you choose to send that message. If you email or WhatsApp us directly, we receive whatever you send us (address/number, name, and message content).</p>
+          <p><strong style="color:var(--ivory);">The Clarity Desk (AI).</strong> If you use the Clarity Desk, the messages you type are sent over an encrypted connection to our server and passed to an AI provider (Anthropic) solely to generate a reply. Soul and Reason does not store your conversation, create an account for you, or use your messages to train anything. The conversation is held only in your browser page and is cleared when you press &ldquo;Start over &amp; clear&rdquo;, or close or reload the page. Our hosting provider keeps routine technical logs (such as time, request outcome and a hashed visitor identifier used for usage limits), which do not contain your messages. The AI provider processes the text you send under its own terms and retention rules, so please do not share passwords, ID or card numbers, or private details about other people. If you send feedback, we receive only your rating, topic and optional note, never the conversation. Replies are AI-generated and can be wrong.</p>
+          <p><strong style="color:var(--ivory);">Translation.</strong> If you choose another language (French, Spanish, Portuguese, Arabic, Russian, German, Dutch, Danish, Greek, Afrikaans, Yoruba or Swahili), the public text of the page you are reading (never anything you type) is sent to our server and passed to an AI provider (Anthropic) to be translated, and the result is stored so the same sentence does not have to be translated again. Your chosen language and the translations are kept only in your own browser. No cookies are used. Translations are automatic and may contain mistakes; the English text is the original.</p>
+          <p><strong style="color:var(--ivory);">What we don't collect.</strong> This page sets no cookies and runs no analytics, advertising, or tracking scripts of any kind. There is no account system yet, so we hold no login credentials or user profiles.</p>
+          <p><strong style="color:var(--ivory);">The Edifying Room.</strong> Messages sent through the Edifying Room are read only by Valentine or the specific Soul and Reason team member handling that conversation — never posted, published, or shared with anyone else, including within the wider team, without your explicit permission. We keep what you send only as long as needed to respond and support you, and you can ask us to delete it at any time.</p>
+          <p><strong style="color:var(--ivory);">Third parties.</strong> Book purchases are processed by Payhip or Selar, independent checkout providers — your payment details go to them, not to us, and are covered by Payhip's own privacy policy. Links to WhatsApp, Instagram, Facebook and TikTok take you to those platforms, which have their own privacy practices. This page loads its typefaces from Google Fonts, so your browser contacts Google&rsquo;s font servers (and shares your IP address and browser details with them) when the page loads.</p>
+          <p><strong style="color:var(--ivory);">How we use what you send us.</strong> When you sign up for new carousels, the monthly letter or The Word (the daily reading by email), we store your email address, the lists you chose and the date in our subscriber list (kept with our hosting and database provider), and use it only to send you those emails. The Word is sent through our email provider (Resend), which receives your address only to deliver the message; every Word email carries a one-click unsubscribe link. If online sign-up is unavailable and you email us instead, we add you by hand. You can unsubscribe at any time by replying &ldquo;unsubscribe&rdquo; to any email or writing to soulandreason2026@gmail.com, and we will remove you. Contact messages are used only to respond to you. We do not sell or share your information with third parties for marketing.</p>
+          <p><strong style="color:var(--ivory);">Your choices.</strong> You can ask us to remove you from the mailing list or delete any message history at any time by emailing soulandreason2026@gmail.com.</p>
+          <p><strong style="color:var(--ivory);">Changes.</strong> As Membership accounts, course enrollment, and payment processing are introduced, this policy will be expanded to cover them before those features go live.</p>
+        </div>
+      </details>
+
+      <details id="terms" style="padding:24px 0;border-bottom:1px solid var(--line);">
+        <summary style="cursor:pointer;font-family:var(--serif);font-size:19px;color:var(--ivory);">Terms of Use</summary>
+        <div style="margin-top:14px;color:#B9B5AC;font-size:14.5px;display:flex;flex-direction:column;gap:12px;">
+          <p><strong style="color:var(--ivory);">Content.</strong> The text, design, and original artwork on this site belong to Soul &amp; Reason / Okechukwu Valentine unless otherwise noted, and may not be reproduced for commercial use without permission.</p>
+          <p><strong style="color:var(--ivory);">Book purchases.</strong> Y.O.U. is sold and delivered through Payhip and Selar. Purchases are subject to the terms of whichever provider you use in addition to the refund note in the FAQ above (instant digital delivery, sales final).</p>
+          <p><strong style="color:var(--ivory);">No professional advice.</strong> Content here — including the book, Journal, and future Research Institute publications — reflects the author's views and is offered for reflection and education. It is not medical, psychological, legal, or financial advice.</p>
+          <p><strong style="color:var(--ivory);">Clarity Desk.</strong> The Clarity Desk is an AI tool for reflection and planning. It is not a pastor, therapist, doctor, lawyer or financial adviser and it can be wrong, so do not rely on it for medical, legal, financial, mental-health or emergency decisions. If you or someone else may be in danger, contact local emergency services. Usage is limited per visitor per day, and the service may be paused or changed at any time. Do not use it to produce harmful, unlawful or abusive content.</p>
+          <p><strong style="color:var(--ivory);">Availability.</strong> Academy courses, Membership accounts, and other features described on this page are in active development and may change before launch.</p>
+        </div>
+      </details>
+
+      <details id="accessibility-statement" style="padding:24px 0;border-bottom:1px solid var(--line);">
+        <summary style="cursor:pointer;font-family:var(--serif);font-size:19px;color:var(--ivory);">Accessibility Statement</summary>
+        <div style="margin-top:14px;color:#B9B5AC;font-size:14.5px;display:flex;flex-direction:column;gap:12px;">
+          <p>We want this site usable by as many people as possible. Current measures include a skip-to-content link, semantic headings, labelled form fields, keyboard-operable navigation and search, and alt text on images.</p>
+          <p>This is an ongoing effort rather than a finished checklist, and we haven't yet completed a full audit against WCAG 2.2 AA. If you hit a barrier using this site with a screen reader, keyboard, or other assistive technology, please tell us at soulandreason2026@gmail.com — we'll fix what we can and prioritize it in future updates.</p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+</main>
+
+<footer id="contact">
+  <img class="logo-imprint" id="logoImprint3" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img id="footerEmblemMark" alt="Soul and Reason" loading="lazy" decoding="async" width="34" height="44">
+        <p>Where the Mind Meets the Soul.</p>
+        <p style="font-family:var(--mono);font-size:11px;letter-spacing:0.06em;color:var(--gold);margin-top:6px;">THINK CLEARLY &middot; LIVE WISELY &middot; BUILD ENDURING LEGACIES</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#book">Books</a>
+        <a href="#academy">Academy</a>
+        <a href="#research">Research</a>
+        <a href="#journal">Journal</a>
+        <a href="#belong">Community</a>
+        <a href="#membership">Membership</a>
+        <a href="#newsletter">Newsletter</a>
+      </div>
+      <div class="footer-col">
+        <h4>Institution</h4>
+        <a href="#mission">About</a>
+        <a href="#letter">Founder's Letter</a>
+        <a href="#about-founder">About the Founder</a>
+        <a href="#framework">The Framework</a>
+        <a href="#support">Support</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#privacy-policy">Privacy Policy</a>
+        <a href="#terms">Terms</a>
+        <a href="#accessibility-statement">Accessibility Statement</a>
+        <a href="mailto:soulandreason2026@gmail.com">Email Us</a>
+        <a href="https://wa.me/2348039776450?text=Hi%2C%20I%27m%20interested%20in%20Soul%20and%20Reason." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 SOUL AND REASON. ALL RIGHTS RESERVED.</span>
+      <div style="display:flex;gap:16px;align-items:center;">
+        <a href="https://www.tiktok.com/@soulandreason" target="_blank" rel="noopener" aria-label="Soul and Reason on TikTok" style="color:#8B877D;"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82c-1.06-.94-1.66-2.28-1.66-3.71h-3.06v13.66a3.13 3.13 0 1 1-2.19-2.99v-3.1a6.2 6.2 0 1 0 5.25 6.13V9.38a8.9 8.9 0 0 0 5.2 1.67V8a5.6 5.6 0 0 1-3.54-2.18z"/></svg></a>
+        <a href="https://www.instagram.com/theokechukwuvalentine" target="_blank" rel="noopener" aria-label="Soul and Reason on Instagram" style="color:#8B877D;"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.15.26-2.91.56a5.87 5.87 0 0 0-2.13 1.38A5.87 5.87 0 0 0 .63 4.14c-.3.76-.5 1.63-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.3.79.71 1.46 1.38 2.13.67.67 1.34 1.08 2.13 1.38.76.3 1.63.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.56a5.87 5.87 0 0 0 2.13-1.38 5.87 5.87 0 0 0 1.38-2.13c.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91a5.87 5.87 0 0 0-1.38-2.13A5.87 5.87 0 0 0 19.86.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0z"/><path fill="currentColor" d="M12 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.4a1.44 1.44 0 1 1-1.44-1.44 1.44 1.44 0 0 1 1.44 1.44z"/></svg></a>
+        <a href="https://www.facebook.com/theokechukwuvalentine" target="_blank" rel="noopener" aria-label="Soul and Reason on Facebook" style="color:#8B877D;"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg></a>
+      </div>
+      <span>WHERE THE MIND MEETS THE SOUL.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav shrink
+  const nav = document.getElementById('siteNav');
+  if (nav) {
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+
+  // Mobile menu
+  // Share the emblem image data across hero + footer to avoid embedding it twice
+  const heroEmblem = document.getElementById('emblemMarkSrc');
+  const footerEmblem = document.getElementById('footerEmblemMark');
+  if (heroEmblem && footerEmblem) {
+    const applyEmblem = () => {
+      if (heroEmblem.src) footerEmblem.src = heroEmblem.src;
+    };
+    if (heroEmblem.complete && heroEmblem.naturalWidth) {
+      applyEmblem();
+    } else {
+      heroEmblem.addEventListener('load', applyEmblem, { once: true });
+      // Fallback in case the image is already cached or load already fired
+      applyEmblem();
+    }
+  }
+
+  // Share the large decorative watermark image across all sections that use it,
+  // instead of embedding the same ~260KB base64 image three separate times
+  const logoImprintSrc = document.getElementById('logoImprintSrc');
+  const logoImprintCopies = document.querySelectorAll('img.logo-imprint:not(#logoImprintSrc)');
+  if (logoImprintSrc && logoImprintCopies.length) {
+    const applyImprint = () => {
+      if (logoImprintSrc.src) {
+        logoImprintCopies.forEach(img => { img.src = logoImprintSrc.src; });
+      }
+    };
+    if (logoImprintSrc.complete && logoImprintSrc.naturalWidth) {
+      applyImprint();
+    } else {
+      logoImprintSrc.addEventListener('load', applyImprint, { once: true });
+      applyImprint();
+    }
+  }
+
+  // Global search panel
+  // Client-side index of the site's sections — no backend needed since
+  // everything lives on this one page. Add an entry here whenever a new
+  // section/anchor is added to the site.
+  const SEARCH_INDEX = [
+    { title: 'Clarity Desk', url: '#clarity-desk', desc: 'An AI thinking partner: talk a situation through and get a short action plan you can copy.', tags: 'ai chat clarity desk plan decision overwhelm assistant thinking' },
+    { title: 'Y.O.U. — the book', url: '#book', desc: 'Okechukwu Valentine\u2019s book on identity, purpose, and potential.', tags: 'book you buy purchase read sample identity purpose potential' },
+    { title: 'Founder\u2019s Letter', url: '#letter', desc: 'A personal letter from the founder.', tags: 'letter founder story personal' },
+    { title: 'About the Author', url: '#about-founder', desc: 'Okechukwu Valentine\u2019s background and work.', tags: 'author founder about bio okechukwu valentine' },
+    { title: 'Books by Okechukwu Valentine', url: '#bibliography', desc: 'The wider bibliography, including forthcoming titles.', tags: 'books bibliography god\u2019s plan for revival mind declutter codex the soul essence of manhood dragon within unseen battle you are the poem dying to live lord is my shepherd bedlam in adullam the sling' },
+    { title: 'Academy', url: '#academy', desc: 'Courses in philosophy, psychology, leadership, character, faith, and more.', tags: 'academy courses learning philosophy psychology leadership purpose character faith communication civilization publishing research education' },
+    { title: 'Research Institute', url: '#research', desc: 'Research across philosophy, psychology, theology, ethics, and society.', tags: 'research institute philosophy psychology theology biblical studies leadership ethics civilization education human flourishing publishing technology society think tank' },
+    { title: 'Institutes', url: '#institutes', desc: 'Breakdown of the Research Institute\u2019s structure.', tags: 'institutes research breakdown structure' },
+    { title: 'Fellows', url: '#fellows', desc: 'Research fellows and contributors.', tags: 'fellows researchers contributors' },
+    { title: 'Research Archive', url: '#archive', desc: 'Archived research and past work.', tags: 'archive past research' },
+    { title: 'Events', url: '#events', desc: 'Upcoming and past events.', tags: 'events calendar talks' },
+    { title: 'Journal', url: '#journal', desc: 'Essays and writing from Soul & Reason.', tags: 'journal blog essays writing articles' },
+    { title: 'The Soul & Reason Philosophy', url: '#philosophy', desc: 'The six pillars: philosophy of life, human psychology, morality and ethics, metaphysics, spirituality, biblical integration.', tags: 'philosophy psychology spirituality ethics leadership culture education pillars' },
+    { title: 'The Framework — Circle of Human Flourishing', url: '#framework', desc: 'Awareness, Inquiry, Formation, Practice, Community, Legacy.', tags: 'framework circle of human flourishing awareness inquiry formation practice community legacy' },
+    { title: 'Five Houses', url: '#institutions', desc: 'Publishing House, Academy, Research Institute, Digital Library, Community.', tags: 'institutions houses publishing academy research digital library community' },
+    { title: 'Digital Library', url: '#library', desc: 'Philosophy & Ethics, Psychology & Character, Faith & Scripture.', tags: 'library digital shelf books philosophy ethics psychology character faith scripture' },
+    { title: 'Community', url: '#belong', desc: 'Ways to find your place in the Soul & Reason community.', tags: 'community belong join people' },
+    { title: 'Membership', url: '#membership', desc: 'Membership tiers and what\u2019s coming with accounts and portals.', tags: 'membership sign in account join the movement subscribe' },
+    { title: 'Support', url: '#support', desc: 'Ways to support the mission.', tags: 'support give help donate contribute' },
+    { title: 'Roadmap', url: '#roadmap', desc: 'What\u2019s built and what\u2019s coming next.', tags: 'roadmap timeline future plans' },
+    { title: 'FAQ', url: '#faq', desc: 'Frequently asked questions.', tags: 'faq questions answers help' },
+    { title: 'Carousel & Newsletter Sign-up', url: '#newsletter', desc: 'Get each new carousel, and the monthly letter, sent to your inbox.', tags: 'newsletter carousel carousels subscribe email inbox updates sign up instagram letter' },
+    { title: 'Contact', url: '#contact', desc: 'Get in touch by email or WhatsApp.', tags: 'contact email whatsapp reach out' },
+    { title: 'Mission', url: '#mission', desc: 'The mission behind Soul & Reason.', tags: 'mission about institution' },
+    { title: 'Privacy Policy', url: '#privacy-policy', desc: 'What data is collected, how it\u2019s used, and your choices.', tags: 'privacy policy data cookies gdpr personal information' },
+    { title: 'Terms of Use', url: '#terms', desc: 'Terms covering content, purchases, and site use.', tags: 'terms conditions legal use purchases' },
+    { title: 'Accessibility Statement', url: '#accessibility-statement', desc: 'Our current accessibility measures and how to report issues.', tags: 'accessibility statement wcag screen reader keyboard' },
+  ];
+
+  const searchToggle = document.getElementById('navSearchToggle');
+  const searchPanel = document.getElementById('navSearchPanel');
+  const searchClose = document.getElementById('navSearchClose');
+  const searchInput = document.getElementById('navSearchInput');
+  const searchResults = document.getElementById('navSearchResults');
+  if (searchToggle && searchPanel && searchClose && searchInput && searchResults) {
+    const openSearch = () => {
+      searchPanel.classList.add('open');
+      searchToggle.setAttribute('aria-expanded', 'true');
+      searchInput.focus();
+    };
+    const closeSearch = () => {
+      searchPanel.classList.remove('open');
+      searchToggle.setAttribute('aria-expanded', 'false');
+      searchToggle.focus();
+      searchInput.value = '';
+      renderResults('');
+    };
+    searchToggle.addEventListener('click', () => {
+      searchPanel.classList.contains('open') ? closeSearch() : openSearch();
+    });
+    searchClose.addEventListener('click', closeSearch);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && searchPanel.classList.contains('open')) closeSearch();
+    });
+
+    const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    const renderResults = (query) => {
+      const q = query.trim().toLowerCase();
+      searchResults.innerHTML = '';
+      if (!q) {
+        searchResults.classList.remove('has-results');
+        return;
+      }
+      const matches = SEARCH_INDEX.filter(item =>
+        item.title.toLowerCase().includes(q) ||
+        item.desc.toLowerCase().includes(q) ||
+        item.tags.toLowerCase().includes(q)
+      ).slice(0, 8);
+
+      if (matches.length === 0) {
+        const li = document.createElement('li');
+        li.innerHTML = `<div class="nav-search-empty">No matches for \u201c${escapeHtml(query.trim())}\u201d — try a broader term, or <a href="#contact" style="color:var(--gold);">reach out</a> if you can\u2019t find what you\u2019re after.</div>`;
+        searchResults.appendChild(li);
+      } else {
+        matches.forEach(item => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = item.url;
+          a.innerHTML = `<div class="r-title">${escapeHtml(item.title)}</div><div class="r-desc">${escapeHtml(item.desc)}</div>`;
+          a.addEventListener('click', closeSearch);
+          li.appendChild(a);
+          searchResults.appendChild(li);
+        });
+      }
+      searchResults.classList.add('has-results');
+    };
+
+    searchInput.addEventListener('input', () => renderResults(searchInput.value));
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const first = searchResults.querySelector('a');
+        if (first) window.location.href = first.getAttribute('href');
+      }
+    });
+  }
+
+  const toggle = document.getElementById('menuToggle');
+  const panel = document.getElementById('mobilePanel');
+  const close = document.getElementById('mobileClose');
+  if (toggle && panel && close) {
+    const openPanel = () => {
+      panel.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
+      close.focus();
+    };
+    const closePanel = () => {
+      panel.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    };
+    toggle.addEventListener('click', openPanel);
+    close.addEventListener('click', closePanel);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+    });
+    panel.querySelectorAll('a').forEach(a => a.addEventListener('click', closePanel));
+  }
+
+  // Scroll progress bar
+  const progressFill = document.getElementById('scrollProgressFill');
+  const progressTrack = document.getElementById('scrollProgress');
+  const backToTop = document.getElementById('backToTop');
+  if (progressFill && progressTrack) {
+    let ticking = false;
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressFill.style.width = pct + '%';
+      progressTrack.setAttribute('aria-valuenow', Math.round(pct));
+      if (backToTop) {
+        backToTop.classList.toggle('visible', scrollTop > 600);
+      }
+      ticking = false;
+    };
+    updateProgress();
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateProgress);
+        ticking = true;
+      }
+    }, { passive: true });
+    window.addEventListener('resize', updateProgress);
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px 150px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  // Colonnade columns
+  const colonnade = document.getElementById('colonnade');
+  if (colonnade) {
+    for (let i = 0; i < 14; i++) {
+      const d = document.createElement('div');
+      d.className = 'col';
+      colonnade.appendChild(d);
+    }
+  }
+
+  // Newsletter / carousel sign-up
+  // Posts to /api/subscribe (our own server). If the online list is not switched on, or the visitor is on a
+  // static host, it falls back to opening their email app with a pre-filled sign-up message.
+  (function(){
+    var NEWSLETTER_INBOX = 'soulandreason2026@gmail.com';
+    var form = document.getElementById('newsForm'), note = document.getElementById('newsNote');
+    if (!form || !note) return;
+    var btn = document.getElementById('newsBtn'), emailInput = document.getElementById('newsEmail'), hp = document.getElementById('newsHp');
+    var busy = false;
+    function say(msg, ok){ note.textContent = msg; note.classList.add('show'); note.classList.toggle('ok', !!ok); }
+    function chosen(){
+      return Array.prototype.map.call(document.querySelectorAll('#newsletter input[name="lists"]:checked'), function(i){ return i.value; });
+    }
+    function label(lists){ return lists.length === 2 ? 'new carousels and the monthly letter' : (lists[0] === 'letter' ? 'the monthly letter' : 'new carousels'); }
+    function viaEmail(email, lists){
+      var subject = encodeURIComponent('Sign-up \u2014 Soul & Reason');
+      var body = encodeURIComponent('Please add me to receive ' + label(lists) + ' from Soul & Reason.\n\nEmail: ' + email);
+      say("Opening your email app \u2014 send the message and you're on the list.", true);
+      window.location.href = 'mailto:' + NEWSLETTER_INBOX + '?subject=' + subject + '&body=' + body;
+    }
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (busy) return;
+      var email = (emailInput.value || '').trim();
+      var lists = chosen();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(email)){ say('Please enter a valid email address.'); emailInput.setAttribute('aria-invalid','true'); emailInput.focus(); return; }
+      emailInput.removeAttribute('aria-invalid');
+      if (!lists.length){ say('Please choose at least one thing to receive.'); return; }
+      busy = true; btn.disabled = true; btn.textContent = 'Signing you up\u2026'; note.classList.remove('show');
+      var ctl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 12000);
+      fetch('/api/subscribe', {method:'POST', headers:{'content-type':'application/json','x-clarity-client':'1'}, body: JSON.stringify({email:email, lists:lists, consent:true, website:hp ? hp.value : ''}), signal: ctl ? ctl.signal : undefined})
+        .then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){ return {status:r.status, json:j}; }); })
+        .then(function(x){
+          clearTimeout(timer);
+          if (x.status === 200 && x.json && x.json.ok){
+            say("You're on the list. " + (lists.indexOf('carousel') > -1 ? 'The next carousel will come to ' : 'Our next letter will come to ') + email + '.', true);
+            form.reset(); return;
+          }
+          var err = x.json && x.json.error, code = err && err.code;
+          if (code === 'bad_email' || code === 'no_list' || code === 'burst'){ say(err.message); return; }
+          viaEmail(email, lists); // not switched on, blocked, or server trouble: never lose the sign-up
+        }, function(){ clearTimeout(timer); viaEmail(email, lists); })
+        .then(function(){ busy = false; btn.disabled = false; btn.textContent = 'Sign me up'; });
+    });
+  })();
+
+  // Open a <details> notice when it is linked to by hash (e.g. #privacy-policy).
+  (function(){
+    function openFromHash(){ var id=(location.hash||'').slice(1); if(!id) return; var d=document.getElementById(id); if(d&&d.tagName==='DETAILS'){ d.open=true; d.scrollIntoView(); } }
+    window.addEventListener('hashchange',openFromHash); openFromHash();
+  })();
+</script>
+<script>
+/* ===== CLARITY DESK (client) =====
+   All model calls go to /api/clarity on our own server; no key or provider URL exists in this page.
+   The conversation lives only in the `st` variable below. Nothing is written to storage, cookies or any database. */
+(function(){
+  var root = document.getElementById('clarity-desk');
+  if (!root) return;
+  var $ = function(id){ return document.getElementById(id); };
+  var API = '/api/clarity', FB = '/api/clarity-feedback';
+  var QUICK_EXIT_URL = 'https://www.google.com/';
+  var IDLE_WARN_MS = 13*60*1000, IDLE_CLEAR_MS = 15*60*1000;
+  var TOPICS = [['decision','A decision'],['overwhelm','Overwhelm'],['purpose','Purpose'],['relationships','Relationships'],['work','Work'],['faith','Faith'],['other','Something else']];
+  var WHEN = {today:'Today',this_week:'This week',this_month:'This month',later:'Later'};
+  var els = {notice:$('cd-notice'),ack:$('cd-ack'),begin:$('cd-begin'),off:$('cd-off'),app:$('cd-app'),banner:$('cd-banner'),topics:$('cd-topics'),log:$('cd-log'),follow:$('cd-follow'),status:$('cd-status'),actions:$('cd-actions'),planBtn:$('cd-plan-btn'),planwrap:$('cd-planwrap'),form:$('cd-form'),input:$('cd-input'),send:$('cd-send'),counter:$('cd-counter'),usage:$('cd-usage'),reset:$('cd-reset'),quick:$('cd-quick'),fb:$('cd-fb'),fbText:$('cd-fb-text'),fbSend:$('cd-fb-send')};
+  var st = {enabled:null, topic:'other', msgs:[], busy:false, ctl:null, plan:null, planText:'', locked:false, lockReason:'', rating:null, fbSent:false, offline:false, warn:false, epoch:0};
+  var canStream = !!(window.TextDecoder && window.ReadableStream && window.AbortController);
+  var smooth = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function scroll(){ els.log.scrollTop = els.log.scrollHeight; }
+  function say(text, cls, who){
+    var m = el('div','cd-msg '+cls);
+    if (who){ m.appendChild(el('span','cd-who',who)); }
+    m.appendChild(document.createTextNode(text));
+    els.log.appendChild(m); scroll(); return m;
+  }
+  function setStatus(t){ els.status.textContent = t || ''; }
+
+  /* ---- busy / lock state. While busy, the Send button becomes Stop. ---- */
+  function renderControls(){
+    els.send.textContent = st.busy ? 'Stop' : 'Send';
+    els.send.disabled = st.locked && !st.busy;
+    els.send.classList.toggle('stop', st.busy);
+    els.input.disabled = st.locked;
+    els.input.readOnly = st.busy;
+    els.planBtn.disabled = st.busy || st.locked;
+  }
+  function setBusy(b){ st.busy = b; if(!b) st.ctl = null; renderControls(); }
+  function lock(msg, reason){ st.locked = true; st.lockReason = reason || 'limit'; renderControls(); if(msg) setStatus(msg); }
+  function unlock(){ st.locked = false; st.lockReason = ''; renderControls(); }
+  function setUsage(u){
+    if(!u) return;
+    els.usage.textContent = u.remaining + ' of ' + u.limit + ' messages left today';
+    if (u.remaining <= 0) lock("You've reached today's limit. It resets at midnight UTC.", 'limit');
+    else if (st.locked && st.lockReason === 'limit'){ unlock(); setStatus(''); }
+  }
+  function setBanner(){
+    var t = st.offline ? "You're offline. You can keep typing, then send once you're back online." : (st.warn ? 'For your privacy this conversation will clear in 2 minutes unless you continue. Copy your plan now if you want to keep it.' : '');
+    els.banner.textContent = t; els.banner.hidden = !t;
+  }
+
+  /* ---- is the desk switched on? Also used to refresh the live usage counter. ---- */
+  function getStatus(){
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var t = setTimeout(function(){ if(ctl) ctl.abort(); }, 6000);
+    return fetch(API, {method:'GET', headers:{'accept':'application/json'}, cache:'no-store', signal: ctl?ctl.signal:undefined})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){ clearTimeout(t); if(!(j && j.ok)) throw 0; return j; }, function(e){ clearTimeout(t); throw e; });
+  }
+  function probe(){
+    getStatus().then(function(j){ st.enabled = !!j.enabled; if(j.usage) setUsage(j.usage); }, function(){ st.enabled = false; })
+      .then(function(){ if(!st.enabled){ els.notice.hidden=true; els.off.hidden=false; } });
+  }
+  function refreshUsage(){ if(els.app.hidden) return; getStatus().then(function(j){ if(j.usage) setUsage(j.usage); }, function(){}); }
+
+  /* ---- consent gate ---- */
+  els.ack.addEventListener('change', function(){ els.begin.disabled = !els.ack.checked; });
+  els.begin.addEventListener('click', function(){
+    if(!els.ack.checked) return;
+    els.notice.hidden = true; els.app.hidden = false; init(); touch(); els.input.focus();
+  });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-open]'); if(!a) return;
+    var d = document.getElementById(a.getAttribute('data-open')); if(d && d.tagName==='DETAILS') d.open = true;
+  });
+
+  function init(){
+    if (els.topics.children.length) return;
+    TOPICS.forEach(function(t){
+      var b = el('button','cd-chip',t[1]); b.type='button'; b.setAttribute('aria-pressed','false'); b.dataset.t=t[0];
+      b.addEventListener('click', function(){
+        st.topic = (st.topic===t[0]) ? 'other' : t[0];
+        Array.prototype.forEach.call(els.topics.children, function(c){ c.setAttribute('aria-pressed', String(c.dataset.t===st.topic)); });
+      });
+      els.topics.appendChild(b);
+    });
+    say("Hello. I'm an AI thinking partner. Tell me about one situation you'd like to get clear on, in your own words. I'll ask a few questions, then we can turn it into a short plan.", 'ai', 'Clarity Desk · AI');
+  }
+
+  /* ---- input niceties: auto-grow, live character counter, Enter to send ---- */
+  var MAXC = 1200;
+  function updateInput(){
+    els.input.style.height = 'auto';
+    els.input.style.height = Math.min(els.input.scrollHeight, 160) + 'px';
+    var n = els.input.value.length;
+    els.counter.textContent = n >= 900 ? (n + ' / ' + MAXC) : '';
+    els.counter.classList.toggle('warn', n >= 1150);
+  }
+  function setInput(v){ els.input.value = v; updateInput(); }
+  els.input.addEventListener('input', updateInput);
+  var finePointer = !!(window.matchMedia && matchMedia('(pointer:fine)').matches);
+  els.input.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' || e.isComposing) return;
+    if ((finePointer && !e.shiftKey) || e.ctrlKey || e.metaKey){ e.preventDefault(); if(!st.busy) sendMessage(els.input.value); }
+  });
+
+  /* ---- networking ---- */
+  function jsonHeaders(){ return {'content-type':'application/json','x-clarity-client':'1'}; }
+  // Plain request/response (plans, feedback, and the non-streaming fallback).
+  function post(url, payload, ctl){
+    var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, 45000);
+    return fetch(url, {method:'POST', headers:jsonHeaders(), body:JSON.stringify(payload), signal: ctl?ctl.signal:undefined})
+      .then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){ return {status:r.status, json:j}; }); })
+      .then(function(x){ clearTimeout(timer); return x; }, function(err){ clearTimeout(timer); throw err; });
+  }
+  // Streaming chat: the server answers with newline-delimited JSON events (d = text so far, f = final, e = error).
+  function postStream(payload, ctl, onDelta){
+    var timer = setTimeout(function(){ ctl.abort(); }, 45000);
+    return fetch(API, {method:'POST', headers:jsonHeaders(), body:JSON.stringify(payload), signal:ctl.signal}).then(function(r){
+      var ct = r.headers.get('content-type') || '';
+      if (!r.ok || ct.indexOf('ndjson') === -1 || !r.body || !r.body.getReader){
+        return r.json().catch(function(){ return null; }).then(function(j){ return {status:r.status, json:j}; });
+      }
+      var reader = r.body.getReader(), dec = new TextDecoder(), buf = '', fin = null, err = null;
+      function handle(line){
+        if(!line) return; var o; try{ o = JSON.parse(line); }catch(e){ return; }
+        if (o.t === 'd') onDelta(o.x); else if (o.t === 'f') fin = o; else if (o.t === 'e') err = o.error;
+      }
+      function pump(){
+        return reader.read().then(function(x){
+          if (x.done){ buf += dec.decode(); handle(buf); return; }
+          buf += dec.decode(x.value, {stream:true});
+          var i; while ((i = buf.indexOf('\n')) >= 0){ handle(buf.slice(0, i)); buf = buf.slice(i + 1); }
+          return pump();
+        });
+      }
+      return pump().then(function(){
+        if (fin) return {status:200, json:Object.assign({ok:true}, fin)};
+        return {status:502, json:{ok:false, error: err || {code:'bad_output', message:'That reply got cut off. Please try again.'}}};
+      });
+    }).then(function(x){ clearTimeout(timer); return x; }, function(e){ clearTimeout(timer); throw e; });
+  }
+  function errText(x){
+    if (!x) return (navigator.onLine === false) ? "You appear to be offline. Your message is still here. Reconnect and try again." : "I couldn't reach the Clarity Desk. Check your connection and try again.";
+    var e = x.json && x.json.error;
+    return (e && e.message) || 'Something went wrong. Please try again.';
+  }
+
+  function showCrisis(j){
+    var m = el('div','cd-msg crisis'); m.setAttribute('role','alert');
+    m.appendChild(el('span','cd-who','Please read this first'));
+    m.appendChild(document.createTextNode(j.reply));
+    var ul = el('ul');
+    (j.resources||[]).forEach(function(r){ var li=el('li'); li.appendChild(el('strong',null,r.label+': ')); li.appendChild(document.createTextNode(r.detail)); ul.appendChild(li); });
+    m.appendChild(ul); els.log.appendChild(m); scroll();
+    els.follow.textContent=''; els.actions.hidden=true;
+  }
+  function showFollow(list){
+    els.follow.textContent='';
+    (list||[]).forEach(function(q){
+      var b = el('button','cd-chip',q); b.type='button';
+      // The question is quoted into the draft so the answer arrives with its context.
+      b.addEventListener('click', function(){ setInput('Re: "' + q + '" — '); els.input.focus(); els.input.setSelectionRange(els.input.value.length, els.input.value.length); });
+      els.follow.appendChild(b);
+    });
+  }
+
+  /* ---- sending ---- */
+  function canChat(){ return st.msgs.length <= 22; }
+  function stop(){ if (st.ctl) st.ctl.abort(); }
+  function sendMessage(text){
+    if (st.busy || st.locked) return;
+    text = (text||'').trim(); if(!text){ setStatus('Please write a message first.'); return; }
+    if (!canChat()){ setStatus('This conversation is getting long. Build your plan, or start over.'); els.actions.hidden=false; return; }
+    touch(); setStatus(''); els.follow.textContent='';
+    st.msgs.push({role:'user', content:text});
+    var userEl = say(text, 'me'); setInput('');
+    var typing = el('div','cd-typing','Thinking…'); els.log.appendChild(typing); scroll();
+    var aiEl = null, aiText = null, stopped = false;
+    st.ctl = ('AbortController' in window) ? new AbortController() : null;
+    var ctl = st.ctl, epoch = st.epoch;
+    setBusy(true); els.log.setAttribute('aria-busy','true');
+    function onDelta(t){
+      if (!aiEl){ typing.remove(); aiEl = say('', 'ai', 'Clarity Desk · AI'); aiText = aiEl.lastChild; }
+      aiText.data += t; scroll();
+    }
+    var payload = {acknowledged:true, mode:'chat', topic:st.topic, messages:st.msgs, stream:canStream};
+    var req = canStream ? postStream(payload, ctl, onDelta) : post(API, payload, ctl);
+    ctl && ctl.signal.addEventListener('abort', function(){ stopped = true; });
+    req.then(function(x){
+      typing.remove(); if (epoch !== st.epoch) return; var j = x.json;
+      if (x.status===200 && j && j.ok && j.kind==='crisis'){ st.msgs.pop(); if(aiEl) aiEl.remove(); showCrisis(j); return; }
+      if (x.status===200 && j && j.ok && j.kind==='reply'){
+        st.msgs.push({role:'assistant', content:j.reply});
+        if (aiEl) aiText.data = j.reply; else say(j.reply, 'ai', 'Clarity Desk · AI');
+        showFollow(j.followups); els.actions.hidden = !(j.offer_plan || st.msgs.length >= 5);
+        setUsage(j.usage); return;
+      }
+      failSend(x, text, userEl, aiEl);
+    }, function(){
+      typing.remove(); if (epoch !== st.epoch) return;
+      if (stopped){ rollback(text, userEl, aiEl); setStatus('Stopped. Your message is back in the box.'); }
+      else failSend(null, text, userEl, aiEl);
+    }).then(function(){ els.log.removeAttribute('aria-busy'); setBusy(false); if(!st.locked) els.input.focus(); scroll(); });
+  }
+  function rollback(text, userEl, aiEl){ st.msgs.pop(); userEl && userEl.remove(); aiEl && aiEl.remove(); setInput(text); }
+  function failSend(x, text, userEl, aiEl){
+    rollback(text, userEl, aiEl);
+    var e = x && x.json && x.json.error;
+    say(errText(x), 'sys');
+    if (e && e.code==='daily_limit') lock("You've reached today's limit.", 'limit');
+    if (e && e.code==='too_long') els.actions.hidden = false;
+    if (e && e.code==='consent_required'){ els.app.hidden = true; els.notice.hidden = false; }
+  }
+  els.form.addEventListener('submit', function(e){ e.preventDefault(); if (st.busy) stop(); else sendMessage(els.input.value); });
+
+  /* ---- action plan ---- */
+  function planToText(p){
+    var L = [p.title, '='.repeat(Math.min(p.title.length,60)), '', 'SITUATION', p.situation, ''];
+    if (p.what_matters.length){ L.push('WHAT MATTERS MOST'); p.what_matters.forEach(function(w){ L.push('- '+w); }); L.push(''); }
+    L.push('NEXT STEPS');
+    p.steps.forEach(function(s,i){ L.push((i+1)+'. '+s.action+' ['+WHEN[s.timeframe]+']'); if(s.why) L.push('   Why: '+s.why); });
+    if (p.questions_to_sit_with.length){ L.push('', 'QUESTIONS TO SIT WITH'); p.questions_to_sit_with.forEach(function(q){ L.push('- '+q); }); }
+    if (p.reflection) L.push('', 'REFLECTION', p.reflection);
+    if (p.professional_note) L.push('', 'WORTH ASKING A PROFESSIONAL', p.professional_note);
+    L.push('', 'Created with the Soul and Reason Clarity Desk (AI-generated, for reflection only; not professional advice).');
+    return L.join('\n');
+  }
+  function renderPlan(p){
+    var box = el('div','cd-plan'); box.setAttribute('tabindex','-1');
+    box.appendChild(el('h3',null,p.title));
+    box.appendChild(el('p',null,p.situation));
+    if (p.what_matters.length){ box.appendChild(el('h4',null,'What matters most')); var u=el('ul'); p.what_matters.forEach(function(w){ u.appendChild(el('li',null,w)); }); box.appendChild(u); }
+    box.appendChild(el('h4',null,'Next steps'));
+    var ol=el('ol'); p.steps.forEach(function(s){ var li=el('li'); li.appendChild(document.createTextNode(s.action)); li.appendChild(el('span','cd-when',WHEN[s.timeframe])); if(s.why) li.appendChild(el('span','cd-why',s.why)); ol.appendChild(li); }); box.appendChild(ol);
+    if (p.questions_to_sit_with.length){ box.appendChild(el('h4',null,'Questions to sit with')); var q=el('ul'); p.questions_to_sit_with.forEach(function(w){ q.appendChild(el('li',null,w)); }); box.appendChild(q); }
+    if (p.reflection){ box.appendChild(el('h4',null,'Reflection')); box.appendChild(el('p',null,p.reflection)); }
+    if (p.professional_note){ box.appendChild(el('h4',null,'Worth asking a professional')); box.appendChild(el('p',null,p.professional_note)); }
+    var row = el('div','cd-actions'); row.style.padding='20px 0 0';
+    var copy = el('button','cd-btn','Copy summary'); copy.type='button';
+    var dl = el('button','cd-btn ghost','Download .txt'); dl.type='button';
+    var pr = el('button','cd-btn ghost','Print'); pr.type='button';
+    row.appendChild(copy); row.appendChild(dl); row.appendChild(pr); box.appendChild(row);
+    copy.addEventListener('click', function(){
+      var done = function(ok){ copy.textContent = ok ? 'Copied ✓' : 'Press Ctrl/Cmd+C'; setTimeout(function(){ copy.textContent='Copy summary'; }, 2200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(st.planText).then(function(){ done(true); }, function(){ fallbackCopy(done); });
+      else fallbackCopy(done);
+    });
+    dl.addEventListener('click', function(){
+      try { var b = new Blob([st.planText], {type:'text/plain;charset=utf-8'}); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'my-action-plan.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000); } catch(e){ setStatus('Download is not supported here. Use Copy instead.'); }
+    });
+    pr.addEventListener('click', function(){ window.print(); });
+    els.planwrap.textContent=''; els.planwrap.appendChild(box); els.planwrap.hidden=false;
+    box.focus(); box.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block:'start'});
+  }
+  function fallbackCopy(done){
+    var ta = document.createElement('textarea'); ta.value = st.planText; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;opacity:0;top:0;left:0';
+    document.body.appendChild(ta); ta.select(); var ok=false; try{ ok = document.execCommand('copy'); }catch(e){} ta.remove(); done(ok);
+  }
+  els.planBtn.addEventListener('click', function(){
+    if (st.busy || st.locked || !st.msgs.length) return;
+    touch();
+    var hist = st.msgs.slice();
+    if (hist.length % 2 === 0) hist.push({role:'user', content:'Please build my action plan now.'});
+    var ctl = ('AbortController' in window) ? new AbortController() : null; st.ctl = ctl; var stopped = false, epoch = st.epoch;
+    ctl && ctl.signal.addEventListener('abort', function(){ stopped = true; });
+    setStatus('Building your plan… (press Stop to cancel)'); setBusy(true);
+    post(API, {acknowledged:true, mode:'plan', topic:st.topic, messages:hist}, ctl).then(function(x){
+      if (epoch !== st.epoch) return; var j = x.json;
+      if (x.status===200 && j && j.ok && j.kind==='crisis'){ showCrisis(j); setStatus(''); return; }
+      if (x.status===200 && j && j.ok && j.kind==='plan'){
+        st.plan = j.plan; st.planText = planToText(j.plan); renderPlan(j.plan); setUsage(j.usage); setStatus(''); els.fb.hidden=false; return;
+      }
+      setStatus(errText(x)); if (x.json && x.json.error && x.json.error.code==='daily_limit') lock('', 'limit');
+    }, function(){ if (epoch !== st.epoch) return; setStatus(stopped ? 'Stopped.' : errText(null)); }).then(function(){ setBusy(false); });
+  });
+
+  /* ---- feedback (rating + optional note; never the conversation) ---- */
+  Array.prototype.forEach.call(els.fb.querySelectorAll('[data-r]'), function(b){
+    b.addEventListener('click', function(){
+      st.rating = b.getAttribute('data-r');
+      Array.prototype.forEach.call(els.fb.querySelectorAll('[data-r]'), function(c){ c.setAttribute('aria-pressed', String(c===b)); });
+      els.fbText.hidden=false; els.fbSend.hidden=false;
+    });
+  });
+  els.fbSend.addEventListener('click', function(){
+    if(!st.rating || st.fbSent) return;
+    els.fbSend.disabled = true;
+    post(FB, {rating:st.rating, topic:st.topic, hadPlan:!!st.plan, comment:els.fbText.value.slice(0,500)}).then(function(x){
+      if (x.status===200 && x.json && x.json.ok){ st.fbSent=true; $('cd-fb-q').textContent='Thank you. Your feedback was sent (rating and note only, never your conversation).'; els.fb.querySelectorAll('[data-r]').forEach(function(c){ c.hidden=true; }); els.fbText.hidden=true; els.fbSend.hidden=true; }
+      else { els.fbSend.disabled=false; setStatus(errText(x)); }
+    }, function(){ els.fbSend.disabled=false; setStatus('Feedback could not be sent. Please try again.'); });
+  });
+
+  /* ---- wipe: clears everything held in memory ---- */
+  function wipe(note){
+    st.epoch++; stop();
+    st.msgs=[]; st.plan=null; st.planText=''; st.rating=null; st.fbSent=false; st.topic='other'; st.warn=false;
+    if (st.lockReason !== 'limit') unlock();
+    els.log.textContent=''; els.follow.textContent=''; els.planwrap.textContent=''; els.planwrap.hidden=true; els.actions.hidden=true; els.fb.hidden=true;
+    els.fbText.value=''; els.fbText.hidden=true; els.fbSend.hidden=true; els.fbSend.disabled=false; $('cd-fb-q').textContent='Was this helpful?';
+    els.fb.querySelectorAll('[data-r]').forEach(function(c){ c.hidden=false; c.setAttribute('aria-pressed','false'); });
+    els.topics.textContent=''; setInput(''); setStatus(''); setBanner(); setBusy(false);
+    init(); if (note) say(note, 'sys');
+  }
+  els.reset.addEventListener('click', function(){ wipe(); touch(); els.input.focus(); });
+
+  /* ---- quick exit: for shared or watched devices. Button, or press Esc three times quickly. ---- */
+  function quickExit(){
+    wipe(); clearTimeout(idleWarn); clearTimeout(idleClear);
+    try { window.location.replace(QUICK_EXIT_URL); } catch(e){ window.location.href = QUICK_EXIT_URL; }
+  }
+  els.quick.addEventListener('click', quickExit);
+  var escTimes = [];
+  root.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    var now = Date.now(); escTimes = escTimes.filter(function(t){ return now - t < 1500; }); escTimes.push(now);
+    if (escTimes.length >= 3) quickExit();
+  });
+
+  /* ---- privacy: clear an unattended conversation ---- */
+  var idleWarn, idleClear;
+  function touch(){
+    if (els.app.hidden) return;
+    clearTimeout(idleWarn); clearTimeout(idleClear);
+    if (st.warn){ st.warn = false; setBanner(); }
+    idleWarn = setTimeout(function(){ if(!st.busy){ st.warn = true; setBanner(); } }, IDLE_WARN_MS);
+    idleClear = setTimeout(function(){
+      if (st.busy){ touch(); return; }
+      if (!st.msgs.length && !st.plan){ touch(); return; }
+      wipe('Cleared after 15 minutes of inactivity, to protect your privacy.'); touch();
+    }, IDLE_CLEAR_MS);
+  }
+  ['keydown','pointerdown','touchstart','input'].forEach(function(ev){ root.addEventListener(ev, touch, {passive:true, capture:true}); });
+
+  /* ---- connection awareness ---- */
+  window.addEventListener('offline', function(){ st.offline = true; setBanner(); });
+  window.addEventListener('online', function(){ st.offline = false; setBanner(); refreshUsage(); });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) refreshUsage(); });
+  if (navigator.onLine === false){ st.offline = true; }
+
+  probe();
+})();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('service-worker.js').catch(() => {
+        // Silent fail — site still works fully as a normal webpage without the service worker.
+      });
+    });
+  }
+</script>
+</body>
+</html>

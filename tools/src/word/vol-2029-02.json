@@ -1,0 +1,942 @@
+{
+ "month": 2,
+ "volume": 26,
+ "year": 2029,
+ "period": "February 2029",
+ "theme": "Leadership, Influence and Responsibility",
+ "translation": "KJV",
+ "about": "Purpose becomes consequential when our lives begin to affect the choices, opportunities and wellbeing of other people. Leadership is therefore not limited to elected office, executive positions or formal ministry. Parents, teachers, friends, professionals, community members and colleagues all exercise influence in different ways. This volume examines leadership as stewardship rather than ownership. It explores character, authority, listening, justice, accountability, delegation, courage, succession and rest. The biblical witness neither romanticises leaders nor treats power as inherently virtuous. It asks what power does to people and whether those entrusted with responsibility use it for the common good. The primary readings are identified for study in the King James Version (KJV). Read each passage in context. Cross-references invite wider study and should not be treated as proof-texts detached from their setting.",
+ "movements": [
+  {
+   "name": "DISCOVERY",
+   "text": "Leadership as service; influence; character; authority; listening; humility and protection of the vulnerable."
+  },
+  {
+   "name": "EXAMINATION",
+   "text": "Delegation, correction, speech, impartiality, promises, resources, teachability and crisis response."
+  },
+  {
+   "name": "CONFRONTATION",
+   "text": "Domination, favouritism, misuse of money, compromised loyalty, exhaustion, concealment and fear of accountability."
+  },
+  {
+   "name": "INTEGRATION",
+   "text": "Succession, example, justice, peace-making, shared gifts, courageous action and a leadership covenant."
+  }
+ ],
+ "pillars": [
+  {
+   "name": "Philosophy of Life",
+   "about": "examining authority, service, responsibility and the meaning of a life that affects others."
+  },
+  {
+   "name": "Human Psychology",
+   "about": "understanding ego, defensiveness, listening, trust, group dynamics and the temptation to dominate."
+  },
+  {
+   "name": "Morality",
+   "about": "testing decisions by justice, impartiality, truth, protection and accountability."
+  },
+  {
+   "name": "Metaphysics",
+   "about": "considering human limits, stewardship, dependence and the source of legitimate authority."
+  },
+  {
+   "name": "Spirituality",
+   "about": "forming humility, courage, teachability, service and dependence on God."
+  },
+  {
+   "name": "Biblical Integration",
+   "about": "reading leadership through the whole witness of Scripture, with Christ's servant example at the centre."
+  }
+ ],
+ "days": [
+  {
+   "day": 763,
+   "date": "2029-02-01",
+   "weekday": "Thursday",
+   "title": "Leadership Begins with Responsibility",
+   "ref": "Mark 10:35–45",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "James and John seek honour. Jesus contrasts domination by rulers with service among His disciples and presents His own self-giving mission as the pattern."
+   ],
+   "reflection": [
+    "Biblical leadership is not a licence to be served. Authority creates responsibility for people entrusted to our care. Service changes the purpose of power; it does not remove accountability or the need to make decisions."
+   ],
+   "connection": [
+    "In homes, workplaces, churches and public institutions, titles can be used to demand deference while avoiding the difficult work of listening, protecting and making fair decisions."
+   ],
+   "practice": [
+    "Identify one responsibility you hold. Ask what the people affected by your decisions need, then take one practical step to serve that need."
+   ],
+   "examination": "Do I want the responsibility of leadership, or mainly the recognition attached to it?",
+   "study": [
+    "Matthew 20:25–28",
+    "John 13:1–17",
+    "1 Peter 5:2–3"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord Jesus, reshape my understanding of greatness. Teach me to lead through service, truth and responsibility. Amen."
+  },
+  {
+   "day": 764,
+   "date": "2029-02-02",
+   "weekday": "Friday",
+   "title": "The Weight of Influence",
+   "ref": "Matthew 5:13–16",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "In the Sermon on the Mount, Jesus calls His disciples salt and light. Their visible good works are to direct glory to the Father, not to become self-advertisement."
+   ],
+   "reflection": [
+    "Influence is broader than fame. Our habits, words and decisions shape the atmosphere in which others live. Even without formal authority, we influence through consistency, courage, neglect or harm."
+   ],
+   "connection": [
+    "A parent shapes a child through repeated conduct; a manager shapes a workplace through what is rewarded; a friend can strengthen or weaken another person's courage."
+   ],
+   "practice": [
+    "Choose one environment where your conduct affects others. Make one action more consistent with the values you affirm."
+   ],
+   "examination": "What is becoming easier or harder for others because of my example?",
+   "study": [
+    "Philippians 2:14–16",
+    "1 Timothy 4:12",
+    "1 Peter 2:12"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Let my influence make goodness visible without making me the centre of attention. Amen."
+  },
+  {
+   "day": 765,
+   "date": "2029-02-03",
+   "weekday": "Saturday",
+   "title": "Character Before Position",
+   "ref": "1 Timothy 3:1–7",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul outlines qualifications for overseers in the church. The list emphasises character, self-control, hospitality, teaching ability, maturity and reputation. Leadership is treated as a serious trust, not a prize."
+   ],
+   "reflection": [
+    "Competence matters, but character determines how competence is used. A gifted person may attract followers while lacking the restraint and integrity needed to protect them."
+   ],
+   "connection": [
+    "Organisations sometimes promote charismatic or productive people without examining how they treat colleagues, handle correction or use power. The resulting damage can be costly."
+   ],
+   "practice": [
+    "Ask a trusted person where your conduct is reliable and where it needs growth. Receive the answer without immediately defending yourself."
+   ],
+   "examination": "Would the people closest to me recognise the character I present in public?",
+   "study": [
+    "Titus 1:5–9",
+    "1 Peter 5:1–4",
+    "Proverbs 11:3"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Form my character before expanding my influence. Make my private conduct worthy of trust. Amen."
+  },
+  {
+   "day": 766,
+   "date": "2029-02-04",
+   "weekday": "Sunday",
+   "title": "Authority Is Accountable",
+   "ref": "Ezekiel 34:1–10",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Ezekiel condemns Israel's shepherds for feeding themselves rather than caring for the flock. They failed to strengthen the weak, heal the sick or seek the lost. The prophecy exposes leadership that exploits those it should protect."
+   ],
+   "reflection": [
+    "Authority is answerable for how it treats vulnerable people. Position does not exempt a leader from scrutiny; it intensifies the obligation to act justly. Neglect can be as damaging as deliberate abuse."
+   ],
+   "connection": [
+    "Where people depend on a leader for income, safety, spiritual guidance or opportunity, they may struggle to challenge misconduct. Healthy leadership welcomes transparent processes."
+   ],
+   "practice": [
+    "Review one area where others depend on your decisions. Identify a safeguard that makes your actions more transparent and accountable."
+   ],
+   "examination": "Who bears the cost when I misuse or neglect the authority I have?",
+   "study": [
+    "Jeremiah 23:1–4",
+    "Matthew 18:6",
+    "James 3:1"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Keep me answerable for the people affected by my choices. Give me courage to correct what I have neglected. Amen."
+  },
+  {
+   "day": 767,
+   "date": "2029-02-05",
+   "weekday": "Monday",
+   "title": "Power and the Temptation to Dominate",
+   "ref": "1 Samuel 8:4–22",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Israel asks Samuel for a king like surrounding nations. Samuel warns of the burdens royal power may impose, including conscription, taxation and appropriation. The passage explores concentrated authority and the desire for security through human rule."
+   ],
+   "reflection": [
+    "Power can organise a community, but it can become self-serving when unchecked. The desire for a strong leader may cause people to overlook the costs borne by others. Human authority is not automatically righteous."
+   ],
+   "connection": [
+    "People may surrender judgement to a forceful personality because uncertainty feels frightening. Leaders may interpret loyalty as permission to control. Both weaken shared responsibility."
+   ],
+   "practice": [
+    "Where you have influence, invite fair review of a decision affecting others. Where you follow a leader, distinguish respect from unquestioning surrender of conscience."
+   ],
+   "examination": "Where might the desire for control disguise itself as protection or order?",
+   "study": [
+    "Deuteronomy 17:14–20",
+    "Mark 10:42–45",
+    "Acts 5:27–29"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Save me from domination and from surrendering moral judgement to power. Amen."
+  },
+  {
+   "day": 768,
+   "date": "2029-02-06",
+   "weekday": "Tuesday",
+   "title": "Listening Is a Leadership Skill",
+   "ref": "James 1:19–20",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "James urges believers to be swift to hear, slow to speak and slow to wrath. Human anger, he explains, does not work God's righteousness."
+   ],
+   "reflection": [
+    "Listening is not passivity. It helps a leader understand facts, people and consequences before responding. A person who cannot hear correction is likely to make avoidable errors and silence important information."
+   ],
+   "connection": [
+    "In meetings, family disagreements or pastoral conversations, the person with the most power can dominate the exchange. Others may stop speaking honestly if every concern is met with interruption or defensiveness."
+   ],
+   "practice": [
+    "In your next difficult conversation, allow the other person to finish. Summarise what you heard and ask whether you understood before responding."
+   ],
+   "examination": "Do people experience me as someone who can hear an uncomfortable truth?",
+   "study": [
+    "Proverbs 18:13",
+    "20:5",
+    "Ecclesiastes 7:9",
+    "James 3:17"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Make me attentive before I become persuasive, and teach me to listen with discernment. Amen."
+  },
+  {
+   "day": 769,
+   "date": "2029-02-07",
+   "weekday": "Wednesday",
+   "title": "The Difference Between Confidence and Pride",
+   "ref": "Philippians 2:1–8",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul urges the Philippians towards unity, humility and concern for others. He points to Christ, who did not use His status for selfish advantage but took the form of a servant."
+   ],
+   "reflection": [
+    "Humility is truthful self-understanding before God and others. It does not require pretending to lack gifts or accepting mistreatment. Confidence can serve a good purpose when it remains teachable."
+   ],
+   "connection": [
+    "Some dominate conversations to protect an insecure image; others refuse responsibility because they fear appearing proud. Mature confidence acknowledges ability while welcoming collaboration."
+   ],
+   "practice": [
+    "Name one ability you possess without boasting or minimising it. Identify how it could strengthen someone else."
+   ],
+   "examination": "Can I acknowledge my strengths without using them to rank myself above others?",
+   "study": [
+    "Romans 12:3–8",
+    "1 Corinthians 12:12–27",
+    "1 Peter 5:5–6"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Give me honest confidence, a teachable spirit and humility to honour others. Amen."
+  },
+  {
+   "day": 770,
+   "date": "2029-02-08",
+   "weekday": "Thursday",
+   "title": "Leadership and the Protection of the Vulnerable",
+   "ref": "Isaiah 1:16–17",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Isaiah speaks to Judah amid religious observance coexisting with injustice. The prophet calls the people to cease evil, learn good, seek justice, relieve the oppressed and plead for the widow and fatherless."
+   ],
+   "reflection": [
+    "Spiritual language cannot excuse neglect of people who lack power. Leadership is tested by its response to those whose needs are inconvenient or whose voices are easily ignored."
+   ],
+   "connection": [
+    "An institution may appear successful while its least powerful members are unsafe, unheard or denied fair treatment. Their condition is a serious measure of its moral health."
+   ],
+   "practice": [
+    "Identify a group affected by a decision you influence. Ask whether their interests were heard and whether correction is needed."
+   ],
+   "examination": "Whose needs are easiest for me to overlook because they have the least power?",
+   "study": [
+    "Micah 6:8",
+    "Proverbs 31:8–9",
+    "James 1:27"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Open my eyes to those overlooked, and make justice part of my responsibility. Amen."
+  },
+  {
+   "day": 771,
+   "date": "2029-02-09",
+   "weekday": "Friday",
+   "title": "The Discipline of Delegation",
+   "ref": "Exodus 18:13–24",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Moses judges disputes from morning until evening. Jethro observes that this is unsustainable and advises him to teach the people, appoint capable and trustworthy leaders, and reserve the hardest cases for himself. Moses listens."
+   ],
+   "reflection": [
+    "Delegation recognises human limits, develops others and distributes responsibility. A leader who insists on doing everything can become a bottleneck and deprive others of growth."
+   ],
+   "connection": [
+    "One person may become indispensable because others are never trusted with meaningful responsibility. This produces exhaustion in the leader and dependence in everyone else."
+   ],
+   "practice": [
+    "Choose one task that can responsibly be shared. Explain the expected outcome, provide support and allow the other person appropriate ownership."
+   ],
+   "examination": "Am I carrying everything because it is necessary, or because I struggle to trust and develop others?",
+   "study": [
+    "Numbers 11:10–17",
+    "Luke 10:1–2",
+    "Ephesians 4:11–16"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Teach me to share responsibility wisely and help others grow. Amen."
+  },
+  {
+   "day": 772,
+   "date": "2029-02-10",
+   "weekday": "Saturday",
+   "title": "Correction Without Humiliation",
+   "ref": "Galatians 6:1–5",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul instructs believers to restore someone caught in a fault with meekness, while watching themselves. He also speaks of bearing burdens and personal responsibility. Restoration is framed by humility, not superiority."
+   ],
+   "reflection": [
+    "Correction should aim at truth, protection and restoration where possible. Humiliation often serves the ego of the corrector. Gentleness, however, does not mean concealing serious harm or avoiding accountability."
+   ],
+   "connection": [
+    "Leaders sometimes correct in anger, using shame to secure compliance. Others avoid difficult conversations until a problem grows. Neither approach builds trust."
+   ],
+   "practice": [
+    "Prepare one needed correction. State the observable behaviour, its impact and the change required. Keep the conversation proportionate and respectful."
+   ],
+   "examination": "When I correct someone, am I seeking their growth and others' safety—or the satisfaction of being right?",
+   "study": [
+    "Matthew 18:15–17",
+    "2 Timothy 2:24–26",
+    "Ephesians 4:15"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Give me courage to address what is wrong and gentleness that preserves dignity. Amen."
+  },
+  {
+   "day": 773,
+   "date": "2029-02-11",
+   "weekday": "Sunday",
+   "title": "The Responsibility of Words",
+   "ref": "Proverbs 18:21",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Proverbs uses vivid language to emphasise the consequences of speech. The surrounding collection commends restraint, truthful words and thoughtful answers. This is wisdom poetry, not a magical formula by which speech controls every outcome."
+   ],
+   "reflection": [
+    "Leaders' words carry weight because they shape confidence, reputation and decisions. Encouragement should be truthful; criticism fair; promises realistic. Words cannot replace action, but they can direct or damage it."
+   ],
+   "connection": [
+    "A careless remark from a supervisor, parent or religious leader may follow someone long after the speaker has forgotten it. Specific recognition can also help a person see a capacity they overlooked."
+   ],
+   "practice": [
+    "Before making a consequential statement, ask whether it is true, necessary, fair and proportionate. Correct a harmful remark if you have made one."
+   ],
+   "examination": "Do my words give people clarity and courage, or confusion and fear?",
+   "study": [
+    "Proverbs 12:18",
+    "15:1–4",
+    "Ephesians 4:25–32",
+    "James 3:1–12"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Set a guard over my mouth. Let my speech be truthful, measured and life-giving. Amen."
+  },
+  {
+   "day": 774,
+   "date": "2029-02-12",
+   "weekday": "Monday",
+   "title": "The Danger of Favouritism",
+   "ref": "James 2:1–9",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "James challenges believers who honour a wealthy visitor while humiliating a poor person. He calls this inconsistent with faith in the Lord of glory and recalls the command to love one's neighbour."
+   ],
+   "reflection": [
+    "Fair leadership refuses to confuse wealth, status, education or usefulness with human worth. Favouritism distorts decisions and teaches people that access depends on advantage rather than justice."
+   ],
+   "connection": [
+    "In recruitment, pastoral care, schools and public service, influential people may receive exceptions while less connected people face rigid rules. Such patterns erode trust."
+   ],
+   "practice": [
+    "Review a decision-making process you influence. Ask whether the same standards apply to people with different levels of wealth, status or personal connection."
+   ],
+   "examination": "Whose presence changes the standards I apply?",
+   "study": [
+    "Leviticus 19:15",
+    "Deuteronomy 10:17–19",
+    "Acts 10:34–35"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Make me impartial in judgement and attentive to every person's dignity. Amen."
+  },
+  {
+   "day": 775,
+   "date": "2029-02-13",
+   "weekday": "Tuesday",
+   "title": "The Courage to Say No",
+   "ref": "Matthew 5:33–37",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "In the Sermon on the Mount, Jesus teaches about oaths and the integrity of ordinary speech. His disciples are to speak truthfully without elaborate guarantees to make their words credible."
+   ],
+   "reflection": [
+    "Responsible leadership includes refusing commitments that cannot be honoured. A quick yes may please people temporarily but create confusion, resentment and broken trust later."
+   ],
+   "connection": [
+    "People in leadership can be pressured to accept every request. Fear of disappointing others may lead to overcommitment and neglect of existing responsibilities."
+   ],
+   "practice": [
+    "Identify one request you cannot responsibly accept. Respond clearly and respectfully, offering an alternative only if you can genuinely provide it."
+   ],
+   "examination": "Where am I saying yes to protect my image while making someone else bear the cost?",
+   "study": [
+    "Proverbs 25:14",
+    "Ecclesiastes 5:1–7",
+    "James 5:12"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Give me honesty to make promises carefully and courage to decline what I cannot fulfil. Amen."
+  },
+  {
+   "day": 776,
+   "date": "2029-02-14",
+   "weekday": "Wednesday",
+   "title": "The Use and Abuse of Money",
+   "ref": "1 Timothy 6:17–19",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul instructs those who are rich not to be arrogant or place hope in uncertain riches, but in God. They are to be rich in good works, generous and ready to share."
+   ],
+   "reflection": [
+    "Resources can support meaningful work, but wealth confers no moral superiority. Leaders who control budgets or donations must practise transparency, avoid conflicts of interest and remember that entrusted money is not personal property."
+   ],
+   "connection": [
+    "Financial opacity creates suspicion and can enable exploitation. In a family, charity, church or business, clear records and fair processes protect both resources and people."
+   ],
+   "practice": [
+    "Review one financial responsibility you hold. Check that records are accurate, the purpose is clear and decisions can be explained to those with a legitimate interest."
+   ],
+   "examination": "Would I be comfortable explaining how I use resources entrusted to me?",
+   "study": [
+    "Proverbs 11:1",
+    "2 Corinthians 8:20–21",
+    "Luke 16:10–12"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Keep me honest with money and generous without carelessness. Amen."
+  },
+  {
+   "day": 777,
+   "date": "2029-02-15",
+   "weekday": "Thursday",
+   "title": "The Leader Must Remain Teachable",
+   "ref": "Proverbs 9:8–9",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Proverbs contrasts the response of a scorner with that of a wise person. The wise receive correction and grow in understanding. Teachability is presented as a mark of wisdom."
+   ],
+   "reflection": [
+    "Position can isolate a person from truth. If everyone fears the leader's reaction, the leader may hear only praise and become detached from reality. Teachability requires relationships where honest correction is possible."
+   ],
+   "connection": [
+    "A team member may notice a risk a senior person missed. A child may raise a valid concern. Wisdom does not measure truth by rank alone."
+   ],
+   "practice": [
+    "Ask someone with relevant knowledge to identify one weakness in a plan. Listen carefully and evaluate the substance before responding."
+   ],
+   "examination": "Can people disagree with me without fearing retaliation?",
+   "study": [
+    "Proverbs 12:1",
+    "15:31–32",
+    "Acts 18:24–26"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Keep my mind open to correction and my authority free from defensiveness. Amen."
+  },
+  {
+   "day": 778,
+   "date": "2029-02-16",
+   "weekday": "Friday",
+   "title": "Leadership in a Time of Crisis",
+   "ref": "Nehemiah 2:11–20",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Nehemiah arrives in Jerusalem, quietly inspects the damaged walls and then speaks to the people about rebuilding. He names the distress, presents the opportunity and responds to opposition with confidence in God's help."
+   ],
+   "reflection": [
+    "Leadership in crisis requires truthful assessment before grand declarations. Nehemiah observes, understands the damage, invites participation and does not pretend opposition will disappear. Hope is joined to practical organisation."
+   ],
+   "connection": [
+    "When a community faces financial pressure, conflict, disaster or institutional failure, leaders may reassure people without sharing facts. False certainty deepens distrust; honest communication and clear next steps are more useful."
+   ],
+   "practice": [
+    "Before announcing a solution, gather reliable information. Communicate what is known, what remains uncertain and the next responsible step."
+   ],
+   "examination": "Do I face difficult realities honestly, or cover uncertainty with confident language?",
+   "study": [
+    "Nehemiah 4:6–14",
+    "Proverbs 24:3–6",
+    "Luke 14:28"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Give me courage to assess reality truthfully and wisdom to organise constructive action. Amen."
+  },
+  {
+   "day": 779,
+   "date": "2029-02-17",
+   "weekday": "Saturday",
+   "title": "The Responsibility to Protect Trust",
+   "ref": "Matthew 18:6–7, 10",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Jesus gives a severe warning about causing little ones who believe in Him to stumble and speaks of their value before the Father. The passage sits within teaching about humility and community life."
+   ],
+   "reflection": [
+    "Trust is not a leader's possession to spend carelessly. Those who guide or influence others must not exploit vulnerability, manipulate dependence or excuse harm. The vulnerable must not be sacrificed to reputation management."
+   ],
+   "connection": [
+    "Unequal relationships can make it difficult to report misconduct. Responsible institutions need safe reporting routes, fair investigation and protection against retaliation."
+   ],
+   "practice": [
+    "Consider whether people under your influence have a safe way to raise concerns. Strengthen one safeguard or support an appropriate independent process."
+   ],
+   "examination": "Do I protect people—or mainly protect the reputation of the group or leader?",
+   "study": [
+    "Mark 9:42",
+    "Luke 17:1–2",
+    "1 Peter 5:2–3"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Make me trustworthy with the vulnerable and courageous when protection requires difficult action. Amen."
+  },
+  {
+   "day": 780,
+   "date": "2029-02-18",
+   "weekday": "Sunday",
+   "title": "The Difference Between Loyalty and Complicity",
+   "ref": "Acts 5:27–29",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Peter and the apostles are ordered by authorities to stop teaching in Jesus' name. They answer that they must obey God rather than men, amid conflict over the public proclamation of the gospel."
+   ],
+   "reflection": [
+    "Respect for authority is not unlimited obedience. Loyalty becomes complicity when it requires lying, concealing wrongdoing or participating in injustice. Conscience must be shaped by truth, not personal convenience."
+   ],
+   "connection": [
+    "Employees, family members and religious communities may feel pressure to defend a respected person even when credible concerns arise. Protecting a leader from scrutiny can leave others exposed to harm."
+   ],
+   "practice": [
+    "Identify a situation where loyalty may be clouding judgement. Separate the person's status from the evidence and the moral principles involved."
+   ],
+   "examination": "Would I still call this action right if it were done by someone I did not admire?",
+   "study": [
+    "Daniel 3:16–18",
+    "Daniel 6:10",
+    "Romans 13:1–7"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Give me courage to honour rightful authority without surrendering conscience or truth. Amen."
+  },
+  {
+   "day": 781,
+   "date": "2029-02-19",
+   "weekday": "Monday",
+   "title": "Succession Is Part of Leadership",
+   "ref": "Numbers 27:15–23",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Moses asks God to appoint a leader so the people will not be like sheep without a shepherd. Joshua is publicly commissioned before Eleazar and the congregation. Succession is a responsibility beyond one person's tenure."
+   ],
+   "reflection": [
+    "Leadership should prepare others rather than build permanent dependence on itself. A healthy legacy includes capable successors, shared knowledge and institutions that can continue without the founder's constant control."
+   ],
+   "connection": [
+    "Organisations weaken when one person keeps every decision, relationship and piece of information. A sudden absence then exposes how little capacity has been developed in others."
+   ],
+   "practice": [
+    "Choose one skill, responsibility or area of knowledge that should not remain dependent on you. Begin teaching or documenting it for a suitable successor."
+   ],
+   "examination": "Am I building something that can remain healthy when I am no longer in charge?",
+   "study": [
+    "Deuteronomy 31:1–8",
+    "2 Timothy 2:1–2",
+    "Titus 1:5"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Help me prepare others faithfully and release responsibility without fear. Amen."
+  },
+  {
+   "day": 782,
+   "date": "2029-02-20",
+   "weekday": "Tuesday",
+   "title": "The Leadership of Example",
+   "ref": "John 13:1–17",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Before His death, Jesus washes His disciples' feet and explains that they should follow His example in serving one another. The action overturns expectations about status and demonstrates love practically."
+   ],
+   "reflection": [
+    "Example gives substance to instruction. A leader cannot credibly demand honesty while practising deception, or call for respect while humiliating others. Consistency does not mean perfection; it means taking responsibility when conduct falls short."
+   ],
+   "connection": [
+    "Children notice whether adults practise what they teach. Teams notice whether managers follow the rules they impose. Communities notice whether leaders accept the inconvenience expected of others."
+   ],
+   "practice": [
+    "Choose one standard you ask others to uphold. Examine whether your own conduct models it, and make one correction if needed."
+   ],
+   "examination": "Which expectations for others do I fail to practise myself?",
+   "study": [
+    "Philippians 2:5–8",
+    "1 Timothy 4:12",
+    "1 Peter 2:21"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Let my example support my words. Make me willing to do the humble work I ask of others. Amen."
+  },
+  {
+   "day": 783,
+   "date": "2029-02-21",
+   "weekday": "Wednesday",
+   "title": "Justice in the Exercise of Authority",
+   "ref": "2 Samuel 12:1–13",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "After David's abuse of power involving Bathsheba and the killing of Uriah, Nathan confronts him through a parable. David recognises his guilt. The narrative does not erase the grave harm or consequences."
+   ],
+   "reflection": [
+    "Leadership does not place anyone above accountability. Power can make wrongdoing easier to conceal and harder for victims to challenge. Repentance begins with truth; confession does not automatically remove consequences or restore trust."
+   ],
+   "connection": [
+    "An apology from a powerful person may be treated as the end of a matter while those harmed are expected to move on. Justice requires attention to the injured, fair investigation, consequences and safeguards."
+   ],
+   "practice": [
+    "If you have authority, identify how complaints against you are handled. Prioritise safety, truthful disclosure and independent accountability rather than managing appearances."
+   ],
+   "examination": "Do I respond to correction as a moral responsibility, or as a threat to my position?",
+   "study": [
+    "Psalm 51",
+    "Proverbs 28:13",
+    "Luke 19:8–10"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Give me a repentant heart. Keep power from making me unaccountable, and guide me towards truthful repair. Amen."
+  },
+  {
+   "day": 784,
+   "date": "2029-02-22",
+   "weekday": "Thursday",
+   "title": "The Leader's Responsibility for Peace",
+   "ref": "Romans 12:9–18",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul describes sincere love, honour, patience, hospitality and blessing rather than repaying evil. He urges believers to pursue peace so far as it depends on them. This is an ethical appeal to the community."
+   ],
+   "reflection": [
+    "Peace is not suppression of truth or silencing injured people. A leader should reduce needless hostility while addressing real causes of conflict. The qualification 'if it be possible' recognises that peace is not always within one person's control."
+   ],
+   "connection": [
+    "Leaders may demand that people move on without addressing unfairness. That is not reconciliation; it preserves convenience. Fair process and honest listening can create conditions for durable peace."
+   ],
+   "practice": [
+    "Where tension exists, distinguish the visible argument from the underlying issue. Invite a fair process that does not pressure anyone to abandon legitimate concerns."
+   ],
+   "examination": "Am I pursuing genuine peace, or merely the appearance of quiet?",
+   "study": [
+    "Matthew 5:9",
+    "Ephesians 4:1–3",
+    "James 3:17–18"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Make me a peacemaker who does not sacrifice truth or justice for convenience. Amen."
+  },
+  {
+   "day": 785,
+   "date": "2029-02-23",
+   "weekday": "Friday",
+   "title": "When Leadership Becomes Exhaustion",
+   "ref": "Mark 6:30–32",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "The apostles return from their mission and report to Jesus. The crowds and demands leave them little opportunity even to eat. Jesus invites them to a quiet place to rest."
+   ],
+   "reflection": [
+    "Rest is not the enemy of responsibility. Human beings are finite, and sustainable service requires attention to bodily and relational limits. Exhaustion can diminish patience, attention and judgement."
+   ],
+   "connection": [
+    "Some workplaces praise constant availability and treat exhaustion as proof of commitment. Families and ministries can do the same, consuming the people they depend on."
+   ],
+   "practice": [
+    "Review your workload and recovery. Identify one realistic adjustment: delegation, protected rest, a clearer boundary or a conversation about capacity."
+   ],
+   "examination": "Have I made exhaustion a badge of honour instead of treating it as information?",
+   "study": [
+    "Exodus 18:17–23",
+    "Psalm 127:1–2",
+    "1 Kings 19:4–8"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Teach me to serve faithfully without despising the limits You have given me. Amen."
+  },
+  {
+   "day": 786,
+   "date": "2029-02-24",
+   "weekday": "Saturday",
+   "title": "Accountability and Shared Wisdom",
+   "ref": "Proverbs 11:14",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Proverbs commends counsel as protection against isolated judgement. The saying does not imply that every opinion is equally sound; it values informed and wise advice."
+   ],
+   "reflection": [
+    "Consultation does not mean every decision must be made by committee. It means consequential choices deserve relevant perspectives, especially from people willing to speak honestly about risks and affected interests."
+   ],
+   "connection": [
+    "Leaders may become surrounded by agreement because dissent is inconvenient. Others collect opinions indefinitely to avoid responsibility. Wisdom seeks counsel, weighs it and then accepts responsibility for a decision."
+   ],
+   "practice": [
+    "Before a significant decision, identify two people with different relevant perspectives. Ask what risk or affected interest you may have overlooked."
+   ],
+   "examination": "Do I seek counsel to improve judgement, or only to collect support for a decision already made?",
+   "study": [
+    "Proverbs 15:22",
+    "20:18",
+    "Acts 15:6–22"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Surround me with honest counsel and give me discernment to weigh advice responsibly. Amen."
+  },
+  {
+   "day": 787,
+   "date": "2029-02-25",
+   "weekday": "Sunday",
+   "title": "The Use of Gifts in Community",
+   "ref": "Romans 12:3–8",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul urges believers to think soberly and describes the church as one body with many members and different gifts. Each member has a function, and gifts are to serve the common good."
+   ],
+   "reflection": [
+    "Leadership does not mean doing every task or possessing every ability. Healthy communities recognise different contributions and create room for participation. A leader helps gifts serve the whole."
+   ],
+   "connection": [
+    "Some teams depend on a few visible people while overlooking quieter abilities. Others confuse uniformity with unity and expect everyone to serve in the same way. Both waste human potential."
+   ],
+   "practice": [
+    "Notice one ability in someone who is not often recognised. Offer a specific opportunity, encouragement or support that allows the ability to contribute responsibly."
+   ],
+   "examination": "Whose contribution have I overlooked because it does not resemble my own strengths?",
+   "study": [
+    "1 Corinthians 12:4–27",
+    "Ephesians 4:11–16",
+    "1 Peter 4:10"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Help me recognise the gifts of others and build communities where every member can contribute. Amen."
+  },
+  {
+   "day": 788,
+   "date": "2029-02-26",
+   "weekday": "Monday",
+   "title": "Leadership and the Stewardship of Time",
+   "ref": "Ephesians 5:15–17",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul urges believers to walk circumspectly, making wise use of time because the days are evil. The instruction belongs to a wider call to live wisely, understand the Lord's will and avoid destructive patterns."
+   ],
+   "reflection": [
+    "A leader's calendar reveals priorities. Time is not infinitely available, and the way it is allocated affects people who depend on us. Wise leadership distinguishes urgent demands from important responsibilities and makes room for reflection, preparation and rest."
+   ],
+   "connection": [
+    "Some leaders are constantly occupied but unavailable for the people and decisions that matter most. Others make every request an emergency, leaving teams unable to plan. A sustainable rhythm is part of responsible stewardship."
+   ],
+   "practice": [
+    "Review the coming week. Protect time for one essential responsibility, one meaningful relationship and adequate rest. Remove or delegate one low-value commitment."
+   ],
+   "examination": "Does the way I spend my time reflect the responsibilities I claim are important?",
+   "study": [
+    "Psalm 90:12",
+    "Colossians 4:5",
+    "Luke 10:38–42"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Teach me to use my time wisely, honour people and resist the illusion that busyness is the same as faithfulness. Amen."
+  },
+  {
+   "day": 789,
+   "date": "2029-02-27",
+   "weekday": "Tuesday",
+   "title": "The Cost of Courageous Leadership",
+   "ref": "Esther 4:12–16",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Esther is challenged to consider her position during a threat against her people. She calls the community to fast and resolves to approach the king, aware of the danger. Her action occurs within a particular crisis and political setting."
+   ],
+   "reflection": [
+    "Courageous leadership may require using access to speak for people who face danger. Courage is not recklessness; Esther seeks communal support and recognises the risk before acting."
+   ],
+   "connection": [
+    "People with relative safety or influence may be able to raise concerns that others cannot raise without retaliation. Their responsibility is to assess carefully and act in ways that genuinely protect those at risk."
+   ],
+   "practice": [
+    "Consider whether your position gives you a safe opportunity to raise a concern or challenge an unfair practice. Seek informed support and choose a responsible course."
+   ],
+   "examination": "Where does my comfort depend on remaining silent about another person's vulnerability?",
+   "study": [
+    "Proverbs 31:8–9",
+    "Isaiah 58:6–10",
+    "Acts 4:18–20"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Give me courage joined to wisdom, and keep concern for others from becoming self-display. Amen."
+  },
+  {
+   "day": 790,
+   "date": "2029-02-28",
+   "weekday": "Wednesday",
+   "title": "A Month-End Examination: What Kind of Influence Do I Carry?",
+   "ref": "1 Peter 5:1–4; Mark 10:42–45",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Peter urges elders to shepherd willingly, not for dishonest gain or as lords over those entrusted to them, but as examples. Mark records Jesus' teaching that greatness among His followers is expressed through service."
+   ],
+   "reflection": [
+    "Leadership is stewardship, not ownership. Influence should be exercised with humility, accountability, justice and care. The measure is not how many people obey us, but whether decisions protect dignity, strengthen responsibility and serve what is good."
+   ],
+   "connection": [
+    "Review how you used authority, handled correction, shared responsibility, protected trust, treated people with less power and cared for your limits. Where you failed, honest repentance and practical repair matter more than a polished self-assessment."
+   ],
+   "practice": [
+    "Write a short leadership covenant for the next month. Include three commitments: how you will treat people, how you will remain accountable, and how you will share or release responsibility."
+   ],
+   "examination": "If the people affected by my influence described its impact honestly, what would I need to hear?",
+   "study": [
+    "Micah 6:8",
+    "Philippians 2:3–8",
+    "James 3:1",
+    "Hebrews 13:7,17"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, make my influence trustworthy. Teach me to lead without domination, serve without self-neglect, receive correction without resentment and use responsibility for the good of others. Amen."
+  }
+ ],
+ "review": {
+  "summary": "Leadership is revealed not only in public decisions but in ordinary interactions, especially when pressure, disagreement or unequal power is present. Review your influence with honesty.",
+  "questions": [
+   "Where did I use influence to strengthen another person rather than elevate myself?",
+   "Did I listen carefully when someone brought an uncomfortable concern?",
+   "Where did I avoid accountability, correction or a necessary boundary?",
+   "Did I apply standards impartially, regardless of status or personal connection?",
+   "How did I handle money, information and other resources entrusted to me?",
+   "Did I share responsibility and develop others, or make myself indispensable?",
+   "Where did I need to protect someone vulnerable or challenge an unjust practice?",
+   "What change would make my leadership more sustainable and trustworthy?"
+  ],
+  "next": "The next volume explores the outward shape of a life given for the good of others: generosity, practical compassion, sacrifice, stewardship, justice, boundaries and the difference between meaningful service and destructive self-neglect.",
+  "closing": "Influence is never morally neutral simply because it is informal. Every repeated decision teaches people something about what is acceptable, whose dignity matters and whether truth can be spoken safely. Leadership worthy of trust does not require perfection, but it does require humility, accountability and a willingness to repair harm. The strongest leader is not the person who makes everyone dependent on them. It is the person who serves without domination, listens without defensiveness, makes fair decisions, protects the vulnerable and prepares others to carry responsibility. Authority is temporary; the consequences of its use may last much longer.",
+  "prayer": ""
+ }
+}

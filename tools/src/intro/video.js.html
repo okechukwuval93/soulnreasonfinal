@@ -1,0 +1,29 @@
+<script>
+(function(){
+  var d=document,h=d.documentElement,o=d.getElementById('intro');
+  if(!o)return;
+  if(/[?&]intro\b/.test(location.search)){try{sessionStorage.removeItem('sr_intro');}catch(e){}}
+  try{if(sessionStorage.getItem('sr_intro'))return;}catch(e){}
+  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}
+  try{if(navigator.connection&&navigator.connection.saveData)return;}catch(e){}
+  if(location.hash.length>1||/[?&]nointro\b/.test(location.search))return;
+  var v=o.querySelector('video'),done=false,started=false,tStart,tCap;
+  var portrait=innerWidth/innerHeight<0.8;
+  v.src=portrait?'assets/video/logo-reveal-portrait.mp4':'assets/video/logo-reveal.mp4';
+  h.classList.add('intro-on');o.hidden=false;
+  function finish(){
+    if(done)return;done=true;clearTimeout(tStart);clearTimeout(tCap);
+    try{sessionStorage.setItem('sr_intro','1');}catch(e){}
+    o.classList.add('out');h.classList.remove('intro-on');
+    setTimeout(function(){o.hidden=true;try{v.pause();v.removeAttribute('src');v.load();}catch(e){}},700);
+    d.removeEventListener('keydown',finish);
+  }
+  o.addEventListener('click',finish);o.addEventListener('touchstart',finish,{passive:true});d.addEventListener('keydown',finish);
+  v.addEventListener('playing',function(){started=true;clearTimeout(tStart);clearTimeout(tCap);tCap=setTimeout(finish,9500);o.classList.add('is-playing');});
+  v.addEventListener('ended',function(){setTimeout(finish,500);});
+  v.addEventListener('error',finish);
+  tStart=setTimeout(function(){if(!started)finish();},7000);  // never hold the page for a slow connection
+  tCap=setTimeout(finish,16000);                                // the film is 7.2 s; the mark is complete at 6 s
+  var r=v.play();if(r&&r.catch)r.catch(finish);
+})();
+</script>

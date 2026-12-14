@@ -1,0 +1,164 @@
+/* ==========================================================================
+   SOUL & REASON — typographic identity and colour clarity (final layer)
+   Display: Cormorant Garamond · Reading/interface: Manrope · Detail: JetBrains Mono
+   Loaded last so legacy declarations resolve to these tokens.
+   ========================================================================== */
+:root{
+  --font-display:'Cormorant Garamond','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --font-body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --color-white:#FFFFFF;
+  /* legacy tokens now resolve to the three-font system */
+  --display:var(--font-display);--serif:var(--font-display);--quote:var(--font-display);
+  --body:var(--font-body);--mono:var(--font-mono);--f-serif:var(--font-display);
+  /* type scale */
+  --fs-hero:clamp(2.75rem,6.4vw,5.25rem);
+  --fs-page:clamp(2.4rem,5vw,3.9rem);
+  --fs-section:clamp(2.05rem,3.8vw,3rem);
+  --fs-article:clamp(1.75rem,3vw,2.4rem);
+  --fs-sub:clamp(1.35rem,2vw,1.7rem);
+  --fs-reading:clamp(1rem,.35vw + .94rem,1.125rem);
+  --fs-nav:.875rem;--fs-label:.72rem;
+  /* colour roles: existing palette made explicit */
+  --ink-on-dark:#FFFFFF;
+  --ink-on-dark-2:#E6EAF5;
+  --ink-on-dark-3:#C5CCE0;
+  --ink-on-light:#14181F;
+  --ink-on-light-2:#2E343C;
+  --ink-on-light-3:#4A515B;
+  --accent-gold-on-dark:#E3C98A;
+  --accent-red-on-light:#9E1B1B;
+  --focus-ring:#E3C98A;
+}
+html{font-synthesis:none;text-size-adjust:100%}
+body{font-family:var(--font-body);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+p,li,dd,td,th,label,input,select,textarea,button,summary,figcaption{font-family:var(--font-body)}
+
+/* ---- Display: Cormorant Garamond for editorial expression ---- */
+h1,h2,h3,blockquote,.scripture,.quote,.hero-quote{font-family:var(--font-display);font-optical-sizing:auto}
+h1,h2{font-weight:600;letter-spacing:-.012em;text-wrap:balance}
+h3{font-weight:600;letter-spacing:-.006em;text-wrap:balance}
+h4,h5,h6{font-family:var(--font-body);font-weight:700;letter-spacing:.01em}
+h1{line-height:1.04}
+h2,h3,blockquote,.scripture,.quote{font-size-adjust:.47}
+.hero-quote,.hero-support .hs-q{font-size-adjust:none}
+blockquote,.scripture,.quote,.hero-quote,.strip blockquote{font-weight:500}
+p{text-wrap:pretty}
+
+/* ---- Interface elements formerly set in a serif now use Manrope ---- */
+.fold>summary,.mp-group>summary,.mobile-panel .mp-group>summary,.mobile-panel a,
+nav.links .dd-panel .dd-t,.nav-search-panel input,.nav-search-results .r-title,
+.lc-copy strong,.follow-band strong,.ac-ideals li,.cd-plan h3,.cd-notice h3,.bk-mini h3{
+  font-family:var(--font-body);letter-spacing:0;font-size-adjust:none}
+.fold>summary,.mp-group>summary,.mobile-panel a{font-weight:600}
+nav.links>a,nav.links .dd-btn{font-size:var(--fs-nav);font-weight:600;letter-spacing:.01em}
+.btn,a.btn{font-weight:700;letter-spacing:.015em}
+
+/* ---- Mono: small editorial metadata ---- */
+.eyebrow{font-family:var(--font-mono);font-weight:500;letter-spacing:.08em;font-size:var(--fs-label);text-transform:uppercase}
+
+/* ---- Reading comfort ---- */
+.letter-body p{font-family:var(--font-body);font-size:var(--fs-reading);line-height:1.78}
+.letter-body p.drop::first-letter{font-family:var(--font-display);font-weight:700}
+
+/* ---- Pure white where it carries most weight on dark grounds ---- */
+.hero h1,.hero-content h1,.sec-graphite h2,.sec-ai h2,.sec-closing h2,
+.wh-vols h2,.ft-news h2,.payhip-band h2,.reach-card h2,
+.footer-brand .fb-word,.ft-motto,.hero-content .hero-quote,.strip blockquote,.td-frame .td-quote{color:var(--color-white)}
+
+/* ---- Light grounds: dark, brand-compatible ink ---- */
+.sec-light h2,.sec-light .in-card h3{color:var(--c-obsidian,#151719)}
+.sec-light .section-head .lede,.sec-light p{color:var(--ink-on-light-2)}
+.sec-light .eyebrow{color:var(--accent-red-on-light)}
+
+/* ---- Focus: always visible ---- */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:3px solid var(--focus-ring);outline-offset:3px;border-radius:3px}
+.sec-light :where(a,button,input,select,textarea,summary):focus-visible{outline-color:#0B132B}
+main p a,.letter-body a{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Selar links sitting on light book sections: deep ink with a visible underline (>= 7:1) */
+section.book .sel-link{color:var(--ink-on-light);border-bottom-color:var(--accent-red-on-light)}
+section.book .sel-link:hover,section.book .sel-link:focus-visible{color:var(--accent-red-on-light);border-color:var(--accent-red-on-light)}
+
+/* ---- Navigation, buttons, forms and calls to action: Manrope, natural case ---- */
+a,button,input,select,textarea,summary{font-family:var(--font-body)}
+.btn,a.btn,button,.nav-support,.nav-support-link,.lang-code,.skip-link,
+.go,.more-link,.learn-more,.link,.lb-go,.wh-go,.sj-count .go,.format-chip,.sel-link,
+nav.links a,nav.links button,.mobile-panel a,.mobile-panel summary,.mp-sub,
+.tabbar a,.mobile-tabs a,.mobile-bar a,footer a,footer button,.ft-copy,.price-was{
+  font-family:var(--font-body);text-transform:none;letter-spacing:.01em}
+.btn,a.btn,button.btn,.nav-support,.nav-support-link{font-weight:700;font-size:.9rem}
+nav.links>a,nav.links .dd-btn,nav.links button{font-size:var(--fs-nav);font-weight:600}
+.sel-link,.more-link,.learn-more,.go,.wh-go,.lb-go{font-weight:600;font-size:.875rem}
+.format-chip{font-weight:600;font-size:.8125rem}
+nav.links .dd-top,nav.links .dd>a,nav.links>a{font-family:var(--font-body);text-transform:none;letter-spacing:.01em;font-size:var(--fs-nav);font-weight:600}
+nav.links .dd-panel .dd-d{font-family:var(--font-body);text-transform:none;letter-spacing:0}
+
+/* Cormorant is light at small sizes: give quotations, scripture and small display text more weight */
+blockquote,.scripture,.quote,.hero-quote,.strip blockquote,.hero-support .hs-q,.td-frame .td-quote,
+.hc-q p,.hc-sub,.st-v,.lv-theme,.jy-theme,.cl-cite,.mission blockquote,.tearing-room .sub,.tearing-room .line,
+.ft-motto,.letter-mark .sig{font-weight:600}
+h3,.wh-card h3,.ah-card h3,.bk-mini h3{font-weight:700}
+.brand span,.brand .brand-name{font-weight:700}
+
+/* Footer sign-up: Manrope button, readable placeholder, no clipping on small screens */
+.ft-news .news-form button{font:700 .9375rem var(--font-body);letter-spacing:.02em;text-transform:none;padding:0 4px 0 14px;white-space:nowrap}
+.ft-news .news-form input[type=email]{font-family:var(--font-body);font-size:clamp(.95rem,2.4vw + .55rem,1.125rem);text-overflow:ellipsis}
+.ft-news .news-form input::placeholder{color:#B9C0D6;opacity:1}
+.news-fine{font-family:var(--font-body);letter-spacing:0;text-transform:none;color:var(--ink-on-dark-3)}
+
+
+/* ---- Presence pass (letters that were faint or lost against their ground) ---- */
+/* Day pages print on cream paper: the title must be dark ink, never white. */
+.wd-paper .wd-head h2{color:#0B132B;font-weight:700}
+.wd-paper .wd-head .wd-kick{color:#8A1F1F;font-weight:600}
+.wd-paper .wd-head .wd-kick span{color:#6B4F12}
+.wd-paper .wd-date{color:#3A4256;font-weight:500}
+/* Calendar of readings: numbers and dates read clearly; unopened days are dashed, not faded out */
+.wd-day{color:#F4F0E6}
+.wd-day b{color:#F3DFA0;font-weight:700}
+.wd-day span{color:#ECE7DA;font-weight:500}
+.wd-day.locked{opacity:1;border-color:rgba(235,213,150,.34)}
+.wd-day.locked b{color:#E4DCC4}
+.wd-day.locked span{color:#D9D3C2}
+/* Journey: month number and day range */
+.jy-days{font-size:12px;font-weight:500;color:#EBD596}
+.jy-st b{color:#EBD596}
+/* Small print on red / dark grounds */
+.news-fine{font-weight:500}
+.join-card .news-fine,.ft-news .news-fine,.signup-bar .news-fine{color:#FFFFFF;font-size:13.5px}
+.ft-news .news-fine{color:#E4E0D6}
+/* Strike-through price keeps its meaning but stays readable on light grounds */
+.price s,s.was,.pill s,button s,a s{color:#7F1616;font-weight:600;opacity:1}
+/* Previous / Next buttons on The Word */
+.wd-nav{color:#F3DFA0;border-color:rgba(243,223,160,.6);font-weight:700}
+
+/* ---- Touch and legibility floor (phones) ---- */
+@media (max-width:760px){
+  .brand .brand-desc{font-size:9.5px !important;font-weight:600 !important;opacity:1}
+  [role=menuitem],.dd a{min-height:44px;display:flex;align-items:center}
+  .news-opt{min-height:44px;display:flex;align-items:center;gap:10px}
+  .news-opt input[type=checkbox]{width:22px;height:22px;flex:none}
+  .ft-cols a,.footer a,.ft a{display:inline-block;padding-block:6px}
+  .brand{min-height:44px}
+}
+.footer-credit,.footer-credit *{font-size:max(1em,11px)}
+
+/* About: film column sits level with the text, not floating below a gap */
+@media (min-width:900px){.mark-grid{align-items:start}.mark-grid .belong-copy{padding-top:4px}}
+@media print{.mark-film.mf-armed .mf-p,.mark-film.mf-armed #mf_burst{opacity:1}}
+/* Inline links in running text: bigger touch area without changing the sentence */
+@media (max-width:760px){
+  main p a:not(.btn),main li a:not(.btn),.news-fine a,.ft-news a{position:relative}
+  main p a:not(.btn)::after,main li a:not(.btn)::after,.news-fine a::after,.ft-news a::after{content:"";position:absolute;left:-4px;right:-4px;top:-12px;bottom:-12px}
+}
+
+/* Six pillars: an even 3 x 2 grid (2 x 3 on tablets, single column on phones) */
+.philosophy .pillar-grid{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.philosophy .pillar-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.philosophy .pillar-grid{grid-template-columns:1fr}}
+.hc-ring{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.hc-ring{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.hc-ring{grid-template-columns:1fr}}

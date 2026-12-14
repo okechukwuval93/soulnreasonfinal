@@ -1,0 +1,107 @@
+# Scripture list for "Thought for today" (King James Version)
+
+Please check each verse against your own KJV before launch. These were written from memory and could not be checked against an online copy from the build environment. Any entry can be corrected or removed in `tools/src/daily.json`.
+
+- **1 Corinthians 13:13**: And now abideth faith, hope, charity, these three; but the greatest of these is charity.
+- **1 John 4:18**: There is no fear in love; but perfect love casteth out fear: because fear hath torment. He that feareth is not made perfect in love.
+- **1 John 4:19**: We love him, because he first loved us.
+- **1 Peter 4:8**: And above all things have fervent charity among yourselves: for charity shall cover the multitude of sins.
+- **1 Peter 5:7**: Casting all your care upon him; for he careth for you.
+- **1 Thessalonians 5:16-18**: Rejoice evermore. Pray without ceasing. In every thing give thanks: for this is the will of God in Christ Jesus concerning you.
+- **2 Corinthians 10:5**: Casting down imaginations, and every high thing that exalteth itself against the knowledge of God, and bringing into captivity every thought to the obedience of Christ;
+- **2 Corinthians 12:9**: And he said unto me, My grace is sufficient for thee: for my strength is made perfect in weakness. Most gladly therefore will I rather glory in my infirmities, that the power of Christ may rest upon me.
+- **2 Timothy 1:7**: For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.
+- **Colossians 3:14**: And above all these things put on charity, which is the bond of perfectness.
+- **Colossians 3:15**: And let the peace of God rule in your hearts, to the which also ye are called in one body; and be ye thankful.
+- **Colossians 3:2**: Set your affection on things above, not on things on the earth.
+- **Colossians 3:23**: And whatsoever ye do, do it heartily, as to the Lord, and not unto men;
+- **Colossians 4:6**: Let your speech be alway with grace, seasoned with salt, that ye may know how ye ought to answer every man.
+- **Ecclesiastes 3:1**: To every thing there is a season, and a time to every purpose under the heaven:
+- **Ecclesiastes 4:9**: Two are better than one; because they have a good reward for their labour.
+- **Ephesians 2:10**: For we are his workmanship, created in Christ Jesus unto good works, which God hath before ordained that we should walk in them.
+- **Ephesians 4:23**: And be renewed in the spirit of your mind;
+- **Ephesians 4:32**: And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you.
+- **Galatians 6:2**: Bear ye one another's burdens, and so fulfil the law of Christ.
+- **Galatians 6:9**: And let us not be weary in well doing: for in due season we shall reap, if we faint not.
+- **Hebrews 11:1**: Now faith is the substance of things hoped for, the evidence of things not seen.
+- **Hebrews 4:16**: Let us therefore come boldly unto the throne of grace, that we may obtain mercy, and find grace to help in time of need.
+- **Isaiah 26:3**: Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.
+- **Isaiah 40:31**: But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.
+- **Isaiah 41:10**: Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.
+- **Isaiah 55:8-9**: For my thoughts are not your thoughts, neither are your ways my ways, saith the LORD. For as the heavens are higher than the earth, so are my ways higher than your ways, and my thoughts than your thoughts.
+- **James 1:19**: Wherefore, my beloved brethren, let every man be swift to hear, slow to speak, slow to wrath:
+- **James 1:5**: If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him.
+- **James 3:17**: But the wisdom that is from above is first pure, then peaceable, gentle, and easy to be intreated, full of mercy and good fruits, without partiality, and without hypocrisy.
+- **Jeremiah 29:11**: For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.
+- **John 13:34**: A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.
+- **John 14:27**: Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.
+- **John 8:32**: And ye shall know the truth, and the truth shall make you free.
+- **Joshua 1:9**: Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.
+- **Lamentations 3:22-23**: It is of the LORD'S mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.
+- **Matthew 11:28**: Come unto me, all ye that labour and are heavy laden, and I will give you rest.
+- **Matthew 5:16**: Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.
+- **Matthew 5:3-4**: Blessed are the poor in spirit: for theirs is the kingdom of heaven. Blessed are they that mourn: for they shall be comforted.
+- **Matthew 6:34**: Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself. Sufficient unto the day is the evil thereof.
+- **Matthew 7:7**: Ask, and it shall be given you; seek, and ye shall find; knock, and it shall be opened unto you:
+- **Micah 6:8**: He hath shewed thee, O man, what is good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?
+- **Nehemiah 8:10**: Then he said unto them, Go your way, eat the fat, and drink the sweet, and send portions unto them for whom nothing is prepared: for this day is holy unto our Lord: neither be ye sorry; for the joy of the LORD is your strength.
+- **Numbers 6:24-26**: The LORD bless thee, and keep thee: The LORD make his face shine upon thee, and be gracious unto thee: The LORD lift up his countenance upon thee, and give thee peace.
+- **Philippians 1:6**: Being confident of this very thing, that he which hath begun a good work in you will perform it until the day of Jesus Christ:
+- **Philippians 3:13-14**: Brethren, I count not myself to have apprehended: but this one thing I do, forgetting those things which are behind, and reaching forth unto those things which are before, I press toward the mark for the prize of the high calling of God in Christ Jesus.
+- **Philippians 4:13**: I can do all things through Christ which strengtheneth me.
+- **Philippians 4:6-7**: Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.
+- **Philippians 4:8**: Finally, brethren, whatsoever things are true, whatsoever things are honest, whatsoever things are just, whatsoever things are pure, whatsoever things are lovely, whatsoever things are of good report; if there be any virtue, and if there be any praise, think on these things.
+- **Proverbs 10:12**: Hatred stirreth up strifes: but love covereth all sins.
+- **Proverbs 11:14**: Where no counsel is, the people fall: but in the multitude of counsellors there is safety.
+- **Proverbs 12:15**: The way of a fool is right in his own eyes: but he that hearkeneth unto counsel is wise.
+- **Proverbs 13:20**: He that walketh with wise men shall be wise: but a companion of fools shall be destroyed.
+- **Proverbs 14:29**: He that is slow to wrath is of great understanding: but he that is hasty of spirit exalteth folly.
+- **Proverbs 14:30**: A sound heart is the life of the flesh: but envy the rottenness of the bones.
+- **Proverbs 15:1**: A soft answer turneth away wrath: but grievous words stir up anger.
+- **Proverbs 16:3**: Commit thy works unto the LORD, and thy thoughts shall be established.
+- **Proverbs 16:32**: He that is slow to anger is better than the mighty; and he that ruleth his spirit than he that taketh a city.
+- **Proverbs 17:17**: A friend loveth at all times, and a brother is born for adversity.
+- **Proverbs 17:22**: A merry heart doeth good like a medicine: but a broken spirit drieth the bones.
+- **Proverbs 18:13**: He that answereth a matter before he heareth it, it is folly and shame unto him.
+- **Proverbs 19:21**: There are many devices in a man's heart; nevertheless the counsel of the LORD, that shall stand.
+- **Proverbs 1:7**: The fear of the LORD is the beginning of knowledge: but fools despise wisdom and instruction.
+- **Proverbs 20:5**: Counsel in the heart of man is like deep water; but a man of understanding will draw it out.
+- **Proverbs 23:7**: For as he thinketh in his heart, so is he:
+- **Proverbs 27:17**: Iron sharpeneth iron; so a man sharpeneth the countenance of his friend.
+- **Proverbs 2:6**: For the LORD giveth wisdom: out of his mouth cometh knowledge and understanding.
+- **Proverbs 3:13**: Happy is the man that findeth wisdom, and the man that getteth understanding.
+- **Proverbs 3:5**: Trust in the LORD with all thine heart; and lean not unto thine own understanding.
+- **Proverbs 3:6**: In all thy ways acknowledge him, and he shall direct thy paths.
+- **Proverbs 4:23**: Keep thy heart with all diligence; for out of it are the issues of life.
+- **Proverbs 4:7**: Wisdom is the principal thing; therefore get wisdom: and with all thy getting get understanding.
+- **Proverbs 9:10**: The fear of the LORD is the beginning of wisdom: and the knowledge of the holy is understanding.
+- **Psalm 118:24**: This is the day which the LORD hath made; we will rejoice and be glad in it.
+- **Psalm 119:105**: Thy word is a lamp unto my feet, and a light unto my path.
+- **Psalm 121:1-2**: I will lift up mine eyes unto the hills, from whence cometh my help. My help cometh from the LORD, which made heaven and earth.
+- **Psalm 139:14**: I will praise thee; for I am fearfully and wonderfully made: marvellous are thy works; and that my soul knoweth right well.
+- **Psalm 139:23-24**: Search me, O God, and know my heart: try me, and know my thoughts: And see if there be any wicked way in me, and lead me in the way everlasting.
+- **Psalm 147:3**: He healeth the broken in heart, and bindeth up their wounds.
+- **Psalm 16:11**: Thou wilt shew me the path of life: in thy presence is fulness of joy; at thy right hand there are pleasures for evermore.
+- **Psalm 19:14**: Let the words of my mouth, and the meditation of my heart, be acceptable in thy sight, O LORD, my strength, and my redeemer.
+- **Psalm 23:1-3**: The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul: he leadeth me in the paths of righteousness for his name's sake.
+- **Psalm 27:1**: The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?
+- **Psalm 27:14**: Wait on the LORD: be of good courage, and he shall strengthen thine heart: wait, I say, on the LORD.
+- **Psalm 29:11**: The LORD will give strength unto his people; the LORD will bless his people with peace.
+- **Psalm 30:5**: For his anger endureth but a moment; in his favour is life: weeping may endure for a night, but joy cometh in the morning.
+- **Psalm 32:8**: I will instruct thee and teach thee in the way which thou shalt go: I will guide thee with mine eye.
+- **Psalm 34:18**: The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.
+- **Psalm 34:8**: O taste and see that the LORD is good: blessed is the man that trusteth in him.
+- **Psalm 37:4-5**: Delight thyself also in the LORD; and he shall give thee the desires of thine heart. Commit thy way unto the LORD; trust also in him; and he shall bring it to pass.
+- **Psalm 46:1**: God is our refuge and strength, a very present help in trouble.
+- **Psalm 46:10**: Be still, and know that I am God.
+- **Psalm 4:8**: I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.
+- **Psalm 51:10**: Create in me a clean heart, O God; and renew a right spirit within me.
+- **Psalm 55:22**: Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved.
+- **Psalm 62:5**: My soul, wait thou only upon God; for my expectation is from him.
+- **Psalm 90:12**: So teach us to number our days, that we may apply our hearts unto wisdom.
+- **Psalm 91:1**: He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty.
+- **Psalm 94:19**: In the multitude of my thoughts within me thy comforts delight my soul.
+- **Romans 12:2**: And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.
+- **Romans 15:13**: Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.
+- **Romans 8:28**: And we know that all things work together for good to them that love God, to them who are the called according to his purpose.
+- **Romans 8:38-39**: For I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, Nor height, nor depth, nor any other creature, shall be able to separate us from the love of God, which is in Christ Jesus our Lord.

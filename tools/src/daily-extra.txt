@@ -1,0 +1,11 @@
+# Add your own daily verses here, one per line, in this form:
+#   Reference | verse text
+# Example (remove the # to use it):
+#   Psalm 23:4 | Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.
+# They are added after the existing verses. A reference that is already in the list is skipped.
+# When the list reaches 365 entries, no verse repeats for a whole year.
+John 3:16 | For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.
+Psalm 56:3 | What time I am afraid, I will trust in thee.
+Proverbs 18:10 | The name of the LORD is a strong tower: the righteous runneth into it, and is safe.
+Psalm 138:8 | The LORD will perfect that which concerneth me: thy mercy, O LORD, endureth for ever: forsake not the works of thine own hands.
+Micah 7:8 | Rejoice not against me, O mine enemy: when I fall, I shall arise; when I sit in darkness, the LORD shall be a light unto me.

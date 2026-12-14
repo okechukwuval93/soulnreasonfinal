@@ -1,0 +1,10 @@
+{
+  "name": "soul-and-reason",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Soul and Reason site with the Clarity Desk serverless API",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

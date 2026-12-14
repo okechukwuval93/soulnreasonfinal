@@ -1,0 +1,45 @@
+[
+ {
+  "id": "wisdom",
+  "title": "Wisdom and clear thinking",
+  "blurb": "Start with what you know, then how you know it, then why humility is where wisdom begins.",
+  "items": [
+   "space",
+   "reality",
+   "consciousness",
+   "infinity",
+   "time-and-reality",
+   "the-nature-of-reality",
+   "information-and-wisdom",
+   "beginning-of-wisdom",
+   "confirmation-bias",
+   "cognitive-biases",
+   "temperament-not-destiny",
+   "the-crowd-is-not-always-right"
+  ]
+ },
+ {
+  "id": "purpose",
+  "title": "Purpose and calling",
+  "blurb": "Where you stand in God's plan, the lives that carried divine weight, and the roles you are given.",
+  "items": [
+   "gods-plan",
+   "fourteen-lives",
+   "spiritual-roles",
+   "salt-and-light",
+   "what-would-you-have-me-do"
+  ]
+ },
+ {
+  "id": "inner-life",
+  "title": "The inner life and love",
+  "blurb": "Becoming, losing what you thought you needed, an overflowing cup, and where love actually lives.",
+  "items": [
+   "the-becoming",
+   "the-plunder",
+   "cup-runneth-over",
+   "where-love-lives",
+   "when-the-lord-is-your-shepherd"
+  ]
+ }
+]

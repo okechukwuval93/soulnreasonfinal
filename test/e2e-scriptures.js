@@ -1,0 +1,38 @@
+'use strict';
+// The 300 scriptures page: data integrity, full-text quoting, search, links, daily pool.
+const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const dev = require('./dev-server');
+let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++; console.log('FAIL', n); } };
+const root = path.join(__dirname, '..');
+const data = JSON.parse(fs.readFileSync(path.join(root, 'tools/src/scriptures.json'), 'utf8'));
+const all = data.sections.flatMap((s) => s.items);
+(async () => {
+  ok('300 entries in ten sections of thirty', all.length === 300 && data.sections.length === 10 && data.sections.every((s) => s.items.length === 30));
+  ok('numbered 1..300 in order', all.every((e, i) => e.n === i + 1));
+  ok('every entry has a reference and a theme', all.every((e) => e.ref && e.note));
+  ok('entries without verified-in-page text are link-only, never empty or placeholder', all.filter((e) => !e.text).length === 12 && all.filter((e) => e.text).every((e) => e.text.length > 20 && !/TODO|lorem|\.\.\./i.test(e.text)));
+  const srv = await dev.start(); const b = await chromium.launch();
+  const c = await b.newContext({ viewport: { width: 1280, height: 900 } }); await c.addInitScript(() => { try { sessionStorage.setItem('sr_intro', '1'); } catch (e) {} });
+  const p = await c.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
+  await p.goto(srv.url + '/scriptures.html'); await p.waitForSelector('.sc-card');
+  ok('300 cards render', (await p.locator('.sc-card').count()) === 300);
+  ok('Genesis 1:1 quoted in full', /In the beginning God created the heaven and the earth\./.test(await p.textContent('#sc-1')));
+  ok('Psalm 23:1–3 quoted in full', /The LORD is my shepherd; I shall not want\./.test(await p.textContent('#sc-92')) && /restoreth my soul/.test(await p.textContent('#sc-92')));
+  ok('link-only entries point to the KJV text, opening safely', await p.evaluate(() => { const a = document.querySelector('#sc-122 a'); return !!a && /biblegateway\.com\/passage\/\?search=Leviticus.*version=KJV/.test(a.href) && a.rel.includes('noopener'); }));
+  ok('ten theme chips jump to their sections', (await p.locator('.subnav a').count()) === 10 && await p.evaluate(() => document.querySelector('.subnav a[href="#s4"]') && !!document.getElementById('s4')));
+  await p.fill('#scFind', 'anxiety');
+  const n1 = await p.locator('.sc-card:not([hidden])').count();
+  ok('search narrows the list and says how many', n1 > 0 && n1 < 20 && /of 300/.test(await p.textContent('#scCount')));
+  await p.fill('#scFind', 'zzzzqq'); ok('no match shows an honest message', (await p.locator('.sc-card:not([hidden])').count()) === 0 && await p.isVisible('#scNone'));
+  await p.fill('#scFind', ''); ok('clearing restores all 300', (await p.locator('.sc-card:not([hidden])').count()) === 300);
+  ok('page is hidden: not in site search, sitemap, footer, and marked noindex', !/The 300 Scriptures/.test(fs.readFileSync(path.join(root, 'public/assets/site.js'), 'utf8')) && !fs.readFileSync(path.join(root, 'public/sitemap.xml'), 'utf8').includes('scriptures.html') && !/300 Scriptures/.test(await p.textContent('footer')) && (await p.locator('meta[name=robots][content=noindex]').count()) === 1);
+  ok('no page errors', errs.length === 0);
+  const h = await b.newContext({ viewport: { width: 1280, height: 900 } }); await h.addInitScript(() => { try { sessionStorage.setItem('sr_intro', '1'); } catch (e) {} });
+  const hp = await h.newPage(); await hp.goto(srv.url + '/'); await hp.waitForSelector('#dailyData', { state: 'attached' });
+  const pool = await hp.evaluate(() => JSON.parse(document.getElementById('dailyData').textContent).items);
+  ok('the daily pool is now The Word: 1096 readings, each with a day, title and reference', pool.length === 1096 && pool.every((x) => x.n && x.t && x.r));
+  ok('home shows no link to the 300 list', (await hp.locator('a[href*="scriptures.html"]').count()) === 0);
+  await hp.close();
+  await b.close(); srv.server.close();
+  console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
+})();

@@ -1,0 +1,1037 @@
+{
+ "month": 12,
+ "volume": 36,
+ "year": 2029,
+ "period": "December 2029",
+ "theme": "Eternity, Legacy and the Completion of the Journey",
+ "translation": "KJV",
+ "about": "",
+ "movements": [
+  {
+   "name": "Discovery",
+   "text": "Mortality, resurrection, identity in Christ, contentment, work and the legacy of character (Days 1066–1072)."
+  },
+  {
+   "name": "Examination",
+   "text": "Planning, reconciliation, ordinary faithfulness, compassion, seasons and hope (Days 1073–1079)."
+  },
+  {
+   "name": "Confrontation",
+   "text": "The limits of control, suffering, power, love, influence and the courage to finish well (Days 1080–1086)."
+  },
+  {
+   "name": "Integration",
+   "text": "Joy, remembrance, mystery, God's presence, eternal hope, accountability and completion (Days 1087–1096)."
+  }
+ ],
+ "pillars": [
+  {
+   "name": "Philosophy of Life",
+   "about": "meaning, direction and the responsibilities of human existence."
+  },
+  {
+   "name": "Human Psychology",
+   "about": "motives, relationships, emotion and behaviour, without treating Scripture as a clinical manual."
+  },
+  {
+   "name": "Morality",
+   "about": "truth, justice, responsibility, virtue and the treatment of others."
+  },
+  {
+   "name": "Metaphysics",
+   "about": "questions of being, reality, divine identity, life, death and existence."
+  },
+  {
+   "name": "Spirituality",
+   "about": "faith, worship, prayer, discipleship and life with God."
+  },
+  {
+   "name": "Biblical Integration",
+   "about": "reading each passage within its literary, historical and canonical context."
+  }
+ ],
+ "days": [
+  {
+   "day": 1066,
+   "date": "2029-12-01",
+   "weekday": "Saturday",
+   "title": "The Numbering of Our Days",
+   "ref": "Psalm 90:1–17",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Moses' prayer contrasts God's enduring existence with human brevity. It reflects on mortality, the passing of generations and the need for divine wisdom."
+   ],
+   "reflection": [
+    "To number our days is not to become obsessed with death. It is to recognise that time is finite and therefore morally significant. The psalm moves from human frailty to a request that God establish the work of human hands. Mortality becomes a reason for wisdom, dependence and meaningful action."
+   ],
+   "connection": [
+    "People often postpone reconciliation, service, learning or gratitude as though time were unlimited. Awareness of life's limits can clarify priorities without producing panic."
+   ],
+   "practice": [
+    "Identify one important responsibility you have delayed because you assumed there would always be more time."
+   ],
+   "examination": "What would I change if I treated my time as a gift entrusted to me rather than a possession guaranteed to last?",
+   "study": [
+    "Ecclesiastes 3:1–8",
+    "Psalm 39:4–7",
+    "James 4:13–17"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Eternal God, teach me to number my days with wisdom. Establish what is good in my life and help me use my time faithfully. Amen."
+  },
+  {
+   "day": 1067,
+   "date": "2029-12-02",
+   "weekday": "Sunday",
+   "title": "The Hope of Resurrection",
+   "ref": "1 Corinthians 15:12–28",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul addresses claims that there is no resurrection of the dead. He argues that the resurrection of Christ is foundational to Christian hope and that death will not have the final word."
+   ],
+   "reflection": [
+    "Christian hope is not simply the belief that people live on through memories or influence. Paul grounds it in the resurrection of Jesus and the promised defeat of death. This hope is not a denial of grief; it is a conviction about God's future action."
+   ],
+   "connection": [
+    "After loss, people may find comfort in memories, but memories do not remove the reality of death. Christian hope allows sorrow while looking beyond it."
+   ],
+   "practice": [
+    "Read the wider chapter and write down what Paul says depends on Christ's resurrection."
+   ],
+   "examination": "Is my hope grounded in the risen Christ, or merely in the wish that life will turn out as I prefer?",
+   "study": [
+    "John 11:17–27",
+    "Romans 8:18–25",
+    "1 Thessalonians 4:13–18"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Risen Lord, anchor my hope in Your victory over death. Comfort those who grieve and strengthen me to live faithfully. Amen."
+  },
+  {
+   "day": 1068,
+   "date": "2029-12-03",
+   "weekday": "Monday",
+   "title": "A Life Hidden with Christ",
+   "ref": "Colossians 3:1–4",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul calls believers who have been raised with Christ to seek the things above, where Christ is seated at God's right hand. Their life is described as hidden with Christ in God, awaiting future manifestation."
+   ],
+   "reflection": [
+    "Seeking things above is not an instruction to neglect earthly responsibilities. The following verses connect this identity to putting away destructive conduct and practising compassion, humility, forgiveness and love. Eternity changes how people live now."
+   ],
+   "connection": [
+    "People can become so preoccupied with status, possessions or recognition that they lose sight of the character they are forming. A larger horizon can reorder daily choices."
+   ],
+   "practice": [
+    "Choose one earthly priority that has become disproportionate and bring it under the values described in Colossians 3:12–17."
+   ],
+   "examination": "What would change if my deepest identity were anchored in Christ rather than public recognition?",
+   "study": [
+    "Romans 6:1–11",
+    "Philippians 3:20–21",
+    "1 John 3:1–3"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Christ, let my life be rooted in You. Teach me to seek what is lasting while fulfilling today's responsibilities with love. Amen."
+  },
+  {
+   "day": 1069,
+   "date": "2029-12-04",
+   "weekday": "Tuesday",
+   "title": "The Richness of Being Content",
+   "ref": "1 Timothy 6:6–10",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul warns Timothy about the desire to become rich and teaches that godliness with contentment is great gain. He reminds readers that they brought nothing into the world and can carry nothing out."
+   ],
+   "reflection": [
+    "Paul does not condemn every possession or every form of material provision. He confronts the love of money and the spiritual danger of making wealth an ultimate aim. Contentment is freedom from the belief that more possessions will finally secure the soul."
+   ],
+   "connection": [
+    "Comparison can make adequate provision feel like failure. Advertising and social pressure can turn desire into a permanent sense of lack."
+   ],
+   "practice": [
+    "Name what is sufficient in your present life, and identify one purchase or ambition driven mainly by comparison."
+   ],
+   "examination": "How much of my striving is guided by genuine responsibility, and how much by the fear of having less than others?",
+   "study": [
+    "Proverbs 30:7–9",
+    "Matthew 6:19–24",
+    "Hebrews 13:5–6"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "God, free me from the love of money and the anxiety of comparison. Teach me gratitude, generosity and wise stewardship. Amen."
+  },
+  {
+   "day": 1070,
+   "date": "2029-12-05",
+   "weekday": "Wednesday",
+   "title": "What Remains of Our Work?",
+   "ref": "1 Corinthians 3:10–15",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul addresses divisions in Corinth and describes the church as God's building. Christ is the foundation, and the quality of each person's work will be tested."
+   ],
+   "reflection": [
+    "The passage concerns the building up of the Christian community, not a simple formula for measuring worldly success. It asks whether work is faithful to its foundation. Public visibility is not the same as lasting value, and impressive activity can be built with poor materials."
+   ],
+   "connection": [
+    "People can spend years constructing reputations, institutions or careers while neglecting honesty, relationships and the people affected by their decisions."
+   ],
+   "practice": [
+    "Examine one major project or responsibility. Ask whether its methods and outcomes reflect truth, justice and love."
+   ],
+   "examination": "If the quality of my work were examined rather than its appearance, what would be revealed?",
+   "study": [
+    "Psalm 127:1–2",
+    "Matthew 7:24–27",
+    "2 Corinthians 5:10"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, make my work sound in its foundation and honest in its methods. Let what I build serve what is good. Amen."
+  },
+  {
+   "day": 1071,
+   "date": "2029-12-06",
+   "weekday": "Thursday",
+   "title": "The Memory We Leave",
+   "ref": "Proverbs 10:7; Ecclesiastes 7:1",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Proverbs observes that the memory of the righteous is blessed, while Ecclesiastes compares a good name with precious ointment. These wisdom sayings reflect on character and remembrance."
+   ],
+   "reflection": [
+    "A good name is not merely popularity or a polished public image. In biblical wisdom, reputation is connected to the substance of a life. Yet remembrance is also imperfect: people may be misunderstood, forgotten or remembered unfairly. The aim is faithfulness, not control over how history speaks."
+   ],
+   "connection": [
+    "Some people protect their image more carefully than they protect their integrity. Others are discouraged because their quiet contributions receive little recognition."
+   ],
+   "practice": [
+    "Do one good thing without seeking acknowledgement, and consider whether an apology or act of repair is part of the legacy you want to leave."
+   ],
+   "examination": "What kind of memory are my daily choices creating in the lives of people who know me closely?",
+   "study": [
+    "Proverbs 22:1",
+    "Matthew 6:1–4",
+    "1 Peter 2:12"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Father, make my character more important to me than my image. Help me leave behind a record of truth, kindness and faithfulness. Amen."
+  },
+  {
+   "day": 1072,
+   "date": "2029-12-07",
+   "weekday": "Friday",
+   "title": "The Freedom of Releasing Control",
+   "ref": "James 4:13–17",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "James challenges merchants who confidently announce plans to travel, trade and profit without acknowledging the uncertainty of life. He reminds them that life is like a vapour and that human plans remain subject to God's will."
+   ],
+   "reflection": [
+    "James does not condemn planning. He confronts arrogance that treats the future as guaranteed and forgets moral responsibility in the present. Saying 'if the Lord will' is not a magic phrase; it is an attitude of humility that recognises limits."
+   ],
+   "connection": [
+    "People can plan carefully and still encounter illness, economic change, loss or unexpected opportunity. Wisdom prepares without pretending to control every outcome."
+   ],
+   "practice": [
+    "Make one practical plan, but identify what remains uncertain and what responsible action is still possible today."
+   ],
+   "examination": "Where have I confused preparation with control over the future?",
+   "study": [
+    "Proverbs 16:1–9",
+    "Luke 12:16–21",
+    "Ecclesiastes 9:11–12"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, give me diligence without arrogance and trust without passivity. Help me do what is mine to do and release what I cannot command. Amen."
+  },
+  {
+   "day": 1073,
+   "date": "2029-12-08",
+   "weekday": "Saturday",
+   "title": "The Unfinished Work of Reconciliation",
+   "ref": "Romans 12:17–21",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul instructs believers not to repay evil for evil, to pursue what is honourable and, as far as possible, to live peaceably with all. He calls them to overcome evil with good rather than seek personal vengeance."
+   ],
+   "reflection": [
+    "The qualification matters: peace is not always within one person's control. Refusing revenge does not mean refusing justice, protection or appropriate boundaries. Reconciliation may require truth, repentance and changed behaviour; it cannot be demanded as a performance."
+   ],
+   "connection": [
+    "Family histories and broken relationships may remain unresolved despite sincere efforts. People can choose not to retaliate while still recognising that contact may be unsafe or unwise."
+   ],
+   "practice": [
+    "Consider whether there is a safe and appropriate step towards repair. If direct contact is unsafe, seek wise support rather than forcing a meeting."
+   ],
+   "examination": "Can I relinquish vengeance without denying the harm that occurred?",
+   "study": [
+    "Matthew 5:43–48",
+    "Ephesians 4:25–32",
+    "1 Peter 3:8–12"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "God of peace, keep bitterness from ruling me. Give me wisdom to pursue repair where possible and safety where necessary. Amen."
+  },
+  {
+   "day": 1074,
+   "date": "2029-12-09",
+   "weekday": "Sunday",
+   "title": "The Gift of Ordinary Faithfulness",
+   "ref": "Luke 16:10–13",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Jesus teaches about faithfulness in little things in the context of a warning about wealth and divided allegiance. He says that a person cannot serve both God and mammon."
+   ],
+   "reflection": [
+    "Small responsibilities reveal what we value. The passage is not a promise that minor success guarantees major promotion; it is a moral challenge about trustworthiness and allegiance. Faithfulness is valuable even when it remains unseen."
+   ],
+   "connection": [
+    "People sometimes wait for a grand opportunity while neglecting the responsibilities already in their hands: keeping a promise, doing honest work, caring for family or treating a colleague fairly."
+   ],
+   "practice": [
+    "Complete one ordinary responsibility carefully today, especially one that no one is likely to praise."
+   ],
+   "examination": "Am I faithful in the life I actually have, or only in the life I imagine I will one day have?",
+   "study": [
+    "Matthew 25:14–30",
+    "Colossians 3:22–24",
+    "1 Corinthians 4:1–5"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, make me trustworthy in ordinary things. Keep my heart from despising small acts of faithfulness. Amen."
+  },
+  {
+   "day": 1075,
+   "date": "2029-12-10",
+   "weekday": "Monday",
+   "title": "The Compassion That Outlives Us",
+   "ref": "Matthew 25:31–40",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Jesus describes the Son of Man judging the nations and identifies acts of care for the hungry, stranger, poorly clothed, sick and imprisoned with treatment of Himself."
+   ],
+   "reflection": [
+    "The passage gives moral seriousness to practical compassion. It should not be reduced to a transaction by which people purchase salvation, nor should it be used to turn vulnerable people into instruments for religious display. The needy are neighbours with dignity, not props in someone else's spiritual story."
+   ],
+   "connection": [
+    "Legacy is formed partly through the people whose burdens we chose to notice. A life may be remembered less for its declarations than for the care it made possible."
+   ],
+   "practice": [
+    "Choose one practical act of care that respects the recipient's dignity and responds to a real need."
+   ],
+   "examination": "Who has experienced greater dignity, safety or relief because I was willing to notice them?",
+   "study": [
+    "Isaiah 58:6–10",
+    "Luke 10:25–37",
+    "James 2:14–17"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Jesus, open my eyes to those in need. Let my compassion become practical, respectful and consistent. Amen."
+  },
+  {
+   "day": 1076,
+   "date": "2029-12-11",
+   "weekday": "Tuesday",
+   "title": "The Wisdom of Leaving Room",
+   "ref": "Ecclesiastes 3:1–8",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Ecclesiastes reflects on the varied seasons of human life, naming times for birth and death, mourning and dancing, keeping and letting go."
+   ],
+   "reflection": [
+    "The poem recognises that human life includes contrasting seasons that cannot be reduced to one emotional or spiritual state. It does not mean every event is morally good or that people should passively accept preventable harm. It invites humility about timing and the limits of control."
+   ],
+   "connection": [
+    "People may judge themselves harshly for being in a season of grief, waiting or rebuilding when others appear to be advancing. Different seasons call for different forms of faithfulness."
+   ],
+   "practice": [
+    "Name the season you are in without pretending it is another. Identify the responsibility appropriate to this season."
+   ],
+   "examination": "What am I trying to force because I have not accepted the season I am living through?",
+   "study": [
+    "Psalm 1:1–3",
+    "Isaiah 40:28–31",
+    "Galatians 6:9–10"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "God of every season, give me patience to discern the time I inhabit and courage to act faithfully within it. Amen."
+  },
+  {
+   "day": 1077,
+   "date": "2029-12-12",
+   "weekday": "Wednesday",
+   "title": "The Endurance of Hope",
+   "ref": "Romans 8:18–25",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul considers present suffering in the light of the glory to be revealed. He describes creation as groaning and believers as waiting for the redemption of the body."
+   ],
+   "reflection": [
+    "Christian hope is not denial of pain or a claim that every hardship will resolve in this life. Paul gives language to groaning while locating the future in God's redemption. Waiting is not empty resignation; it is sustained trust amid what remains unfinished."
+   ],
+   "connection": [
+    "People may carry grief, disability, injustice or unanswered questions for years. Hope should not be used to silence them or promise a timetable God has not promised."
+   ],
+   "practice": [
+    "Allow yourself or another person to name a real grief honestly. Pair that honesty with one concrete act of care or perseverance."
+   ],
+   "examination": "Can I hold hope and sorrow together without making either one dishonest?",
+   "study": [
+    "2 Corinthians 4:7–18",
+    "Hebrews 6:17–20",
+    "Revelation 21:1–5"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "God of hope, meet us in our groaning. Sustain those who wait and keep our expectation rooted in Your faithfulness. Amen."
+  },
+  {
+   "day": 1078,
+   "date": "2029-12-13",
+   "weekday": "Thursday",
+   "title": "The New Heavens and the New Earth",
+   "ref": "Revelation 21:1–5",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "John sees a new heaven and a new earth and hears the promise that God will dwell with humanity. The vision includes the end of death, sorrow, crying and pain."
+   ],
+   "reflection": [
+    "Revelation offers a vision of God's final renewal, not an invitation to speculate confidently about every detail of the afterlife. Its images proclaim that evil, death and grief do not have the final word. Christian hope is personal and communal: God makes all things new."
+   ],
+   "connection": [
+    "The promise of renewal can sustain people facing loss, injustice and exhaustion. It also challenges believers to treat the present world and its people as meaningful to God."
+   ],
+   "practice": [
+    "Choose one action that anticipates the values of God's promised future: truth, reconciliation, care, justice or protection of life."
+   ],
+   "examination": "Does my hope for God's renewed creation make me more faithful in how I treat the world and people now?",
+   "study": [
+    "Isaiah 65:17–25",
+    "Romans 8:18–25",
+    "2 Peter 3:10–13"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "God who makes all things new, keep my hope alive and make my present life reflect Your coming renewal. Amen."
+  },
+  {
+   "day": 1079,
+   "date": "2029-12-14",
+   "weekday": "Friday",
+   "title": "The Lamb at the Centre",
+   "ref": "Revelation 5:1–14",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "John sees a scroll that no one is found worthy to open until the Lamb, standing as slain, takes it. Heaven responds with worship, declaring the Lamb worthy."
+   ],
+   "reflection": [
+    "The image of the slain yet victorious Lamb holds together sacrifice and sovereignty. Christian power is interpreted through the self-giving victory of Christ, not domination. Revelation's worship is directed to God and the Lamb, not to earthly rulers or institutions."
+   ],
+   "connection": [
+    "People often imagine influence as the ability to control others. The Lamb presents a different pattern: victory through faithfulness, truth and self-giving love."
+   ],
+   "practice": [
+    "Examine one place where you seek control. Consider how Christlike service and truthful courage might change your approach."
+   ],
+   "examination": "What picture of power governs my ambitions: domination or the self-giving way of the Lamb?",
+   "study": [
+    "John 1:29",
+    "Philippians 2:5–11",
+    "Revelation 7:9–17"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Worthy Lamb, reorient my understanding of power. Teach me to follow Your way of faithful love. Amen."
+  },
+  {
+   "day": 1080,
+   "date": "2029-12-15",
+   "weekday": "Saturday",
+   "title": "The Eternal Weight of Love",
+   "ref": "1 Corinthians 13:1–13",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul writes about spiritual gifts and the life of the church, insisting that gifts without love amount to nothing. He describes love's patience, kindness, humility and endurance."
+   ],
+   "reflection": [
+    "Love is not a decorative virtue added to achievement. In Paul's argument, it is the necessary way in which every gift must be exercised. The chapter does not ask people to tolerate abuse or abandon boundaries; love seeks the good and rejoices in truth."
+   ],
+   "connection": [
+    "Accomplishment can impress observers while leaving relationships damaged. The quality of our influence is inseparable from how people experience our conduct."
+   ],
+   "practice": [
+    "Choose one relationship and practise a specific expression of patient, truthful and respectful love."
+   ],
+   "examination": "Have my gifts and achievements made me more loving, or merely more visible?",
+   "study": [
+    "John 13:34–35",
+    "Romans 12:9–10",
+    "Colossians 3:12–14"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, let love govern my words, gifts and decisions. Make my life useful without becoming unkind. Amen."
+  },
+  {
+   "day": 1081,
+   "date": "2029-12-16",
+   "weekday": "Sunday",
+   "title": "The Stewardship of Influence",
+   "ref": "1 Peter 4:7–11",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Peter urges believers to be sober-minded, prayerful, loving, hospitable and faithful stewards of God's varied grace. Those who speak should speak as God's oracles; those who serve should do so with the strength God supplies."
+   ],
+   "reflection": [
+    "Influence is entrusted, not owned. Peter connects gifts with service and God's glory, not personal importance. Every form of contribution—speech, hospitality, practical help—can become stewardship when exercised responsibly."
+   ],
+   "connection": [
+    "People influence others through titles, friendships, expertise, money, online platforms and ordinary example. Influence exists even when it is not formally recognised."
+   ],
+   "practice": [
+    "Identify one sphere in which people are affected by your choices. Use that influence to make something more truthful, fair or helpful."
+   ],
+   "examination": "Who bears the consequences of the influence I exercise, and do I take that responsibility seriously?",
+   "study": [
+    "Romans 12:3–8",
+    "1 Corinthians 4:1–2",
+    "James 3:1"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "God, make me a faithful steward of every opportunity and influence entrusted to me. Amen."
+  },
+  {
+   "day": 1082,
+   "date": "2029-12-17",
+   "weekday": "Monday",
+   "title": "The Courage to Finish Well",
+   "ref": "2 Timothy 4:6–8",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Near the end of the letter, Paul speaks of his life being poured out and of having fought the good fight, finished the course and kept the faith. He looks towards the crown of righteousness."
+   ],
+   "reflection": [
+    "Paul's words come from a context of impending death and deep personal cost. They are not a boast that life has been easy or that every task has been completed perfectly. They express perseverance in the calling he received. Finishing well is about faithfulness, not public applause."
+   ],
+   "connection": [
+    "People may begin projects and relationships with enthusiasm but face fatigue, disappointment or changing circumstances. Sometimes finishing well means completing a responsibility; sometimes it means handing it over honestly."
+   ],
+   "practice": [
+    "Review one commitment. Decide whether to complete it, seek help, repair neglect or responsibly release it."
+   ],
+   "examination": "What does faithfulness require of me at this stage: perseverance, correction, help or a wise ending?",
+   "study": [
+    "Acts 20:22–24",
+    "Philippians 3:12–14",
+    "Hebrews 12:1–3"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, strengthen me to remain faithful. Give me courage to finish what is mine to finish and humility to entrust the rest to You. Amen."
+  },
+  {
+   "day": 1083,
+   "date": "2029-12-18",
+   "weekday": "Tuesday",
+   "title": "A Crown That Does Not Corrupt",
+   "ref": "1 Peter 5:1–4",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Peter instructs elders to shepherd willingly and eagerly, without greed or domination, and points to the Chief Shepherd who will appear."
+   ],
+   "reflection": [
+    "The promised crown is set against the temptation to use leadership for status or gain. Christian service is accountable to Christ. The passage challenges every form of authority that treats people as possessions or uses spiritual language to avoid scrutiny."
+   ],
+   "connection": [
+    "Some legacies are built around a personality and collapse when that person leaves. Healthy leadership equips others, shares responsibility and welcomes accountability."
+   ],
+   "practice": [
+    "If you hold responsibility, identify one way to equip another person rather than making yourself indispensable."
+   ],
+   "examination": "Am I using responsibility to build people, or to make people dependent on me?",
+   "study": [
+    "Ezekiel 34:1–16",
+    "Mark 10:42–45",
+    "Hebrews 13:17"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Chief Shepherd, keep my service free from greed and domination. Help me lead in a way that strengthens others. Amen."
+  },
+  {
+   "day": 1084,
+   "date": "2029-12-19",
+   "weekday": "Wednesday",
+   "title": "The Joy of the Lord and the Gift of Today",
+   "ref": "Nehemiah 8:9–12",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "After the law is read and explained to the gathered people, many weep. Nehemiah, Ezra and the Levites encourage them to rejoice, share food and remember that the day is holy."
+   ],
+   "reflection": [
+    "The passage belongs to a moment of communal renewal after the return from exile. The people's response includes conviction, instruction, celebration and generosity. Joy is not forced cheerfulness; it emerges within a community being reoriented by God's word."
+   ],
+   "connection": [
+    "Serious reflection can become so heavy that people forget gratitude, celebration and shared meals. Conversely, celebration can become shallow if it refuses truth. Mature life makes room for both."
+   ],
+   "practice": [
+    "Share a meal or a moment of gratitude with someone. Let joy become generous rather than merely private."
+   ],
+   "examination": "Can I receive joy without denying the serious work of truth, repentance and repair?",
+   "study": [
+    "Psalm 126:1–6",
+    "John 15:9–11",
+    "Philippians 4:4–7"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "God of joy, teach me to celebrate with gratitude and to share the good I receive. Amen."
+  },
+  {
+   "day": 1085,
+   "date": "2029-12-20",
+   "weekday": "Thursday",
+   "title": "The Work of Remembering",
+   "ref": "Deuteronomy 8:1–18",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Moses warns Israel not to forget the Lord when they enter prosperity. He recalls wilderness provision and teaches that the ability to gain wealth is itself received from God."
+   ],
+   "reflection": [
+    "Remembering is a moral discipline. Prosperity can create the illusion of self-sufficiency, while hardship can narrow memory to present distress. Moses calls the people to interpret their resources in covenant relationship with God and to remain humble."
+   ],
+   "connection": [
+    "Success can make people forget mentors, opportunities, communities and circumstances that helped them. Gratitude protects against the fantasy of having achieved everything alone."
+   ],
+   "practice": [
+    "Write down three people or circumstances that contributed to something you now enjoy. Express gratitude where possible."
+   ],
+   "examination": "What have I begun to treat as self-made that I should recognise as received?",
+   "study": [
+    "Psalm 103:1–5",
+    "Luke 17:11–19",
+    "James 1:16–17"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Provider of every good gift, keep me from pride and forgetfulness. Make gratitude shape how I use what I have received. Amen."
+  },
+  {
+   "day": 1086,
+   "date": "2029-12-21",
+   "weekday": "Friday",
+   "title": "The Limits of Human Knowledge",
+   "ref": "Job 38:1–18",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "After Job and his friends have debated suffering, the Lord answers from the whirlwind with questions about creation and the limits of human understanding."
+   ],
+   "reflection": [
+    "God's response does not provide Job with a neat explanation for every loss. It confronts the assumption that human beings can fully comprehend the ordering of creation. The passage should not be used to shame people for asking honest questions or to excuse cruelty. It calls for humility before mystery."
+   ],
+   "connection": [
+    "People often seek certainty when life becomes painful. Some questions remain unanswered, and pretending otherwise can deepen distress rather than resolve it."
+   ],
+   "practice": [
+    "Name one question you cannot presently answer. Seek any practical wisdom available while allowing the unanswered part to remain honestly unresolved."
+   ],
+   "examination": "Can I remain humble before mystery without abandoning the search for truth?",
+   "study": [
+    "Job 42:1–6",
+    "Ecclesiastes 3:11",
+    "Romans 11:33–36"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Creator God, meet me in what I cannot understand. Keep me humble, truthful and open to the wisdom You provide. Amen."
+  },
+  {
+   "day": 1087,
+   "date": "2029-12-22",
+   "weekday": "Saturday",
+   "title": "The Promise of God's Presence",
+   "ref": "Matthew 28:16–20",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "The risen Jesus commissions His disciples to make disciples of all nations, baptising and teaching them to observe His commands. He concludes with the promise of His presence to the end of the age."
+   ],
+   "reflection": [
+    "The final promise in Matthew is not that disciples will avoid hardship or always feel God's nearness. It grounds their mission in Christ's authority and continuing presence. The commission is about forming people in the way of Jesus, not merely securing public allegiance."
+   ],
+   "connection": [
+    "People may feel alone while carrying responsibilities. The promise of Christ's presence can sustain faithful action, while community and practical support remain important gifts."
+   ],
+   "practice": [
+    "Identify one responsibility you have avoided through fear. Take a wise first step, seeking help where needed."
+   ],
+   "examination": "How would I approach today's responsibilities if I took Christ's promised presence seriously?",
+   "study": [
+    "Acts 1:6–11",
+    "John 14:15–21",
+    "Hebrews 13:5–6"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord Jesus, be the centre of my confidence and the guide of my mission. Help me live and serve in the assurance of Your presence. Amen."
+  },
+  {
+   "day": 1088,
+   "date": "2029-12-23",
+   "weekday": "Sunday",
+   "title": "The City Whose Builder Is God",
+   "ref": "Hebrews 11:8–16",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "The writer recalls Abraham and Sarah, who lived as strangers and looked towards a better country, a city whose builder and maker is God."
+   ],
+   "reflection": [
+    "Faith here includes movement, patience and a sense of belonging that exceeds present security. The passage does not romanticise displacement or suggest that earthly homes and responsibilities are unimportant. It places present life within a larger hope."
+   ],
+   "connection": [
+    "People often seek lasting security in possessions, status or belonging to a particular group. These can be meaningful goods, but none can bear the full weight of ultimate hope."
+   ],
+   "practice": [
+    "Consider where you seek security. Strengthen one earthly responsibility while loosening your grip on what cannot provide ultimate assurance."
+   ],
+   "examination": "Where have I asked a temporary possession or status to give me permanent security?",
+   "study": [
+    "Genesis 12:1–9",
+    "Philippians 3:20–21",
+    "Revelation 21:1–4"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "God of the promised city, guide me through earthly responsibilities with a heart anchored in Your enduring kingdom. Amen."
+  },
+  {
+   "day": 1089,
+   "date": "2029-12-24",
+   "weekday": "Monday",
+   "title": "The Faithfulness of God Through Generations",
+   "ref": "Psalm 100:1–5",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "The psalm calls all the earth to joyful worship, declaring that the Lord is good, His mercy is everlasting and His truth endures to all generations."
+   ],
+   "reflection": [
+    "The psalm grounds worship in God's enduring character. Its confidence is not a claim that every generation experiences identical circumstances. It invites gratitude and trust because God's mercy and faithfulness are not exhausted by the changing fortunes of human history."
+   ],
+   "connection": [
+    "Families and communities change. Traditions may be preserved, revised or lost. The enduring task is to pass on truthful knowledge of God's character rather than merely reproduce familiar forms."
+   ],
+   "practice": [
+    "Share a meaningful testimony or lesson with someone from another generation, and listen to what they have learned."
+   ],
+   "examination": "What have I received that is worth passing on, and what must be examined rather than repeated uncritically?",
+   "study": [
+    "Deuteronomy 7:9",
+    "Psalm 89:1–2",
+    "Lamentations 3:22–24"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Faithful God, let gratitude and truth travel through generations. Help me receive wisely and pass on what is good. Amen."
+  },
+  {
+   "day": 1090,
+   "date": "2029-12-25",
+   "weekday": "Tuesday",
+   "title": "The Final Accountability",
+   "ref": "Romans 14:7–12",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Paul teaches that believers live and die unto the Lord and that each will give account to God. In context, he addresses judgement and contempt between believers with differing convictions."
+   ],
+   "reflection": [
+    "Accountability before God should make people humble about judging others. Paul does not remove moral responsibility; he redirects the impulse to condemn fellow believers over disputable matters. The final judgement belongs to God, while people remain responsible for their own conduct."
+   ],
+   "connection": [
+    "Judging others can distract from examining our own decisions. Equally, humility should not be used to excuse clear wrongdoing or prevent appropriate accountability in human relationships."
+   ],
+   "practice": [
+    "Before criticising someone else's choice, examine your own conduct and distinguish a genuine moral concern from a preference."
+   ],
+   "examination": "Am I more diligent in evaluating others than in taking responsibility for my own life?",
+   "study": [
+    "Matthew 7:1–5",
+    "2 Corinthians 5:10",
+    "Galatians 6:4–5"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Righteous Judge, make me accountable without making me self-righteous. Teach me to examine my own life honestly. Amen."
+  },
+  {
+   "day": 1091,
+   "date": "2029-12-26",
+   "weekday": "Wednesday",
+   "title": "The Work That Follows Us",
+   "ref": "Revelation 14:12–13",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "In Revelation's vision of conflict and endurance, a voice declares blessed those who die in the Lord and says their works follow them. The passage encourages steadfastness among the faithful."
+   ],
+   "reflection": [
+    "The text offers comfort to believers facing pressure and death. It does not teach that human works purchase salvation or that every achievement survives unchanged. It affirms that faithfulness in the Lord is not meaningless, even when the world fails to recognise it."
+   ],
+   "connection": [
+    "Quiet acts of courage, care and integrity may never become public stories. Their value does not depend on being recorded or celebrated by others."
+   ],
+   "practice": [
+    "Continue one good responsibility even if recognition is unlikely. Let its value rest in faithfulness rather than applause."
+   ],
+   "examination": "What good am I tempted to abandon because nobody seems to notice?",
+   "study": [
+    "1 Corinthians 15:58",
+    "Galatians 6:9–10",
+    "Hebrews 6:10"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, strengthen me to remain steadfast in good. Let my labour be faithful, even when its fruit is not immediately seen. Amen."
+  },
+  {
+   "day": 1092,
+   "date": "2029-12-27",
+   "weekday": "Thursday",
+   "title": "The River of Life",
+   "ref": "Revelation 22:1–5",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "John's vision concludes with a river of the water of life flowing from the throne of God and of the Lamb. The tree of life bears fruit, the curse is no more, and God's servants see His face."
+   ],
+   "reflection": [
+    "The closing vision of Scripture is one of restored communion, healing and life under God's reign. Its imagery recalls Eden while presenting a future in which the curse is removed. It is not a detailed map for speculation; it is a promise that God's redemptive purpose reaches completion."
+   ],
+   "connection": [
+    "The hope of healing and restored life can shape how people treat one another now. It encourages care for creation, neighbour and community without pretending that present brokenness has already disappeared."
+   ],
+   "practice": [
+    "Practise one act of restoration: repair something damaged, care for a neglected space or support someone seeking renewal."
+   ],
+   "examination": "Does the future I hope for influence the way I care for life in the present?",
+   "study": [
+    "Genesis 2:8–10",
+    "Ezekiel 47:1–12",
+    "Revelation 21:1–5"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "God of life, let the hope of Your renewed creation shape my conduct today. Lead me towards the life that comes from You. Amen."
+  },
+  {
+   "day": 1093,
+   "date": "2029-12-28",
+   "weekday": "Friday",
+   "title": "The Beginning and the End",
+   "ref": "Revelation 22:12–21",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Revelation closes with Christ's promise to come, the invitation to receive the water of life freely, and a final prayer: 'Even so, come, Lord Jesus.' The book ends with grace."
+   ],
+   "reflection": [
+    "The Christian story does not conclude with human achievement but with Christ and the grace of God. The final invitation is open and life-giving. The call to readiness is not an invitation to panic or date-setting; it is a call to faithful living in expectation."
+   ],
+   "connection": [
+    "Endings can produce regret, gratitude, fear or relief. A completed season is not proof that every question has been answered. Grace allows people to face unfinished matters honestly and continue in hope."
+   ],
+   "practice": [
+    "Write a brief account of what this three-year journey has taught you. Name one truth to keep, one habit to continue and one matter to entrust to God."
+   ],
+   "examination": "Having reached the end of this journey, what will it mean to carry the Word into the rest of my life?",
+   "study": [
+    "John 1:1–5",
+    "2 Peter 3:8–14",
+    "Jude 24–25"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Come, Lord Jesus. Keep me faithful in the days You give me, grounded in Your grace and ready for the life to come. Amen."
+  },
+  {
+   "day": 1094,
+   "date": "2029-12-29",
+   "weekday": "Saturday",
+   "title": "The Mercy That Meets Us",
+   "ref": "Luke 15:11–32",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Jesus tells the parable of a father and two sons in response to criticism about His welcome of sinners. The younger son returns after squandering his inheritance; the father receives him, while the elder son resents the celebration."
+   ],
+   "reflection": [
+    "The parable reveals the generosity of the father and exposes two forms of alienation: reckless departure and resentful self-righteousness. Its centre is the father's welcome, but it also leaves the elder son's response open. Grace invites celebration and a changed relationship; it does not make the consequences of choices unreal."
+   ],
+   "connection": [
+    "People can remain distant through obvious rebellion or through a life of outward correctness that has become cold and resentful. Families may also need time, truth and accountability when trust has been damaged."
+   ],
+   "practice": [
+    "Consider where you need to receive mercy, extend a welcome wisely or release resentment without denying harm."
+   ],
+   "examination": "Do I understand grace only as something I need, or also as something that should reshape how I receive others?",
+   "study": [
+    "Luke 5:27–32",
+    "Ephesians 2:1–10",
+    "Titus 3:3–7"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Father, meet me with Your mercy. Free me from resentment and teach me to welcome others with wisdom and truth. Amen."
+  },
+  {
+   "day": 1095,
+   "date": "2029-12-30",
+   "weekday": "Sunday",
+   "title": "The Patience of the Sower",
+   "ref": "Mark 4:26–29",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Jesus compares the kingdom of God to a man scattering seed. The seed grows in ways the farmer does not fully understand, and the harvest comes in its proper season."
+   ],
+   "reflection": [
+    "The parable emphasises the mysterious growth of God's kingdom. It is not a guarantee that every human project will succeed if given enough time. It teaches humility about what human effort can and cannot control, while affirming the importance of faithful sowing."
+   ],
+   "connection": [
+    "Parents, teachers, mentors and community builders may invest in people without seeing immediate results. The absence of visible progress does not always mean that nothing meaningful is happening."
+   ],
+   "practice": [
+    "Continue one worthwhile act of teaching, care or service without demanding immediate recognition. Review whether your methods remain wise and responsible."
+   ],
+   "examination": "Can I remain faithful in sowing what is good without pretending to control the harvest?",
+   "study": [
+    "Ecclesiastes 11:1–6",
+    "1 Corinthians 3:5–9",
+    "Galatians 6:7–10"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Lord, help me sow wisely, work faithfully and wait humbly. Keep me from despair when growth is not immediately visible. Amen."
+  },
+  {
+   "day": 1096,
+   "date": "2029-12-31",
+   "weekday": "Monday",
+   "title": "The Grace to Begin Again",
+   "ref": "Lamentations 3:19–26",
+   "verse": "",
+   "supporting": [],
+   "pillars": [],
+   "context": [
+    "Amid the devastation of Jerusalem, the writer recalls affliction and bitterness, yet deliberately calls to mind the Lord's mercies and faithfulness. The passage speaks hope from within suffering, not from a place untouched by it."
+   ],
+   "reflection": [
+    "The writer does not deny the catastrophe or pretend that recovery is immediate. Hope arises because God's mercies are not exhausted. Waiting for the Lord is not passive denial; it is trust held within grief and uncertainty."
+   ],
+   "connection": [
+    "People may reach the end of a year or season carrying failures, losses and unfinished responsibilities. A new beginning does not erase consequences, but grace makes honest repentance and renewed action possible."
+   ],
+   "practice": [
+    "Name one failure without excusing it. Identify what repair, help or changed practice is needed, then take the first responsible step."
+   ],
+   "examination": "Can I face what has gone wrong honestly while still believing that mercy makes a faithful next step possible?",
+   "study": [
+    "Psalm 30:1–5",
+    "Isaiah 43:18–19",
+    "1 John 1:5–9"
+   ],
+   "meditation": "",
+   "declaration": "",
+   "prayer": "Merciful God, meet me in what remains broken. Give me courage to repent, repair what I can and begin again in Your faithfulness. Amen."
+  }
+ ],
+ "review": {
+  "summary": "Do not treat completion as proof that the journey is finished within you. Review the three years honestly. The aim is not to congratulate yourself for having read, but to consider what the Word has exposed, corrected, strengthened and called you to practise.",
+  "questions": [
+   "What has changed in my understanding of God, humanity and the meaning of life?",
+   "Which truth from these three years has most challenged the way I live?",
+   "Where have I grown in wisdom, character, love, responsibility or spiritual maturity?",
+   "What remains unresolved, and how can I continue seeking truth without pretending to have every answer?",
+   "Which relationships require gratitude, repair, boundaries or a more honest conversation?",
+   "How do I use my time, resources, gifts and influence in service of what is good?",
+   "What practice will help me remain rooted in Scripture beyond this structured journey?",
+   "What kind of life do I hope to leave behind—not merely in memory, but in the people and communities affected by my choices?"
+  ],
+  "next": "",
+  "closing": "A final page is not a final arrival. Over these 1,096 days, the Scriptures have invited us to consider God, creation, the human condition, identity, wisdom, faith, truth, relationships, suffering, justice, responsibility, service, leadership, the church and the hope of eternity. No reading plan can replace a life of continuing attention to God's Word. Understanding must become practice; conviction must become character; worship must become love of God and neighbour. The purpose was never to finish a document and declare ourselves complete. It was to become more truthful, more discerning, more compassionate, more responsible and more faithful. Keep reading. Keep asking. Keep testing what you believe. Keep allowing Scripture to correct your assumptions and deepen your understanding. And where you have failed, return to grace and begin again. \"Even so, come, Lord Jesus.\" — Revelation 22:20 (KJV)",
+  "prayer": "",
+  "end": "1 January 2027 — 31 December 2029. Three years. Six pillars. One continuing invitation: encounter Scripture, examine humanity, and pursue understanding."
+ },
+ "note": {
+  "title": "A note on eternity and the present",
+  "text": "Biblical hope is not escapism, denial of grief or certainty about every detail of the afterlife. The resurrection of Jesus is central to Christian hope. The promised renewal of creation gives present life moral weight: how we treat people, use resources, exercise influence and care for the vulnerable matters. Do not use eternity to minimise suffering, excuse injustice or pressure people into unsafe relationships."
+ }
+}

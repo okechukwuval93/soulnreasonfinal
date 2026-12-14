@@ -1,0 +1,7 @@
+/* TEAM */
+Designer: Okechukwu Valentine
+Site: Soul and Reason
+
+/* SITE */
+Designed by Okechukwu Valentine.
+Standards: HTML5, CSS3, vanilla JavaScript

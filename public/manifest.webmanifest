@@ -1,0 +1,42 @@
+{
+  "name": "Soul and Reason",
+  "short_name": "Soul & Reason",
+  "description": "Where the mind meets the soul \u2014 a global spiritual and mental wellness movement.",
+  "start_url": "./index.html",
+  "id": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0B132B",
+  "theme_color": "#0B132B",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "The Tearing Room",
+      "url": "./support.html#tearing-room"
+    },
+    {
+      "name": "Clarity Desk",
+      "url": "./support.html#clarity-desk"
+    }
+  ]
+}

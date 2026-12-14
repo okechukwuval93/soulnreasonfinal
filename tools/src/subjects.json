@@ -1,0 +1,97 @@
+[
+ {
+  "id": "philosophy-of-life",
+  "name": "Philosophy of Life",
+  "question": "What is a life well lived?",
+  "blurb": "Purpose, wisdom, the seasons a life passes through, and the person you are becoming along the way.",
+  "items": [
+   "information-and-wisdom",
+   "beginning-of-wisdom",
+   "gods-plan",
+   "the-becoming",
+   "the-crowd-is-not-always-right",
+   "the-nature-of-reality",
+   "time-and-reality",
+   "infinity",
+   "consciousness",
+   "reality",
+   "space"
+  ]
+ },
+ {
+  "id": "human-psychology",
+  "name": "Human Psychology",
+  "question": "Why do we think, feel and choose the way we do?",
+  "blurb": "The mind's blind spots, temperament and teachability, read alongside Scripture rather than apart from it.",
+  "items": [
+   "confirmation-bias",
+   "temperament-not-destiny",
+   "beginning-of-wisdom",
+   "cognitive-biases",
+   "the-nature-of-reality",
+   "consciousness",
+   "reality"
+  ]
+ },
+ {
+  "id": "morality-and-ethics",
+  "name": "Morality and Ethics",
+  "question": "What is right, and what does it cost?",
+  "blurb": "Love as sacrifice, commitment and truth; character that changes the atmosphere around it.",
+  "items": [
+   "where-love-lives",
+   "salt-and-light",
+   "the-crowd-is-not-always-right"
+  ]
+ },
+ {
+  "id": "metaphysics",
+  "name": "Metaphysics",
+  "question": "What is real?",
+  "blurb": "Being, meaning, the seen and the unseen. The first pieces in this subject are still in preparation.",
+  "items": [
+   "the-nature-of-reality",
+   "time-and-reality",
+   "infinity",
+   "consciousness",
+   "reality",
+   "space"
+  ]
+ },
+ {
+  "id": "spirituality",
+  "name": "Spirituality",
+  "question": "How does a person live before God?",
+  "blurb": "Rest, overflow, obedience and the interruptions that redirect a life.",
+  "items": [
+   "when-the-lord-is-your-shepherd",
+   "what-would-you-have-me-do",
+   "spiritual-roles",
+   "the-plunder"
+  ]
+ },
+ {
+  "id": "biblical-integration",
+  "name": "Biblical Integration",
+  "question": "What happens when the whole person is read through Scripture?",
+  "blurb": "Lives, passages and patterns from the Bible brought to bear on thinking, character and calling.",
+  "items": [
+   "fourteen-lives",
+   "salt-and-light",
+   "gods-plan",
+   "spiritual-roles",
+   "confirmation-bias",
+   "the-plunder",
+   "when-the-lord-is-your-shepherd",
+   "what-would-you-have-me-do",
+   "cup-runneth-over",
+   "cognitive-biases",
+   "the-nature-of-reality",
+   "time-and-reality",
+   "infinity",
+   "consciousness",
+   "reality",
+   "space"
+  ]
+ }
+]

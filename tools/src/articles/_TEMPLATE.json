@@ -1,0 +1,15 @@
+{
+  "_readme": "Copy this file to tools/src/articles/<your-id>.json (files starting with an underscore are ignored). Then run: python3 tools/build_site.py. Every field marked required must be real, supplied material. Never publish placeholder text.",
+  "id": "required: lowercase-words-with-hyphens, becomes read-<id>.html",
+  "title": "required",
+  "summary": "required: one or two sentences, used for search and sharing",
+  "subjects": ["required: one or more of philosophy-of-life, human-psychology, morality-and-ethics, metaphysics, spirituality, biblical-integration"],
+  "author": "optional: shown and added to structured data only when supplied",
+  "published": "optional: YYYY-MM-DD, shown and added to structured data only when supplied",
+  "sources": ["optional: citations or Scripture references, one per line"],
+  "body": [
+    {"h": "A section heading"},
+    {"p": "A paragraph of plain text."},
+    {"q": "A quotation or Scripture passage.", "cite": "Reference (version)"}
+  ]
+}
