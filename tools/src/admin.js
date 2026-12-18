@@ -171,7 +171,7 @@
     var ah = el('div', 'adm-panel-head'); ah.appendChild(el('h2', 'adm-panel-h', 'Needs attention'));
     ah.appendChild(btn('All requests', 'adm-b-text', function () { go('requests'); })); att.appendChild(ah);
     var body = el('div', 'adm-panel-body'); body.id = 'admAttentionBody';
-    if (!canDecrypt) body.appendChild(el('p', 'adm-notice', 'Requests are encrypted and the site cannot read them yet. Set TEARING_ROOM_KEY in Netlify, then redeploy.'));
+    if (!canDecrypt) body.appendChild(el('p', 'adm-notice', 'Requests are encrypted and the site cannot read them yet. Set TEARING_ROOM_KEY in Vercel (Settings, Environment Variables), then redeploy.'));
     else body.appendChild(el('p', 'adm-status', 'Loading…'));
     att.appendChild(body); panels.appendChild(att);
     var su = el('div', 'adm-panel'); var sh = el('div', 'adm-panel-head'); sh.appendChild(el('h2', 'adm-panel-h', 'Setup')); su.appendChild(sh);
