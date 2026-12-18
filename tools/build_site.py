@@ -251,8 +251,8 @@ FOOTER_TPL = '''<footer id="contact" class="site-footer">
         <p class="fb-state">An intellectual and spiritual space devoted to the pursuit of clarity, wisdom, understanding and human transformation.</p>
         <div class="ft-social" role="group" aria-label="Social platforms">@@SOCIAL@@</div>
         <nav class="ft-dash" aria-label="Dashboards">
-          <a href="space.html"><span class="fd-t">My Space</span><span class="fd-s">Visitors' dashboard</span></a>
-          <a href="counsellor-desk.html"><span class="fd-t">Counsellor desk</span><span class="fd-s">Care team sign-in</span></a>
+          <a href="space.html" class="fd-space"><span class="fd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><span class="fd-txt"><span class="fd-t">My Space</span><span class="fd-s">Your saved reading and reflections</span></span></a>
+          <a href="counsellor-desk.html" class="fd-desk"><span class="fd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></svg></span><span class="fd-txt"><span class="fd-t">Counsellor desk <span class="fd-tag">Care team</span></span><span class="fd-s">For counsellors only &middot; sign in</span></span></a>
         </nav>
       </div>
       <nav class="ft-cols" aria-label="Footer">

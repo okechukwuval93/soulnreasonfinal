@@ -3167,6 +3167,21 @@ html[dir="rtl"] .hero-verse{direction:ltr;unicode-bidi:isolate}
 .ft-dash a:focus-visible{outline:2px solid #E5C77A;outline-offset:2px}
 .ft-dash .fd-t{font-weight:700;font-size:14px;line-height:1.2}
 .ft-dash .fd-s{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#B9B4A8}
+/* same marks as the header account menu: My Space gold and inviting, the desk teal and quieter, tagged for the care team */
+.ft-dash a{flex-direction:row;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:8px}
+.ft-dash .fd-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ft-dash .fd-ic{flex:none;width:36px;height:36px;border-radius:8px;display:grid;place-items:center}
+.ft-dash .fd-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ft-dash .fd-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ft-dash .fd-s{text-transform:none;letter-spacing:.02em;font-size:11px}
+.ft-dash a.fd-space{border-color:rgba(210,181,112,.6);background:rgba(210,181,112,.07)}
+.ft-dash a.fd-space:hover{border-color:#E5C77A;background:rgba(210,181,112,.14)}
+.ft-dash .fd-space .fd-ic{background:rgba(210,181,112,.18);color:#E5C77A}
+.ft-dash a.fd-desk{border-color:rgba(111,211,195,.28);background:transparent;color:#D5DAE3}
+.ft-dash a.fd-desk:hover{border-color:rgba(111,211,195,.7);background:rgba(74,182,166,.08)}
+.ft-dash .fd-desk .fd-ic{background:rgba(74,182,166,.14);color:#6FD3C3}
+.ft-dash .fd-desk .fd-t{font-weight:600;font-size:13.5px}
+.ft-dash .fd-tag{font:600 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 6px;border-radius:3px;background:rgba(74,182,166,.18);color:#8FE3D6}
 @media (max-width:420px){.ft-dash a{flex:1 1 100%}}
 .site-footer{overflow:hidden;overflow:clip} /* clip: the big background mark can't be scrolled into view by a focus jump */
 
