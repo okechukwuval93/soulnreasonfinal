@@ -50,7 +50,7 @@ const PW1 = 'quiet river morning light', PW2 = 'second quiet river phrase', PWO 
   await a.fill('#f_name', 'Ada Obi'); await a.fill('#f_username', 'ada.obi');
   await a.waitForFunction(() => /available/.test(document.getElementById('f_username_h').textContent), null, { timeout: 6000 });
   ok('username availability is checked as you type', /@ada\.obi is available/.test(await a.textContent('#f_username_h')));
-  await a.fill('#f_email', 'Ada@Example.com'); await a.fill('#f_password', 'short');
+  await a.fill('#f_email', 'Ada@Example.com'); await a.fill('#f_whatsapp', '0803 123 4567'); await a.fill('#f_password', 'short');
   ok('password guide warns about a short password', /Too short/.test(await a.textContent('#f_password_h')));
   await a.fill('#f_password', PW1);
   ok('a long phrase reads as good or strong', /Strong|Good/.test(await a.textContent('#f_password_h')));
@@ -84,6 +84,7 @@ const PW1 = 'quiet river morning light', PW2 = 'second quiet river phrase', PWO 
   await a.waitForFunction(() => /in sync/.test(document.getElementById('spSyncState').textContent), null, { timeout: 8000 });
   ok('after closing and reopening the browser: still signed in, My Space in sync', /Ada Obi \(@ada\.obi\)/.test(await a.textContent('#spWho')));
   await a.goto(U + '/account.html'); await waitHeading(a, /Ada Obi/);
+  ok('the optional WhatsApp number was saved with its country code', (await a.inputValue('#f_pwhatsapp')) === '+2348031234567');
   ok('the account page goes straight to settings, never the sign-in form', (await a.$('#f_id')) === null && /Member/.test(await a.textContent('.acct-card .sp-sub')));
 
   // an Edifying Room request sent while signed in
@@ -154,6 +155,7 @@ const PW1 = 'quiet river morning light', PW2 = 'second quiet river phrase', PWO 
   ok('the overview shows an application waiting', /1 asking to join the care team/.test(await O.p.textContent('.adm-stats')));
   await O.p.click('.adm-stat:has-text("Accounts")'); await O.p.waitForSelector('.adm-acct', { timeout: 8000 });
   ok('the accounts tile opens the applications, with what they wrote', (await O.p.inputValue('#admAcctFilter')) === 'applications' && /pastoral care/.test(await O.p.textContent('.adm-acct')));
+  ok('the admin sees the WhatsApp number on the account', /\+2348031234567/.test(await O.p.textContent('.adm-acct')));
   ok('the admin never sees password hashes', !/scrypt\$/.test(await O.p.content()));
   await O.p.click('.adm-acct button:has-text("Approve as counsellor")');
   await O.p.waitForFunction(() => /Approved/.test(document.querySelector('.adm-acct .adm-status').textContent), null, { timeout: 8000 });

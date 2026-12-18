@@ -128,6 +128,7 @@
       name: field(form, { name: 'name', label: 'Full name', auto: 'name', max: 80 }),
       username: field(form, { name: 'username', label: 'Username', auto: 'username', max: 30, cap: false, help: '3 to 30 letters, numbers, dots or underscores. Others never see your email.' }),
       email: field(form, { name: 'email', label: 'Email address', type: 'email', auto: 'email', mode: 'email', max: 254, help: 'We will send a link to confirm it.' }),
+      whatsapp: field(form, { name: 'whatsapp', label: 'WhatsApp number (optional)', type: 'tel', auto: 'tel', mode: 'tel', max: 24, help: 'With your country code, for example +234 803 123 4567. Only the Soul and Reason team can see it.' }),
       password: field(form, { name: 'password', label: 'Password', type: 'password', auto: 'new-password', max: 200, help: 'At least 10 characters. A short phrase is easy to remember and hard to guess.' }),
       confirm: field(form, { name: 'confirm', label: 'Confirm password', type: 'password', auto: 'new-password', max: 200 }),
     };
@@ -165,10 +166,11 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(f.email.input.value.trim())) local.email = 'Please enter a valid email address.';
       if (f.password.input.value.length < 10) local.password = 'Use at least 10 characters.';
       if (f.confirm.input.value !== f.password.input.value) local.confirm = 'The passwords do not match.';
+      var wa = f.whatsapp.input.value.trim(); if (wa && !/^\+?[\d\s().-]{7,24}$/.test(wa)) local.whatsapp = 'Please use digits only, with your country code, or leave it empty.';
       if (!cb.checked) local.terms = 'Please accept the terms and privacy notice.';
       if (Object.keys(local).length) { fieldErrors(f, { json: { fields: local } }); msg.textContent = 'Please check the highlighted fields.'; return; }
       busy(b, true, 'Creating your account…');
-      call({ action: 'register', name: f.name.input.value.trim(), username: f.username.input.value.trim(), email: f.email.input.value.trim(), password: f.password.input.value, confirm: f.confirm.input.value, terms: cb.checked, website: hpi.value }).then(function (x) {
+      call({ action: 'register', name: f.name.input.value.trim(), username: f.username.input.value.trim(), email: f.email.input.value.trim(), whatsapp: f.whatsapp.input.value.trim(), password: f.password.input.value, confirm: f.confirm.input.value, terms: cb.checked, website: hpi.value }).then(function (x) {
         busy(b, false);
         if (x.json.ok) { checkInbox(x.json.email); return; }
         msg.textContent = msgOf(x); fieldErrors(f, x);
@@ -266,6 +268,7 @@
     section('Profile', function (c) {
       var form = el('form', 'sp-form acct-form'); form.noValidate = true; c.appendChild(form);
       var n = field(form, { name: 'pname', label: 'Full name', auto: 'name', max: 80, value: u.name, help: u.role === 'member' ? '' : 'This is the name visitors see on the desk.' });
+      var wa = field(form, { name: 'pwhatsapp', label: 'WhatsApp number (optional)', type: 'tel', auto: 'tel', mode: 'tel', max: 24, value: u.whatsapp, help: 'With your country code. Only the Soul and Reason team can see it. Clear it to remove it.' });
       var t = null, bio = null, av = null;
       if (u.role !== 'member') {
         t = field(form, { name: 'ptitle', label: 'Professional title', max: 80, value: u.title, help: 'For example: Licensed counsellor, Pastoral care.' });
@@ -275,9 +278,9 @@
       }
       var r = el('div', 'sp-row'); form.appendChild(r); var b = button(r, 'Save profile', true, 'submit'); var msg = status(form);
       form.addEventListener('submit', function (e) {
-        e.preventDefault(); n.err(''); busy(b, true, 'Saving…');
-        var body = { action: 'profile', name: n.input.value }; if (t) { body.title = t.input.value; body.avail = av.input.value; body.bio = bio.value; }
-        call(body).then(function (x) { busy(b, false); if (x.json.ok) { me = x.json.user; hint(me); h.textContent = me.name; msg.textContent = 'Saved.'; } else { msg.textContent = msgOf(x); fieldErrors({ name: n }, x); } });
+        e.preventDefault(); n.err(''); wa.err(''); busy(b, true, 'Saving…');
+        var body = { action: 'profile', name: n.input.value, whatsapp: wa.input.value.trim() }; if (t) { body.title = t.input.value; body.avail = av.input.value; body.bio = bio.value; }
+        call(body).then(function (x) { busy(b, false); if (x.json.ok) { me = x.json.user; hint(me); h.textContent = me.name; if (me.whatsapp) wa.input.value = me.whatsapp; msg.textContent = 'Saved.'; } else { msg.textContent = msgOf(x); fieldErrors({ name: n, whatsapp: wa }, x); } });
       });
     });
 

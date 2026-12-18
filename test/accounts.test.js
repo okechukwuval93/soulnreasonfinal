@@ -62,6 +62,22 @@ test('registration validates every field, on the server', async () => {
   assert.equal(r.mail.length, 0);
 });
 
+test('WhatsApp is optional: checked, stored with its country code, seen by the person and admins only, and editable', async () => {
+  const r = rig();
+  const bad = await r.call(reg({ whatsapp: 'call me maybe' }));
+  assert.equal(bad.status, 400); assert.match(bad.json.fields.whatsapp, /country code/);
+  assert.equal((await r.call(reg({ whatsapp: '123' }))).json.fields.whatsapp !== undefined, true);
+  const u = await member(r, { whatsapp: '0803 123 4567' });
+  assert.equal(u.whatsapp, '+2348031234567');
+  const p1 = await r.call({ action: 'profile', name: 'Ada Obi', whatsapp: '+44 20 7946 0958' });
+  assert.equal(p1.json.user.whatsapp, '+442079460958');
+  assert.equal((await r.call({ action: 'profile', name: 'Ada Obi', whatsapp: 'nope' })).status, 400);
+  assert.equal((await r.call({ action: 'profile', name: 'Ada Obi' })).json.user.whatsapp, '+442079460958');   // left out: unchanged
+  assert.equal((await r.call({ action: 'profile', name: 'Ada Obi', whatsapp: '' })).json.user.whatsapp, '');  // cleared: removed
+  const b = rig(); const nb = await member(b, { username: 'no.phone', email: 'np@example.com' });
+  assert.equal(nb.whatsapp, '');
+});
+
 test('a new account is pending until the email is confirmed; the link works once', async () => {
   const r = rig();
   const out = await r.call(reg());

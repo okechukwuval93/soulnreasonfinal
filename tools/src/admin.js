@@ -370,7 +370,7 @@
     if (u.application) chips.appendChild(chip('Asked to join the team', 'info'));
     top.appendChild(chips); card.appendChild(top);
     card.appendChild(facts([['Joined', when(u.created)], ['Last sign-in', u.lastLogin ? when(u.lastLogin.at) + ' · ' + u.lastLogin.dev : 'Never'], ['Signed-in devices', String(u.sessions == null ? '–' : u.sessions)],
-      ['Role comes from', u.grantedBy ? u.grantedBy + ' (an environment variable)' : ''], ['Title', u.title], ['Availability', u.avail]]));
+      ['WhatsApp', u.whatsapp], ['Role comes from', u.grantedBy ? u.grantedBy + ' (an environment variable)' : ''], ['Title', u.title], ['Availability', u.avail]]));
     if (u.application) { card.appendChild(el('p', 'adm-label', 'What they wrote')); card.appendChild(el('p', 'adm-text', u.application.note)); }
     var note = el('p', 'adm-status'); note.setAttribute('role', 'status');
     var acts = el('footer', 'adm-acts');
