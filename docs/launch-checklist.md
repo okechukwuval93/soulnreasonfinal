@@ -1,4 +1,4 @@
-# Soul and Reason: switch-on checklist (translation, Clarity Desk, Daily Word)
+# Soul and Reason: switch-on checklist (Clarity Desk, Daily Word)
 
 Nothing here has been run against the real services yet. Every test so far used stand-in servers, so do the final test step below with your own email address.
 
@@ -10,7 +10,7 @@ Nothing here has been run against the real services yet. Every test so far used 
 
 | Feature | Variable | What to put | Needed? |
 |---|---|---|---|
-| Translation and Clarity Desk | `ANTHROPIC_API_KEY` | key from console.anthropic.com (set a monthly spend limit there too) | Required |
+| Clarity Desk | `ANTHROPIC_API_KEY` | key from console.anthropic.com (set a monthly spend limit there too) | Required |
 | Clarity Desk | `CLARITY_HASH_SALT` | any long random string | Recommended |
 | Limits, sign-ups, feedback | Upstash Redis store | add from the Vercel Marketplace; it sets `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for you | Required for stored sign-ups; recommended for reliable limits |
 | Daily Word email | `RESEND_API_KEY` | from resend.com | Required |
@@ -19,7 +19,6 @@ Nothing here has been run against the real services yet. Every test so far used 
 | Daily Word email | `CRON_SECRET` | any long random string; Vercel sends it to the daily job | Required |
 | Daily Word email | `SITE_URL` | `https://yourdomain` (used in email links) | Required |
 | Daily Word email | `MAIL_ADDRESS` | postal address for the email footer | Optional |
-| Translation | `TRANSLATE_MODEL`, `TRANSLATE_BURST`, `TRANSLATE_DAILY_VISITOR`, `TRANSLATE_GLOBAL_DAILY` | tuning only | Optional |
 
 Make a random string with: `node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"`
 
@@ -31,12 +30,13 @@ These are separate from the keys above and stay closed until every item for them
 |---|---|---|
 | Private requests (the Edifying Room form) | `TEARING_ROOM_KEY` | 64 hex characters; encrypts requests. Needs Upstash. |
 | | `TEARING_ROOM_OPEN` | `1` only when a trained person is ready to read requests |
-| | `TEARING_ROOM_RETENTION_DAYS` | days before auto-delete (default 30) |
+| | `TEARING_ROOM_RETENTION_DAYS` | optional: days before auto-delete, 1 to 365. Leave it out to keep requests until you delete them |
 | | `TEARING_ROOM_NOTIFY_WEBHOOK` | optional private https URL; receives only "new request TR-xxxx", never content |
 | Live text chat | `CHAT_OPEN` | `1` only when counsellors are ready to staff the desk |
 | | `CHAT_OPERATORS` | `Ada:<24+ random chars>,Ben:<24+ random chars>`: first name, then that person's own access code |
 | | `CHAT_RESPONSE_TARGET_MIN`, `CHAT_RETENTION_HOURS` | reminder target (default 5) and auto-delete (default 24) |
 | Testimonies | `TESTIMONY_OPEN` | `1` to accept submissions for your review; nothing publishes automatically |
+| Admin page | `ADMIN_KEY` | 32+ random characters; opens `/admin.html`, where you read requests, testimonies, subscribers, members and feedback. Needs Upstash, and `TEARING_ROOM_KEY` to read requests and testimonies. Never share it; change it and redeploy to lock everyone out |
 
 - The counsellor desk is at `/counsellor-desk.html`: it is not linked anywhere, is marked noindex, and each counsellor signs in with their own code.
 - Test with two devices: send a request and a chat as a visitor from one, answer from the desk on the other, then confirm both are deleted after the retention period you set.
@@ -51,7 +51,6 @@ These are separate from the keys above and stay closed until every item for them
 - [ ] The Bible text: the KJV passages were written from recall and still need your check (or attach a KJV file and I will verify).
 
 ## 3. What each feature does until its keys are in
-- **Translation:** the language menu says translation is not switched on yet.
 - **Clarity Desk:** shows a "not switched on yet" panel and points to the Edifying Room.
 - **Sign-up form:** without Upstash, opens the visitor's own email app with a pre-filled message, so nothing is lost but nothing is stored.
 - **Daily Word:** nothing is sent.
@@ -63,7 +62,6 @@ These are separate from the keys above and stay closed until every item for them
 - Your list lives in Upstash under the hash `sr:subs` (Upstash console > Data Browser). Each email carries a one-click unsubscribe link.
 
 ## 5. Test after deploying (use your own address)
-- [ ] Open the site, choose another language, and confirm the page translates.
 - [ ] Open the Clarity Desk, accept the notice, and send a message.
 - [ ] Sign up with your own email; confirm it appears in `sr:subs`.
 - [ ] Trigger a send once by hand and read the email in your inbox (check the unsubscribe link works). Remember readings exist only from 1 January 2027, so before then the engine previews Day 1.
@@ -71,3 +69,24 @@ These are separate from the keys above and stay closed until every item for them
 
 ## 6. Still open from earlier
 Counsellor consent and contacts, emergency numbers, legal review of the privacy text (NDPR/GDPR), device testing, and the KJV text check. The KJV text for the 2027 passages that had only a reference, and for all 2028 passages, was written from recall and has not been verified against a KJV file.
+
+## Translation
+The site no longer has its own language menu or translation API. Visitors use their browser's built-in translation (Chrome, Edge and Safari offer it automatically for an English page). Scripture quotations are marked translate="no" so the KJV wording stays exact.
+
+## Google: analytics and search (added December 2026)
+
+The site must be live on its own domain first. On 18 December 2026 https://soulandreason.com was serving a placeholder page (title "Soul and Reason", /about.html and /sitemap.xml returned 404), so Google cannot index this site until it is deployed there. www.soulandreason.com redirects to the bare domain, so every canonical link and the sitemap use https://soulandreason.com (one setting: SITE in tools/build_site.py, or SITE_URL when building).
+
+Google Analytics 4 (free):
+1. At analytics.google.com create a property for Soul and Reason and a Web data stream for https://soulandreason.com. Copy the Measurement ID (G-...).
+2. Paste it into tools/build_site.py: GA_ID = (os.environ.get('GA_MEASUREMENT_ID') or 'G-YOURID').strip().upper()
+3. Run python tools/build_site.py, bump CACHE_NAME in public/service-worker.js, deploy.
+4. Visitors see "May we count your visit?" and nothing from Google loads until they choose Allow. The choice can be changed from "Analytics choice" in the footer. Never on My Space, admin or the counsellor desk. The privacy policy gains a Google Analytics paragraph automatically when an ID is set.
+5. In GA, Admin > Data settings > Data retention: pick what you want (2 months is the default). Leave Google signals off.
+
+Google Search Console (free; this is what gets the site into Google search):
+1. At search.google.com/search-console add a Domain property for soulandreason.com and verify it with the DNS TXT record it gives you (add it in Cloudflare DNS). Nothing changes in the site.
+   (Or a URL-prefix property with the HTML tag method: paste only the content value into GSC_VERIFY in tools/build_site.py and rebuild.)
+2. Sitemaps > submit https://soulandreason.com/sitemap.xml
+3. URL Inspection > the home page > Request indexing. Do the same for about.html, books.html and support.html.
+4. Indexing usually starts within days; ranking for "Soul and Reason" follows once Google has crawled the site. Links from the Facebook, Instagram and TikTok profiles to https://soulandreason.com help.

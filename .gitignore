@@ -1,0 +1,6 @@
+# Local secrets: real values live in Netlify/Vercel, never in the repo
+.env
+.env.*
+!.env.example
+
+node_modules/

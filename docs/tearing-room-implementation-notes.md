@@ -14,7 +14,7 @@ The specification asks for a full counselling platform: live chat, voice calls, 
 | Consent step | Plain-language points (nature of service, who reads it, storage, limits of confidentiality, safeguarding exception, how to end or ask for someone else). Consent version and time are recorded. |
 | Honest failure handling | Store down: "NOT received", message kept on screen, email fallback. Network down: "NOT sent". Duplicate submit: same reference, stored once. Rate limits. |
 | Minors | A separate pathway. Under-18s are not accepted into the adult workflow, and nothing they enter is sent or stored. |
-| Privacy | Requests are encrypted (AES-256-GCM) before storage, auto-deleted after 30 days by default (configurable), never logged, never in the URL or browser storage, no drafts saved. Not used for advertising, profiling or AI training. |
+| Privacy | Requests are encrypted (AES-256-GCM) before storage, kept until the team deletes them (set `TEARING_ROOM_RETENTION_DAYS` to auto-delete instead), never logged, never in the URL or browser storage, no drafts saved. Not used for advertising, profiling or AI training. |
 | Service page | `edifying-room.html`: what it is and is not (listening, counselling, pastoral guidance, clinical care), a table of what is and is not available today, privacy in plain language, limits and safety, the conduct principles. |
 | Privacy notice | Updated to describe exactly what the Edifying Room form stores. |
 | Receiving side (interim) | `scripts/read-tearing-requests.js`: an authorised person lists and decrypts pending requests and deletes handled ones. Optional webhook sends only "new request TR-xxxx" (no content). |

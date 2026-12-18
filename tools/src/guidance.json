@@ -1,0 +1,627 @@
+{
+  "version": 1,
+  "status": "draft: written from the site's own material, awaiting the owner's review",
+  "label": "Curated guidance from Soul and Reason",
+  "note": "Scripture is quoted only from The 300 Scriptures (KJV) on this site: list each reference exactly as it appears there and the build adds the text.",
+  "pillars": [
+    {"id": "philosophy-of-life", "name": "Philosophy of Life", "question": "What is a life well lived?"},
+    {"id": "human-psychology", "name": "Human Psychology", "question": "Why do we think, feel and choose the way we do?"},
+    {"id": "morality-and-ethics", "name": "Morality and Ethics", "question": "What is right, and what does it cost?"},
+    {"id": "metaphysics", "name": "Metaphysics", "question": "What is real?"},
+    {"id": "spirituality", "name": "Spirituality", "question": "How does a person live before God?"},
+    {"id": "biblical-integration", "name": "Biblical Integration", "question": "What happens when the whole person is read through Scripture?"}
+  ],
+  "paths": [
+    {
+      "id": "decision",
+      "pillar": "philosophy-of-life",
+      "title": "A decision in front of me",
+      "for": "When you have to choose and every option seems to cost something.",
+      "intro": "Hard decisions rarely feel hard because we lack options. They feel hard because something we value sits on each side. This path will not choose for you. It will help you see what is really being weighed.",
+      "explain": [
+        "Most decisions carry two layers: the facts (money, time, distance, people involved) and the meaning (what each choice says about who you are becoming). Confusion often comes from arguing about the facts when the real tension is in the meaning.",
+        "Scripture does not promise that every road will be easy. It promises direction to the person who keeps asking honestly, and wisdom to the one who admits they lack it."
+      ],
+      "questions": [
+        "If you had to explain this decision to someone you trust in two sentences, what would you say?",
+        "What are you afraid of losing on each side?",
+        "Which option would you choose if no one else would ever know or judge it, and why?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "I keep going round in circles", "step": "Write each option at the top of a page. Under each, list what it protects and what it costs. Stop when you have five lines each. Patterns show on paper that stay hidden in the head."},
+          {"label": "I know what is right but I am afraid", "step": "Name the fear in one sentence, then name the smallest step that would move you toward the right choice. Fear shrinks when it becomes specific and the next step becomes small."},
+          {"label": "I need more information first", "step": "Write down the two or three facts that would actually change your mind, and who could give you each one. Then set a date by which you will decide, so that gathering does not become hiding."}
+        ]
+      },
+      "scriptures": ["Proverbs 3:5–6", "James 1:5", "Proverbs 16:9"],
+      "practice": [
+        "Give yourself one quiet, unhurried hour with the questions above before you decide.",
+        "Ask one person of proven character, not just one who agrees with you, what they see.",
+        "Decide, then take the first concrete step within 48 hours."
+      ],
+      "resources": [
+        {"href": "read-gods-plan.html", "label": "Where are you in God’s plan?"},
+        {"href": "read-beginning-of-wisdom.html", "label": "The beginning of wisdom is humility"}
+      ]
+    },
+    {
+      "id": "purpose",
+      "pillar": "philosophy-of-life",
+      "title": "I don’t know what my life is for",
+      "for": "When the days are full but feel empty, or you sense you were made for more.",
+      "intro": "Questions about purpose are not a sign that something is wrong with you. They are often the first sign that you are paying attention.",
+      "explain": [
+        "Purpose is rarely found as one grand announcement. More often it is recognised in small faithfulness: the work your hands keep returning to, the needs that move you, the gifts other people keep noticing in you.",
+        "Scripture places purpose first in who you are before what you do. You are described as workmanship, made with intention, and called to walk in what was prepared."
+      ],
+      "questions": [
+        "When have you felt most fully alive and useful? What were you doing, and for whom?",
+        "What need in the world do you find you cannot ignore?",
+        "What would you regret not having attempted, ten years from now?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "I feel stuck in my current season", "step": "Before looking for a new door, ask what faithfulness looks like where you already stand. Choose one way to serve well in your present place this week."},
+          {"label": "I have too many ideas and no direction", "step": "List your ideas, then mark only the ones that serve someone beyond yourself and use a gift others have confirmed. Start with one of those, for thirty days."},
+          {"label": "I have never really thought about it", "step": "Begin with the three questions above. Write one honest answer to each, without editing yourself. Return to them in a week and notice what has stayed."}
+        ]
+      },
+      "scriptures": ["Ephesians 2:10", "Micah 6:8", "Proverbs 19:21"],
+      "practice": [
+        "Keep a short note for seven days: one moment each day that felt meaningful, and why.",
+        "Ask two people who know you well what they think you are good at.",
+        "Choose one small act of service that matches what you noticed."
+      ],
+      "resources": [
+        {"href": "read-the-becoming.html", "label": "The Becoming"},
+        {"href": "you.html", "label": "Y.O.U., the first book"}
+      ]
+    },
+    {
+      "id": "season",
+      "pillar": "philosophy-of-life",
+      "title": "A season of waiting or change",
+      "for": "When something has ended, nothing new has begun, and you are in between.",
+      "intro": "In-between seasons are some of the most uncomfortable a person can live through. They are also where much of a life is quietly formed.",
+      "explain": [
+        "Waiting is not the same as doing nothing. It is a season in which roots grow before fruit shows. What you build in yourself now, patience, honesty, steadiness, will be what you carry into the next season.",
+        "Scripture speaks of strength that is renewed in waiting, not after it."
+      ],
+      "questions": [
+        "What has ended, or is ending, that you have not yet fully let go of?",
+        "What are you hoping the next season will give you?",
+        "What could grow in you during this wait that could not grow any other way?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "I am grieving what ended", "step": "Give the loss its name and its time. Write down what was good about what ended. Grief that is acknowledged moves; grief that is ignored settles in."},
+          {"label": "I am impatient for what is next", "step": "Choose one thing you can prepare now that the next season will need: a skill, a habit, a relationship. Preparation turns waiting into building."},
+          {"label": "I feel forgotten", "step": "Read the passages below slowly, once a day this week. Then tell one trusted person how this season really feels."}
+        ]
+      },
+      "scriptures": ["Isaiah 40:29–31", "Psalm 27:14", "Lamentations 3:22–26"],
+      "practice": [
+        "Set one small, daily rhythm that steadies you: a walk, a reading, a fixed time to pray.",
+        "Write down one thing each week you have learned in this season.",
+        "Resist the urge to rush into anything just to escape the in-between."
+      ],
+      "resources": [
+        {"href": "read-time-and-reality.html", "label": "Time"},
+        {"href": "the-word.html", "label": "The Word: a daily reading"}
+      ]
+    },
+    {
+      "id": "overwhelm",
+      "pillar": "human-psychology",
+      "title": "My mind will not settle",
+      "for": "When thoughts race, worries pile up and rest will not come.",
+      "intro": "An overwhelmed mind is usually a mind carrying too many unfinished things at once. This path will help you set some of them down, one at a time.",
+      "explain": [
+        "The mind treats every open loop, every unmade decision and unspoken worry, as something to keep holding. Writing things down and choosing what to set aside today gives it permission to rest.",
+        "Scripture does not shame a troubled mind. It points to where the mind can be stayed: on what is true, honest, just and of good report, and on the One who invites the weary to come."
+      ],
+      "questions": [
+        "What are the three things weighing on you most right now?",
+        "Which of them can you actually act on today, and which can only be carried or released?",
+        "What would \"enough for today\" look like?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "Too many tasks", "step": "Write every task down. Circle the three that matter most. Do the first one before anything else, and give yourself permission to leave the rest for tomorrow."},
+          {"label": "Too many worries", "step": "For each worry, write: what I can do about it, and what I cannot. Act on the first list. Hand the second over in prayer, by name."},
+          {"label": "I don’t know why I feel this way", "step": "Slow down first: breathe slowly for two minutes, drink water, step outside if you can. Then come back to the questions above. Sometimes the body needs settling before the mind can."}
+        ]
+      },
+      "scriptures": ["Isaiah 26:3", "Philippians 4:8", "Matthew 11:28–30", "2 Timothy 1:7"],
+      "practice": [
+        "Write down what is on your mind before you sleep tonight.",
+        "Choose one thing to stop or postpone this week.",
+        "If the weight does not lift over several weeks, or affects your sleep, eating or safety, speak to a doctor or a trusted counsellor."
+      ],
+      "resources": [
+        {"href": "read-when-the-lord-is-your-shepherd.html", "label": "When the LORD is your Shepherd"},
+        {"href": "edifying-room.html", "label": "Write to a real person in the Edifying Room"}
+      ]
+    },
+    {
+      "id": "blind-spots",
+      "pillar": "human-psychology",
+      "title": "I might be seeing this one-sidedly",
+      "for": "When you suspect your view of a person or situation may not be the whole picture.",
+      "intro": "Every mind has blind spots. We notice what agrees with us, remember what flatters us and rush to conclusions. Admitting this is not weakness; it is the beginning of wisdom.",
+      "explain": [
+        "One common pattern is confirmation bias: once we hold a view, we look for evidence that supports it and overlook what does not. Another is answering before we have fully heard.",
+        "Scripture names both: the one who answers a matter before hearing it, and the prudent person who looks well to their going."
+      ],
+      "questions": [
+        "What do you currently believe about this situation or person?",
+        "What evidence might point the other way, if you were honest?",
+        "Whose perspective have you not yet really heard?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "In a conflict with someone", "step": "Write the other person’s side as fairly as you can, as if you had to defend it. Then ask them one genuine question before you respond."},
+          {"label": "Making a judgement or decision", "step": "Before you decide, look for one piece of information that would prove you wrong. If you cannot find any, ask someone who disagrees with you."},
+          {"label": "About myself", "step": "Ask one trusted person: \"Is there something about me that I don’t see?\" Then listen without defending yourself."}
+        ]
+      },
+      "scriptures": ["Proverbs 18:13", "Proverbs 18:15", "Proverbs 14:15", "1 Thessalonians 5:21"],
+      "practice": [
+        "In your next disagreement, repeat back what you heard before you reply.",
+        "Read one thoughtful view that differs from yours this week.",
+        "Notice when you feel certain very quickly, and pause there."
+      ],
+      "resources": [
+        {"href": "read-confirmation-bias.html", "label": "Confirmation Bias"},
+        {"href": "read-cognitive-biases.html", "label": "Cognitive biases"}
+      ]
+    },
+    {
+      "id": "reactions",
+      "pillar": "human-psychology",
+      "title": "Why do I react the way I do?",
+      "for": "When anger, withdrawal or anxiety shows up faster than you can think.",
+      "intro": "Your temperament shapes how quickly you react and in which direction. It explains a great deal, but it is not destiny.",
+      "explain": [
+        "Some people flare up, some shut down, some over-think, some over-please. These patterns often formed for good reasons, to protect or cope, and continue long after the reason has passed.",
+        "Scripture values the one who rules their own spirit more than the one who takes a city. Self-control is described as strength, not repression."
+      ],
+      "questions": [
+        "Describe the last time you reacted in a way you regretted. What happened just before?",
+        "What were you feeling underneath the reaction (hurt, fear, shame, tiredness)?",
+        "What would you have liked to do instead?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to your usual pattern?",
+        "options": [
+          {"label": "I flare up", "step": "Practise a pause: when you feel the heat rise, say \"Let me come back to this\" and step away for ten minutes before responding."},
+          {"label": "I shut down or withdraw", "step": "Practise naming one feeling out loud to someone safe, even just \"I’m finding this hard to talk about.\""},
+          {"label": "I worry and over-think", "step": "Give the worry a set time: fifteen minutes to think and write it through, then close the page and do something with your hands."}
+        ]
+      },
+      "scriptures": ["Proverbs 16:32", "Proverbs 25:28", "James 1:19", "Proverbs 20:5"],
+      "practice": [
+        "Notice your early warning signs this week: tight jaw, racing thoughts, wanting to leave.",
+        "Choose your pause in advance, so it is ready when you need it.",
+        "Repair quickly when you get it wrong: a simple, honest apology."
+      ],
+      "resources": [
+        {"href": "read-temperament-not-destiny.html", "label": "Temperament is not destiny"}
+      ]
+    },
+    {
+      "id": "costly-right",
+      "pillar": "morality-and-ethics",
+      "title": "Doing the right thing will cost me",
+      "for": "When honesty or integrity might cost you money, position, approval or a relationship.",
+      "intro": "Few moral choices are hard because we cannot tell right from wrong. They are hard because the right thing has a price.",
+      "explain": [
+        "Integrity means being one person in every room. It is built in small choices long before it is tested in large ones.",
+        "Scripture is honest that doing right may not pay quickly. It also says that better is a little with righteousness than great revenues without right, and that those who do not grow weary will reap in due season."
+      ],
+      "questions": [
+        "What exactly is the right thing here, said plainly?",
+        "What will it cost you, realistically, not in the worst imagined case?",
+        "What will it cost you, and others, if you do not do it?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "I am being asked to do something wrong", "step": "Decide now what you will say, in one calm sentence, so you are not deciding under pressure. If it involves law or safety, find out who you can report it to."},
+          {"label": "I have already done something wrong", "step": "Write down what you did and who it affected. Consider what honest repair would look like, and take the first step, even if it is only admitting it to one person."},
+          {"label": "I am afraid of what people will think", "step": "Ask whose approval you are seeking. Then picture yourself five years from now: which choice will you be glad you made?"}
+        ]
+      },
+      "scriptures": ["Proverbs 11:3", "Proverbs 16:8", "Micah 6:8", "Galatians 6:9"],
+      "practice": [
+        "Talk it through with one person of proven integrity.",
+        "Do the right thing in the smallest available way first.",
+        "Write down why you chose it, so you remember when the cost comes."
+      ],
+      "resources": [
+        {"href": "read-the-crowd-is-not-always-right.html", "label": "The crowd is not always right"},
+        {"href": "read-salt-and-light.html", "label": "Salt and light"}
+      ]
+    },
+    {
+      "id": "hurt",
+      "pillar": "morality-and-ethics",
+      "title": "Someone hurt me",
+      "for": "When you are carrying an injury from someone and do not know what to do with it.",
+      "intro": "Being hurt is real, and what was done to you matters. Forgiveness, when it comes, does not pretend otherwise.",
+      "explain": [
+        "Forgiveness is releasing the debt someone owes you: giving up the right to repay them. It is not saying the wrong was acceptable, and it is not the same as trusting them again or staying in harm’s way.",
+        "Scripture asks us to forgive as we have been forgiven, and also to put away bitterness, which harms the one who carries it most."
+      ],
+      "questions": [
+        "What happened, and how did it affect you?",
+        "What do you feel they owe you?",
+        "What would it mean for you, not for them, to be free of this?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "I am still very angry", "step": "Anger is not a sin in itself. Write down what you are angry about, all of it, then decide what you will not do with that anger (repay, gossip, plot). Forgiveness can come later."},
+          {"label": "I want to forgive but cannot", "step": "Forgiveness is often a decision repeated many times before it becomes a feeling. Begin by praying for the willingness, and say the person’s name in that prayer."},
+          {"label": "I am still in danger from them", "step": "Your safety comes first. Forgiving someone does not mean staying near them. Please speak to someone you trust, or contact local emergency or support services."}
+        ]
+      },
+      "scriptures": ["Colossians 3:13", "Ephesians 4:29–32", "Matthew 18:21–22"],
+      "practice": [
+        "Write a letter to the person that you do not send. Say everything.",
+        "Choose one boundary that protects you going forward.",
+        "Notice, without judging yourself, how often the hurt returns, and bring it back to God each time."
+      ],
+      "resources": [
+        {"href": "read-where-love-lives.html", "label": "Where love lives"},
+        {"href": "edifying-room.html", "label": "Write to a real person in the Edifying Room"}
+      ]
+    },
+    {
+      "id": "pressure",
+      "pillar": "morality-and-ethics",
+      "title": "Everyone around me thinks otherwise",
+      "for": "When the crowd, at work, online, among friends or family, pulls one way and your conscience another.",
+      "intro": "The crowd is not always wrong. It is not always right either. The question is not who is louder but what is true.",
+      "explain": [
+        "Belonging matters deeply to people, and that is why pressure to conform is so strong. Standing apart can feel like losing your place.",
+        "Scripture calls us not to be conformed to this world, but transformed by the renewing of the mind, and to choose whom we will serve."
+      ],
+      "questions": [
+        "What is the crowd saying or doing, and what is your conscience saying?",
+        "What evidence or conviction supports your view?",
+        "Who else, even one person, sees it the way you do?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "I am going along to fit in", "step": "Choose one small, quiet way to act on your conviction this week, without arguing. Small faithfulness builds the courage for larger moments."},
+          {"label": "I am not sure who is right", "step": "Test both views honestly: what does Scripture say, what does the evidence show, what do wise people you respect think? Hold fast to what proves good."},
+          {"label": "I feel alone in this", "step": "Find one person who shares your conviction and talk with them. Choose your company deliberately, because it shapes you."}
+        ]
+      },
+      "scriptures": ["Romans 12:2", "Proverbs 13:20", "Joshua 24:14–15"],
+      "practice": [
+        "Write your conviction in one sentence and keep it where you will see it.",
+        "Disagree respectfully when it matters; stay silent when it does not.",
+        "Spend time this week with people who strengthen you."
+      ],
+      "resources": [
+        {"href": "read-the-crowd-is-not-always-right.html", "label": "The crowd is not always right"}
+      ]
+    },
+    {
+      "id": "meaning",
+      "pillar": "metaphysics",
+      "title": "Is any of this real or meaningful?",
+      "for": "When the world feels random, or you wonder whether anything is behind it all.",
+      "intro": "The question \"Is there anything more?\" is one of the oldest human questions. Asking it honestly is part of the search, not a failure of it.",
+      "explain": [
+        "Philosophy and Scripture both notice the same things: order in the universe, the strangeness of consciousness, and a moral sense that seems to point beyond us.",
+        "The Bible speaks of creation as a message, the heavens declaring glory day after day, and of God as not far from every one of us."
+      ],
+      "questions": [
+        "What made you start asking this question now?",
+        "What, in your experience, points toward meaning, and what against it?",
+        "If there were a God who wanted to be found, what would you hope that God would be like?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "I am thinking it through intellectually", "step": "Read one of the pieces below slowly, then write down the strongest argument on each side. Honest searching welcomes the hardest questions."},
+          {"label": "Something happened that shook me", "step": "Big questions often arrive after loss or shock. Be gentle with yourself, and consider talking it through with someone in the Edifying Room."},
+          {"label": "I feel empty more than confused", "step": "Spend time this week outdoors, looking up. Read Psalm 19 slowly. Sometimes meaning is felt before it is understood."}
+        ]
+      },
+      "scriptures": ["Psalm 19:1–4", "Acts 17:24–28", "Psalm 8:3–6"],
+      "practice": [
+        "Write down the question in your own words and keep returning to it.",
+        "Read one piece below this week.",
+        "Talk with someone who has wrestled with the same question."
+      ],
+      "resources": [
+        {"href": "read-the-nature-of-reality.html", "label": "Mind and matter"},
+        {"href": "read-reality.html", "label": "Reality"},
+        {"href": "subject-metaphysics.html", "label": "Metaphysics: What is real?"}
+      ]
+    },
+    {
+      "id": "time",
+      "pillar": "metaphysics",
+      "title": "Life is passing too quickly",
+      "for": "When the years seem to slip away, or you are aware of how short life is.",
+      "intro": "An awareness of time passing can feel heavy. It can also clarify what really matters.",
+      "explain": [
+        "We cannot add hours to the day, but we can choose what fills them. The sense that time is running out is often an invitation to live more deliberately, not more frantically.",
+        "Scripture holds two truths together: our days are brief, and God is from everlasting to everlasting. The outward may perish while the inward is renewed day by day."
+      ],
+      "questions": [
+        "What do you most want your time to be spent on?",
+        "Where does your time actually go in a typical week?",
+        "What would you start, stop or restore if you took your days seriously?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "I feel I have wasted time", "step": "Regret can become a teacher. Write down what you learned from the years you regret, then choose one thing to do differently starting this week."},
+          {"label": "I am afraid of getting older or dying", "step": "Name the fear honestly. Read 2 Corinthians 4:16–18 slowly, and talk with someone you trust about what you are afraid of."},
+          {"label": "I am simply too busy", "step": "Look at your week and remove or delay one commitment that does not reflect what matters most."}
+        ]
+      },
+      "scriptures": ["Psalm 90:1–2", "2 Corinthians 4:16–18", "Ecclesiastes 9:10"],
+      "practice": [
+        "Track how you spend your time for three days, without judging it.",
+        "Give your best hour each day to what matters most.",
+        "Do one thing this week you have been putting off for years."
+      ],
+      "resources": [
+        {"href": "read-time-and-reality.html", "label": "Time"},
+        {"href": "read-infinity.html", "label": "Infinity"}
+      ]
+    },
+    {
+      "id": "unseen",
+      "pillar": "metaphysics",
+      "title": "I struggle to believe in what I cannot see",
+      "for": "When faith feels hard because the unseen seems too far from everyday life.",
+      "intro": "Doubt is not the opposite of faith. Many people of deep faith have walked through seasons of honest doubt.",
+      "explain": [
+        "We already trust many unseen things: love, thought, conscience, the inner life. The question is whether the unseen also includes a Person.",
+        "Scripture describes faith as the substance of things hoped for and the evidence of things not seen, and says that God rewards those who diligently seek."
+      ],
+      "questions": [
+        "What specifically makes belief hard for you right now?",
+        "What, if anything, has ever made the unseen feel real to you?",
+        "What would it look like to seek honestly, without pretending?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "My doubts are intellectual", "step": "Write your hardest question down plainly. Look for a thoughtful answer from someone who takes the question seriously, and do not settle for easy ones on either side."},
+          {"label": "I am hurt or disappointed with God", "step": "Tell God plainly how you feel. The Psalms are full of honest complaint. Disappointment spoken honestly is still a kind of prayer."},
+          {"label": "I used to believe and feel lost now", "step": "Return to one simple practice you once found meaningful, a psalm, a prayer, a quiet walk, and do it without expecting anything for a week."}
+        ]
+      },
+      "scriptures": ["Hebrews 11:1–6", "Psalm 139:1–6", "Isaiah 55:8–9"],
+      "practice": [
+        "Seek honestly: read one Gospel slowly this month.",
+        "Speak your doubts to someone safe rather than carrying them alone.",
+        "Pray even an uncertain prayer: \"If You are there, help me find You.\""
+      ],
+      "resources": [
+        {"href": "read-consciousness.html", "label": "Consciousness"},
+        {"href": "subject-metaphysics.html", "label": "Metaphysics: What is real?"}
+      ]
+    },
+    {
+      "id": "far-from-god",
+      "pillar": "spirituality",
+      "title": "God feels far away",
+      "for": "When prayer feels empty, or you feel distant from God.",
+      "intro": "Feeling far from God is a common experience, even among people whose faith runs deep. The Psalms give it words.",
+      "explain": [
+        "Distance can come from many places: tiredness, grief, unconfessed wrong, busyness, or simply a dry season with no clear cause.",
+        "Scripture promises that God is near to all who call on Him in truth, and invites us to draw near, with a promise that He will draw near in return."
+      ],
+      "questions": [
+        "When did you last feel close to God? What was different then?",
+        "Is there anything you have been avoiding bringing to God?",
+        "What would drawing near look like for you, in one small step?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "I have drifted through busyness", "step": "Set aside ten unhurried minutes each morning this week. Read one psalm, then sit in silence for a few minutes before you pray."},
+          {"label": "Something is between me and God", "step": "Name it honestly in prayer. Confession is not a punishment; it is a return. Consider talking with a pastor or trusted friend."},
+          {"label": "I don’t know why I feel this way", "step": "Dry seasons happen. Keep showing up in small ways: read, pray briefly, gather with others. Faithfulness in the dry season is still faithfulness."}
+        ]
+      },
+      "scriptures": ["Psalm 42:5", "James 4:8", "Psalm 145:18", "Deuteronomy 4:29"],
+      "practice": [
+        "Pray one honest sentence each day, even if it is \"I feel far from You.\"",
+        "Read Psalm 42 slowly this week.",
+        "Join others in worship or prayer, even if you do not feel like it."
+      ],
+      "resources": [
+        {"href": "read-when-the-lord-is-your-shepherd.html", "label": "When the LORD is your Shepherd"},
+        {"href": "the-word.html", "label": "The Word: a daily reading"}
+      ]
+    },
+    {
+      "id": "weary",
+      "pillar": "spirituality",
+      "title": "I am tired and running on empty",
+      "for": "When you have been giving for a long time and have little left.",
+      "intro": "Weariness is not failure. It is a signal that something needs to be restored.",
+      "explain": [
+        "People who care deeply often give past the point of what they have. Rest is not laziness; it is part of how we were made.",
+        "Jesus invites the weary and heavy laden to come and find rest. The Shepherd in Psalm 23 makes His sheep lie down and restores the soul."
+      ],
+      "questions": [
+        "What has been taking the most from you lately?",
+        "What used to restore you that you have stopped doing?",
+        "Who could share some of the load?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "Physically exhausted", "step": "Begin with the body: protect your sleep for the next seven nights, eat regularly, step outside each day. If exhaustion continues, see a doctor."},
+          {"label": "Emotionally drained", "step": "Choose one person to tell honestly how you are. Then choose one thing to say no to this week."},
+          {"label": "Spiritually dry", "step": "Lay down the pressure to feel anything. Read Matthew 11:28–30 slowly each day this week and simply accept the invitation to rest."}
+        ]
+      },
+      "scriptures": ["Matthew 11:28–30", "Isaiah 40:29–31", "Psalm 23:1–3", "Psalm 62:1–2"],
+      "practice": [
+        "Schedule rest as you would a meeting.",
+        "Ask for help with one specific thing.",
+        "If tiredness lasts for weeks or comes with low mood that will not lift, please speak to a doctor."
+      ],
+      "resources": [
+        {"href": "read-cup-runneth-over.html", "label": "My cup runneth over"},
+        {"href": "read-when-the-lord-is-your-shepherd.html", "label": "When the LORD is your Shepherd"}
+      ]
+    },
+    {
+      "id": "calling",
+      "pillar": "spirituality",
+      "title": "What would God have me do?",
+      "for": "When you want to obey but are unsure what is being asked of you.",
+      "intro": "\"What would You have me do?\" is one of the most important questions a person can ask God. It is often answered one step at a time.",
+      "explain": [
+        "Guidance usually comes through several voices together: Scripture, prayer, wise counsel, circumstances, and the gifts and desires God has placed in you.",
+        "Scripture asks us to present ourselves as a living sacrifice, to seek first the kingdom, and to commit our works to the Lord so that our thoughts are established."
+      ],
+      "questions": [
+        "What do you already know God has asked of you, that you may not yet have done?",
+        "What desire keeps returning when you pray?",
+        "What would obedience cost you, and are you willing?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "I sense something but I am unsure", "step": "Write down what you sense. Test it against Scripture, pray over it for a set time, and share it with one mature believer before acting."},
+          {"label": "I know, but I am resisting", "step": "Name what you are afraid of losing. Then take the first small step of obedience, and trust the rest to be made clear on the way."},
+          {"label": "I hear nothing", "step": "Do the next right thing in front of you, faithfully. Direction often comes to those already in motion."}
+        ]
+      },
+      "scriptures": ["Romans 12:1", "Proverbs 16:3", "Matthew 6:33"],
+      "practice": [
+        "Pray Saul’s question each morning this week: \"Lord, what would You have me do?\"",
+        "Take one step of obedience you already know about.",
+        "Seek the counsel of someone further along in faith."
+      ],
+      "resources": [
+        {"href": "read-what-would-you-have-me-do.html", "label": "What would You have me do?"},
+        {"href": "read-spiritual-roles.html", "label": "Spiritual roles and responsibilities"}
+      ]
+    },
+    {
+      "id": "identity",
+      "pillar": "biblical-integration",
+      "title": "I don’t know who I am",
+      "for": "When you feel defined by others, by your past or by what you do, and want to know who you really are.",
+      "intro": "The question \"Who am I?\" sits underneath many others. How you answer it shapes how you live.",
+      "explain": [
+        "We often take our identity from roles, achievements, failures or the opinions of others. Each of these can change, and when they do, we feel lost.",
+        "Scripture begins with identity: made in the image of God, fearfully and wonderfully made, known from before birth, and called a child rather than a slave."
+      ],
+      "questions": [
+        "What words have you used to describe yourself, and where did they come from?",
+        "Which of those words are true, and which were simply spoken over you?",
+        "What would change if you believed you were made with intention and loved?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "I am defined by my past", "step": "Write down one thing from your past that still names you. Then read Romans 8:1 and 2 Corinthians 5:17 thoughtfully. Your past is part of your story, not the whole of your name."},
+          {"label": "I am defined by what others think", "step": "For one week, notice each time you change yourself to win approval. Ask: what would I do if I were already accepted?"},
+          {"label": "I am defined by what I do", "step": "Imagine losing your role or work tomorrow. What would remain? Write that down. That is closer to who you are."}
+        ]
+      },
+      "scriptures": ["Psalm 139:13–16", "Genesis 1:26–27", "Romans 8:15–16", "1 Samuel 16:7"],
+      "practice": [
+        "Read Psalm 139 slowly each day this week.",
+        "Write down three things that are true of you regardless of performance.",
+        "Spend time with people who see you clearly and kindly."
+      ],
+      "resources": [
+        {"href": "you.html", "label": "Y.O.U.: Unveiling Your Identity, Purpose and Infinite Potential"},
+        {"href": "read-fourteen-lives.html", "label": "14 lives that carried divine weight"}
+      ]
+    },
+    {
+      "id": "suffering",
+      "pillar": "biblical-integration",
+      "title": "Why is this happening to me?",
+      "for": "When you are going through something painful and cannot see a reason.",
+      "intro": "This path does not offer an easy answer to suffering. Scripture itself does not. It offers company, perspective and hope.",
+      "explain": [
+        "Many lives in Scripture passed through seasons that made no sense at the time: Joseph sold by his brothers, Job losing everything, David hunted. Some understood later; some never fully did.",
+        "Scripture does not say that everything is good. It says that God can work all things together for good, and that what others meant for evil, God can turn."
+      ],
+      "questions": [
+        "What are you going through, in plain words?",
+        "What is hardest about it: the pain itself, the not knowing why, or the feeling of being alone in it?",
+        "What has helped you, even a little, so far?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "I need comfort more than answers", "step": "Let yourself be comforted. Read Psalm 34:17–19 slowly. Tell one person how you really are, and let them simply be with you."},
+          {"label": "I want to understand", "step": "Read the story of Joseph (Genesis 37 to 50) over the next weeks. Notice where God was present before anyone could see it."},
+          {"label": "I am angry", "step": "Bring your anger honestly to God. The Psalms show it is allowed. Write your complaint down in full, then read Psalm 34:17–19."}
+        ]
+      },
+      "scriptures": ["Genesis 50:20", "Romans 8:28–29", "Psalm 34:17–19", "James 1:2–4"],
+      "practice": [
+        "Let others help: accept one offer of support this week.",
+        "Keep a note of small mercies you notice, however small.",
+        "If the pain is overwhelming, please reach out to a real person through the Edifying Room or someone near you."
+      ],
+      "resources": [
+        {"href": "read-fourteen-lives.html", "label": "14 lives that carried divine weight"},
+        {"href": "edifying-room.html", "label": "Write to a real person in the Edifying Room"}
+      ]
+    },
+    {
+      "id": "relationships",
+      "pillar": "biblical-integration",
+      "title": "A relationship is strained",
+      "for": "When things are tense with a spouse, family member, friend or colleague.",
+      "intro": "Strained relationships weigh on us because people matter. This path will help you see your part, and what love might ask of you now.",
+      "explain": [
+        "Most strain comes from unmet expectations, misunderstandings, or hurts that have not been spoken. Usually both people carry part of it.",
+        "Scripture describes love that is patient and kind, that does not keep a record of wrongs, and calls us to follow after the things which make for peace."
+      ],
+      "questions": [
+        "What is the strain about, as plainly as you can put it?",
+        "What part might you have played, even a small one?",
+        "What do you most want from this relationship going forward?"
+      ],
+      "choice": {
+        "prompt": "Which is closest to where you are right now?",
+        "options": [
+          {"label": "We keep arguing", "step": "Choose a calm moment, not during a conflict. Begin with \"I feel\" rather than \"You always.\" Ask what they need from you, and listen fully before you answer."},
+          {"label": "We have gone silent", "step": "Take one small step toward reconnection: a kind message, a short visit, a simple question about their life. You do not need to solve everything at once."},
+          {"label": "I am being treated badly", "step": "Love does not require you to accept harm. If you feel unsafe, please speak to someone you trust or contact local support services. Otherwise, name one clear boundary and keep it."}
+        ]
+      },
+      "scriptures": ["1 Corinthians 13:4–7", "Proverbs 15:1", "Romans 14:19", "Matthew 7:12"],
+      "practice": [
+        "Pray for the other person by name each day this week.",
+        "Apologise specifically for your part, without adding \"but\".",
+        "Do one kind thing for them that asks for nothing back."
+      ],
+      "resources": [
+        {"href": "read-where-love-lives.html", "label": "Where love lives"},
+        {"href": "edifying-room.html", "label": "Write to a real person in the Edifying Room"}
+      ]
+    }
+  ]
+}

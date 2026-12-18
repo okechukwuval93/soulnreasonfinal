@@ -511,32 +511,16 @@
   };
 })();
 
-/* About: the animated mark. Builds itself once when it scrolls into view; Replay on demand. Reduced motion: shown complete, no animation. */
+/* About: the mark film. Plays once when it scrolls into view; Replay on demand. Reduced motion or data saver: the still logo, with a Play button. */
 (function(){
   var f=document.querySelector('[data-markfilm]');if(!f)return;
-  var art=f.querySelector('.mf-art'),b=f.querySelector('.mf-btn');if(!art||!b||!art.animate)return;
-  var $=function(id){return document.getElementById('mf_'+id);},E='cubic-bezier(.16,1,.3,1)',EB='cubic-bezier(.34,1.56,.64,1)',t;
-  var calm=false;try{calm=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
-  var PLAN={halo:[250,1600,'rotate(-200deg) scale(.15)',E],column:[350,1400,'translateX(-1500px) rotate(-8deg)',E],head:[520,1400,'translateX(1500px) rotate(8deg)',E],book:[750,1300,'translateY(1000px) scale(.85)',E],
-    ray_top:[1400,1000,'translateY(-900px) scaleY(.3)',E],ray_wl:[1500,1000,'translate(-900px,-800px) rotate(-90deg)',E],ray_wr:[1500,1000,'translate(900px,-800px) rotate(90deg)',E],
-    ray_rl:[1650,1000,'translate(-1500px,-200px) rotate(-120deg)',E],ray_rr:[1650,1000,'translate(1500px,-200px) rotate(120deg)',E],
-    soul:[2000,1100,'translate(-1200px,300px)',E],and:[2200,1000,'translateY(300px) scale(.2) rotate(-20deg)',EB],reason:[2350,1100,'translate(1200px,300px)',E]};
-  function play(){
-    clearTimeout(t);f.classList.remove('mf-done','mf-still');
-    art.getAnimations({subtree:true}).forEach(function(a){a.cancel();});
-    Object.keys(PLAN).forEach(function(id){var p=PLAN[id],el=$(id);if(!el)return;
-      el.animate([{transform:p[2],opacity:0,filter:'blur(14px)'},{opacity:1,offset:.35,filter:'blur(2px)'},{transform:'none',opacity:1,filter:'blur(0)'}],{duration:p[1],delay:p[0],easing:p[3],fill:'both'});});
-    ['soul','and','reason'].forEach(function(id){var p=PLAN[id],el=$(id);if(!el)return;var tx=el.querySelector('text');if(tx)tx.animate([{letterSpacing:'46px'},{letterSpacing:id==='and'?'2px':'7px'}],{duration:p[1]+300,delay:p[0],easing:E,fill:'both'});});
-    var bu=$('burst');if(bu)bu.animate([{transform:'scale(.1) rotate(-30deg)',opacity:0},{transform:'scale(1) rotate(0)',opacity:1}],{duration:2600,delay:100,easing:E,fill:'both'});
-    t=setTimeout(function(){f.classList.add('mf-done');b.focus&&0;},4800);
-  }
+  var v=f.querySelector('.mf-vid'),b=f.querySelector('.mf-btn');if(!v||!b)return;
+  var calm=false;try{calm=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);}catch(e){}
+  function play(){f.classList.remove('mf-done','mf-still');try{v.currentTime=0;}catch(e){}var r=v.play();if(r&&r.catch)r.catch(function(){f.classList.add('mf-still');});}
+  v.addEventListener('ended',function(){f.classList.add('mf-done');});
   b.addEventListener('click',play);
-  if(calm){f.classList.add('mf-still');b.style.display='none';return;}
-  f.classList.add('mf-armed');
-  f.classList.remove('mf-armed');
-  if('IntersectionObserver' in window){var armed=false,io=new IntersectionObserver(function(es){es.forEach(function(e){
-      if(!armed&&!e.isIntersecting){armed=true;f.classList.add('mf-armed');}   // only hide the parts while it is off-screen, so it is never a blank box in view
-      if(e.isIntersecting&&e.intersectionRatio>=.6){io.disconnect();play();}});},{threshold:[0,.6]});io.observe(f);}
+  if(calm||!('IntersectionObserver' in window)){f.classList.add('mf-still');b.innerHTML='<span aria-hidden="true">&#9654;</span> Play';b.setAttribute('aria-label','Play the mark film');return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.6){io.disconnect();play();}});},{threshold:[0,.6]});io.observe(f);
 })();
 
 /* The Edifying Room's old address (#tearing-room) still works */

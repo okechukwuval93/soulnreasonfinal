@@ -10,7 +10,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
 OUT = os.path.join(HERE, '..', 'public')
 ROOT = os.path.join(HERE, '..')
-SITE = os.environ.get('SITE_URL', 'https://www.soulandreason.com').rstrip('/')
+SITE = os.environ.get('SITE_URL', 'https://soulandreason.com').rstrip('/')
+# Google Analytics 4: paste the Measurement ID (looks like G-ABC123XYZ) between the quotes, or set GA_MEASUREMENT_ID when building.
+# Empty = no analytics code on any page. Visitors are asked first; nothing loads until they say yes (tools/src/analytics.js).
+GA_ID = (os.environ.get('GA_MEASUREMENT_ID') or '').strip().upper()
+assert not GA_ID or re.fullmatch(r'G-[A-Z0-9]{4,16}', GA_ID), 'GA_MEASUREMENT_ID should look like G-ABC123XYZ'
+# Google Search Console, only if you verify with the HTML-tag method: paste just the content="..." value. Not needed for DNS verification.
+GSC_VERIFY = (os.environ.get('GOOGLE_SITE_VERIFICATION') or '').strip()
+assert not GSC_VERIFY or re.fullmatch(r'[A-Za-z0-9_-]{10,100}', GSC_VERIFY), 'GOOGLE_SITE_VERIFICATION should be the content value only'
+NO_ANALYTICS = {'space', 'admin', 'counsellor-desk'}  # private pages never load analytics
 
 mono = open(os.path.join(SRC, 'monolith.ext.html'), encoding='utf-8').read()
 
@@ -41,7 +49,7 @@ base_css = re.sub(r'/\* =+\s*PRODUCTION NOTES.*?=+ \*/', '', base_css, flags=re.
 PAGES = {
  'index':       dict(file='index.html',       title='Soul and Reason — Where the Mind Meets the Soul', desc='Where the Mind Meets the Soul: philosophy, psychology and Scripture together, with a private Edifying Room, a reflective Clarity Desk and the book Y.O.U.'),
  'daily':       dict(file='daily.html',       title='Insights, news and carousels — Soul and Reason', desc='Today\'s reading of The Word, what is new, and every swipeable carousel with its reading series and a text version of each slide.'),
- 'support':     dict(file='support.html',     title='Get support — Soul and Reason', desc='A private Edifying Room read by a real person, and the Clarity Desk, an AI thinking partner that helps you turn a heavy situation into a short plan.'),
+ 'support':     dict(file='support.html',     title='Get support — Soul and Reason', desc='A private Edifying Room read by a real person, and the Clarity Desk: guided paths with honest questions, Scripture and practical next steps for a heavy situation.'),
  'books':       dict(file='books.html',       title='Books — Soul and Reason', desc='Y.O.U. by Okechukwu Valentine, available now with a free sample, and the titles in preparation.'),
  'institution': dict(file='institution.html', title='The Institution — Soul and Reason', desc='Publishing House, Academy, Research Institute: the phases being built, and an honest account of what exists today.'),
  'about':       dict(file='about.html',       title='About — Soul and Reason', desc='The philosophy, mission and founder behind Soul and Reason: where the mind meets the soul.'),
@@ -60,15 +68,14 @@ ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 
 
 _IN = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src', 'intro')
-# Home intro = the supplied logo VIDEO. The earlier animated-SVG intro (stage.svg, intro.css.html, intro.js.html) is kept intact and now plays on the About page.
+# Home intro = the 2026 logo VIDEO (assets/video/logo-reveal.mp4). The About page has its own film (assets/video/about-film.mp4, December 2026). The older animated-SVG intro (stage.svg, intro.*.html) drew the previous logo and is no longer used.
 INTRO_CSS = open(os.path.join(_IN, 'video.css.html'), encoding='utf-8').read()
 INTRO_HTML = ('<div id="intro" aria-label="Soul and Reason" role="dialog" hidden>\n<div class="in-wait" aria-hidden="true"><span>Soul<i>and</i>Reason</span></div>\n<video muted playsinline preload="auto" aria-hidden="true"></video>\n'
               '<button type="button" class="in-skip">Skip</button>\n</div>\n' + open(os.path.join(_IN, 'video.js.html'), encoding='utf-8').read())
 INTRO_PRELOAD = ("<script>(function(){try{if(sessionStorage.getItem('sr_intro')||location.hash.length>1)return;var c=navigator.connection;"
                  "if(c&&c.saveData)return;"
                  "if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var l=document.createElement('link');l.rel='preload';l.as='video';l.type='video/mp4';"
-                 "l.href=innerWidth/innerHeight<.8?'assets/video/logo-reveal-portrait.mp4':'assets/video/logo-reveal.mp4';document.head.appendChild(l)}catch(e){}})();</script>")
-MARK_SVG = open(os.path.join(_IN, 'stage.svg'), encoding='utf-8').read().replace('in_', 'mf_').replace('class="in-p"', 'class="mf-p"').replace('class="in-t"', 'class="mf-t"')
+                 "l.href='assets/video/logo-reveal.mp4';document.head.appendChild(l)}catch(e){}})();</script>")
 
 
 def head(key, extra_desc=None):
@@ -79,7 +86,14 @@ def head(key, extra_desc=None):
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": "Soul and Reason", "alternateName": "Soul & Reason",
           "url": SITE + '/', "slogan": "Where the Mind Meets the Soul",
           "description": "An institution devoted to wisdom, philosophy, psychology, biblical integration, leadership, and human flourishing through publishing, education, and research.",
-          "founder": {"@type": "Person", "name": "Okechukwu Valentine"}}
+          "founder": {"@type": "Person", "name": "Okechukwu Valentine"},
+          "@id": SITE + '/#organization', "logo": SITE + '/icon-512.png', "image": SITE + '/assets/img/og-banner.jpg',
+          "email": "soulandreason2026@gmail.com",
+          "sameAs": ["https://www.facebook.com/theokechukwuvalentine", "https://www.instagram.com/theokechukwuvalentine", "https://www.tiktok.com/@soulandreason2026", "https://www.youtube.com/@SoulandReason2k26"]}
+    if key == 'index':  # tells Google the site's name for search results
+        ld = {"@context": "https://schema.org", "@graph": [dict((k, v) for k, v in ld.items() if k != '@context'),
+              {"@type": "WebSite", "@id": SITE + '/#website', "url": SITE + '/', "name": "Soul and Reason", "alternateName": ["Soul & Reason", "Soul and Reason Institution"],
+               "description": "Where the Mind Meets the Soul: philosophy, psychology and Scripture together.", "inLanguage": "en", "publisher": {"@id": SITE + '/#organization'}}]}
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -87,7 +101,7 @@ def head(key, extra_desc=None):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0B132B">
 <meta name="author" content="Okechukwu Valentine">
-{'<meta name="robots" content="noindex">' if key == 'scriptures' else ''}
+{'<meta name="robots" content="noindex">' if key == 'scriptures' else ''}{f'<meta name="google-site-verification" content="{GSC_VERIFY}">' if GSC_VERIFY and key == 'index' else ''}
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -181,13 +195,12 @@ def nav(key):
     mlinks = '\n    '.join(mparts)
     sup_cur = ' aria-current="page"' if key == 'support' else ''
     return f'''<header class="site-nav" id="siteNav">
-  <a href="index.html" class="brand" aria-label="Soul and Reason, home"><img src="assets/img/brand-mark.png" alt="" width="28" height="34"><span class="brand-text"><span class="brand-name" translate="no">SOUL <em>and</em> REASON</span><span class="brand-desc">WHERE THE MIND MEETS THE SOUL</span></span></a>
+  <a href="index.html" class="brand" aria-label="Soul and Reason, home"><img src="assets/img/brand-mark.png" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name" translate="no">SOUL <em>and</em> REASON</span><span class="brand-desc">WHERE THE MIND MEETS THE SOUL</span></span></a>
   <nav class="links" aria-label="Main">
     {links}
   </nav>
   <div class="nav-right">
     <button class="nav-icon-btn" id="navSearchToggle" aria-label="Search" aria-expanded="false" aria-controls="navSearchPanel"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm9 2l-5.2-5.2"/></svg></button>
-    <button type="button" class="nav-icon-btn lang-btn" id="langToggle" data-lang-toggle aria-haspopup="dialog" aria-expanded="false" aria-controls="langMenu" aria-label="Language"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.8 4 9s-1.4 6.400-4 9c-2.600-2.600-4-5.800-4-9s1.400-6.400 4-9z"/></svg><span class="lang-code" id="langCode" translate="no">EN</span></button>
     <a href="support.html" class="nav-support-link"{sup_cur}>Get support</a>
     <a href="join.html" class="nav-support nav-explore">Explore the Movement</a>
   </div>
@@ -203,7 +216,6 @@ def nav(key):
     {mlinks}
     <a href="join.html" class="nav-support">Explore the Movement</a>
     <a href="support.html" class="mp-top mp-sup"{sup_cur}>Get support</a>
-    <button type="button" class="mp-lang" data-lang-toggle aria-haspopup="dialog" aria-expanded="false" aria-controls="langMenu"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.8 4 9s-1.4 6.400-4 9c-2.600-2.600-4-5.800-4-9s1.400-6.400 4-9z"/></svg><span>Language</span><strong id="langCurrentM" translate="no">English</strong></button>
     <div class="mp-sub">Quick doors</div>
     <a href="support.html#edifying-room" class="mp-small nav-tearing">The Edifying Room</a>
     <a href="support.html#clarity-desk" class="mp-small">Clarity Desk</a>
@@ -212,29 +224,6 @@ def nav(key):
     <a href="legal.html#privacy-policy" class="mp-small">Privacy</a>
   </div>
 </div>
-<div class="lang-menu" id="langMenu" role="dialog" aria-label="Language" hidden>
-  <div class="lm-head"><strong>Language</strong><button type="button" class="lm-close" id="langClose" aria-label="Close">&times;</button></div>
-  <div class="lm-list" role="radiogroup" aria-label="Choose a language">
-    <button type="button" role="radio" aria-checked="true" data-lang="en" lang="en" translate="no">English</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="fr" lang="fr" translate="no">Fran&ccedil;ais</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="es" lang="es" translate="no">Espa&ntilde;ol</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="pt" lang="pt" translate="no">Portugu&ecirc;s</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="ar" lang="ar" dir="rtl" translate="no">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="ru" lang="ru" translate="no">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="de" lang="de" translate="no">Deutsch</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="nl" lang="nl" translate="no">Nederlands</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="da" lang="da" translate="no">Dansk</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="yo" lang="yo" translate="no">Yor&ugrave;b&aacute;</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="sw" lang="sw" translate="no">Kiswahili</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="af" lang="af" translate="no">Afrikaans</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="el" lang="el" translate="no">&Epsilon;&lambda;&lambda;&eta;&nu;&iota;&kappa;&#940;</button>
-  </div>
-  <p class="lm-note">Translated automatically, so it may contain mistakes. English is the original. Only this page&rsquo;s public text is sent to be translated, never anything you type, and no cookies are used.</p>
-  <p class="lm-note lm-browser">Your language not listed, or translation not working? Your browser can translate this page too: in Chrome or Edge, right-click the page and choose Translate; in Safari, open the <b>aA</b> menu in the address bar.</p>
-</div>
-<div class="lang-offer" id="langOffer" role="region" aria-label="Language" hidden><span class="lo-q"></span><span class="lo-btns"><button type="button" class="lo-yes"></button><button type="button" class="lo-no"></button></span></div>
-<div class="lang-toast" id="langToast" role="status" hidden><span class="lt-msg"></span><button type="button" id="langToastEn">Show English</button><button type="button" id="langToastClose" aria-label="Dismiss">&times;</button></div>
-<p class="lang-status" id="langStatus" role="status" aria-live="polite" hidden></p>
 '''
 
 def bottombar(key):
@@ -252,7 +241,7 @@ FOOTER_TPL = '''<footer id="contact" class="site-footer">
 @@NEWS@@
     <div class="ft-main">
       <div class="footer-brand ft-brand">
-        <img src="assets/img/emblem.png" alt="Soul and Reason" loading="lazy" decoding="async" width="307" height="400">
+        <img src="assets/img/emblem.png" alt="Soul and Reason" loading="lazy" decoding="async" width="398" height="400">
         <span class="fb-word">SOUL <em>and</em> REASON</span>
         <p class="fb-state">An intellectual and spiritual space devoted to the pursuit of clarity, wisdom, understanding and human transformation.</p>
         <div class="ft-social" role="group" aria-label="Social platforms">@@SOCIAL@@</div>
@@ -284,13 +273,14 @@ FOOTER_TPL = '''<footer id="contact" class="site-footer">
         <a href="mailto:soulandreason2026@gmail.com?subject=Soul%20and%20Reason%20Edifying%20Room&amp;body=Hello%20there%2C%20I%27m%20reaching%20out%20to%20you%20from%20Soul%20and%20Reason%20Edifying%20Room">Email Us</a>
         <a href="https://wa.me/2348039776450?text=Hello%20there%2C%20I%27m%20reaching%20out%20to%20you%20from%20Soul%20and%20Reason%20Edifying%20Room" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://www.tiktok.com/@soulandreason2026" target="_blank" rel="noopener">Follow on TikTok</a>
+        <a href="https://www.youtube.com/@SoulandReason2k26" target="_blank" rel="noopener">Watch on YouTube</a>
       </details>
       <details class="footer-col" open>
         <summary><h4 role="heading" aria-level="2">Legal</h4></summary>
         <a href="legal.html#privacy-policy">Privacy Policy</a>
         <a href="legal.html#terms">Terms of Service</a>
         <a href="legal.html#accessibility-statement">Accessibility Statement</a>
-        <a href="legal.html#legal-notice">Legal Notice</a>
+        <a href="legal.html#legal-notice">Legal Notice</a>@@ANCHOICE@@
       </details>
       </nav>
     </div>
@@ -305,7 +295,6 @@ FOOTER_TPL = '''<footer id="contact" class="site-footer">
       </ul>
       <p class="fc-note">We protect your words and keep them private. <a href="legal.html#privacy-policy">How we do it</a></p>
     </div>
-    <p class="lang-footer" id="langFooter" hidden>Translated automatically from English, so it may contain mistakes. <button type="button" id="langShowEn" class="lang-link">Show the original English</button></p>
     <div class="ft-bottom">
       <p class="ft-copy">&copy; <span data-year>2026</span> Soul and Reason. All Rights Reserved.</p>
       @@CREDIT@@
@@ -333,7 +322,11 @@ _s = _f.index('<div style="display:flex;gap:16px;align-items:center;">') + len('
 _e = _f.index('</div>', _s)
 _soc = _f[_s:_e].strip('\\n').replace('tiktok.com/@soulandreason"','tiktok.com/@soulandreason2026"')
 _soc = re.sub(r' style="[^"]*"', '', _soc)
-FOOTER_TPL = FOOTER_TPL.replace('@@SOCIAL@@', _soc).replace('@@CREDIT@@', CREDIT_HTML)
+_yt = ('<a href="https://www.youtube.com/@SoulandReason2k26" target="_blank" rel="noopener" aria-label="Soul and Reason on YouTube">'
+       '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>')
+_i = _soc.index('<a href="https://www.instagram.com')
+_soc = _soc[:_i] + _yt + '\n        ' + _soc[_i:]  # after TikTok
+FOOTER_TPL = FOOTER_TPL.replace('@@SOCIAL@@', _soc).replace('@@CREDIT@@', CREDIT_HTML).replace('@@ANCHOICE@@', ('\n        <a href="legal.html#privacy-policy" data-analytics-choice hidden>Analytics choice</a>' if GA_ID else ''))
 FOOTER = FOOTER_TPL.replace('@@NEWS@@', NEWS)
 def footer(k):
     return FOOTER_TPL.replace('@@NEWS@@', '' if (k == 'join' or k.startswith('the-word')) else NEWS)
@@ -341,11 +334,13 @@ def footer(k):
 FAB = '<a href="edifying-room.html" id="trFab" class="tr-fab" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Talk to someone</span></a>\n'
 
 def tail(key, scripts=()):
-    s = FAB + '<script defer src="assets/site.js"></script>\n<script defer src="assets/member.js"></script>\n<script defer src="assets/i18n.js"></script>\n<script defer src="assets/tearing-room.js"></script>\n<script defer src="assets/depth.js"></script>\n'
+    s = FAB + '<script defer src="assets/site.js"></script>\n<script defer src="assets/member.js"></script>\n<script defer src="assets/tearing-room.js"></script>\n<script defer src="assets/depth.js"></script>\n'
     for x in scripts:
         s += f'<script defer src="assets/{x}"></script>\n'
     # Cookieless, first-party page-view counts (Vercel Web Analytics). Does nothing off Vercel.
     s += '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>\n<script defer src="/_vercel/insights/script.js"></script>\n'
+    if GA_ID and key not in NO_ANALYTICS:
+        s += f'<script defer src="assets/analytics.js" data-ga="{GA_ID}"></script>\n'
     return '</body>\n</html>\n'.replace('</body>', s + '</body>')
 
 def page_head(key, eyebrow, h1, lede, chips=None):
@@ -934,9 +929,6 @@ def build_home():
     hero = '''<main id="main"><section class="hero" id="top" tabindex="-1">
   <div class="threshold" id="threshold" aria-hidden="true"><div class="th-light"></div><div class="th-css"><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas></canvas></div>
   <div class="hero-content">
-    <div class="eyebrow">RENEWED MINDS. AWAKENED SOULS.</div>
-    <p class="hero-quote">&ldquo;And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.&rdquo; &mdash; Romans 12:2</p>
-    <p class="hero-support" translate="no"><span class="hs-k">Supported by 3 John 1:2</span><span class="hs-q"> &mdash; &ldquo;Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospeth.&rdquo;</span></p>
     <h1 class="hero-title">Where the Mind<br>Meets the <span class="accent">Soul</span></h1>
     <p class="hero-sub">What is real? Who am I? What is right? Soul and Reason answers the questions we carry into every decision &mdash; philosophy, psychology, metaphysics, spirituality, morality and Scripture meeting in one place, so the whole person is renewed.</p>
     <div class="hero-ctas">
@@ -944,6 +936,13 @@ def build_home():
       <a href="edifying-room.html#tr-team" class="btn btn-reach" data-reach id="heroReach"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg>Reach out to a counsellor</a>
     </div>
     <p class="hero-more"><a href="#subjects" id="heroSecondary">Explore the six subjects</a><span class="hm-dot" aria-hidden="true"> · </span><span class="hm-heavy">Carrying something heavy? <a href="support.html#edifying-room">Enter the Edifying Room</a></span></p>
+    <figure class="hero-verse" id="heroVerse" aria-label="Scripture, KJV">
+      <span class="hv-k">The foundational scripture</span>
+      <blockquote class="hero-quote" id="hvText" translate="no" lang="en">&ldquo;And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.&rdquo;</blockquote>
+      <figcaption class="hv-ref"><cite id="hvRef">Romans 12:2</cite> <span class="hv-kjv">KJV</span></figcaption>
+      <div class="hv-ctl" hidden><button type="button" class="hv-btn" id="hvPrev" aria-label="Previous scripture">&#8249;</button><button type="button" class="hv-btn" id="hvPause" aria-label="Pause the scriptures" aria-pressed="false"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.4" height="12" rx="1" fill="currentColor"/><rect x="9.6" y="2" width="3.4" height="12" rx="1" fill="currentColor"/></svg></button><button type="button" class="hv-btn" id="hvNext" aria-label="Next scripture">&#8250;</button><span class="hv-n" id="hvN" aria-hidden="true">1 / 21</span><span class="hv-bar" aria-hidden="true"><i id="hvBar"></i></span></div>
+      <script type="application/json" id="hvData">[["Romans 12:2", "And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God."], ["3 John 1:2", "Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth."], ["Proverbs 4:23", "Keep thy heart with all diligence; for out of it are the issues of life."], ["Isaiah 26:3", "Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee."], ["2 Timothy 1:7", "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."], ["Proverbs 3:5–6", "Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths."], ["Philippians 4:8", "Finally, brethren, whatsoever things are true, whatsoever things are honest, whatsoever things are just, whatsoever things are pure, whatsoever things are lovely, whatsoever things are of good report; if there be any virtue, and if there be any praise, think on these things."], ["Ephesians 4:23–24", "And be renewed in the spirit of your mind; And that ye put on the new man, which after God is created in righteousness and true holiness."], ["Colossians 3:2", "Set your affection on things above, not on things on the earth."], ["Proverbs 23:7", "For as he thinketh in his heart, so is he."], ["James 1:5", "If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him."], ["Psalm 119:105", "Thy word is a lamp unto my feet, and a light unto my path."], ["Psalm 23:1–3", "The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul: he leadeth me in the paths of righteousness for his name's sake."], ["Psalm 42:5", "Why art thou cast down, O my soul? and why art thou disquieted within me? hope thou in God: for I shall yet praise him for the help of his countenance."], ["Psalm 62:1–2", "Truly my soul waiteth upon God: from him cometh my salvation. He only is my rock and my salvation; he is my defence; I shall not be greatly moved."], ["Psalm 107:9", "For he satisfieth the longing soul, and filleth the hungry soul with goodness."], ["Matthew 11:28–29", "Come unto me, all ye that labour and are heavy laden, and I will give you rest. Take my yoke upon you, and learn of me; for I am meek and lowly in heart: and ye shall find rest unto your souls."], ["Mark 8:36–37", "For what shall it profit a man, if he shall gain the whole world, and lose his own soul? Or what shall a man give in exchange for his soul?"], ["Matthew 22:37", "Jesus said unto him, Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind."], ["John 8:32", "And ye shall know the truth, and the truth shall make you free."], ["Proverbs 18:15", "The heart of the prudent getteth knowledge; and the ear of the wise seeketh knowledge."]]</script>
+    </figure>
     <div class="hero-pillars" aria-label="The six subjects">@@PILLARS@@</div>
   </div>
 </section>
@@ -981,12 +980,12 @@ def build_home():
     </div>
     <div class="hub reveal">
       <div class="hub-card human"><div class="k">A real person</div><h3>The Edifying Room</h3><p>Write privately. A member of the Soul and Reason team reads it personally &mdash; no bot, no queue. One line is enough.</p><a class="go" href="support.html#edifying-room">Enter the Edifying Room</a></div>
-      <div class="hub-card"><div class="k">An AI, clearly labelled</div><h3>Clarity Desk</h3><p>Bring one situation. An AI asks the questions that matter and helps you turn the fog into a short plan you can copy and keep.</p><a class="go" href="support.html#clarity-desk">Open the Clarity Desk</a></div>
+      <div class="hub-card"><div class="k">Guided and curated</div><h3>Clarity Desk</h3><p>Bring one situation. A guided path asks the questions that matter and gives Scripture and practical next steps you can copy and keep.</p><a class="go" href="support.html#clarity-desk">Open the Clarity Desk</a></div>
       <div class="hub-card"><div class="k">Talk now</div><h3>Reach us directly</h3><p>WhatsApp is usually the fastest way to reach someone. Email works too. Every message is read by a person.</p><a class="go" href="support.html#talk-to-a-person">Contact options</a></div>
     </div>
     <div class="reach-strip reveal" id="reach-strip"><div><div class="k">Prefer to message a counsellor directly?</div><p>One message is enough. It opens with a short hello already written for you.</p></div>
       <div class="reach-btns"><a class="btn btn-primary" href="%(wa)s" target="_blank" rel="noopener">WhatsApp a counsellor</a><a class="btn btn-ghost" href="%(em)s">Email a counsellor</a><a class="link" href="edifying-room.html#tr-team">Meet the counsellors</a></div></div>
-    <p class="crisis-note reveal"><strong>In danger or crisis right now?</strong> Please contact your local emergency services or a crisis line first. Our inbox is not monitored in real time, and the Clarity Desk is an AI, not a substitute for emergency help.</p>
+    <p class="crisis-note reveal"><strong>In danger or crisis right now?</strong> Please contact your local emergency services or a crisis line first. Our inbox is not monitored in real time, and the Clarity Desk offers guided reflection, not emergency help.</p>
   </div>
 </section>
 '''
@@ -1002,8 +1001,8 @@ def build_home():
     ai = '''<section class="belong tight sec-ai" id="ai-entry" aria-labelledby="ai-h">
   <div class="wrap ai-wrap">
     <div class="ai-seal reveal" aria-hidden="true"><svg viewBox="0 0 200 250" focusable="false"><path class="is-arch" d="M14 242V118a86 86 0 0 1 172 0v124"/><path class="is-arch is-arch2" d="M36 242V120a64 64 0 0 1 128 0v122"/><path class="is-base" d="M0 242H200"/></svg><img src="assets/img/emblem.png" alt="" width="307" height="400" loading="lazy" decoding="async"></div>
-    <div class="reveal"><div class="eyebrow">SOUL AND REASON AI</div><h2 id="ai-h">A thinking partner, honestly labelled.</h2>
-    <p>The Clarity Desk is an AI. It asks questions before it offers answers, and helps you turn one tangled situation into a short plan. When it draws on Scripture, philosophy or psychology it says which it is doing, and it does not invent verses. It is not a therapist, doctor or pastor.</p>
+    <div class="reveal"><div class="eyebrow">THE CLARITY DESK</div><h2 id="ai-h">Guidance, honestly labelled.</h2>
+    <p>The Clarity Desk walks with you through one situation at a time: a short explanation, honest questions, Scripture in the King James Version and practical next steps you can keep. Its guided paths are written by Soul and Reason, not generated by AI, and nothing you type into them leaves your device. It is not a therapist, doctor or pastor.</p>
     <p class="ai-links"><a class="btn btn-primary" href="support.html#clarity-desk">Open the Clarity Desk</a><a class="link" href="support.html#edifying-room">Or write to a real person</a></p></div>
   </div>
 </section>
@@ -1026,7 +1025,7 @@ def build_home():
       <a class="ah-card" href="daily.html#insights"><div class="k">Insights</div><h3>Reflections to read slowly</h3><p>Verse by verse, idea by idea, each with its full text.</p><span class="go">Read the reflections &rarr;</span></a>
       <a class="ah-card" href="about.html#the-idea"><div class="k">The idea</div><h3>Reason builds. Soul gives it life.</h3><p>Why the mind and the soul were never meant to be separated.</p><span class="go">Read the idea &rarr;</span></a>
       <a class="ah-card" href="institution.html#academy"><div class="k">The Academy</div><h3>Being built in the open</h3><p>Not open yet. See the shape it is taking and its honest status.</p><span class="go">See the Academy &rarr;</span></a>
-      <a class="ah-card" href="support.html#clarity-desk"><div class="k">Soul and Reason AI</div><h3>A thinking partner, honestly labelled</h3><p>The Clarity Desk is an AI, not a therapist, doctor or pastor.</p><span class="go">Open the Clarity Desk &rarr;</span></a>
+      <a class="ah-card" href="support.html#clarity-desk"><div class="k">The Clarity Desk</div><h3>Guided paths, honestly labelled</h3><p>Curated guidance for one situation at a time. Not a therapist, doctor or pastor.</p><span class="go">Open the Clarity Desk &rarr;</span></a>
     </div>
   </div>
 </section>
@@ -1053,7 +1052,7 @@ def build_support():
     <div class="tr-team reveal" id="tr-team">
       <div class="k">Who reads what you send</div>
       <h3>The Soul and Reason team</h3>
-      <p>Every message sent through the Edifying Room is read by a real person &mdash; never a bot, never a queue. <a href="edifying-room.html" style="color:var(--gold);border-bottom:1px dotted var(--gold);">How the Edifying Room works, and what is available today</a>. Today, that person is a member of the Soul and Reason receiving team: a team of counsellors, Valentine among them, who are introduced by name with their photos on the Edifying Room page, and more names are added there as members join. Nothing here is outsourced, automated, or anonymous. (The Clarity Desk is different: it is labelled as an AI and is not a substitute for a person.)</p>
+      <p>Every message sent through the Edifying Room is read by a real person &mdash; never a bot, never a queue. <a href="edifying-room.html" style="color:var(--gold);border-bottom:1px dotted var(--gold);">How the Edifying Room works, and what is available today</a>. Today, that person is a member of the Soul and Reason receiving team: a team of counsellors, Valentine among them, who are introduced by name with their photos on the Edifying Room page, and more names are added there as members join. Nothing here is outsourced, automated, or anonymous. (The Clarity Desk is different: its guided paths are curated reading, any AI it offers is clearly labelled, and neither is a substitute for a person.)</p>
     </div>
 '''
     tr = tr[:close_end + len('</div>')] + team + tr[close_end + len('</div>'):]
@@ -1074,7 +1073,7 @@ def build_support():
   </div>
 </section>'''
     head_ = page_head('support', 'GET SUPPORT', 'You do not have to carry it <span class="accent">alone</span>.',
-                      'Choose the help that fits: a private room read by a real person, an AI thinking partner for a heavy decision, or a direct line to the team.',
+                      'Choose the help that fits: a private room read by a real person, guided paths for a heavy situation, or a direct line to the team.',
                       [('edifying-room', 'Edifying Room'), ('clarity-desk', 'Clarity Desk'), ('talk-to-a-person', 'Talk to a person'), ('tr-faq', 'Common questions')])
     return '<main id="main">' + head_ + DIV + tr + DIV + desk + DIV + person + '</main>\n'
 
@@ -1242,15 +1241,14 @@ def build_about():
     </div>
     <figure class="mark-film reveal" data-markfilm>
       <div class="mf-frame">
-        <style>@font-face{font-family:'CardoLogo';font-weight:400;font-display:swap;src:url(assets/fonts/cardo-logo.woff) format('woff')}@font-face{font-family:'CardoLogo';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/cardo-logo-italic.woff) format('woff')}</style>
-        <div class="mf-art" role="img" aria-label="The Soul and Reason mark assembling itself: a halo, a column, a face in profile and an open book, then the words Soul and Reason">''' + MARK_SVG + '''</div>
-        <button type="button" class="mf-btn" aria-label="Replay the mark animation"><span aria-hidden="true">&#8635;</span> Replay</button>
+        <video class="mf-vid" muted playsinline preload="metadata" width="1080" height="1350" poster="assets/img/about-film-poster.jpg" aria-label="The Soul and Reason mark appearing: a red halo is drawn, a column, a face in profile and an open book come together, then the words Soul and Reason"><source src="assets/video/about-film.mp4" type="video/mp4"></video>
+        <button type="button" class="mf-btn" aria-label="Replay the mark film"><span aria-hidden="true">&#8635;</span> Replay</button>
       </div>
-      <figcaption>The mark assembles itself: a mind, a column, an open book. Where the mind meets the soul.</figcaption>
+      <figcaption>The mark: a mind, a column, an open book. Where the mind meets the soul.</figcaption>
     </figure>
     </div>
     <p class="scripture reveal">&ldquo;And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.&rdquo;<small>Romans 12:2 (KJV) &mdash; the founding scripture</small></p>
-    <p class="scripture scripture-support reveal">&ldquo;Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospeth.&rdquo;<small>3 John 1:2 (KJV) &mdash; the scripture that supports it</small></p>
+    <p class="scripture scripture-support reveal">&ldquo;Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth.&rdquo;<small>3 John 1:2 (KJV) &mdash; the scripture that supports it</small></p>
   </div>
 </section>'''
     mission = sec('mission')
@@ -1348,9 +1346,18 @@ def build_legal():
     new = ('<strong style="color:var(--ivory);">What we don\'t collect.</strong> This site sets no cookies unless you choose to sign in (see Member accounts below), and it runs no advertising or cross-site tracking scripts. '
            'Where the hosting provider offers it, we use cookieless, first-party page-view counts (Vercel Web Analytics on Vercel; none if the site is hosted elsewhere) to see which pages are visited and how many people visit. '
            'It does not store a cookie or build a profile of you, and it does not read the text you type into the Clarity Desk or the sign-up form. You can block it with any content blocker and the site works the same.')
+    if GA_ID:
+        new = new.replace('This site sets no cookies unless you choose to sign in (see Member accounts below), and it runs no advertising',
+                          'This site sets no cookies unless you choose to sign in (see Member accounts below) or allow Google Analytics (below), and it runs no advertising')
+        new += ('</p><p><strong style="color:var(--ivory);">Google Analytics (only if you allow it).</strong> On your first visit we ask whether we may count your visit. '
+                'If you choose Allow, the site loads Google Analytics 4 from Google, which sets first-party cookies (named _ga) to tell one visit from the next. It records the pages you open (without anything after a ? in the address), '
+                'roughly where you are (country and city, worked out from your IP address, which Google does not store), your device and browser type, and how you reached the site. '
+                'We use this only to see which pages help people and how they find us. We have switched off Google signals and ad personalisation, we never send the text you type anywhere, and Google Analytics never runs on My Space or our private team pages. '
+                'Google processes this data on our behalf under its terms; it may be processed outside your country. If you choose No thanks, or your browser sends Global Privacy Control or Do Not Track, nothing from Google loads. '
+                'You can change your mind at any time with the Analytics choice link at the bottom of every page; choosing No thanks also deletes the _ga cookies.')
     new += '</p><p><strong style="color:var(--ivory);">My Space.</strong> If you do not sign in, the My Space page keeps your saved slides, reading position and any reflections you write <em>only in your own browser</em> (local storage on your device). None of it is sent to Soul and Reason, to the Clarity Desk or to any server, and clearing your browser data removes it. You can export or erase it at any time from the My Space page.'
     new += '</p><p><strong style="color:var(--ivory);">Member accounts (optional).</strong> If you choose to sign in on My Space, we store your email address and a copy of what you keep on that page and in The Word: saved slides, how far you got in each carousel, reflections and lines you write, the days you have read in stillness and where you stopped. This is what lets you pick up where you left off on another device. Sign-in uses a one-time link sent to your email; we store no password, and the link works once and expires after 15 minutes. We use one cookie to keep you signed in for up to 30 days, plus a small flag cookie so pages know whether to sync. Your reflections are not read by anyone here and are never used to train a model or shown to counsellors. Your account data is held in our database provider (Upstash) and the sign-in email is sent through Resend. You can download everything in your account, sign out on every device, or delete the account and its data at any time from My Space. If you do nothing, no account exists.'
-    new += '</p><p><strong style="color:var(--ivory);">The Edifying Room.</strong> If the private request form is switched on and you use it, we store your age confirmation, reply email, chosen channel, the optional details you add and your consent record. Those details are encrypted before storage, readable only by authorised members of the receiving team, and deleted automatically after a limited period (30 days by default). They are never used for advertising, profiling or AI training. The form does not save drafts on your device. There is no age limit and visitors are not asked their age. Information may be shared only where needed to protect someone from serious harm or where the law requires it. Email sent to the team is handled in the ordinary way by the email provider.'
+    new += '</p><p><strong style="color:var(--ivory);">The Edifying Room.</strong> If the private request form is switched on and you use it, we store your age confirmation, reply email, chosen channel, the optional details you add and your consent record. Those details are encrypted before storage, readable only by authorised members of the receiving team, and kept until the receiving team deletes them. You can ask us to delete your request at any time. They are never used for advertising, profiling or AI training. The form does not save drafts on your device. There is no age limit and visitors are not asked their age. Information may be shared only where needed to protect someone from serious harm or where the law requires it. Email sent to the team is handled in the ordinary way by the email provider.'
     leg = leg.replace(old.group(0), new)
     body = [page_head('legal', 'LEGAL', 'Privacy, Terms &amp; <span class="accent">Accessibility</span>.', 'Plain-language notices about what we collect and how we use it.',
                       [('privacy-policy', 'Privacy'), ('terms', 'Terms'), ('accessibility-statement', 'Accessibility')]), leg]
@@ -1554,7 +1561,7 @@ def build_tearing():
     <section class="sp-card" id="tr-privacy" aria-labelledby="tr-privacy-h"><h2 id="tr-privacy-h">Privacy, in plain language</h2>
       <ul class="tr-list">
         <li>We ask for as little as possible: an age confirmation, an email address to reply to, and your consent. Everything else is optional, including what you write.</li>
-        <li>Requests sent through the form are encrypted before they are stored, are readable only by authorised members of the receiving team, and are deleted automatically after a limited period.</li>
+        <li>Requests sent through the form are encrypted before they are stored, are readable only by authorised members of the receiving team, and are kept until the receiving team deletes them; you can ask for yours to be deleted at any time.</li>
         <li>Your words are never used for advertising, marketing profiles, behavioural targeting, staff training without your permission, or training AI models. The site&rsquo;s page-view counter does not read what you type.</li>
         <li>The form does not save drafts on your device and does not put anything in the web address.</li>
         <li>Private counselling content never appears in any public profile, activity or badge. Using the Edifying Room is nobody&rsquo;s business but yours.</li>
@@ -2107,7 +2114,7 @@ def build_word():
 """
 
 for _m in WORD_VOLS:
-    PAGES['the-word-' + _m] = dict(file=word_file(_m), title=(lambda t: t if len(t) <= 70 else 'The Word, %s: %s' % (WORD_VOLS[_m]['period'], WORD_VOLS[_m]['theme']))('The Word, %s: %s — Soul and Reason' % (WORD_VOLS[_m]['period'], WORD_VOLS[_m]['theme'])), desc='A reading a day for %s: %s. Scripture, reflection, practice and prayer.' % (WORD_VOLS[_m]['period'], WORD_VOLS[_m]['theme']))
+    PAGES['the-word-' + _m] = dict(file=word_file(_m), title=(lambda t: t if len(t) <= 60 else 'The Word, %s: %s' % (WORD_VOLS[_m]['period'], WORD_VOLS[_m]['theme']))('The Word, %s: %s — Soul and Reason' % (WORD_VOLS[_m]['period'], WORD_VOLS[_m]['theme'])), desc='A reading a day for %s: %s. Scripture, reflection, practice and prayer.' % (WORD_VOLS[_m]['period'], WORD_VOLS[_m]['theme']))
 
 # ---------------------------------------------------------------- the journey map + the living clock
 import datetime as _jd
@@ -2206,7 +2213,7 @@ def add_list_cards(html):
 
 
 for k, b in bodies.items():
-    scripts = ('clarity.js',) if k == 'support' else (('space.js',) if k == 'space' else (('live-chat.js', 'tr-extras.js') if k == 'tearing' else (('journey.js',) if k == 'journey' else (('today.js', 'living.js') if k == 'index' else (('today.js',) if k == 'daily' else (('the-word.js',) if k.startswith('the-word') else (('scriptures.js',) if k == 'scriptures' else ())))))))
+    scripts = ('crisis.js', 'speak.js', 'guide.js', 'clarity.js') if k == 'support' else (('space.js',) if k == 'space' else (('live-chat.js', 'tr-extras.js') if k == 'tearing' else (('journey.js',) if k == 'journey' else (('today.js', 'living.js') if k == 'index' else (('today.js',) if k == 'daily' else (('the-word.js',) if k.startswith('the-word') else (('scriptures.js',) if k == 'scriptures' else ())))))))
     hd = head(k)
     if k == 'index':
         hd = hd.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n' + INTRO_PRELOAD, 1).replace('</head>', INTRO_CSS + '</head>', 1).replace('<body data-page="index">', '<body data-page="index">\n' + INTRO_HTML, 1)
@@ -2222,9 +2229,41 @@ if problems:
 os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
 open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8').write(base_css + '\n' + new_css + '\n' + open(os.path.join(SRC, 'typography.css'), encoding='utf-8').read())
 shutil.copy(os.path.join(SRC, 'clarity.js'), os.path.join(OUT, 'assets', 'clarity.js'))
+shutil.copy(os.path.join(SRC, 'speak.js'), os.path.join(OUT, 'assets', 'speak.js'))
+# Clarity Desk guided paths: curated content, checked here so a broken reference can never ship.
+# Every scripture must be one of The 300 (KJV); its text is copied in, never written by hand.
+def build_guidance():
+    g = json.load(open(os.path.join(SRC, 'guidance.json'), encoding='utf-8'))
+    kjv = {i['ref']: i['text'] for s_ in json.load(open(os.path.join(SRC, 'scriptures.json'), encoding='utf-8'))['sections'] for i in s_['items']}
+    pillar_ids = {p['id'] for p in g['pillars']}
+    errs, seen = [], set()
+    for p in g['paths']:
+        pid = p.get('id')
+        if not pid or pid in seen: errs.append('duplicate or missing path id: %r' % pid)
+        seen.add(pid)
+        if p.get('pillar') not in pillar_ids: errs.append('%s: unknown pillar %r' % (pid, p.get('pillar')))
+        for f in ('title', 'for', 'intro', 'explain', 'questions', 'choice', 'scriptures', 'practice'):
+            if not p.get(f): errs.append('%s: missing %s' % (pid, f))
+        if len(p.get('choice', {}).get('options', [])) < 2: errs.append('%s: needs at least two choices' % pid)
+        for r in p.get('scriptures', []):
+            if r not in kjv: errs.append('%s: %r is not in The 300 Scriptures' % (pid, r))
+        for r in p.get('resources', []):
+            h = r['href'].split('#')[0]
+            if h and not os.path.exists(os.path.join(OUT, h)): errs.append('%s: link %r has no page' % (pid, r['href']))
+    for pl in pillar_ids:
+        if not any(p.get('pillar') == pl for p in g['paths']): errs.append('pillar %s has no path' % pl)
+    if errs:
+        print('GUIDANCE ERRORS:', *errs, sep='\n  '); sys.exit(1)
+    out = {'label': g['label'], 'pillars': g['pillars'], 'paths': [dict(p, scriptures=[{'ref': r, 'text': kjv[r]} for r in p['scriptures']]) for p in g['paths']]}
+    js = open(os.path.join(SRC, 'guide.js'), encoding='utf-8').read()
+    assert '/*@@GUIDANCE@@*/null' in js
+    js = js.replace('/*@@GUIDANCE@@*/null', json.dumps(out, ensure_ascii=False).replace('</', '<\\/'))
+    open(os.path.join(OUT, 'assets', 'guide.js'), 'w', encoding='utf-8').write(js)
+    shutil.copy(os.path.join(ROOT, 'lib', 'crisis.js'), os.path.join(OUT, 'assets', 'crisis.js'))
+build_guidance()
 shutil.copy(os.path.join(SRC, 'site.js'), os.path.join(OUT, 'assets', 'site.js'))
+shutil.copy(os.path.join(SRC, 'analytics.js'), os.path.join(OUT, 'assets', 'analytics.js'))
 shutil.copy(os.path.join(SRC, 'member.js'), os.path.join(OUT, 'assets', 'member.js'))
-shutil.copy(os.path.join(SRC, 'i18n.js'), os.path.join(OUT, 'assets', 'i18n.js'))
 shutil.copy(os.path.join(SRC, 'space.js'), os.path.join(OUT, 'assets', 'space.js'))
 shutil.copy(os.path.join(SRC, 'tearing-room.js'), os.path.join(OUT, 'assets', 'tearing-room.js'))
 shutil.copy(os.path.join(SRC, 'live-chat.js'), os.path.join(OUT, 'assets', 'live-chat.js'))
@@ -2256,6 +2295,21 @@ open(os.path.join(OUT, 'counsellor-desk.html'), 'w', encoding='utf-8').write('''
 <p class="ch-fine"><a href="index.html">Back to the Soul and Reason site</a></p>
 <div id="desk"><noscript>This desk needs JavaScript.</noscript></div>
 </main><script defer src="assets/chat-desk.js"></script></body></html>
+''')
+
+# Private owner's admin: same rules as the desk above (unlinked, noindex, no tracking).
+_paths = {p['id']: p['title'] for p in json.load(open(os.path.join(SRC, 'guidance.json'), encoding='utf-8'))['paths']}
+_adm = open(os.path.join(SRC, 'admin.js'), encoding='utf-8').read()
+assert '/*@@PATHS@@*/{}' in _adm
+open(os.path.join(OUT, 'assets', 'admin.js'), 'w', encoding='utf-8').write(_adm.replace('/*@@PATHS@@*/{}', json.dumps(_paths, ensure_ascii=False).replace('</', '<\\/')))
+open(os.path.join(OUT, 'admin.html'), 'w', encoding='utf-8').write('''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Admin · Soul and Reason</title>
+<link rel="icon" href="favicon-32.png"><link rel="stylesheet" href="assets/site.css">
+</head><body data-page="admin" class="adm-body"><main id="main">
+<div id="admin"><noscript>The admin needs JavaScript. <a href="index.html">Back to the Soul and Reason site</a></noscript></div>
+</main><script defer src="assets/admin.js"></script></body></html>
 ''')
 
 # Friendly 404 (Vercel serves public/404.html for unknown paths). Absolute URLs so it works at any depth.

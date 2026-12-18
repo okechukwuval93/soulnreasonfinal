@@ -11,7 +11,7 @@
   var IDLE_WARN_MS = 13*60*1000, IDLE_CLEAR_MS = 15*60*1000;
   var TOPICS = [['decision','A decision'],['overwhelm','Overwhelm'],['purpose','Purpose'],['relationships','Relationships'],['work','Work'],['faith','Faith'],['other','Something else']];
   var WHEN = {today:'Today',this_week:'This week',this_month:'This month',later:'Later'};
-  var els = {notice:$('cd-notice'),ack:$('cd-ack'),begin:$('cd-begin'),off:$('cd-off'),app:$('cd-app'),banner:$('cd-banner'),topics:$('cd-topics'),log:$('cd-log'),follow:$('cd-follow'),status:$('cd-status'),actions:$('cd-actions'),planBtn:$('cd-plan-btn'),planwrap:$('cd-planwrap'),form:$('cd-form'),input:$('cd-input'),send:$('cd-send'),counter:$('cd-counter'),usage:$('cd-usage'),reset:$('cd-reset'),quick:$('cd-quick'),fb:$('cd-fb'),fbText:$('cd-fb-text'),fbSend:$('cd-fb-send')};
+  var els = {notice:$('cd-notice'),ack:$('cd-ack'),begin:$('cd-begin'),app:$('cd-app'),banner:$('cd-banner'),topics:$('cd-topics'),log:$('cd-log'),follow:$('cd-follow'),status:$('cd-status'),actions:$('cd-actions'),planBtn:$('cd-plan-btn'),planwrap:$('cd-planwrap'),form:$('cd-form'),input:$('cd-input'),send:$('cd-send'),counter:$('cd-counter'),usage:$('cd-usage'),reset:$('cd-reset'),quick:$('cd-quick'),fb:$('cd-fb'),fbText:$('cd-fb-text'),fbSend:$('cd-fb-send')};
   var st = {enabled:null, topic:'other', msgs:[], busy:false, ctl:null, plan:null, planText:'', locked:false, lockReason:'', rating:null, fbSent:false, offline:false, warn:false, epoch:0};
   var canStream = !!(window.TextDecoder && window.ReadableStream && window.AbortController);
   var smooth = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -57,9 +57,13 @@
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
       .then(function(j){ clearTimeout(t); if(!(j && j.ok)) throw 0; return j; }, function(e){ clearTimeout(t); throw e; });
   }
+  /* The AI is optional. The guided paths (guide.js) are the desk; this only tells them whether to offer the AI. */
   function probe(){
     getStatus().then(function(j){ st.enabled = !!j.enabled; if(j.usage) setUsage(j.usage); }, function(){ st.enabled = false; })
-      .then(function(){ if(!st.enabled){ els.notice.hidden=true; els.off.hidden=false; } });
+      .then(function(){
+        root.setAttribute('data-ai', st.enabled ? 'on' : 'off');
+        try { root.dispatchEvent(new CustomEvent('cd:ai', {detail:{enabled:st.enabled}})); } catch(e){}
+      });
   }
   function refreshUsage(){ if(els.app.hidden) return; getStatus().then(function(j){ if(j.usage) setUsage(j.usage); }, function(){}); }
 

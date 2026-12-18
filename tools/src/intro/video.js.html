@@ -8,8 +8,7 @@
   try{if(navigator.connection&&navigator.connection.saveData)return;}catch(e){}
   if(location.hash.length>1||/[?&]nointro\b/.test(location.search))return;
   var v=o.querySelector('video'),done=false,started=false,tStart,tCap;
-  var portrait=innerWidth/innerHeight<0.8;
-  v.src=portrait?'assets/video/logo-reveal-portrait.mp4':'assets/video/logo-reveal.mp4';
+  v.src='assets/video/logo-reveal.mp4';  // one film for every screen shape; it is letterboxed on tall phones
   h.classList.add('intro-on');o.hidden=false;
   function finish(){
     if(done)return;done=true;clearTimeout(tStart);clearTimeout(tCap);
@@ -19,11 +18,11 @@
     d.removeEventListener('keydown',finish);
   }
   o.addEventListener('click',finish);o.addEventListener('touchstart',finish,{passive:true});d.addEventListener('keydown',finish);
-  v.addEventListener('playing',function(){started=true;clearTimeout(tStart);clearTimeout(tCap);tCap=setTimeout(finish,9500);o.classList.add('is-playing');});
+  v.addEventListener('playing',function(){started=true;clearTimeout(tStart);clearTimeout(tCap);tCap=setTimeout(finish,11500);o.classList.add('is-playing');});
   v.addEventListener('ended',function(){setTimeout(finish,500);});
   v.addEventListener('error',finish);
   tStart=setTimeout(function(){if(!started)finish();},7000);  // never hold the page for a slow connection
-  tCap=setTimeout(finish,16000);                                // the film is 7.2 s; the mark is complete at 6 s
+  tCap=setTimeout(finish,18000);                                // the film is 10.6 s; the mark is complete at about 6 s
   var r=v.play();if(r&&r.catch)r.catch(finish);
 })();
 </script>

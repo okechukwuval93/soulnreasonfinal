@@ -66,7 +66,7 @@
   function frame(now) {
     raf = 0; if (!visible || document.hidden) { running = false; return; }
     size(); cx += (mx - cx) * 0.05; cy += (my - cy) * 0.05;
-    gl.uniform2f(uR, W, H); gl.uniform1f(uT, (now - t0) / 1000 + 6); gl.uniform2f(uM, cx, cy); gl.uniform1f(uS, 1); var split = host.clientWidth >= 1100; gl.uniform1f(uX, split ? (W / H) * 0.52 : 0); gl.uniform1f(uK, split ? 1 : 0.55);
+    gl.uniform2f(uR, W, H); gl.uniform1f(uT, (now - t0) / 1000 + 6); gl.uniform2f(uM, cx, cy); gl.uniform1f(uS, 1); var split = false;  // the hero is one centred column at every width gl.uniform1f(uX, split ? (W / H) * 0.52 : 0); gl.uniform1f(uK, split ? 1 : 0.55);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     if (!live) { live = true; host.classList.add('is-live'); }
     raf = requestAnimationFrame(frame);

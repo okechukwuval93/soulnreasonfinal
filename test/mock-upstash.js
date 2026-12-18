@@ -20,6 +20,13 @@ function start() {
       case 'LLEN': return { result: (lists.get(a[0]) || []).length };
       case 'LRANGE': { const l = lists.get(a[0]) || []; const st = Number(a[1]), en = Number(a[2]); return { result: l.slice(st, en < 0 ? l.length + en + 1 : en + 1) }; }
       case 'LTRIM': return { result: 'OK' };
+      case 'LREM': { const l = lists.get(a[0]) || []; const keep = l.filter((x) => x !== a[2]); lists.set(a[0], keep); return { result: l.length - keep.length }; }
+      case 'MGET': return { result: a.map((k) => (kv.has(k) ? String(kv.get(k)) : null)) };
+      case 'HMGET': { const h = hashes.get(a[0]) || new Map(); return { result: a.slice(1).map((f) => h.get(f) || null) }; }
+      case 'HDEL': { const h = hashes.get(a[0]) || new Map(); return { result: h.delete(a[1]) ? 1 : 0 }; }
+      case 'HLEN': return { result: (hashes.get(a[0]) || new Map()).size };
+      case 'HSCAN': return { result: ['0', [...(hashes.get(a[0]) || new Map())].flat()] };
+      case 'SCAN': { const all = [...kv.keys()], from = Number(a[0]), pre = String(a[2]).replace(/\*$/, ''), step = 2; return { result: [String(from + step < all.length ? from + step : 0), all.slice(from, from + step).filter((k) => k.startsWith(pre))] }; }
       default: return { error: 'ERR unknown command' };
     }
   };

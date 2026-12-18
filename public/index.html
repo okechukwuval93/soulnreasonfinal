@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>(function(){try{if(sessionStorage.getItem('sr_intro')||location.hash.length>1)return;var c=navigator.connection;if(c&&c.saveData)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var l=document.createElement('link');l.rel='preload';l.as='video';l.type='video/mp4';l.href=innerWidth/innerHeight<.8?'assets/video/logo-reveal-portrait.mp4':'assets/video/logo-reveal.mp4';document.head.appendChild(l)}catch(e){}})();</script>
+<script>(function(){try{if(sessionStorage.getItem('sr_intro')||location.hash.length>1)return;var c=navigator.connection;if(c&&c.saveData)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var l=document.createElement('link');l.rel='preload';l.as='video';l.type='video/mp4';l.href='assets/video/logo-reveal.mp4';document.head.appendChild(l)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0B132B">
 <meta name="author" content="Okechukwu Valentine">
@@ -16,20 +16,20 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Soul and Reason — Where the Mind Meets the Soul</title>
 <meta name="description" content="Where the Mind Meets the Soul: philosophy, psychology and Scripture together, with a private Edifying Room, a reflective Clarity Desk and the book Y.O.U.">
-<link rel="canonical" href="https://www.soulandreason.com/">
+<link rel="canonical" href="https://soulandreason.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Soul and Reason">
 <meta property="og:title" content="Soul and Reason — Where the Mind Meets the Soul">
 <meta property="og:description" content="Where the Mind Meets the Soul: philosophy, psychology and Scripture together, with a private Edifying Room, a reflective Clarity Desk and the book Y.O.U.">
-<meta property="og:url" content="https://www.soulandreason.com/">
-<meta property="og:image" content="https://www.soulandreason.com/assets/img/og-banner.jpg">
+<meta property="og:url" content="https://soulandreason.com/">
+<meta property="og:image" content="https://soulandreason.com/assets/img/og-banner.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Soul and Reason — Where the Mind Meets the Soul">
 <meta name="twitter:description" content="Where the Mind Meets the Soul: philosophy, psychology and Scripture together, with a private Edifying Room, a reflective Clarity Desk and the book Y.O.U.">
-<meta name="twitter:image" content="https://www.soulandreason.com/assets/img/og-banner.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Soul and Reason", "alternateName": "Soul & Reason", "url": "https://www.soulandreason.com/", "slogan": "Where the Mind Meets the Soul", "description": "An institution devoted to wisdom, philosophy, psychology, biblical integration, leadership, and human flourishing through publishing, education, and research.", "founder": {"@type": "Person", "name": "Okechukwu Valentine"}}</script>
+<meta name="twitter:image" content="https://soulandreason.com/assets/img/og-banner.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Soul and Reason", "alternateName": "Soul & Reason", "url": "https://soulandreason.com/", "slogan": "Where the Mind Meets the Soul", "description": "An institution devoted to wisdom, philosophy, psychology, biblical integration, leadership, and human flourishing through publishing, education, and research.", "founder": {"@type": "Person", "name": "Okechukwu Valentine"}, "@id": "https://soulandreason.com/#organization", "logo": "https://soulandreason.com/icon-512.png", "image": "https://soulandreason.com/assets/img/og-banner.jpg", "email": "soulandreason2026@gmail.com", "sameAs": ["https://www.facebook.com/theokechukwuvalentine", "https://www.instagram.com/theokechukwuvalentine", "https://www.tiktok.com/@soulandreason2026", "https://www.youtube.com/@SoulandReason2k26"]}, {"@type": "WebSite", "@id": "https://soulandreason.com/#website", "url": "https://soulandreason.com/", "name": "Soul and Reason", "alternateName": ["Soul & Reason", "Soul and Reason Institution"], "description": "Where the Mind Meets the Soul: philosophy, psychology and Scripture together.", "inLanguage": "en", "publisher": {"@id": "https://soulandreason.com/#organization"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@
 #intro .in-wait{position:absolute;inset:0;display:grid;place-items:center;font:500 clamp(20px,5vw,34px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.32em;color:#fff;text-transform:uppercase;transition:opacity .5s}
 #intro .in-wait i{color:#E3262D;font-style:italic;text-transform:none;letter-spacing:.1em;padding:0 .35em}
 #intro.is-playing .in-wait{opacity:0}
-#intro video{position:relative;width:100%;height:100%;object-fit:contain;display:block;background:#131825;-webkit-mask-image:radial-gradient(ellipse 78% 74% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 78% 74% at 50% 50%,#000 62%,transparent 100%)}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;display:block;background:#131825;-webkit-mask-image:radial-gradient(ellipse 78% 74% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 78% 74% at 50% 50%,#000 62%,transparent 100%)}
 #intro .in-skip{position:absolute;right:18px;bottom:16px;font:600 12px/1 'Manrope',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(19,24,37,.7);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:11px 16px;min-height:44px;cursor:pointer}
 #intro .in-skip:hover,#intro .in-skip:focus-visible{border-color:#fff;background:#B22222;outline:none}
 html.intro-on{overflow:hidden}
@@ -63,8 +63,7 @@ html.intro-on{overflow:hidden}
   try{if(navigator.connection&&navigator.connection.saveData)return;}catch(e){}
   if(location.hash.length>1||/[?&]nointro\b/.test(location.search))return;
   var v=o.querySelector('video'),done=false,started=false,tStart,tCap;
-  var portrait=innerWidth/innerHeight<0.8;
-  v.src=portrait?'assets/video/logo-reveal-portrait.mp4':'assets/video/logo-reveal.mp4';
+  v.src='assets/video/logo-reveal.mp4';  // one film for every screen shape; it is letterboxed on tall phones
   h.classList.add('intro-on');o.hidden=false;
   function finish(){
     if(done)return;done=true;clearTimeout(tStart);clearTimeout(tCap);
@@ -74,11 +73,11 @@ html.intro-on{overflow:hidden}
     d.removeEventListener('keydown',finish);
   }
   o.addEventListener('click',finish);o.addEventListener('touchstart',finish,{passive:true});d.addEventListener('keydown',finish);
-  v.addEventListener('playing',function(){started=true;clearTimeout(tStart);clearTimeout(tCap);tCap=setTimeout(finish,9500);o.classList.add('is-playing');});
+  v.addEventListener('playing',function(){started=true;clearTimeout(tStart);clearTimeout(tCap);tCap=setTimeout(finish,11500);o.classList.add('is-playing');});
   v.addEventListener('ended',function(){setTimeout(finish,500);});
   v.addEventListener('error',finish);
   tStart=setTimeout(function(){if(!started)finish();},7000);  // never hold the page for a slow connection
-  tCap=setTimeout(finish,16000);                                // the film is 7.2 s; the mark is complete at 6 s
+  tCap=setTimeout(finish,18000);                                // the film is 10.6 s; the mark is complete at about 6 s
   var r=v.play();if(r&&r.catch)r.catch(finish);
 })();
 </script>
@@ -92,7 +91,7 @@ html.intro-on{overflow:hidden}
 <a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></a>
 <div class="latest-bar" id="latestBar" role="status" hidden><a class="lb-link" id="latestLink" href="https://www.tiktok.com/@soulandreason2026" target="_blank" rel="noopener"><span class="lb-dot" aria-hidden="true"></span><strong id="latestLabel">New carousel on TikTok</strong><span id="latestText"></span><span class="lb-go">Watch &rarr;</span></a><button type="button" class="lb-x" id="latestClose" aria-label="Dismiss">&times;</button></div>
 <header class="site-nav" id="siteNav">
-  <a href="index.html" class="brand" aria-label="Soul and Reason, home"><img src="assets/img/brand-mark.png" alt="" width="28" height="34"><span class="brand-text"><span class="brand-name" translate="no">SOUL <em>and</em> REASON</span><span class="brand-desc">WHERE THE MIND MEETS THE SOUL</span></span></a>
+  <a href="index.html" class="brand" aria-label="Soul and Reason, home"><img src="assets/img/brand-mark.png" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name" translate="no">SOUL <em>and</em> REASON</span><span class="brand-desc">WHERE THE MIND MEETS THE SOUL</span></span></a>
   <nav class="links" aria-label="Main">
     <a href="index.html" aria-current="page">Home</a>
     <div class="dd" data-dd><a href="about.html" class="dd-top">About</a><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-about" aria-label="About menu"><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true" focusable="false"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-panel" id="dd-about" role="menu" aria-label="About"><a role="menuitem" href="about.html"><span class="dd-t">About Soul and Reason</span><span class="dd-d">Who we are and why</span></a><a role="menuitem" href="about.html#philosophy"><span class="dd-t">Our Philosophy</span><span class="dd-d">The six pillars</span></a><a role="menuitem" href="about.html#about-founder"><span class="dd-t">The Founder</span><span class="dd-d">Okechukwu Valentine</span></a><a role="menuitem" href="institution.html"><span class="dd-t">The Institution</span><span class="dd-d">The five houses, honestly staged</span></a><a role="menuitem" href="about.html#faq"><span class="dd-t">Questions</span><span class="dd-d">Plain answers</span></a></div></div>
@@ -103,7 +102,6 @@ html.intro-on{overflow:hidden}
   </nav>
   <div class="nav-right">
     <button class="nav-icon-btn" id="navSearchToggle" aria-label="Search" aria-expanded="false" aria-controls="navSearchPanel"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm9 2l-5.2-5.2"/></svg></button>
-    <button type="button" class="nav-icon-btn lang-btn" id="langToggle" data-lang-toggle aria-haspopup="dialog" aria-expanded="false" aria-controls="langMenu" aria-label="Language"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.8 4 9s-1.4 6.400-4 9c-2.600-2.600-4-5.800-4-9s1.400-6.400 4-9z"/></svg><span class="lang-code" id="langCode" translate="no">EN</span></button>
     <a href="support.html" class="nav-support-link">Get support</a>
     <a href="join.html" class="nav-support nav-explore">Explore the Movement</a>
   </div>
@@ -124,7 +122,6 @@ html.intro-on{overflow:hidden}
     <a href="institution.html#academy" class="mp-top">Academy</a>
     <a href="join.html" class="nav-support">Explore the Movement</a>
     <a href="support.html" class="mp-top mp-sup">Get support</a>
-    <button type="button" class="mp-lang" data-lang-toggle aria-haspopup="dialog" aria-expanded="false" aria-controls="langMenu"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.8 4 9s-1.4 6.400-4 9c-2.600-2.600-4-5.800-4-9s1.400-6.400 4-9z"/></svg><span>Language</span><strong id="langCurrentM" translate="no">English</strong></button>
     <div class="mp-sub">Quick doors</div>
     <a href="support.html#edifying-room" class="mp-small nav-tearing">The Edifying Room</a>
     <a href="support.html#clarity-desk" class="mp-small">Clarity Desk</a>
@@ -133,35 +130,9 @@ html.intro-on{overflow:hidden}
     <a href="legal.html#privacy-policy" class="mp-small">Privacy</a>
   </div>
 </div>
-<div class="lang-menu" id="langMenu" role="dialog" aria-label="Language" hidden>
-  <div class="lm-head"><strong>Language</strong><button type="button" class="lm-close" id="langClose" aria-label="Close">&times;</button></div>
-  <div class="lm-list" role="radiogroup" aria-label="Choose a language">
-    <button type="button" role="radio" aria-checked="true" data-lang="en" lang="en" translate="no">English</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="fr" lang="fr" translate="no">Fran&ccedil;ais</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="es" lang="es" translate="no">Espa&ntilde;ol</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="pt" lang="pt" translate="no">Portugu&ecirc;s</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="ar" lang="ar" dir="rtl" translate="no">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="ru" lang="ru" translate="no">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="de" lang="de" translate="no">Deutsch</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="nl" lang="nl" translate="no">Nederlands</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="da" lang="da" translate="no">Dansk</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="yo" lang="yo" translate="no">Yor&ugrave;b&aacute;</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="sw" lang="sw" translate="no">Kiswahili</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="af" lang="af" translate="no">Afrikaans</button>
-    <button type="button" role="radio" aria-checked="false" data-lang="el" lang="el" translate="no">&Epsilon;&lambda;&lambda;&eta;&nu;&iota;&kappa;&#940;</button>
-  </div>
-  <p class="lm-note">Translated automatically, so it may contain mistakes. English is the original. Only this page&rsquo;s public text is sent to be translated, never anything you type, and no cookies are used.</p>
-  <p class="lm-note lm-browser">Your language not listed, or translation not working? Your browser can translate this page too: in Chrome or Edge, right-click the page and choose Translate; in Safari, open the <b>aA</b> menu in the address bar.</p>
-</div>
-<div class="lang-offer" id="langOffer" role="region" aria-label="Language" hidden><span class="lo-q"></span><span class="lo-btns"><button type="button" class="lo-yes"></button><button type="button" class="lo-no"></button></span></div>
-<div class="lang-toast" id="langToast" role="status" hidden><span class="lt-msg"></span><button type="button" id="langToastEn">Show English</button><button type="button" id="langToastClose" aria-label="Dismiss">&times;</button></div>
-<p class="lang-status" id="langStatus" role="status" aria-live="polite" hidden></p>
 <main id="main"><section class="hero" id="top" tabindex="-1">
   <div class="threshold" id="threshold" aria-hidden="true"><div class="th-light"></div><div class="th-css"><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas></canvas></div>
   <div class="hero-content">
-    <div class="eyebrow">RENEWED MINDS. AWAKENED SOULS.</div>
-    <p class="hero-quote">&ldquo;And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.&rdquo; &mdash; Romans 12:2</p>
-    <p class="hero-support" translate="no"><span class="hs-k">Supported by 3 John 1:2</span><span class="hs-q"> &mdash; &ldquo;Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospeth.&rdquo;</span></p>
     <h1 class="hero-title">Where the Mind<br>Meets the <span class="accent">Soul</span></h1>
     <p class="hero-sub">What is real? Who am I? What is right? Soul and Reason answers the questions we carry into every decision &mdash; philosophy, psychology, metaphysics, spirituality, morality and Scripture meeting in one place, so the whole person is renewed.</p>
     <div class="hero-ctas">
@@ -169,6 +140,13 @@ html.intro-on{overflow:hidden}
       <a href="edifying-room.html#tr-team" class="btn btn-reach" data-reach id="heroReach"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg>Reach out to a counsellor</a>
     </div>
     <p class="hero-more"><a href="#subjects" id="heroSecondary">Explore the six subjects</a><span class="hm-dot" aria-hidden="true"> · </span><span class="hm-heavy">Carrying something heavy? <a href="support.html#edifying-room">Enter the Edifying Room</a></span></p>
+    <figure class="hero-verse" id="heroVerse" aria-label="Scripture, KJV">
+      <span class="hv-k">The foundational scripture</span>
+      <blockquote class="hero-quote" id="hvText" translate="no" lang="en">&ldquo;And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.&rdquo;</blockquote>
+      <figcaption class="hv-ref"><cite id="hvRef">Romans 12:2</cite> <span class="hv-kjv">KJV</span></figcaption>
+      <div class="hv-ctl" hidden><button type="button" class="hv-btn" id="hvPrev" aria-label="Previous scripture">&#8249;</button><button type="button" class="hv-btn" id="hvPause" aria-label="Pause the scriptures" aria-pressed="false"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.4" height="12" rx="1" fill="currentColor"/><rect x="9.6" y="2" width="3.4" height="12" rx="1" fill="currentColor"/></svg></button><button type="button" class="hv-btn" id="hvNext" aria-label="Next scripture">&#8250;</button><span class="hv-n" id="hvN" aria-hidden="true">1 / 21</span><span class="hv-bar" aria-hidden="true"><i id="hvBar"></i></span></div>
+      <script type="application/json" id="hvData">[["Romans 12:2", "And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God."], ["3 John 1:2", "Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth."], ["Proverbs 4:23", "Keep thy heart with all diligence; for out of it are the issues of life."], ["Isaiah 26:3", "Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee."], ["2 Timothy 1:7", "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."], ["Proverbs 3:5–6", "Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths."], ["Philippians 4:8", "Finally, brethren, whatsoever things are true, whatsoever things are honest, whatsoever things are just, whatsoever things are pure, whatsoever things are lovely, whatsoever things are of good report; if there be any virtue, and if there be any praise, think on these things."], ["Ephesians 4:23–24", "And be renewed in the spirit of your mind; And that ye put on the new man, which after God is created in righteousness and true holiness."], ["Colossians 3:2", "Set your affection on things above, not on things on the earth."], ["Proverbs 23:7", "For as he thinketh in his heart, so is he."], ["James 1:5", "If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him."], ["Psalm 119:105", "Thy word is a lamp unto my feet, and a light unto my path."], ["Psalm 23:1–3", "The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul: he leadeth me in the paths of righteousness for his name's sake."], ["Psalm 42:5", "Why art thou cast down, O my soul? and why art thou disquieted within me? hope thou in God: for I shall yet praise him for the help of his countenance."], ["Psalm 62:1–2", "Truly my soul waiteth upon God: from him cometh my salvation. He only is my rock and my salvation; he is my defence; I shall not be greatly moved."], ["Psalm 107:9", "For he satisfieth the longing soul, and filleth the hungry soul with goodness."], ["Matthew 11:28–29", "Come unto me, all ye that labour and are heavy laden, and I will give you rest. Take my yoke upon you, and learn of me; for I am meek and lowly in heart: and ye shall find rest unto your souls."], ["Mark 8:36–37", "For what shall it profit a man, if he shall gain the whole world, and lose his own soul? Or what shall a man give in exchange for his soul?"], ["Matthew 22:37", "Jesus said unto him, Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind."], ["John 8:32", "And ye shall know the truth, and the truth shall make you free."], ["Proverbs 18:15", "The heart of the prudent getteth knowledge; and the ear of the wise seeketh knowledge."]]</script>
+    </figure>
     <div class="hero-pillars" aria-label="The six subjects"><a href="subject-philosophy-of-life.html">Philosophy of life</a><a href="subject-human-psychology.html">Human psychology</a><a href="subject-metaphysics.html">Metaphysics</a><a href="subject-spirituality.html">Spirituality</a><a href="subject-morality-and-ethics.html">Morality</a><a href="subject-biblical-integration.html">Biblical integration</a></div>
   </div>
 </section>
@@ -235,12 +213,12 @@ html.intro-on{overflow:hidden}
     </div>
     <div class="hub reveal">
       <div class="hub-card human"><div class="k">A real person</div><h3>The Edifying Room</h3><p>Write privately. A member of the Soul and Reason team reads it personally &mdash; no bot, no queue. One line is enough.</p><a class="go" href="support.html#edifying-room">Enter the Edifying Room</a></div>
-      <div class="hub-card"><div class="k">An AI, clearly labelled</div><h3>Clarity Desk</h3><p>Bring one situation. An AI asks the questions that matter and helps you turn the fog into a short plan you can copy and keep.</p><a class="go" href="support.html#clarity-desk">Open the Clarity Desk</a></div>
+      <div class="hub-card"><div class="k">Guided and curated</div><h3>Clarity Desk</h3><p>Bring one situation. A guided path asks the questions that matter and gives Scripture and practical next steps you can copy and keep.</p><a class="go" href="support.html#clarity-desk">Open the Clarity Desk</a></div>
       <div class="hub-card"><div class="k">Talk now</div><h3>Reach us directly</h3><p>WhatsApp is usually the fastest way to reach someone. Email works too. Every message is read by a person.</p><a class="go" href="support.html#talk-to-a-person">Contact options</a></div>
     </div>
     <div class="reach-strip reveal" id="reach-strip"><div><div class="k">Prefer to message a counsellor directly?</div><p>One message is enough. It opens with a short hello already written for you.</p></div>
       <div class="reach-btns"><a class="btn btn-primary" href="https://wa.me/2348039776450?text=Hello%20there%2C%20I%27m%20reaching%20out%20to%20you%20from%20Soul%20and%20Reason%20Edifying%20Room" target="_blank" rel="noopener">WhatsApp a counsellor</a><a class="btn btn-ghost" href="mailto:soulandreason2026@gmail.com?subject=Soul%20and%20Reason%20Edifying%20Room&amp;body=Hello%20there%2C%20I%27m%20reaching%20out%20to%20you%20from%20Soul%20and%20Reason%20Edifying%20Room%0A%0A">Email a counsellor</a><a class="link" href="edifying-room.html#tr-team">Meet the counsellors</a></div></div>
-    <p class="crisis-note reveal"><strong>In danger or crisis right now?</strong> Please contact your local emergency services or a crisis line first. Our inbox is not monitored in real time, and the Clarity Desk is an AI, not a substitute for emergency help.</p>
+    <p class="crisis-note reveal"><strong>In danger or crisis right now?</strong> Please contact your local emergency services or a crisis line first. Our inbox is not monitored in real time, and the Clarity Desk offers guided reflection, not emergency help.</p>
   </div>
 </section>
 
@@ -252,7 +230,7 @@ html.intro-on{overflow:hidden}
       <a class="ah-card" href="daily.html#insights"><div class="k">Insights</div><h3>Reflections to read slowly</h3><p>Verse by verse, idea by idea, each with its full text.</p><span class="go">Read the reflections &rarr;</span></a>
       <a class="ah-card" href="about.html#the-idea"><div class="k">The idea</div><h3>Reason builds. Soul gives it life.</h3><p>Why the mind and the soul were never meant to be separated.</p><span class="go">Read the idea &rarr;</span></a>
       <a class="ah-card" href="institution.html#academy"><div class="k">The Academy</div><h3>Being built in the open</h3><p>Not open yet. See the shape it is taking and its honest status.</p><span class="go">See the Academy &rarr;</span></a>
-      <a class="ah-card" href="support.html#clarity-desk"><div class="k">Soul and Reason AI</div><h3>A thinking partner, honestly labelled</h3><p>The Clarity Desk is an AI, not a therapist, doctor or pastor.</p><span class="go">Open the Clarity Desk &rarr;</span></a>
+      <a class="ah-card" href="support.html#clarity-desk"><div class="k">The Clarity Desk</div><h3>Guided paths, honestly labelled</h3><p>Curated guidance for one situation at a time. Not a therapist, doctor or pastor.</p><span class="go">Open the Clarity Desk &rarr;</span></a>
     </div>
   </div>
 </section>
@@ -301,11 +279,12 @@ html.intro-on{overflow:hidden}
     </section>
     <div class="ft-main">
       <div class="footer-brand ft-brand">
-        <img src="assets/img/emblem.png" alt="Soul and Reason" loading="lazy" decoding="async" width="307" height="400">
+        <img src="assets/img/emblem.png" alt="Soul and Reason" loading="lazy" decoding="async" width="398" height="400">
         <span class="fb-word">SOUL <em>and</em> REASON</span>
         <p class="fb-state">An intellectual and spiritual space devoted to the pursuit of clarity, wisdom, understanding and human transformation.</p>
         <div class="ft-social" role="group" aria-label="Social platforms">
         <a href="https://www.tiktok.com/@soulandreason2026" target="_blank" rel="noopener" aria-label="Soul and Reason on TikTok"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82c-1.06-.94-1.66-2.28-1.66-3.71h-3.06v13.66a3.13 3.13 0 1 1-2.19-2.99v-3.1a6.2 6.2 0 1 0 5.25 6.13V9.38a8.9 8.9 0 0 0 5.2 1.67V8a5.6 5.6 0 0 1-3.54-2.18z"/></svg></a>
+        <a href="https://www.youtube.com/@SoulandReason2k26" target="_blank" rel="noopener" aria-label="Soul and Reason on YouTube"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
         <a href="https://www.instagram.com/theokechukwuvalentine" target="_blank" rel="noopener" aria-label="Soul and Reason on Instagram"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.15.26-2.91.56a5.87 5.87 0 0 0-2.13 1.38A5.87 5.87 0 0 0 .63 4.14c-.3.76-.5 1.63-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.3.79.71 1.46 1.38 2.13.67.67 1.34 1.08 2.13 1.38.76.3 1.63.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.56a5.87 5.87 0 0 0 2.13-1.38 5.87 5.87 0 0 0 1.38-2.13c.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91a5.87 5.87 0 0 0-1.38-2.13A5.87 5.87 0 0 0 19.86.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0z"/><path fill="currentColor" d="M12 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.4a1.44 1.44 0 1 1-1.44-1.44 1.44 1.44 0 0 1 1.44 1.44z"/></svg></a>
         <a href="https://www.facebook.com/theokechukwuvalentine" target="_blank" rel="noopener" aria-label="Soul and Reason on Facebook"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg></a>
       </div>
@@ -337,6 +316,7 @@ html.intro-on{overflow:hidden}
         <a href="mailto:soulandreason2026@gmail.com?subject=Soul%20and%20Reason%20Edifying%20Room&amp;body=Hello%20there%2C%20I%27m%20reaching%20out%20to%20you%20from%20Soul%20and%20Reason%20Edifying%20Room">Email Us</a>
         <a href="https://wa.me/2348039776450?text=Hello%20there%2C%20I%27m%20reaching%20out%20to%20you%20from%20Soul%20and%20Reason%20Edifying%20Room" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://www.tiktok.com/@soulandreason2026" target="_blank" rel="noopener">Follow on TikTok</a>
+        <a href="https://www.youtube.com/@SoulandReason2k26" target="_blank" rel="noopener">Watch on YouTube</a>
       </details>
       <details class="footer-col" open>
         <summary><h4 role="heading" aria-level="2">Legal</h4></summary>
@@ -358,7 +338,6 @@ html.intro-on{overflow:hidden}
       </ul>
       <p class="fc-note">We protect your words and keep them private. <a href="legal.html#privacy-policy">How we do it</a></p>
     </div>
-    <p class="lang-footer" id="langFooter" hidden>Translated automatically from English, so it may contain mistakes. <button type="button" id="langShowEn" class="lang-link">Show the original English</button></p>
     <div class="ft-bottom">
       <p class="ft-copy">&copy; <span data-year>2026</span> Soul and Reason. All Rights Reserved.</p>
       <p class="footer-credit" translate="no"><span class="fcr-seal" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><circle class="fcr-circ" cx="32" cy="32" r="30"/><circle class="fcr-circ" cx="32" cy="32" r="17.5"/><g class="fcr-ring"><defs><path id="crArc" d="M32 32m-23.5 0a23.5 23.5 0 1 1 47 0a23.5 23.5 0 1 1 -47 0"/></defs><text><textPath href="#crArc" textLength="145" lengthAdjust="spacing">DESIGNED BY · OKECHUKWU VALENTINE · </textPath></text></g><text class="fcr-mono" x="32" y="38.5">OV</text></svg></span><span class="fcr-txt"><span class="fcr-lab">Designed by</span><em>Okechukwu Valentine</em><svg class="fcr-flo" viewBox="0 0 200 12" aria-hidden="true" focusable="false"><path d="M2 8.5C28 1.5 46 12 78 6.5S138 2 198 7"/></svg></span></p>
@@ -370,7 +349,6 @@ html.intro-on{overflow:hidden}
 <a href="edifying-room.html" id="trFab" class="tr-fab" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Talk to someone</span></a>
 <script defer src="assets/site.js"></script>
 <script defer src="assets/member.js"></script>
-<script defer src="assets/i18n.js"></script>
 <script defer src="assets/tearing-room.js"></script>
 <script defer src="assets/depth.js"></script>
 <script defer src="assets/today.js"></script>

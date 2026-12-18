@@ -13,18 +13,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Soul &amp; Reason — Where the Mind Meets the Soul</title>
 <meta name="description" content="Soul & Reason is an institution devoted to wisdom, philosophy, psychology, biblical integration, leadership, and human flourishing — through publishing, education, and research.">
-<link rel="canonical" href="https://www.soulandreason.com/">
+<link rel="canonical" href="https://soulandreason.com/">
 <!-- Social preview: data-URI images are not read by crawlers. Replace this with a hosted 1200x630 image before launch. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Soul and Reason">
 <meta property="og:title" content="Soul and Reason — Where the Mind Meets the Soul">
 <meta property="og:description" content="An institution devoted to wisdom, philosophy, psychology, biblical integration, leadership, and human flourishing.">
-<meta property="og:url" content="https://www.soulandreason.com/">
-<meta property="og:image" content="https://www.soulandreason.com/assets/img/og-banner.jpg">
+<meta property="og:url" content="https://soulandreason.com/">
+<meta property="og:image" content="https://soulandreason.com/assets/img/og-banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Soul and Reason — Where the Mind Meets the Soul">
 <meta name="twitter:description" content="An institution devoted to wisdom, philosophy, psychology, biblical integration, leadership, and human flourishing.">
-<meta name="twitter:image" content="https://www.soulandreason.com/assets/img/og-banner.jpg">
+<meta name="twitter:image" content="https://soulandreason.com/assets/img/og-banner.jpg">
 <link rel="icon" href="assets/img/icon-mark.png">
 <script type="application/ld+json">
 {
@@ -32,7 +32,7 @@
   "@type": "Organization",
   "name": "Soul and Reason",
   "alternateName": "Soul & Reason",
-  "url": "https://www.soulandreason.com/",
+  "url": "https://soulandreason.com/",
   "slogan": "Where the Mind Meets the Soul",
   "description": "An institution devoted to wisdom, philosophy, psychology, biblical integration, leadership, and human flourishing through publishing, education, and research.",
   "founder": { "@type": "Person", "name": "Okechukwu Valentine O." }
@@ -815,7 +815,7 @@
     <a href="#journal">Journal</a>
     <a href="#belong">Community</a>
     <a href="#care-team">Team</a>
-    <a href="#clarity-desk" class="nav-clarity" title="An AI thinking partner">Clarity Desk</a>
+    <a href="#clarity-desk" class="nav-clarity" title="Guided reflection">Clarity Desk</a>
     <a href="#edifying-room" class="nav-tearing" title="A quiet space for what you're carrying">Edifying Room</a>
     <a href="#membership">Membership</a>
     <a href="#support">Support</a>
@@ -1119,11 +1119,20 @@
 <!-- ================= CLARITY DESK ================= -->
 <section class="cd" id="clarity-desk" aria-labelledby="cd-title">
   <div class="wrap">
-    <p class="eyebrow reveal">AI thinking partner</p>
+    <p class="eyebrow reveal">Guided reflection</p>
     <h2 id="cd-title" class="reveal">The Clarity Desk.</h2>
-    <p class="cd-lede reveal">Bring one situation that is weighing on you. An AI will listen, ask the questions that matter, and help you turn the fog into a short, practical plan you can copy and keep.</p>
+    <p class="cd-lede reveal">Bring one situation that is weighing on you. Walk a guided path through the six pillars of Soul and Reason: honest questions, Scripture in the King James Version, and practical next steps you can copy and keep.</p>
 
     <div class="cd-shell reveal" id="cd-shell">
+      <div class="gd" id="cd-guide">
+        <div class="gd-load" id="gd-load">
+          <span class="gd-badge">Curated guidance from Soul and Reason</span>
+          <p>The guided paths need JavaScript to open. You can still <a href="#edifying-room">write to a real person in the Edifying Room</a>, or <a href="#talk-to-a-person">reach the team directly</a>.</p>
+        </div>
+      </div>
+
+      <div id="cd-ai" hidden>
+      <div class="gd-aibar"><button type="button" class="gd-link" id="cd-ai-back">&larr; Back to guided paths</button><span class="gd-badge ai">AI thinking partner (automated)</span></div>
       <div class="cd-notice" id="cd-notice">
         <h3>Before you begin: how this works</h3>
         <ul>
@@ -1136,11 +1145,6 @@
         </ul>
         <label class="cd-check"><input type="checkbox" id="cd-ack"><span>I understand I am talking to an AI and have read the <a href="#privacy-policy" data-open="privacy-policy" style="color:var(--gold)">privacy notice</a>.</span></label>
         <button type="button" class="cd-btn" id="cd-begin" disabled>Begin</button>
-      </div>
-
-      <div id="cd-off" class="cd-off" hidden>
-        <strong>The Clarity Desk is not switched on yet.</strong>
-        <p style="margin:10px 0 0">It is being prepared and will open here soon. In the meantime, the <a href="#edifying-room" style="color:var(--gold)">Edifying Room</a> is open for a real, human reply.</p>
       </div>
 
       <div id="cd-app" hidden>
@@ -1171,8 +1175,9 @@
           <button type="button" class="cd-btn ghost" id="cd-fb-send" hidden>Send feedback</button>
         </div>
       </div>
+      </div>
     </div>
-    <p class="cd-foot reveal">AI-generated and for reflection only; not a substitute for professional, medical, legal, financial or pastoral advice.</p>
+    <p class="cd-foot reveal">The guided paths are written and curated by Soul and Reason. They are not generated by AI and are not a live conversation with a person. Where an AI thinking partner is offered, it is clearly labelled. All of it is for reflection only, and not a substitute for professional, medical, legal, financial or pastoral advice.</p>
   </div>
 </section>
 
@@ -2112,8 +2117,8 @@
         <summary style="cursor:pointer;font-family:var(--serif);font-size:19px;color:var(--ivory);">Privacy Policy</summary>
         <div style="margin-top:14px;color:#B9B5AC;font-size:14.5px;display:flex;flex-direction:column;gap:12px;">
           <p><strong style="color:var(--ivory);">What we collect.</strong> If you use the newsletter form, it opens your own email app with a pre-addressed message to soulandreason2026@gmail.com — your email address only reaches us if you choose to send that message. If you email or WhatsApp us directly, we receive whatever you send us (address/number, name, and message content).</p>
-          <p><strong style="color:var(--ivory);">The Clarity Desk (AI).</strong> If you use the Clarity Desk, the messages you type are sent over an encrypted connection to our server and passed to an AI provider (Anthropic) solely to generate a reply. Soul and Reason does not store your conversation, create an account for you, or use your messages to train anything. The conversation is held only in your browser page and is cleared when you press &ldquo;Start over &amp; clear&rdquo;, or close or reload the page. Our hosting provider keeps routine technical logs (such as time, request outcome and a hashed visitor identifier used for usage limits), which do not contain your messages. The AI provider processes the text you send under its own terms and retention rules, so please do not share passwords, ID or card numbers, or private details about other people. If you send feedback, we receive only your rating, topic and optional note, never the conversation. Replies are AI-generated and can be wrong.</p>
-          <p><strong style="color:var(--ivory);">Translation.</strong> If you choose another language (French, Spanish, Portuguese, Arabic, Russian, German, Dutch, Danish, Greek, Afrikaans, Yoruba or Swahili), the public text of the page you are reading (never anything you type) is sent to our server and passed to an AI provider (Anthropic) to be translated, and the result is stored so the same sentence does not have to be translated again. Your chosen language and the translations are kept only in your own browser. No cookies are used. Translations are automatic and may contain mistakes; the English text is the original.</p>
+          <p><strong style="color:var(--ivory);">The Clarity Desk.</strong> The guided paths run entirely in your browser: anything you type into them is never sent to us, and it is cleared when you start over, or close or reload the page. If you press &ldquo;Save to My Space&rdquo;, it is kept with your other My Space reflections on this device (and in your account, if you have signed in), where you can edit, export or delete it. If you use &ldquo;Speak to someone&rdquo; and press Send, your request goes to the receiving team in exactly the same way as an Edifying Room request: it is stored encrypted, read only by authorised members of the team, and kept until they delete it. Your answers from a guided path are included only if you tick the box to include them. If an AI thinking partner is offered and you choose to use it, the messages you type are sent over an encrypted connection to our server and passed to an AI provider (Anthropic) solely to generate a reply. Soul and Reason does not store your conversation, create an account for you, or use your messages to train anything. The conversation is held only in your browser page and is cleared when you press &ldquo;Start over &amp; clear&rdquo;, or close or reload the page. Our hosting provider keeps routine technical logs (such as time, request outcome and a hashed visitor identifier used for usage limits), which do not contain your messages. The AI provider processes the text you send under its own terms and retention rules, so please do not share passwords, ID or card numbers, or private details about other people. If you send feedback, we receive only your rating, topic and optional note, never the conversation. Replies are AI-generated and can be wrong.</p>
+          <p><strong style="color:var(--ivory);">Translation.</strong> The site is written in English. If you read it in another language, that is your browser&rsquo;s own translation feature (for example Chrome, Edge or Safari): we do not translate pages, run a translation service or receive anything when you use it. Scripture quotations are kept in the King James Version wording.</p>
           <p><strong style="color:var(--ivory);">What we don't collect.</strong> This page sets no cookies and runs no analytics, advertising, or tracking scripts of any kind. There is no account system yet, so we hold no login credentials or user profiles.</p>
           <p><strong style="color:var(--ivory);">The Edifying Room.</strong> Messages sent through the Edifying Room are read only by Valentine or the specific Soul and Reason team member handling that conversation — never posted, published, or shared with anyone else, including within the wider team, without your explicit permission. We keep what you send only as long as needed to respond and support you, and you can ask us to delete it at any time.</p>
           <p><strong style="color:var(--ivory);">Third parties.</strong> Book purchases are processed by Payhip or Selar, independent checkout providers — your payment details go to them, not to us, and are covered by Payhip's own privacy policy. Links to WhatsApp, Instagram, Facebook and TikTok take you to those platforms, which have their own privacy practices. This page loads its typefaces from Google Fonts, so your browser contacts Google&rsquo;s font servers (and shares your IP address and browser details with them) when the page loads.</p>
@@ -2129,7 +2134,7 @@
           <p><strong style="color:var(--ivory);">Content.</strong> The text, design, and original artwork on this site belong to Soul &amp; Reason / Okechukwu Valentine unless otherwise noted, and may not be reproduced for commercial use without permission.</p>
           <p><strong style="color:var(--ivory);">Book purchases.</strong> Y.O.U. is sold and delivered through Payhip and Selar. Purchases are subject to the terms of whichever provider you use in addition to the refund note in the FAQ above (instant digital delivery, sales final).</p>
           <p><strong style="color:var(--ivory);">No professional advice.</strong> Content here — including the book, Journal, and future Research Institute publications — reflects the author's views and is offered for reflection and education. It is not medical, psychological, legal, or financial advice.</p>
-          <p><strong style="color:var(--ivory);">Clarity Desk.</strong> The Clarity Desk is an AI tool for reflection and planning. It is not a pastor, therapist, doctor, lawyer or financial adviser and it can be wrong, so do not rely on it for medical, legal, financial, mental-health or emergency decisions. If you or someone else may be in danger, contact local emergency services. Usage is limited per visitor per day, and the service may be paused or changed at any time. Do not use it to produce harmful, unlawful or abusive content.</p>
+          <p><strong style="color:var(--ivory);">Clarity Desk.</strong> The Clarity Desk offers guided paths written by Soul and Reason and, when it is switched on, an optional AI thinking partner. Both are for reflection and planning. Neither is a pastor, therapist, doctor, lawyer or financial adviser, and the AI can be wrong, so do not rely on it for medical, legal, financial, mental-health or emergency decisions. If you or someone else may be in danger, contact local emergency services. Use of the AI is limited per visitor per day, and the service may be paused or changed at any time. Do not use it to produce harmful, unlawful or abusive content.</p>
           <p><strong style="color:var(--ivory);">Availability.</strong> Academy courses, Membership accounts, and other features described on this page are in active development and may change before launch.</p>
         </div>
       </details>

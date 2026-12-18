@@ -73,7 +73,7 @@
     var c = el('fieldset', 'tr-f tr-consent'); c.appendChild(el('legend', '', 'Before you send'));
     var ul = el('ul'); ['This is a human listening and guidance service, not clinical treatment or an emergency service.',
       'Your request is read by authorised members of the receiving team only. It is not used for advertising, profiling or AI training.',
-      'It is stored encrypted and deleted automatically after a limited period.',
+      'It is stored encrypted and kept until the receiving team deletes it. You can ask for it to be deleted at any time.',
       'Confidentiality has limits: we may need to act or share information if someone is at risk of serious harm, or if the law requires it.',
       'You can end the conversation, or ask for someone else, at any time.'].forEach(function(t){ ul.appendChild(el('li', '', t)); }); c.appendChild(ul);
     var cl = el('label', 'tr-radio'); var ck = el('input'); ck.type = 'checkbox'; ck.id = 'trConsent'; cl.appendChild(ck); cl.appendChild(document.createTextNode(' I understand and agree.')); c.appendChild(cl); f.appendChild(c);

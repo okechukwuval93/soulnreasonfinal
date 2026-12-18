@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Sitemap: https://www.soulandreason.com/sitemap.xml
+Sitemap: https://soulandreason.com/sitemap.xml

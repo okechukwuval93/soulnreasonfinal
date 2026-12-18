@@ -36,16 +36,22 @@ test('validation: consent, channel, email required; no age gate', () => {
   assert.ok(tr.validate(good({ ageCategory: 'minor' })).ok, 'an age value never blocks a request');
   assert.ok(tr.validate(good()).ok); assert.strictEqual(tr.validate(good()).rec.email, 'person@example.com');
 });
-test('stores encrypted: no plaintext in the store, decrypts with the key, has consent record, TTL set', async () => withStore(async (up, env) => {
+test('stores encrypted: no plaintext in the store, decrypts with the key, has consent record, kept forever by default', async () => withStore(async (up, env) => {
   const r = await post(good(), { env });
   assert.strictEqual(r.status, 200); assert.match(r.json.ref, /^TR-[0-9A-F]{10}$/);
   const raw = up.kv.get(`tr:req:${r.json.ref}`);
   assert.ok(raw.startsWith('v1.')); assert.ok(!raw.includes('grief') && !raw.includes('example.com'));
   const p = tr.decrypt(raw, Buffer.from(KEY, 'hex'));
   assert.strictEqual(p.description, 'I need to talk about grief.'); assert.strictEqual(p.consent.version, tr.CONSENT_VERSION);
-  assert.ok(up.calls.some((c) => c[0] === 'SET' && String(c[1]).startsWith('tr:req:') && c.includes('EX')));
+  assert.ok(up.calls.some((c) => c[0] === 'SET' && String(c[1]).startsWith('tr:req:') && !c.includes('EX')));
+  assert.ok(!up.calls.some((c) => c[0] === 'EXPIRE' && c[1] === 'tr:queue'));
   assert.ok(![...up.lists.get('tr:queue')].join().includes('grief'));
   assert.throws(() => tr.decrypt(raw, crypto.randomBytes(32)));
+}));
+test('TEARING_ROOM_RETENTION_DAYS turns auto-delete back on', async () => withStore(async (up, env) => {
+  const r = await post(good(), { env: { ...env, TEARING_ROOM_RETENTION_DAYS: '30' } });
+  assert.strictEqual(r.status, 200); assert.strictEqual(r.json.retentionDays, 30);
+  assert.ok(up.calls.some((c) => c[0] === 'SET' && String(c[1]).startsWith('tr:req:') && c.includes('EX') && c.includes(30 * 86400)));
 }));
 test('never logs request content', async () => withStore(async (up, env) => {
   const logs = []; await post(good({ description: 'SECRET-DISCLOSURE', name: 'SECRETNAME' }), { env, log: (e, f) => logs.push(JSON.stringify({ e, f })) });
