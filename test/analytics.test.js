@@ -97,7 +97,7 @@ test('a bad or missing ID does nothing at all', () => {
 
 test('the built site: no analytics without an ID, never on private pages, and the policy allows Google only for analytics', () => {
   const build = fs.readFileSync(path.join(__dirname, '..', 'tools', 'build_site.py'), 'utf8');
-  assert.match(build, /NO_ANALYTICS = \{'space', 'admin', 'counsellor-desk'\}/);
+  assert.match(build, /NO_ANALYTICS = \{'space', 'admin', 'counsellor-desk', 'account'\}/);
   const ga = (build.match(/GA_ID = \(os\.environ\.get\('GA_MEASUREMENT_ID'\) or '([^']*)'\)/) || [])[1];
   for (const f of fs.readdirSync(PUB).filter((n) => n.endsWith('.html'))) {
     const h = fs.readFileSync(path.join(PUB, f), 'utf8');

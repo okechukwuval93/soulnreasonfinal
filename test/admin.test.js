@@ -18,9 +18,11 @@ async function rig(over = {}) {
   return { up, env, call, logs, putRequest, key };
 }
 
-test('closed without a long enough ADMIN_KEY, and never on GET', async () => {
+test('a short ADMIN_KEY is never accepted; no database means closed; never on GET', async () => {
   const r = await rig({ ADMIN_KEY: 'short' });
-  assert.strictEqual((await r.call({ action: 'summary' }, H('short'))).status, 503);
+  const out = await r.call({ action: 'summary' }, H('short'));
+  assert.strictEqual(out.status, 401); assert.match(out.json.error.message, /admin account/);
+  assert.strictEqual((await handleAdmin({ method: 'POST', headers: H(), body: { action: 'summary' } }, { env: { ...r.env, UPSTASH_REDIS_REST_URL: '' } })).status, 503);
   assert.strictEqual((await handleAdmin({ method: 'GET', headers: H() }, { env: r.env })).status, 405);
   await r.up.close();
 });

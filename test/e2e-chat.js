@@ -14,7 +14,7 @@ const SA = 'a'.repeat(30), SB = 'b'.repeat(30);
   { const { c, p } = await mk(); await p.goto(srv.url + '/edifying-room.html'); await p.waitForTimeout(500);
     ok('off: says live chat is not open, offers no start form', /not open yet/.test(await p.textContent('#chatStatus')) && !(await p.$('#tr-chat form')) && /Not available yet/.test(await p.textContent('#chatRow')));
     ok('off: nothing was posted', p.posts.length === 0); await c.close(); }
-  { const { c, p } = await mk(); await p.goto(srv.url + '/counsellor-desk.html'); await p.fill('#dkName', 'Ada'); await p.fill('#dkSecret', SA); await p.click('button:has-text("Sign in")'); await p.waitForTimeout(500);
+  { const { c, p } = await mk(); await p.goto(srv.url + '/counsellor-desk.html'); await p.click('.dk-legacy summary'); await p.fill('#dkName', 'Ada'); await p.fill('#dkSecret', SA); await p.click('button:has-text("Sign in")'); await p.waitForTimeout(500);
     ok('off: desk refuses sign-in and says chat is not switched on', /not switched on/.test(await p.textContent('#desk'))); await c.close(); }
 
   const up = await upstash.start(); const KEY = crypto.randomBytes(32).toString('hex');
@@ -27,7 +27,7 @@ const SA = 'a'.repeat(30), SB = 'b'.repeat(30);
   // 3. desk: sign-in
   const D = await mk(); const dp = D.p; await dp.goto(srv.url + '/counsellor-desk.html');
   ok('desk is noindex and not linked from the site', /noindex/.test(await dp.getAttribute('meta[name=robots]', 'content')));
-  await dp.fill('#dkName', 'Ada'); await dp.fill('#dkSecret', 'wrong'.repeat(6)); await dp.click('button:has-text("Sign in")'); await dp.waitForTimeout(400);
+  await dp.click('.dk-legacy summary'); await dp.fill('#dkName', 'Ada'); await dp.fill('#dkSecret', 'wrong'.repeat(6)); await dp.click('button:has-text("Sign in")'); await dp.waitForTimeout(400);
   ok('desk: wrong code is refused', /Sign-in failed/.test(await dp.textContent('#desk')));
   await dp.fill('#dkSecret', SA); await dp.click('button:has-text("Sign in")'); await dp.waitForSelector('#dkDuty');
   ok('desk: off duty by default and says visitors are not told anyone is available', /off duty/.test(await dp.textContent('#dkNote')));
@@ -66,7 +66,7 @@ const SA = 'a'.repeat(30), SB = 'b'.repeat(30);
   ok('chat survives a page refresh in the same tab', await (async () => { await vp.reload(); await vp.waitForSelector('.ch-log'); await vp.waitForFunction(() => /I am listening/.test(document.querySelector('.ch-log').textContent), null, { timeout: 8000 }); return true; })());
 
   // 6. second counsellor cannot barge in
-  { const E = await mk(); await E.p.goto(srv.url + '/counsellor-desk.html'); await E.p.fill('#dkName', 'Ben'); await E.p.fill('#dkSecret', SB); await E.p.click('button:has-text("Sign in")'); await E.p.waitForSelector('.dk-item');
+  { const E = await mk(); await E.p.goto(srv.url + '/counsellor-desk.html'); await E.p.click('.dk-legacy summary'); await E.p.fill('#dkName', 'Ben'); await E.p.fill('#dkSecret', SB); await E.p.click('button:has-text("Sign in")'); await E.p.waitForSelector('.dk-item');
     ok('colleague sees it is with Ada', /With Ada/.test(await E.p.textContent('.dk-item'))); await E.p.click('.dk-item'); await E.p.waitForTimeout(800);
     ok('colleague cannot read or reply to a chat that is with Ada', !/listening/.test(await E.p.textContent('.ch-log')) && /with Ada/.test(await E.p.textContent('.dk-pane'))); await E.c.close(); }
 

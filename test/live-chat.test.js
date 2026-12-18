@@ -25,8 +25,8 @@ test('closed by default and honest about it', async () => {
   const r = await rig({ CHAT_OPEN: '' }); const s = (await r.status()).json;
   assert.strictEqual(s.open, false); const x = await start(r); assert.strictEqual(x.status, 503); assert.strictEqual(x.json.error.code, 'not_open'); await r.up.close();
 });
-test('stays closed without the key, the store or any operator', async () => {
-  for (const o of [{ TEARING_ROOM_KEY: '' }, { UPSTASH_REDIS_REST_URL: '' }, { CHAT_OPERATORS: '' }]) { const r = await rig(o); assert.strictEqual((await r.status()).json.open, false); await r.up.close(); }
+test('stays closed without the key or the store', async () => {
+  for (const o of [{ TEARING_ROOM_KEY: '' }, { UPSTASH_REDIS_REST_URL: '' }]) { const r = await rig(o); assert.strictEqual((await r.status()).json.open, false); await r.up.close(); }
 });
 test('open but nobody on duty: no chat is created', async () => {
   const r = await rig(); const s = (await r.status()).json; assert.deepStrictEqual([s.open, s.onDuty], [true, false]);
@@ -148,37 +148,48 @@ test('dashboard summary: waiting, mine, longest wait vs target, taken today', as
 });
 
 /* ---------------- counsellor accounts on the desk ---------------- */
-const members = require('../lib/members');
-test('account sign-in: a desk cookie opens the desk without an access code, and resume restores the open chat (never duty)', async () => {
-  const r = await rig({ CHAT_OPERATORS: '', COUNSELLORS: 'Ada Obi:ada@example.com', SESSION_SECRET: 's'.repeat(30), RESEND_API_KEY: 're_x', MAIL_FROM: 'x <x@example.com>', SITE_URL: 'https://soulandreason.vercel.app' });
+const accounts = require('../lib/accounts');
+const HOST = { 'x-clarity-client': '1', origin: 'https://soulandreason.vercel.app', host: 'soulandreason.vercel.app' };
+// A real account on the mock database: sign up, confirm, and keep the session cookie.
+async function account(r, { name, username, email }) {
+  const sent = [];
+  const fetchImpl = async (u, i) => (String(u).includes('resend') ? (sent.push(JSON.parse(i.body)), { ok: true }) : fetch(u, i));
+  const env = { ...r.env, RESEND_API_KEY: 're_x', MAIL_FROM: 'x <x@example.com>', SITE_URL: 'https://soulandreason.vercel.app' };
+  const call = (body, cookie = '') => accounts.handleAccounts({ method: 'POST', headers: { ...HOST, cookie }, body, ip: '3.3.3.3' }, { env, now: r.deps.now, log: () => {}, fetchImpl });
+  await call({ action: 'register', name, username, email, password: 'a long calm phrase', terms: true });
+  const token = /#verify=([A-Za-z0-9_-]+)/.exec(sent[0].text)[1];
+  const v = await call({ action: 'verify_email', token });
+  assert.strictEqual(v.status, 200, JSON.stringify(v.json));
+  return { id: v.json.user.id, cookie: v.headers['set-cookie'].map((c) => c.split(';')[0]).filter((c) => !/=$/.test(c)).join('; ') };
+}
+test('account sign-in: a counsellor account opens the desk without an access code, and resume restores the open chat (never duty)', async () => {
+  const r = await rig({ CHAT_OPERATORS: '', COUNSELLORS: 'Ada Obi:ada@example.com' });
   assert.strictEqual((await r.status()).json.open, true);                                   // open with accounts alone
-  const sent = []; const kv = members.createUpstashKv(r.env.UPSTASH_REDIS_REST_URL, 'test-token', fetch);
-  const mem = (body, cookie = '') => members.handleMember({ method: 'POST', headers: { ...{ 'x-clarity-client': '1', origin: 'https://soulandreason.vercel.app', host: 'soulandreason.vercel.app' }, cookie }, body, ip: '3.3.3.3' }, { env: r.env, store: kv, now: r.deps.now, log: () => {}, fetchImpl: async (u, i) => { sent.push(JSON.parse(i.body)); return { ok: true }; } });
-  await mem({ action: 'link', email: 'ada@example.com', next: 'desk' });
-  const token = /#t=([A-Za-z0-9_-]+)/.exec(sent[0].text)[1];
-  const v = await mem({ action: 'verify', token }); assert.strictEqual(v.status, 200);
-  const cookie = v.headers['set-cookie'].map((c) => c.split(';')[0]).join('; ');
-  const deps = { ...r.deps, deskIdentity: (h) => members.deskIdentity(h, { env: r.env, store: kv, now: r.deps.now }) };
-  const ops = (body, ck = cookie) => handleChatOps({ method: 'POST', headers: { 'x-clarity-client': '1', origin: 'https://soulandreason.vercel.app', host: 'soulandreason.vercel.app', cookie: ck }, body, ip: '2.2.2.2' }, deps);
-  const list = await ops({ action: 'list' }); assert.strictEqual(list.status, 200); assert.strictEqual(list.json.me, 'Ada Obi'); assert.strictEqual(list.json.onDuty, false);
-  assert.strictEqual((await ops({ action: 'list' }, '')).status, 401);                     // no cookie, no codes: refused
-  assert.strictEqual((await ops({ action: 'list' }, 'sr_desk=abc.def')).status, 401);
-  // a visitor starts a chat; she is on duty and takes it
+  const ada = await account(r, { name: 'Ada Obi', username: 'ada.obi', email: 'ada@example.com' });
+  const ops = (body, ck = ada.cookie) => handleChatOps({ method: 'POST', headers: { ...HOST, cookie: ck }, body, ip: '2.2.2.2' }, r.deps);
+  const list = await ops({ action: 'list' }); assert.strictEqual(list.status, 200, JSON.stringify(list.json)); assert.strictEqual(list.json.me, 'Ada Obi'); assert.strictEqual(list.json.onDuty, false);
+  assert.strictEqual((await ops({ action: 'list' }, '')).status, 401);                     // no session, no codes: refused
+  assert.strictEqual((await ops({ action: 'list' }, 'sr_sid=' + 'x'.repeat(43))).status, 401);
   await ops({ action: 'duty', on: true });
+  assert.strictEqual((await r.status()).json.onDuty, true);                                // an account on duty counts, though no roster lists her
   const s = await start(r, { name: 'Zed' }); assert.strictEqual(s.status, 200, JSON.stringify(s.json));
   const chats = (await ops({ action: 'list' })).json.chats; assert.strictEqual(chats.length, 1);
   assert.strictEqual((await ops({ action: 'claim', id: chats[0].id })).status, 200);
   await ops({ action: 'resume_set', id: chats[0].id });
-  // "another device": a fresh sign-in finds the chat again, and is NOT on duty
   const back = await ops({ action: 'resume_get' }); assert.strictEqual(back.json.openId, chats[0].id);
   r.tick(120000); assert.strictEqual((await r.status()).json.onDuty, false);               // heartbeat stopped: never shown as available
-  await ops({ action: 'close', id: chats[0].id }); assert.strictEqual((await ops({ action: 'resume_get' })).json.openId, null);   // closed chats are not resumed
+  await ops({ action: 'close', id: chats[0].id }); assert.strictEqual((await ops({ action: 'resume_get' })).json.openId, null);
   assert.strictEqual((await ops({ action: 'resume_set', id: 'not-an-id' })).status, 400);
   await r.up.close();
 });
-test('account sign-in: removing a counsellor from the list locks them out at once', async () => {
-  const r = await rig({ CHAT_OPERATORS: `Ada:${SA}`, COUNSELLORS: 'Ben Cole:ben@example.com' });
-  const deps = { ...r.deps, deskIdentity: async () => ({ name: 'Ben Cole', email: 'gone@example.com' }) };   // a valid cookie for someone no longer listed
-  const out = await handleChatOps({ method: 'POST', headers: { 'x-clarity-client': '1', origin: 'https://soulandreason.vercel.app', host: 'soulandreason.vercel.app' }, body: { action: 'list' }, ip: '4.4.4.4' }, deps);
-  assert.strictEqual(out.status, 401); await r.up.close();
+test('account sign-in: members are refused, and a counsellor loses the desk the moment they are taken off the list', async () => {
+  const r = await rig({ CHAT_OPERATORS: '', COUNSELLORS: 'Ben Cole:ben@example.com' });
+  const ben = await account(r, { name: 'Ben Cole', username: 'ben.cole', email: 'ben@example.com' });
+  const zoe = await account(r, { name: 'Zoe Member', username: 'zoe', email: 'zoe@example.com' });
+  const ops = (ck, deps = r.deps) => handleChatOps({ method: 'POST', headers: { ...HOST, cookie: ck }, body: { action: 'list' }, ip: '4.4.4.4' }, deps);
+  assert.strictEqual((await ops(ben.cookie)).status, 200);
+  const z = await ops(zoe.cookie); assert.strictEqual(z.status, 403); assert.strictEqual(z.json.error.code, 'not_staff');
+  const gone = { ...r.deps, env: { ...r.env, COUNSELLORS: '' } };
+  assert.strictEqual((await ops(ben.cookie, gone)).status, 403);
+  await r.up.close();
 });

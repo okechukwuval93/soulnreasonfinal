@@ -1,18 +1,20 @@
-/* Owner's admin. Shows private content: text only, never innerHTML, and nothing is kept in this browser except the key for this tab. */
+/* Owner's admin. Shows private content: text only, never innerHTML. Signed in with an admin account (HttpOnly session cookie), or with the
+   break-glass admin key, which is kept for this tab only. */
 (function () {
   'use strict';
   var root = document.getElementById('admin'); if (!root) return;
-  var STORE = 'sr_admin', IDLE_MS = 20 * 60000, key = '', kind = 'overview', items = [], next = null, counts = {}, hideHandled = true, turn = 0, idle = null, team = [], setup = {}, canDecrypt = true;
-  var TABS = [['overview', 'Overview'], ['requests', 'Requests'], ['testimonies', 'Testimonies'], ['subscribers', 'Subscribers'], ['members', 'Members'], ['feedback', 'Feedback']];
+  var STORE = 'sr_admin', IDLE_MS = 20 * 60000, key = '', via = '', me = '', kind = 'overview', items = [], next = null, counts = {}, hideHandled = true, turn = 0, idle = null, team = [], setup = {}, canDecrypt = true;
+  var TABS = [['overview', 'Overview'], ['requests', 'Requests'], ['testimonies', 'Testimonies'], ['accounts', 'Accounts'], ['subscribers', 'Subscribers'], ['feedback', 'Feedback'], ['audit', 'Audit log']];
   var ABOUT = {
     overview: 'What needs your attention across the site, and what is switched on.',
     requests: 'People who asked the Edifying Room or the Clarity Desk for a conversation. Confidential: reply from a private device and share only with the receiving team.',
     testimonies: 'Nothing here is public. To publish one, check with the sender where needed, copy its entry into tools/src/testimonies.json and rebuild the site.',
     subscribers: 'Email addresses signed up through the site, and what each one asked to receive.',
-    members: 'People with an account. Their reflections and progress are private and are never shown here.',
+    accounts: 'Everyone with an account. Change roles, approve counsellors, suspend or close accounts, and sign people out. Reflections and progress are private and never shown here.',
+    audit: 'Who did what with accounts and requests, newest first. Content, passwords and messages are never recorded.',
     feedback: 'Ratings and comments left on the Clarity Desk. Conversations are never stored.'
   };
-  var EMPTY = { requests: 'No requests yet.', testimonies: 'No testimonies yet.', subscribers: 'No subscribers yet.', members: 'No members yet.', feedback: 'No feedback yet.' };
+  var EMPTY = { requests: 'No requests yet.', testimonies: 'No testimonies yet.', subscribers: 'No subscribers yet.', feedback: 'No feedback yet.' };
   var SHOW_AS = { full: 'full name', first: 'first name only', anonymous: 'anonymous' };
   var TOPIC = { listen: 'Someone to listen', prayer: 'Prayer', decision: 'A decision', faith: 'Faith and doubt', relationships: 'Relationships', grief: 'Grief or loss', other: 'Something else' };
   var CHANNEL = { text: 'Email reply', voice: 'Call', appointment: 'Appointment' };
@@ -29,7 +31,7 @@
   function when(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
   function remember() { try { if (key) sessionStorage.setItem(STORE, key); else sessionStorage.removeItem(STORE); } catch (e) {} }
   function api(body) {
-    return fetch('/api/admin', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-Clarity-Client': '1', 'X-Admin-Key': key }, body: JSON.stringify(body) })
+    return fetch('/api/admin', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: key ? { 'Content-Type': 'application/json', 'X-Clarity-Client': '1', 'X-Admin-Key': key } : { 'Content-Type': 'application/json', 'X-Clarity-Client': '1' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (j) { j.httpStatus = r.status; return j; }); })
       .catch(function () { return { ok: false, httpStatus: 0, error: { message: 'Could not reach the site. Check your connection and try again.' } }; });
   }
@@ -37,12 +39,15 @@
 
   /* ---------- sign in ---------- */
   function lock(msg) {
-    key = ''; remember(); items = []; next = null; counts = {}; turn++; clearTimeout(idle); root.textContent = '';
+    key = ''; via = ''; remember(); items = []; next = null; counts = {}; turn++; clearTimeout(idle); root.textContent = '';
     document.body.classList.remove('adm-in');
     var page = el('div', 'adm-login'), c = el('div', 'adm-login-card'); c.setAttribute('role', 'region'); c.setAttribute('aria-labelledby', 'admLoginH');
     c.appendChild(brand());
     var h = el('h1', 'adm-login-h', 'Sign in to Admin'); h.id = 'admLoginH'; c.appendChild(h);
-    c.appendChild(el('p', 'adm-muted', 'For the owner of Soul and Reason. What is inside is private, so open it only on a device you trust.'));
+    c.appendChild(el('p', 'adm-muted', 'For administrators of Soul and Reason. What is inside is private, so open it only on a device you trust.'));
+    var errTop = el('p', 'adm-err', msg || ''); errTop.setAttribute('role', 'alert'); c.appendChild(errTop); msg = '';
+    var acc = el('a', 'adm-b adm-b-primary adm-b-block', 'Sign in with your admin account'); acc.href = 'account.html?next=admin'; c.appendChild(acc);
+    var kd = el('details', 'adm-keybox'); kd.appendChild(el('summary', '', 'Use the admin key instead')); c.appendChild(kd);
     var f = el('form', 'adm-form'); f.setAttribute('novalidate', '');
     var l = el('label', 'adm-label', 'Admin key'); l.setAttribute('for', 'admKey');
     var row = el('div', 'adm-pass'), i = el('input', 'adm-input'); i.id = 'admKey'; i.type = 'password'; i.autocomplete = 'current-password'; i.spellcheck = false;
@@ -59,26 +64,30 @@
       key = v; go.disabled = true; go.textContent = 'Signing in…'; err.textContent = '';
       api({ action: 'summary' }).then(function (j) { go.disabled = false; go.textContent = 'Sign in'; if (j.ok) { remember(); open(j); } else { key = ''; err.textContent = why(j); i.select(); } });
     });
-    c.appendChild(f);
-    c.appendChild(el('p', 'adm-fine', 'It locks itself after 20 minutes without activity, and when this tab is closed.'));
+    kd.appendChild(f);
+    kd.appendChild(el('p', 'adm-fine', 'With the key, the admin locks itself after 20 minutes without activity, and when this tab is closed.'));
     page.appendChild(c);
     var back = el('a', 'adm-back', 'Back to the Soul and Reason site'); back.href = 'index.html'; page.appendChild(back);
-    root.appendChild(page); i.focus();
+    root.appendChild(page); acc.focus();
   }
-  function stillIn(j) { if (j.httpStatus === 401) { lock('Your key no longer works. Please enter it again.'); return false; } return true; }
+  function stillIn(j) { if (j.httpStatus === 401) { lock(key ? 'Your key no longer works. Please enter it again.' : 'You are signed out. Please sign in again.'); return false; } return true; }
   function stayAwake() { if (!key) return; clearTimeout(idle); idle = setTimeout(function () { lock('Locked after 20 minutes without activity.'); }, IDLE_MS); }
   ['click', 'keydown', 'scroll'].forEach(function (n) { document.addEventListener(n, stayAwake, { passive: true }); });
 
   /* ---------- the dashboard ---------- */
   function open(summary) {
-    counts = summary.counts || {}; team = summary.team || []; setup = summary.setup || {}; canDecrypt = summary.canDecrypt !== false; root.textContent = '';
+    counts = summary.counts || {}; team = summary.team || []; setup = summary.setup || {}; canDecrypt = summary.canDecrypt !== false; via = summary.via || (key ? 'key' : 'account'); me = summary.me || ''; root.textContent = '';
     document.body.classList.add('adm-in');
     var bar = el('header', 'adm-bar'); bar.appendChild(brand('Admin'));
     var acts = el('div', 'adm-bar-acts');
     var site = el('a', 'adm-b adm-b-ghost', 'View site'); site.href = 'index.html';
     acts.appendChild(site);
     acts.appendChild(btn('Refresh', 'adm-b-ghost', function () { refreshCounts(); load(true); }));
-    acts.appendChild(btn('Lock', 'adm-b-ghost', function () { lock('Locked.'); }));
+    if (via === 'account') {
+      if (me) acts.appendChild(el('span', 'adm-me', me));
+      var ac = el('a', 'adm-b adm-b-ghost', 'Account'); ac.href = 'account.html'; acts.appendChild(ac);
+      acts.appendChild(btn('Sign out', 'adm-b-ghost', function () { fetch('/api/member', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Clarity-Client': '1' }, body: '{"action":"logout"}' }).catch(function () {}).then(function () { try { localStorage.removeItem('sr_acct_hint'); } catch (e) {} lock('You are signed out.'); }); }));
+    } else acts.appendChild(btn('Lock', 'adm-b-ghost', function () { lock('Locked.'); }));
     bar.appendChild(acts); root.appendChild(bar);
     var grid = el('div', 'adm-layout');
     var nav = el('nav', 'adm-nav'); nav.id = 'admTabs'; nav.setAttribute('aria-label', 'Admin sections'); grid.appendChild(nav);
@@ -102,6 +111,8 @@
     });
   }
   function load(fresh) {
+    if (kind === 'accounts') return accountsView(fresh);
+    if (kind === 'audit') return auditView(fresh);
     var mine = ++turn, asked = kind;
     if (asked === 'overview') { items = []; next = null; overview(); if (!canDecrypt) return Promise.resolve(); asked = 'requests'; }
     if (fresh && kind !== 'overview') { items = []; next = null; draw('Loading…'); }
@@ -147,11 +158,12 @@
     [['requests', 'Requests to handle', counts.requests, counts.requestsAll != null ? 'of ' + counts.requestsAll + ' received' : '', true],
      ['testimonies', 'Testimonies to review', counts.testimonies, counts.testimoniesAll != null ? 'of ' + counts.testimoniesAll + ' received' : '', true],
      ['subscribers', 'Subscribers', counts.subscribers, 'newsletter and readings', false],
+     ['accounts', 'Accounts', counts.accounts, counts.applications ? counts.applications + ' asking to join the care team' : 'members, counsellors and admins', counts.applications > 0],
      ['feedback', 'Feedback', counts.feedback, 'ratings on the Clarity Desk', false]].forEach(function (x) {
       var due = x[4] && x[2] > 0, b = el('button', 'adm-stat' + (due ? ' is-due' : '')); b.type = 'button';
       b.appendChild(el('span', 'adm-stat-label', x[1])); b.appendChild(el('span', 'adm-stat-value', x[2] == null ? '–' : String(x[2])));
       if (x[3]) b.appendChild(el('span', 'adm-stat-sub', x[3]));
-      b.addEventListener('click', function () { go(x[0]); }); stats.appendChild(b);
+      b.addEventListener('click', function () { if (x[0] === 'accounts') acctFilter = counts.applications ? 'applications' : 'all'; go(x[0]); }); stats.appendChild(b);
     });
     p.appendChild(stats);
     var panels = el('div', 'adm-panels');
@@ -166,11 +178,13 @@
     var ul = el('ul', 'adm-setup');
     [[setup.intake, 'Online requests', setup.intake ? 'Open' : 'Switched off', 'TEARING_ROOM_OPEN=1', 'warn'],
      [setup.key, 'Encryption key', setup.key ? 'Set' : 'Missing', 'TEARING_ROOM_KEY', 'warn'],
-     [setup.team > 0, 'Team for assigning', setup.team > 0 ? setup.team + (setup.team === 1 ? ' person' : ' people') : 'Nobody yet', 'COUNSELLORS', 'warn'],
+     [setup.team > 0, 'Team for assigning', setup.team > 0 ? setup.team + (setup.team === 1 ? ' person' : ' people') : 'Nobody yet', 'COUNSELLORS (or approve counsellor accounts)', 'warn'],
+     [setup.mail, 'Account emails', setup.mail ? 'On' : 'Off: nobody can sign up', 'RESEND_API_KEY and MAIL_FROM', 'warn'],
+     [setup.owners > 0, 'Owner accounts', setup.owners > 0 ? setup.owners + ' listed' : 'None', 'OWNER_EMAILS', 'warn'],
      [setup.ai, 'AI thinking partner', setup.ai ? 'On' : 'Off (optional)', 'ANTHROPIC_API_KEY', 'off']].forEach(function (x) {
       var li = el('li', 'adm-setup-item'), dot = el('span', 'adm-dot ' + (x[0] ? 'is-ok' : 'is-' + x[4])); dot.setAttribute('aria-hidden', 'true');
       var t = el('div'); t.appendChild(el('span', 'adm-setup-name', x[1]));
-      if (!x[0]) t.appendChild(el('span', 'adm-setup-how', 'Set ' + x[3] + ' in Netlify, then redeploy.'));
+      if (!x[0]) t.appendChild(el('span', 'adm-setup-how', 'Set ' + x[3] + ' in Vercel, then redeploy.'));
       li.appendChild(dot); li.appendChild(t); li.appendChild(el('span', 'adm-setup-state' + (x[0] ? ' is-ok' : ''), x[2])); ul.appendChild(li);
     });
     su.appendChild(ul); panels.appendChild(su);
@@ -283,7 +297,7 @@
     function idleState() { w.textContent = ''; w.appendChild(btn(label, 'adm-b-subtle', ask)); }
     idleState(); return w;
   }
-  // Subscribers, members and feedback: a plain table (it stacks into labelled rows on a phone).
+  // Subscribers and feedback: a plain table (it stacks into labelled rows on a phone).
   function table(rows) {
     var cols = kind === 'feedback' ? ['Rating', 'Comment', 'Topic', 'Date'] : kind === 'subscribers' ? ['Email', 'Receives', 'Joined', ''] : ['Email', 'Joined'];
     var wrap = el('div', 'adm-table-wrap'), t = el('table', 'adm-table'), th = el('thead'), tr = el('tr');
@@ -309,6 +323,117 @@
     t.appendChild(tb); wrap.appendChild(t); return wrap;
   }
 
+  /* ---------- accounts: roles, status, sessions, counsellor applications ---------- */
+  var ROLE = { member: 'Member', counsellor: 'Counsellor', admin: 'Administrator' };
+  var STATUS = { pending: 'Email not confirmed', active: 'Active', suspended: 'Suspended', disabled: 'Closed' };
+  var acctFilter = 'all', acctQuery = '';
+  function accountsView(fresh) {
+    var mine = ++turn;
+    if (fresh) { items = []; next = null; }
+    var p = document.getElementById('admPanel'); if (!p) return Promise.resolve();
+    if (fresh) {
+      p.textContent = '';
+      var head = el('div', 'adm-head'), h = el('h1', 'adm-h', 'Accounts'); h.id = 'admH'; head.appendChild(h);
+      head.appendChild(el('p', 'adm-muted', ABOUT.accounts)); p.appendChild(head);
+      if (focusHead) { focusHead = false; h.tabIndex = -1; h.focus({ preventScroll: true }); }
+      var tools = el('form', 'adm-toolbar adm-acct-tools'); tools.setAttribute('role', 'search');
+      var fl = el('label', 'adm-label', 'Show'); fl.setAttribute('for', 'admAcctFilter');
+      var fs = el('select', 'adm-input'); fs.id = 'admAcctFilter';
+      [['all', 'Everyone, newest first'], ['applications', 'Asking to join the care team'], ['staff', 'Care team and admins'], ['pending', 'Email not confirmed'], ['suspended', 'Suspended or closed']].forEach(function (o) { var op = el('option', '', o[1]); op.value = o[0]; if (o[0] === acctFilter) op.selected = true; fs.appendChild(op); });
+      fs.addEventListener('change', function () { acctFilter = fs.value; acctQuery = ''; accountsView(true); });
+      var ql = el('label', 'adm-label', 'Find by username or email'); ql.setAttribute('for', 'admAcctQ');
+      var qi = el('input', 'adm-input'); qi.id = 'admAcctQ'; qi.type = 'search'; qi.value = acctQuery; qi.autocomplete = 'off'; qi.spellcheck = false;
+      var qb = el('button', 'adm-b adm-b-ghost', 'Find'); qb.type = 'submit';
+      tools.addEventListener('submit', function (e) { e.preventDefault(); acctQuery = qi.value.trim(); accountsView(true); });
+      [fl, fs, ql, qi, qb].forEach(function (x) { tools.appendChild(x); }); p.appendChild(tools);
+      var st = el('p', 'adm-status', 'Loading…'); st.id = 'admAcctSt'; st.setAttribute('role', 'status'); p.appendChild(st);
+      var list = el('div', 'adm-list'); list.id = 'admAcctList'; p.appendChild(list);
+    }
+    return api({ action: 'accounts', filter: acctFilter, q: acctQuery, offset: fresh ? 0 : next }).then(function (j) {
+      if (mine !== turn || !stillIn(j)) return;
+      var st = document.getElementById('admAcctSt'), list = document.getElementById('admAcctList'); if (!list) return;
+      var more = document.getElementById('admAcctMore'); if (more) more.remove();
+      if (!j.ok) { st.textContent = why(j); return; }
+      items = items.concat(j.items); next = j.next;
+      st.textContent = items.length ? '' : acctQuery ? 'No account has that username or email.' : 'Nobody here.';
+      j.items.forEach(function (u) { list.appendChild(accountCard(u)); });
+      if (next != null) { var b = btn('Load more', 'adm-b-ghost adm-more', function (bb) { bb.disabled = true; accountsView(false); }); b.id = 'admAcctMore'; list.parentNode.appendChild(b); }
+    });
+  }
+  function accountCard(u) {
+    var card = el('article', 'adm-card adm-acct'); card.setAttribute('aria-label', u.name + ', @' + u.username);
+    var top = el('header', 'adm-card-head');
+    var t = el('div'); t.appendChild(el('h2', 'adm-name', u.name)); t.appendChild(el('p', 'adm-meta', '@' + u.username + ' · ' + u.email)); top.appendChild(t);
+    var chips = el('div', 'adm-chips');
+    chips.appendChild(chip(ROLE[u.role] || u.role, u.role === 'admin' ? 'due' : u.role === 'counsellor' ? 'ok' : ''));
+    chips.appendChild(chip(STATUS[u.status] || u.status, u.status === 'active' ? '' : u.status === 'pending' ? 'due' : 'risk'));
+    if (u.application) chips.appendChild(chip('Asked to join the team', 'info'));
+    top.appendChild(chips); card.appendChild(top);
+    card.appendChild(facts([['Joined', when(u.created)], ['Last sign-in', u.lastLogin ? when(u.lastLogin.at) + ' · ' + u.lastLogin.dev : 'Never'], ['Signed-in devices', String(u.sessions == null ? '–' : u.sessions)],
+      ['Role comes from', u.grantedBy ? u.grantedBy + ' (an environment variable)' : ''], ['Title', u.title], ['Availability', u.avail]]));
+    if (u.application) { card.appendChild(el('p', 'adm-label', 'What they wrote')); card.appendChild(el('p', 'adm-text', u.application.note)); }
+    var note = el('p', 'adm-status'); note.setAttribute('role', 'status');
+    var acts = el('footer', 'adm-acts');
+    function act(body, doneMsg, b) {
+      if (b) b.disabled = true; note.textContent = 'Saving…';
+      return api(Object.assign({ id: u.id }, body)).then(function (j) {
+        if (!stillIn(j)) return; if (b) b.disabled = false;
+        if (!j.ok) { note.textContent = why(j); return; }
+        var fresh = accountCard(j.item || u); card.replaceWith(fresh); var n = fresh.querySelector('.adm-status'); if (n) n.textContent = doneMsg; refreshCounts();
+      });
+    }
+    if (u.application && u.role === 'member') {
+      acts.appendChild(btn('Approve as counsellor', 'adm-b-primary', function (b) { act({ action: 'account_role', role: 'counsellor' }, 'Approved. They can open the counsellor desk now.', b); }));
+      acts.appendChild(btn('Decline', 'adm-b-ghost', function (b) { act({ action: 'account_decline' }, 'Declined. Their account stays a member account.', b); }));
+    }
+    if (u.status !== 'pending') {
+      var rl = el('label', 'adm-label', 'Role'); var rid = 'admRole' + u.id; rl.setAttribute('for', rid);
+      var rs = el('select', 'adm-input adm-sel'); rs.id = rid;
+      ['member', 'counsellor', 'admin'].forEach(function (r) { var o = el('option', '', ROLE[r]); o.value = r; if (r === u.storedRole) o.selected = true; rs.appendChild(o); });
+      var rb = btn('Save role', 'adm-b-ghost', function (b) {
+        if (rs.value === 'admin' && !window.confirm('Make ' + u.name + ' an administrator? They will be able to read requests and manage every account.')) return;
+        act({ action: 'account_role', role: rs.value }, 'Role saved.', b);
+      });
+      var rr = el('div', 'adm-assign-row'); [rl, rs, rb].forEach(function (n) { rr.appendChild(n); }); acts.appendChild(rr);
+    }
+    if (u.status === 'active') {
+      acts.appendChild(btn('Suspend', 'adm-b-ghost', function (b) { if (window.confirm('Suspend ' + u.name + '? They are signed out everywhere and cannot sign in until you reactivate them.')) act({ action: 'account_status', status: 'suspended' }, 'Suspended and signed out everywhere.', b); }));
+      acts.appendChild(btn('Sign out all devices', 'adm-b-ghost', function (b) { act({ action: 'account_revoke' }, 'Signed out everywhere.', b); }));
+    }
+    if (u.status === 'suspended' || u.status === 'disabled') acts.appendChild(btn('Reactivate', 'adm-b-primary', function (b) { act({ action: 'account_status', status: 'active' }, 'Reactivated.', b); }));
+    if (u.status !== 'disabled') acts.appendChild(btn('Close account', 'adm-b-subtle', function (b) { if (window.confirm('Close ' + u.name + '\u2019s account? They are signed out and cannot sign in. Their data is kept, and you can reactivate the account later.')) act({ action: 'account_status', status: 'disabled' }, 'Account closed.', b); }));
+    card.appendChild(acts); card.appendChild(note);
+    return card;
+  }
+  var AUDIT = { register: 'created an account', verify_email: 'confirmed their email', password_reset: 'reset their password', password_change: 'changed their password', email_change: 'changed their email',
+    sign_out_everywhere: 'signed out everywhere', sign_out_others: 'signed out other devices', account_delete: 'deleted their account', counsellor_apply: 'asked to join the care team',
+    role: 'changed the role of', status: 'changed the status of', revoke_sessions: 'signed out every device of', application_declined: 'declined the application of',
+    marked_handled: 'marked as handled', marked_open: 'marked as not handled', assigned: 'assigned', unassigned: 'unassigned', deleted: 'deleted', subscriber_removed: 'removed a subscriber', request_handled: 'answered' };
+  function auditView(fresh) {
+    var mine = ++turn; if (fresh) { items = []; next = null; }
+    return api({ action: 'audit', offset: fresh ? 0 : next }).then(function (j) {
+      if (mine !== turn || !stillIn(j)) return;
+      var p = document.getElementById('admPanel'); if (!p) return; p.textContent = '';
+      var head = el('div', 'adm-head'), h = el('h1', 'adm-h', 'Audit log'); h.id = 'admH'; head.appendChild(h);
+      head.appendChild(el('p', 'adm-muted', ABOUT.audit)); p.appendChild(head);
+      if (focusHead) { focusHead = false; h.tabIndex = -1; h.focus({ preventScroll: true }); }
+      if (!j.ok) { p.appendChild(el('p', 'adm-notice', why(j))); return; }
+      items = items.concat(j.items); next = j.next;
+      if (!items.length) { p.appendChild(el('div', 'adm-empty', 'Nothing recorded yet.')); return; }
+      var wrap = el('div', 'adm-table-wrap'), t = el('table', 'adm-table'), th = el('thead'), hr = el('tr');
+      ['When', 'Who', 'What', 'Detail'].forEach(function (x) { hr.appendChild(el('th', '', x)); }); th.appendChild(hr); t.appendChild(th);
+      var tb = el('tbody');
+      items.forEach(function (e) {
+        var r = el('tr'); function cell(l, v) { var d = el('td', '', v); d.setAttribute('data-label', l); r.appendChild(d); }
+        cell('When', when(e.at)); cell('Who', e.by); cell('What', (AUDIT[e.act] || e.act) + (e.target && e.target !== e.by ? ' ' + e.target : '')); cell('Detail', e.detail || ''); tb.appendChild(r);
+      });
+      t.appendChild(tb); wrap.appendChild(t); p.appendChild(wrap);
+      if (next != null) p.appendChild(btn('Load more', 'adm-b-ghost adm-more', function (b) { b.disabled = true; auditView(false); }));
+    });
+  }
+
   try { key = sessionStorage.getItem(STORE) || ''; } catch (e) {}
-  if (!key) lock(''); else api({ action: 'summary' }).then(function (j) { if (j.ok) open(j); else lock(j.httpStatus === 401 ? '' : why(j)); });
+  // An admin account needs no key: the session cookie is checked by the server on every request.
+  if (!key && !/(?:^|;\s*)sr_in=1/.test(document.cookie)) lock('');
+  else { root.textContent = 'Opening the admin\u2026'; api({ action: 'summary' }).then(function (j) { if (j.ok) open(j); else { var acctNote = !key && j.httpStatus === 401 ? 'Your account is signed in, but it is not an administrator account.' : ''; key = ''; lock(j.httpStatus === 401 ? acctNote : why(j)); } }); }
 })();

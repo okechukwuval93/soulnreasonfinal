@@ -413,3 +413,11 @@ Cannot be checked from here: the real Resend, Upstash and Anthropic services, yo
 ## Six pillars everywhere; Edifying Room address
 - Edifying Room anchor is now support.html#edifying-room (old #tearing-room still redirects client-side); /tearing-room.html -> /edifying-room.html redirects kept.
 - Site-wide the pillars are the six subjects. About "Philosophy" section and nav label now "The six pillars" (links to the six subject pages); Human Continuum section shows the six with the subjects own questions. Human Continuum body copy (meanings, caveat, four movements) re-taken verbatim from the uploaded manuscript; title, subtitle and proposition kept as you gave them. Manuscript Appendix C still lists seven pillars: corrected copy supplied as The_Human_Continuum_six-pillars.docx.
+
+## Accounts 2.0 (December 2026)
+- One identity per person: `lib/accounts.js` (served by `api/member.js`). Username + email + scrypt password; email confirmation; roles member, counsellor, admin (stored role, raised by `COUNSELLORS` / `OWNER_EMAILS` for confirmed emails). The audit is in `docs/accounts-2-audit.md`.
+- Sessions: random token in an HttpOnly, SameSite=Lax, Secure cookie `sr_sid` (60 days, sliding), stored server-side as a hash in `sr:s:*`; rotated daily with a 10-minute grace so a lost reply never signs anyone out. Logout, password change/reset, suspension and admin revocation end sessions on the server.
+- Pages: `account.html` (sign in, create account, forgot/reset, email links, settings, devices, care-team application, delete with password); header "Sign in" / first-name link; My Space shows linked Edifying Room requests; the counsellor desk signs in with the account and lists assigned requests; the admin signs in with an admin account (the key is a fallback) and has Accounts and Audit log tabs.
+- Removed: the email-link-only member sign-in and the separate desk cookie (`SESSION_SECRET` no longer used). Old `sr:m:*` My Space data is adopted on first sign-in.
+- Tests: `test/accounts.test.js` (34), full unit suite 161/161; `test/e2e-accounts.js` (67, real handlers in a real browser with a mock Upstash and captured email; replaces e2e-member.js and e2e-desk-accounts.js). Not yet run against the real Upstash or Resend.
+

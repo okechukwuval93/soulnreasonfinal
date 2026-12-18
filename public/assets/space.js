@@ -91,28 +91,35 @@
   var M = window.SRMember, panel = $('sp-account');
   function acctSay(id, msg){ var n = $(id); if (n) n.textContent = msg; }
   function post(url, body){ return fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json', 'x-clarity-client': '1' }, body: JSON.stringify(body) }).then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){ return { status: r.status, json: j }; }); }); }
+  var STATUS = { received: 'Received. The care team will reply by email.', assigned: 'With a counsellor', handled: 'Answered', closed: 'Closed' };
+  function renderRequests(){
+    var box = $('sp-requests'); if (!box || !M) return;
+    if (!M.status().signedIn) { box.hidden = true; return; }
+    post('/api/member', { action: 'requests' }).then(function(x){
+      if (!x.json || !x.json.ok) { box.hidden = true; return; }
+      var ul = $('spReq'); ul.textContent = ''; box.hidden = false;
+      x.json.requests.forEach(function(r){
+        var li = el('li'), a = el('div'), b = el('div');
+        a.appendChild(el('strong', null, r.ref)); a.appendChild(document.createTextNode(' · ' + ({ text: 'Text', voice: 'Voice call', appointment: 'Appointment' }[r.channel] || 'Request') + ' · ' + when(r.at)));
+        b.className = 'sp-req-st sp-req-' + r.status; b.textContent = r.status === 'assigned' && r.with ? 'With ' + r.with + ', a counsellor' : (STATUS[r.status] || r.status);
+        li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+      });
+      $('spReqEmpty').hidden = x.json.requests.length > 0;
+    }).catch(function(){ box.hidden = true; });
+  }
+  var reqShown = false;
   function renderAccount(){
     if (!M || !panel) return; var st = M.status();
     $('spOut').hidden = !!st.signedIn; $('spIn').hidden = !st.signedIn;
     if (st.signedIn) {
-      $('spWho').textContent = st.email || 'your account';
+      $('spWho').textContent = st.user ? st.user.name + ' (@' + st.user.username + ')' : (st.email || 'your account');
       $('spSyncState').textContent = st.error ? st.error : (st.at ? 'Everything is in sync. Last synced ' + when(st.at) + '.' : 'Syncing…');
-    }
+      if (!reqShown && st.at) { reqShown = true; renderRequests(); }
+    } else { reqShown = false; if ($('sp-requests')) $('sp-requests').hidden = true; }
   }
   if (M && panel) {
-    $('spSignIn').addEventListener('submit', function(e){
-      e.preventDefault(); var email = $('spEmail').value.trim(), btn = $('spSignBtn');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(email)) { acctSay('spSignMsg', 'Please enter a valid email address.'); $('spEmail').focus(); return; }
-      btn.disabled = true; acctSay('spSignMsg', 'Sending…');
-      M.requestLink(email, $('spHp').value).then(function(x){
-        btn.disabled = false;
-        if (x.json && x.json.ok) acctSay('spSignMsg', 'Check your email. We sent a one-time link to ' + email + '. It works once and lasts 15 minutes.');
-        else acctSay('spSignMsg', (x.json && x.json.error && x.json.error.message) || 'Something went wrong. Please try again.');
-      }).catch(function(){ btn.disabled = false; acctSay('spSignMsg', 'You appear to be offline. Please try again when you are connected.'); });
-    });
     $('spSyncNow').addEventListener('click', function(){ acctSay('spAcctMsg', 'Syncing…'); M.sync(true).then(function(ok){ acctSay('spAcctMsg', ok ? 'In sync.' : (M.status().error || 'Could not sync just now.')); }); });
-    $('spLogout').addEventListener('click', function(){ M.logout(false).then(function(){ renderAccount(); acctSay('spSignMsg', 'You are signed out. What is on this device stays here.'); }); });
-    $('spLogoutAll').addEventListener('click', function(){ if (!window.confirm('Sign out on every device where you are signed in?')) return; M.logout(true).then(function(){ renderAccount(); acctSay('spSignMsg', 'Signed out everywhere.'); }); });
+    $('spLogout').addEventListener('click', function(){ M.logout(false).then(function(){ renderAccount(); acctSay('spAcctMsg', ''); }); });
     $('spAcctExport').addEventListener('click', function(){
       M.exportData().then(function(x){
         if (!x.json || !x.json.ok) { acctSay('spAcctMsg', 'Could not prepare your data just now.'); return; }
@@ -121,19 +128,9 @@
         acctSay('spAcctMsg', 'Downloaded.');
       });
     });
-    $('spDelete').addEventListener('click', function(){
-      if (!window.confirm('Delete your account and everything stored in it? This cannot be undone. The copy on this device is kept until you erase it.')) return;
-      M.remove().then(function(x){ if (x.json && x.json.ok) { renderAccount(); acctSay('spSignMsg', 'Your account and its stored data were deleted.'); } else acctSay('spAcctMsg', 'Could not delete just now. Please try again.'); });
-    });
     $('spWordMail').addEventListener('click', function(){
       var st = M.status(); acctSay('spAcctMsg', 'Adding you…');
       post('/api/subscribe', { email: st.email, lists: ['word'], consent: true, website: '' }).then(function(x){ acctSay('spAcctMsg', x.json && x.json.ok ? 'Done. The Word will be emailed to ' + st.email + ' each morning. Every email has an unsubscribe link.' : ((x.json && x.json.error && x.json.error.message) || 'Could not add you just now.')); });
-    });
-    document.addEventListener('sr:member-verifying', function(){ acctSay('spSignMsg', 'Signing you in…'); });
-    document.addEventListener('sr:member-verified', function(){
-      var v = M.status().verify; renderAccount(); renderAll();
-      if (v && v.json && v.json.ok) acctSay('spAcctMsg', 'You are signed in. Your place now follows you.');
-      else acctSay('spSignMsg', (v && v.json && v.json.error && v.json.error.message) || 'That link did not work. Please request a new one.');
     });
     document.addEventListener('sr:member-changed', renderAccount);
   }

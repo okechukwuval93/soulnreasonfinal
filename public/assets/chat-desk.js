@@ -22,22 +22,14 @@
   function signIn(msg) {
     stopAll(); root.textContent = '';
     var c = el('section', 'sp-card dk-card'); c.appendChild(el('h2', '', 'Counsellor desk'));
-    c.appendChild(el('p', 'sp-sub', 'For members of the Soul and Reason receiving team. Chats you handle are confidential. Do not share your access code.'));
-    var af = el('form', 'ch-start'); af.setAttribute('novalidate', '');
-    var al = el('label', 'ch-lab', 'Your email address'); al.setAttribute('for', 'dkEmail'); var ai = document.createElement('input'); ai.id = 'dkEmail'; ai.type = 'email'; ai.autocomplete = 'email'; ai.maxLength = 254;
-    var am = el('p', 'ch-fine', ''); am.setAttribute('role', 'status'); am.id = 'dkLinkMsg'; var ab = el('button', 'btn btn-primary', 'Email me a sign-in link'); ab.type = 'submit';
-    [al, ai, ab, am].forEach(function (x) { af.appendChild(x); });
-    af.addEventListener('submit', function (e) {
-      e.preventDefault(); var em = ai.value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(em)) { am.textContent = 'Please enter your email address.'; return; }
-      ab.disabled = true; am.textContent = 'Sending\u2026';
-      acct({ action: 'link', email: em, next: 'desk' }).then(function (j) { ab.disabled = false; am.textContent = j.ok ? 'If that address is on the counsellor list, a one-time link is on its way. It lasts 15 minutes. Check your inbox.' : ((j.error && j.error.message) || 'Could not send just now.'); })
-        .catch(function () { ab.disabled = false; am.textContent = 'Could not reach the service.'; });
-    });
-    c.appendChild(af); c.appendChild(el('p', 'ch-fine', 'Or sign in with your name and access code:'));
+    c.appendChild(el('p', 'sp-sub', 'For the Soul and Reason care team. Sign in with your own account; an administrator gives it access to the desk. Chats and requests you handle are confidential.'));
+    if (msg) { var note = el('p', 'ch-err', msg); note.setAttribute('role', 'alert'); c.appendChild(note); }
+    var row = el('div', 'sp-row'); var a = el('a', 'btn btn-primary', 'Sign in with your account'); a.href = 'account.html?next=desk'; row.appendChild(a); c.appendChild(row);
+    var oc = el('details', 'dk-legacy'); oc.appendChild(el('summary', '', 'Use a name and access code instead')); c.appendChild(oc);
     var f = el('form', 'ch-start'); f.setAttribute('novalidate', '');
     var l1 = el('label', 'ch-lab', 'Your name as set up for the desk'); l1.setAttribute('for', 'dkName'); var i1 = document.createElement('input'); i1.id = 'dkName'; i1.type = 'text'; i1.autocomplete = 'username'; i1.required = true;
     var l2 = el('label', 'ch-lab', 'Your access code'); l2.setAttribute('for', 'dkSecret'); var i2 = document.createElement('input'); i2.id = 'dkSecret'; i2.type = 'password'; i2.autocomplete = 'current-password'; i2.required = true;
-    var err = el('p', 'ch-err', msg || ''); err.setAttribute('role', 'alert'); var go = el('button', 'btn btn-primary', 'Sign in'); go.type = 'submit';
+    var err = el('p', 'ch-err', ''); err.setAttribute('role', 'alert'); var go = el('button', 'btn btn-primary', 'Sign in'); go.type = 'submit';
     [l1, i1, l2, i2, err, go].forEach(function (x) { f.appendChild(x); });
     f.addEventListener('submit', function (e) {
       e.preventDefault(); err.textContent = ''; cred = { n: i1.value.trim(), s: i2.value }; go.disabled = true;
@@ -47,7 +39,7 @@
         cred = null; err.textContent = j.httpStatus === 429 ? 'Too many failed attempts. Please wait ten minutes.' : j.httpStatus === 503 ? 'Live chat is not switched on yet.' : 'Sign-in failed. Check your name and access code.';
       }).catch(function () { go.disabled = false; cred = null; err.textContent = 'Could not reach the service.'; });
     });
-    c.appendChild(f); root.appendChild(c); i1.focus();
+    oc.appendChild(f); root.appendChild(c); a.focus();
   }
 
   var listEl, paneEl, dutyBtn, dutyNote, titleBase = document.title;
@@ -55,9 +47,10 @@
     root.textContent = '';
     var top = el('div', 'dk-top'); var who = el('p', 'dk-who'); who.id = 'dkWho'; top.appendChild(who);
     dutyBtn = el('button', 'btn btn-primary', 'Go on duty'); dutyBtn.type = 'button'; dutyBtn.id = 'dkDuty'; dutyBtn.setAttribute('aria-pressed', 'false'); dutyBtn.addEventListener('click', function () { onDuty = !onDuty; paintDuty(); dutyBtn.disabled = true; api({ action: 'duty', on: onDuty }).catch(function () {}).then(function () { dutyBtn.disabled = false; refresh(); }); });
-    var out = el('button', 'btn btn-ghost', 'Sign out'); out.type = 'button'; out.addEventListener('click', function () { api({ action: 'duty', on: false }).catch(function () {}).then(function () { var wasAcct = cred && cred.acct; cred = null; saveCred(); document.title = titleBase; return wasAcct ? acct({ action: 'desk_logout' }).catch(function () {}) : null; }).then(function () { signIn(); }); });
-    top.appendChild(dutyBtn); top.appendChild(out);
-    if (cred.acct) { var all = el('button', 'btn btn-ghost', 'Sign out everywhere'); all.type = 'button'; all.addEventListener('click', function () { if (!window.confirm('Sign out on every device where you are signed in to the desk?')) return; api({ action: 'duty', on: false }).catch(function () {}).then(function () { cred = null; saveCred(); document.title = titleBase; return acct({ action: 'desk_logout', everywhere: true }).catch(function () {}); }).then(function () { signIn('Signed out everywhere.'); }); }); top.appendChild(all); }
+    var out = el('button', 'btn btn-ghost', 'Sign out'); out.type = 'button'; out.addEventListener('click', function () { api({ action: 'duty', on: false }).catch(function () {}).then(function () { var wasAcct = cred && cred.acct; cred = null; saveCred(); document.title = titleBase; return wasAcct ? acctOut(false) : null; }).then(function () { signIn(); }); });
+    top.appendChild(dutyBtn);
+    if (cred.acct) { var set = el('a', 'btn btn-ghost', 'Account'); set.href = 'account.html'; top.appendChild(set); }
+    top.appendChild(out);
     root.appendChild(top);
     dutyNote = el('p', 'ch-fine'); dutyNote.id = 'dkNote'; dutyNote.setAttribute('role', 'status'); root.appendChild(dutyNote);
     root.appendChild(el('p', 'sp-notice dk-safe', 'Follow your approved safeguarding protocol. If someone describes immediate danger, encourage them to contact local emergency services or someone beside them. This desk cannot contact anyone on their behalf. Never ask for or store more than you need.'));
@@ -167,14 +160,59 @@
     onDuty = false; desk();
     api({ action: 'resume_get' }).then(function (j) { if (j && j.ok && j.openId) { var w = $('dkNote'); openChat(j.openId); if (w) w.textContent = 'Welcome back. The chat you had open has been reopened. You are off duty until you choose otherwise.'; } else if (note && $('dkNote')) $('dkNote').textContent = note; }).catch(function () {});
   }
-  var tok = /^#t=([A-Za-z0-9_-]{20,80})$/.exec(location.hash || '');
-  if (tok) {
-    try { history.replaceState(null, '', location.pathname); } catch (e) {}
-    root.textContent = 'Signing you in\u2026';
-    acct({ action: 'verify', token: tok[1] }).then(function (j) { if (j.ok && j.desk) { cred = { acct: true, n: j.name }; enter(); } else signIn((j.error && j.error.message) || 'That link did not work. Please request a new one.'); }).catch(function () { signIn('Could not reach the service.'); });
-  } else {
-    cred = loadCred();
-    if (cred) { onDuty = false; desk(); }
-    else acct({ action: 'desk_me' }).then(function (j) { if (j.ok) { cred = { acct: true, n: j.name }; enter(); } else signIn(); }).catch(function () { signIn(); });
+  function acctOut(everywhere) { try { localStorage.removeItem('sr_acct_hint'); } catch (e) {} return acct({ action: 'logout', everywhere: !!everywhere }).catch(function () {}); }
+
+  /* Requests the admin assigned to this counsellor, and nobody else's (checked on the server). */
+  var CH = { text: 'Text conversation', voice: 'Voice call', appointment: 'Appointment' };
+  function requestsPanel() {
+    var c = el('section', 'sp-card dk-card dk-req'); c.setAttribute('aria-labelledby', 'dkReqH');
+    var h = el('h2', '', 'Edifying Room requests assigned to you'); h.id = 'dkReqH'; c.appendChild(h);
+    var list = el('div', 'dk-req-list'); c.appendChild(list); var msg = el('p', 'ch-fine'); msg.setAttribute('role', 'status'); c.appendChild(msg);
+    function load() {
+      acct({ action: 'desk_requests' }).then(function (j) {
+        list.textContent = '';
+        if (!j.ok) { msg.textContent = (j.error && j.error.message) || 'Could not load requests.'; return; }
+        if (!j.requests.length) { msg.textContent = j.note || 'Nothing is assigned to you right now.'; return; }
+        msg.textContent = '';
+        j.requests.forEach(function (r) {
+          var d = el('details', 'dk-req-item' + (r.handled ? ' is-done' : '')); var sm = el('summary');
+          sm.appendChild(el('strong', '', r.ref)); sm.appendChild(document.createTextNode(' · ' + (CH[r.channel] || 'Request') + (r.at ? ' · ' + new Date(r.at).toLocaleString() : '') + (r.handled ? ' · answered' : '')));
+          d.appendChild(sm);
+          if (r.unreadable) { d.appendChild(el('p', 'ch-err', 'This one could not be decrypted.')); list.appendChild(d); return; }
+          [['Name', r.name || '(not given)'], ['Reply to', r.email], ['Spoken to us before', r.previous || '-'], ['Access needs', r.access || '-'], ['Preferred times', r.times || '-']].forEach(function (x) { var p = el('p', 'dk-req-f'); p.appendChild(el('span', '', x[0] + ': ')); p.appendChild(document.createTextNode(x[1])); d.appendChild(p); });
+          d.appendChild(el('p', 'dk-req-text', r.text || '(nothing written)'));
+          if (!r.handled) { var b = el('button', 'btn btn-ghost', 'Mark as answered'); b.type = 'button'; b.addEventListener('click', function () { b.disabled = true; acct({ action: 'desk_handled', ref: r.ref }).then(function (y) { if (y.ok) load(); else { b.disabled = false; msg.textContent = (y.error && y.error.message) || 'Could not save.'; } }); }); d.appendChild(b); }
+          list.appendChild(d);
+        });
+      }).catch(function () { msg.textContent = 'Could not reach the service.'; });
+    }
+    load(); return c;
+  }
+  // Live chat switched off: the desk still shows this counsellor their assigned requests.
+  function requestsOnly(user) {
+    stopAll(); root.textContent = '';
+    var top = el('div', 'dk-top'); top.appendChild(el('p', 'dk-who', 'Signed in as ' + user.name));
+    var set = el('a', 'btn btn-ghost', 'Account'); set.href = 'account.html'; top.appendChild(set);
+    var out = el('button', 'btn btn-ghost', 'Sign out'); out.type = 'button'; out.addEventListener('click', function () { acctOut(false).then(function () { signIn(); }); }); top.appendChild(out);
+    root.appendChild(top);
+    root.appendChild(el('p', 'ch-fine', 'Live chat is switched off at the moment, so there is no chat queue.'));
+    root.appendChild(requestsPanel());
+  }
+  if (/^#t=/.test(location.hash || '')) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  cred = loadCred();
+  if (cred) { onDuty = false; desk(); }
+  else if (!/(?:^|;\s*)sr_in=1/.test(document.cookie)) signIn();
+  else {
+    root.textContent = 'Checking your account\u2026';
+    acct({ action: 'me' }).then(function (m) {
+      if (!m.ok) return signIn();
+      if (m.user.role === 'member') return signIn('Your account (@' + m.user.username + ') does not have access to the desk. If you are on the care team, ask to join from your account settings, and an administrator will approve it.');
+      cred = { acct: true, n: m.user.name };
+      return api({ action: 'list' }).then(function (j) {
+        if (j.ok) { enter(); root.appendChild(requestsPanel()); return; }
+        if (j.httpStatus === 503) return requestsOnly(m.user);
+        cred = null; signIn((j.error && j.error.message) || 'Could not open the desk.');
+      });
+    }).catch(function () { signIn('Could not reach the service.'); });
   }
 })();

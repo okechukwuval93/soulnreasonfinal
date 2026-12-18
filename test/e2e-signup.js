@@ -9,7 +9,7 @@ const SHOTS = process.env.SHOTS || '/tmp/claude-0/-home-claude/b66c3340-82eb-523
   Object.assign(process.env, { UPSTASH_REDIS_REST_URL: up.url, UPSTASH_REDIS_REST_TOKEN: 'test-token' });
   const logs = []; const origLog = console.log; console.log = (...a) => logs.push(a.join(' '));
   const srv = await dev.start();
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }).catch(() => chromium.launch());
 
   const results = [];
   const ok = (n, c) => { results.push([n, !!c]); origLog((c ? 'PASS ' : 'FAIL ') + n); };

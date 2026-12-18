@@ -21,23 +21,24 @@ The site (`public/`) is plain static files, so it works on Netlify as is. The se
 - Try the newsletter sign-up with your own email, and the Clarity Desk with one message.
 - Netlify > Functions > each function > Logs shows errors by name only (no message text is logged).
 
-## Member accounts (optional sign-in on My Space)
+## Accounts: members, counsellors and administrators
 
-Visitors can sign in with a one-time emailed link so My Space and their place in The Word follow them across devices. It stays switched off, harmlessly, until these are set. Until then My Space works on the visitor's device only and the sign-in form explains that accounts are not switched on yet.
-
-Set these environment variables (they are the same ones the daily email already needs, plus one):
+One account per person, with a username, email and password. Visitors create an account on `/account.html`, confirm their email, and then stay signed in on that device for up to 60 days after their last visit (closing the browser or restarting the device does not sign them out). The session is a private HttpOnly cookie that renews itself and rotates daily; nothing secret is kept in the browser's storage. Roles: **member** (My Space, The Word, their Edifying Room requests), **counsellor** (the counsellor desk and the requests assigned to them) and **administrator** (`/admin.html`). Nobody can choose their own role.
 
 | Variable | Why |
 |---|---|
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Accounts must be durable, so there is no fallback without Upstash |
-| `RESEND_API_KEY`, `MAIL_FROM` | Sends the sign-in link. `MAIL_FROM` must be on a domain verified in Resend |
-| `SESSION_SECRET` | 24 or more random characters. Signs the login cookie. If empty, `UNSUBSCRIBE_SECRET` is used |
-| `SITE_URL` | Your public address, so emailed links point at the real site |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Accounts must be durable; without Upstash, sign-up and sign-in stay switched off |
+| `RESEND_API_KEY` | Sends confirmation, password-reset and security emails |
+| `MAIL_FROM` | `Soul and Reason <hello@soulandreason.org>`. The domain must be verified in Resend (soulandreason.org is) |
+| `SITE_URL` | Your public https address, so emailed links point at the real site |
+| `OWNER_EMAILS` | Comma-separated emails that are always administrators once that person has created an account and confirmed it. This is how the first admin is made |
+| `COUNSELLORS` | Optional. `Name:email, Name:email`. Anyone listed here is a counsellor once they create an account with that email. You can also approve counsellors in the admin instead (Accounts > Asking to join the care team) |
+| `ADMIN_KEY` | Optional break-glass key (32+ characters) for the admin page. With an admin account you no longer need it; remove it when you are comfortable |
 
-Nothing else to deploy: `netlify/functions/member.mjs` (Netlify) and `api/member.js` (Vercel) are already in the project.
-Test it after deploying: open My Space, enter your email, open the link from the email, save a reflection, then open My Space on another device and sign in there.
-### Counsellor accounts
+`SESSION_SECRET` is no longer used. Existing My Space data from the earlier email-link sign-in is adopted automatically the first time that person signs in with the same email.
 
-Set `COUNSELLORS` to `Name:email, Name:email`. Each person opens the desk page, enters their email, and receives a one-time link (needs `SESSION_SECRET`, `RESEND_API_KEY`, `MAIL_FROM`, `SITE_URL`, Upstash). The desk session lasts 12 hours, uses its own strict cookie, and is checked against this list on every request, so removing a name locks that person out immediately. Addresses not on the list get the same reply and no email. Signing in never puts a counsellor on duty; reopening the desk returns them to the chat they had open. The older `CHAT_OPERATORS` name/access-code sign-in still works alongside.
+After deploying: create your own account with an email listed in `OWNER_EMAILS`, confirm it from your inbox, and open `/admin.html`. Then create a second, ordinary account in another browser and check that it opens My Space but not the admin.
 
-Changing `SESSION_SECRET` signs everyone out (they just request a new link).
+### Counsellors
+
+A counsellor signs in on `/account.html` (or the desk page sends them there) and lands on `/counsellor-desk.html`. The desk shows the live chat queue when `CHAT_OPEN=1`, and always shows the Edifying Room requests an administrator has assigned to them, and nobody else's. Suspending a counsellor, changing their role or removing them from `COUNSELLORS` locks them out on their next request. The older `CHAT_OPERATORS` name and access code still works, under "Use a name and access code instead".

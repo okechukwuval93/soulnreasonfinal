@@ -19,6 +19,9 @@ Nothing here has been run against the real services yet. Every test so far used 
 | Daily Word email | `CRON_SECRET` | any long random string; Vercel sends it to the daily job | Required |
 | Daily Word email | `SITE_URL` | `https://yourdomain` (used in email links) | Required |
 | Daily Word email | `MAIL_ADDRESS` | postal address for the email footer | Optional |
+| Accounts | `RESEND_API_KEY`, `MAIL_FROM` | the same two as above; account emails come from `MAIL_FROM` (use `Soul and Reason <hello@soulandreason.org>`) | Required for accounts |
+| Accounts | `OWNER_EMAILS` | your own email (comma-separated for more than one); that account becomes an administrator once confirmed | Required for the admin |
+| Accounts | `COUNSELLORS` | optional `Name:email, Name:email`; or approve counsellors in the admin | Optional |
 
 Make a random string with: `node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"`
 
@@ -36,9 +39,9 @@ These are separate from the keys above and stay closed until every item for them
 | | `CHAT_OPERATORS` | `Ada:<24+ random chars>,Ben:<24+ random chars>`: first name, then that person's own access code |
 | | `CHAT_RESPONSE_TARGET_MIN`, `CHAT_RETENTION_HOURS` | reminder target (default 5) and auto-delete (default 24) |
 | Testimonies | `TESTIMONY_OPEN` | `1` to accept submissions for your review; nothing publishes automatically |
-| Admin page | `ADMIN_KEY` | 32+ random characters; opens `/admin.html`, where you read requests, testimonies, subscribers, members and feedback. Needs Upstash, and `TEARING_ROOM_KEY` to read requests and testimonies. Never share it; change it and redeploy to lock everyone out |
+| Admin page | `ADMIN_KEY` | optional break-glass key, 32+ random characters. Administrators normally sign in with their own account (see `OWNER_EMAILS`); the key is a fallback. Needs Upstash, and `TEARING_ROOM_KEY` to read requests and testimonies. |
 
-- The counsellor desk is at `/counsellor-desk.html`: it is not linked anywhere, is marked noindex, and each counsellor signs in with their own code.
+- The counsellor desk is at `/counsellor-desk.html`: it is marked noindex, and each counsellor signs in with their own account (approved by an administrator, or listed in `COUNSELLORS`). The older access codes still work as a fallback.
 - Test with two devices: send a request and a chat as a visitor from one, answer from the desk on the other, then confirm both are deleted after the retention period you set.
 - Until these are set the site shows closed or "not switched on yet" states and stores nothing.
 

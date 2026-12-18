@@ -18,7 +18,7 @@ assert not GA_ID or re.fullmatch(r'G-[A-Z0-9]{4,16}', GA_ID), 'GA_MEASUREMENT_ID
 # Google Search Console, only if you verify with the HTML-tag method: paste just the content="..." value. Not needed for DNS verification.
 GSC_VERIFY = (os.environ.get('GOOGLE_SITE_VERIFICATION') or '').strip()
 assert not GSC_VERIFY or re.fullmatch(r'[A-Za-z0-9_-]{10,100}', GSC_VERIFY), 'GOOGLE_SITE_VERIFICATION should be the content value only'
-NO_ANALYTICS = {'space', 'admin', 'counsellor-desk'}  # private pages never load analytics
+NO_ANALYTICS = {'space', 'admin', 'counsellor-desk', 'account'}  # private pages never load analytics
 
 mono = open(os.path.join(SRC, 'monolith.ext.html'), encoding='utf-8').read()
 
@@ -57,6 +57,7 @@ PAGES = {
  'space':       dict(file='space.html',       title='My Space — Soul and Reason', desc='Your private corner of Soul and Reason: saved slides, where you left off, and reflections that stay on your own device. No account needed.'),
  'tearing':     dict(file='edifying-room.html', title='The Edifying Room — Soul and Reason', desc='A private place to be heard. How the Edifying Room works, what it is and is not, how your information is handled, and what is and is not available yet.'),
  'scriptures':  dict(file='scriptures.html',  title='The 300 Scriptures — Soul and Reason', desc='Three hundred passages for the formation of mind and soul, in ten themes, quoted in full from the King James Version.'),
+ 'account':     dict(file='account.html',     title='Your account — Soul and Reason', desc='Sign in to Soul and Reason, create an account, or reset your password.'),
  'legal':       dict(file='legal.html',       title='Privacy, Terms and Accessibility — Soul and Reason', desc='Plain-language privacy policy, terms of use and accessibility statement for Soul and Reason: what we collect, how we use it, and the choices you have.'),
 }
 NAV = [('index', 'Home'), ('subjects', 'Explore'), ('daily', 'Insights'), ('books', 'Books'), ('institution', 'Institution'), ('about', 'About'), ('join', 'Join')]
@@ -101,7 +102,7 @@ def head(key, extra_desc=None):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0B132B">
 <meta name="author" content="Okechukwu Valentine">
-{'<meta name="robots" content="noindex">' if key == 'scriptures' else ''}{f'<meta name="google-site-verification" content="{GSC_VERIFY}">' if GSC_VERIFY and key == 'index' else ''}
+{'<meta name="robots" content="noindex">' if key == 'scriptures' else ''}{'<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">' if key == 'account' else ''}{f'<meta name="google-site-verification" content="{GSC_VERIFY}">' if GSC_VERIFY and key == 'index' else ''}
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -201,6 +202,7 @@ def nav(key):
   </nav>
   <div class="nav-right">
     <button class="nav-icon-btn" id="navSearchToggle" aria-label="Search" aria-expanded="false" aria-controls="navSearchPanel"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm9 2l-5.2-5.2"/></svg></button>
+    <a href="account.html" class="nav-account" data-account-link{' aria-current="page"' if key in ('account', 'space') else ''}>Sign in</a>
     <a href="support.html" class="nav-support-link"{sup_cur}>Get support</a>
     <a href="join.html" class="nav-support nav-explore">Explore the Movement</a>
   </div>
@@ -216,6 +218,7 @@ def nav(key):
     {mlinks}
     <a href="join.html" class="nav-support">Explore the Movement</a>
     <a href="support.html" class="mp-top mp-sup"{sup_cur}>Get support</a>
+    <a href="account.html" class="mp-top mp-account" data-account-link>Sign in</a>
     <div class="mp-sub">Quick doors</div>
     <a href="support.html#edifying-room" class="mp-small nav-tearing">The Edifying Room</a>
     <a href="support.html#clarity-desk" class="mp-small">Clarity Desk</a>
@@ -1359,7 +1362,7 @@ def build_legal():
                 'Google processes this data on our behalf under its terms; it may be processed outside your country. If you choose No thanks, or your browser sends Global Privacy Control or Do Not Track, nothing from Google loads. '
                 'You can change your mind at any time with the Analytics choice link at the bottom of every page; choosing No thanks also deletes the _ga cookies.')
     new += '</p><p><strong style="color:var(--ivory);">My Space.</strong> If you do not sign in, the My Space page keeps your saved slides, reading position and any reflections you write <em>only in your own browser</em> (local storage on your device). None of it is sent to Soul and Reason, to the Clarity Desk or to any server, and clearing your browser data removes it. You can export or erase it at any time from the My Space page.'
-    new += '</p><p><strong style="color:var(--ivory);">Member accounts (optional).</strong> If you choose to sign in on My Space, we store your email address and a copy of what you keep on that page and in The Word: saved slides, how far you got in each carousel, reflections and lines you write, the days you have read in stillness and where you stopped. This is what lets you pick up where you left off on another device. Sign-in uses a one-time link sent to your email; we store no password, and the link works once and expires after 15 minutes. We use one cookie to keep you signed in for up to 30 days, plus a small flag cookie so pages know whether to sync. Your reflections are not read by anyone here and are never used to train a model or shown to counsellors. Your account data is held in our database provider (Upstash) and the sign-in email is sent through Resend. You can download everything in your account, sign out on every device, or delete the account and its data at any time from My Space. If you do nothing, no account exists.'
+    new += '</p><p><strong style="color:var(--ivory);">Member accounts (optional).</strong> If you create an account, we store your name, username, email address, the date you accepted these terms, and a copy of what you keep on My Space and in The Word: saved slides, how far you got in each carousel, reflections and lines you write, the days you have read in stillness and where you stopped. This is what lets you pick up where you left off on another device. Your password is never stored: we keep only a one-way scrypt hash of it, which cannot be turned back into the password. We email you to confirm your address, to reset a forgotten password, when your password or email changes, and if someone tries to register with your address; those emails are sent through Resend. To keep you signed in we use one private cookie (it cannot be read by scripts on the page) for up to 60 days after your last visit, plus a small flag cookie so pages know whether to sync. For each signed-in device we keep the browser and system name (for example "Chrome on Windows") and when it was last active, so you can see and sign out your devices; we do not keep your IP address with your account. If you send an Edifying Room request while signed in, its reference is linked to your account so you can see where it stands; what you wrote stays encrypted. Your reflections are not read by anyone here and are never used to train a model or shown to counsellors or administrators. Counsellor and administrator accounts are approved by an administrator, and changes to accounts (role, suspension, sign-outs) are recorded in an internal audit log with who made them, never with anything you wrote. Your account data is held in our database provider (Upstash). You can download everything in your account from My Space, change your email or password, sign out any device, or delete the account and its data at any time from your account page. If you do nothing, no account exists.'
     new += '</p><p><strong style="color:var(--ivory);">The Edifying Room.</strong> If the private request form is switched on and you use it, we store your age confirmation, reply email, chosen channel, the optional details you add and your consent record. Those details are encrypted before storage, readable only by authorised members of the receiving team, and kept until the receiving team deletes them. You can ask us to delete your request at any time. They are never used for advertising, profiling or AI training. The form does not save drafts on your device. There is no age limit and visitors are not asked their age. Information may be shared only where needed to protect someone from serious harm or where the law requires it. Email sent to the team is handled in the ordinary way by the email provider.'
     leg = leg.replace(old.group(0), new)
     body = [page_head('legal', 'LEGAL', 'Privacy, Terms &amp; <span class="accent">Accessibility</span>.', 'Plain-language notices about what we collect and how we use it.',
@@ -1373,8 +1376,8 @@ def build_space():
     cat = [{'id': c['id'], 'title': _h.unescape(re.sub('<[^>]+>', '', c['title'])), 'n': len(c['slides']), 'portrait': c.get('ratio') == 'portrait'} for c in CAROUSELS]
     data = json.dumps(cat, ensure_ascii=False).replace('</', '<\\/')
     head_ = page_head('space', 'MY SPACE', 'Your private corner of <span class="accent">Soul and Reason</span>.',
-                      'Save slides, pick up where you left off, and keep private reflections. It stays on this device, or sign in to have it follow you to any phone or computer.',
-                      [('sp-account', 'Sign in'), ('sp-continue', 'Continue'), ('sp-word', 'The Word'), ('sp-saved', 'Saved'), ('sp-viewed', 'Recent'), ('sp-reflect', 'Reflections'), ('sp-data', 'Your data')])
+                      'Save slides, pick up where you left off, and keep private reflections. It stays on this device, or sign in and it follows you to any phone or computer.',
+                      [('sp-account', 'Account'), ('sp-continue', 'Continue'), ('sp-word', 'The Word'), ('sp-saved', 'Saved'), ('sp-viewed', 'Recent'), ('sp-reflect', 'Reflections'), ('sp-data', 'Your data')])
     body = f"""<section class="sp" data-space id="sp-main">
   <div class="wrap">
     <noscript><p class="sp-nojs">My Space needs JavaScript, because it keeps your saved items on your own device. You can still read everything else on the site.</p></noscript>
@@ -1382,23 +1385,23 @@ def build_space():
     <div class="sp-warn" id="spWarn" role="alert" hidden>Your browser is blocking local storage (private mode or strict settings), so nothing here can be kept after you close this page.</div>
 
     <section class="sp-card sp-account" id="sp-account" aria-labelledby="sp-account-h" data-member-panel>
-      <h2 id="sp-account-h">Keep your place on every device</h2>
+      <h2 id="sp-account-h">Your account</h2>
       <div id="spOut">
-        <p class="sp-sub">Optional. Sign in with your email and everything on this page, plus your place and lines in <a href="the-word.html">The Word</a>, follows you to any phone or computer. There is no password: we email you a one-time link.</p>
-        <form id="spSignIn" class="sp-form sp-signin" novalidate>
-          <label for="spEmail">Email address</label>
-          <input id="spEmail" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
-          <div class="news-hp" aria-hidden="true"><label>Leave this empty <input type="text" id="spHp" tabindex="-1" autocomplete="off"></label></div>
-          <div class="sp-row"><button type="submit" class="btn btn-primary" id="spSignBtn">Email me a sign-in link</button><span class="sp-status" id="spSignMsg" role="status" aria-live="polite"></span></div>
-        </form>
-        <p class="sp-fine">The link works once and lasts 15 minutes. Without signing in, My Space keeps working on this device only. See the <a href="legal.html#privacy-policy">privacy notice</a>.</p>
+        <p class="sp-sub">Optional. With a free account, everything on this page, plus your place in <a href="the-word.html">The Word</a> and your Edifying Room requests, follows you to any phone or computer. Sign in once and you stay signed in on that device until you sign out.</p>
+        <div class="sp-row"><a class="btn btn-primary" href="account.html?next=space">Sign in</a><a class="btn btn-ghost" href="account.html?next=space#register">Create an account</a></div>
+        <p class="sp-fine">Without an account, My Space keeps working on this device only. See the <a href="legal.html#privacy-policy">privacy notice</a>.</p>
       </div>
       <div id="spIn" hidden>
         <p class="sp-sub">Signed in as <strong id="spWho"></strong>. <span id="spSyncState">Your place, saved slides, reflections and The Word progress are kept in sync.</span></p>
-        <div class="sp-row"><button type="button" class="btn btn-ghost" id="spSyncNow">Sync now</button><button type="button" class="btn btn-ghost" id="spAcctExport">Download my account data</button><button type="button" class="btn btn-ghost" id="spLogout">Sign out</button></div>
-        <div class="sp-row"><button type="button" class="btn btn-ghost" id="spWordMail">Also email me The Word each morning</button><button type="button" class="btn btn-ghost" id="spLogoutAll">Sign out everywhere</button><button type="button" class="btn btn-ghost sp-danger" id="spDelete">Delete my account</button></div>
+        <div class="sp-row"><button type="button" class="btn btn-ghost" id="spSyncNow">Sync now</button><a class="btn btn-ghost" href="account.html">Account settings</a><button type="button" class="btn btn-ghost" id="spAcctExport">Download my account data</button><button type="button" class="btn btn-ghost" id="spLogout">Sign out</button></div>
+        <div class="sp-row"><button type="button" class="btn btn-ghost" id="spWordMail">Also email me The Word each morning</button></div>
         <p class="sp-status" id="spAcctMsg" role="status" aria-live="polite"></p>
       </div>
+    </section>
+
+    <section class="sp-card" id="sp-requests" aria-labelledby="sp-requests-h" hidden><h2 id="sp-requests-h">Your Edifying Room requests</h2>
+      <p class="sp-sub">Requests you send while signed in appear here, with where each one stands. What you wrote stays encrypted and is read only by the care team.</p>
+      <ul id="spReq" class="sp-list sp-req"></ul><p class="sp-empty" id="spReqEmpty">None yet. <a href="support.html#edifying-room">The Edifying Room</a> is here whenever you need it.</p>
     </section>
 
     <section class="sp-card" id="sp-continue" aria-labelledby="sp-continue-h"><h2 id="sp-continue-h">Continue where you left off</h2><div id="spContinue" class="sp-body"></div></section>
@@ -1425,11 +1428,22 @@ def build_space():
     </section>
 
     <section class="sp-card sp-next" aria-labelledby="sp-next-h"><h2 id="sp-next-h">What is not here yet</h2>
-      <p class="sp-sub">Sign-in keeps your place, saved slides, reflections and The Word progress. Counsellor accounts, and a stored history for the Clarity Desk, are still to come, and we would rather say so than imply them. <a href="institution.html#roadmap">See the roadmap</a>.</p>
+      <p class="sp-sub">Your account keeps your place, saved slides, reflections, The Word progress and your Edifying Room requests. Booking appointments online, and a stored history for the Clarity Desk, are still to come, and we would rather say so than imply them. <a href="institution.html#roadmap">See the roadmap</a>.</p>
     </section>
   </div>
   <script type="application/json" id="spCatalog">{data}</script>
 </section>"""
+    return '<main id="main">' + DIV.join([head_, body]) + '</main>\n'
+
+def build_account():
+    head_ = page_head('account', 'YOUR ACCOUNT', 'One account. <span class="accent">Your place, kept.</span>',
+                      'Sign in once and stay signed in on this device. My Space, your place in The Word and your Edifying Room requests follow you to every phone and computer.')
+    body = '''<section class="sp acct" id="acct-main">
+  <div class="wrap acct-wrap">
+    <div id="acct" aria-live="polite"><noscript><p class="sp-sub">Signing in needs JavaScript.</p></noscript></div>
+    <p class="sp-fine acct-foot">Your password is stored only as a one-way hash, and your session is a private cookie this site cannot read from a script. Read the <a href="legal.html#privacy-policy">privacy notice</a>.</p>
+  </div>
+</section>'''
     return '<main id="main">' + DIV.join([head_, body]) + '</main>\n'
 
 def _load_roster():
@@ -1904,7 +1918,7 @@ def write_discovery():
     os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
     json.dump(idx, open(os.path.join(OUT, 'assets', 'discover.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     # sitemap: every public page plus discovery pages (never the counsellor desk)
-    urls = [SITE + '/'] + [SITE + '/' + PAGES[k]['file'] for k in PAGES if k not in ('index', 'scriptures')]
+    urls = [SITE + '/'] + [SITE + '/' + PAGES[k]['file'] for k in PAGES if k not in ('index', 'scriptures', 'account')]
     urls.insert(len(urls), SITE + '/scriptures.html') if False else None
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n')
 
@@ -2155,7 +2169,7 @@ def living_section():
             '<div class="lv-copy"><p class="eyebrow">THE LIVING WORD</p><h2 id="lv-h">Three years. One day at a time.</h2><p class="lv-line" id="lvLine">The Word opens on 1 January 2027 and runs for 1,096 days.</p><p class="lv-theme" id="lvTheme"></p>'
             '<p class="lv-acts"><a class="btn btn-primary" id="lvGo" href="the-word.html">Open today&rsquo;s reading</a> <a class="link" href="journey.html">See the whole journey &rarr;</a> <button type="button" class="link lv-inst" id="lvInstall" hidden>Add to your home screen</button></p><p class="lv-seal" id="lvSeal" hidden></p></div></div></section>') % (js, rings)
 
-BUILDERS = {'journey': build_journey, 'index': build_home, 'the-word': build_word, **{'the-word-' + k: (lambda k=k: build_word_month(k)) for k in WORD_VOLS}, 'daily': build_daily, 'support': build_support, 'books': build_books, 'institution': build_institution, 'about': build_about, 'join': build_join, 'space': build_space, 'tearing': build_tearing, 'scriptures': build_scriptures, 'legal': build_legal}
+BUILDERS = {'journey': build_journey, 'index': build_home, 'the-word': build_word, **{'the-word-' + k: (lambda k=k: build_word_month(k)) for k in WORD_VOLS}, 'daily': build_daily, 'support': build_support, 'books': build_books, 'institution': build_institution, 'about': build_about, 'join': build_join, 'space': build_space, 'account': build_account, 'tearing': build_tearing, 'scriptures': build_scriptures, 'legal': build_legal}
 bodies = {k: f() for k, f in BUILDERS.items()}
 
 def ids_in(html):
@@ -2216,7 +2230,7 @@ def add_list_cards(html):
 
 
 for k, b in bodies.items():
-    scripts = ('crisis.js', 'speak.js', 'guide.js', 'clarity.js') if k == 'support' else (('space.js',) if k == 'space' else (('live-chat.js', 'tr-extras.js') if k == 'tearing' else (('journey.js',) if k == 'journey' else (('today.js', 'living.js') if k == 'index' else (('today.js',) if k == 'daily' else (('the-word.js',) if k.startswith('the-word') else (('scriptures.js',) if k == 'scriptures' else ())))))))
+    scripts = ('crisis.js', 'speak.js', 'guide.js', 'clarity.js') if k == 'support' else (('space.js',) if k == 'space' else (('account.js',) if k == 'account' else (('live-chat.js', 'tr-extras.js') if k == 'tearing' else (('journey.js',) if k == 'journey' else (('today.js', 'living.js') if k == 'index' else (('today.js',) if k == 'daily' else (('the-word.js',) if k.startswith('the-word') else (('scriptures.js',) if k == 'scriptures' else ()))))))))
     hd = head(k)
     if k == 'index':
         hd = hd.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n' + INTRO_PRELOAD, 1).replace('</head>', INTRO_CSS + '</head>', 1).replace('<body data-page="index">', '<body data-page="index">\n' + INTRO_HTML, 1)
@@ -2268,6 +2282,7 @@ shutil.copy(os.path.join(SRC, 'site.js'), os.path.join(OUT, 'assets', 'site.js')
 shutil.copy(os.path.join(SRC, 'analytics.js'), os.path.join(OUT, 'assets', 'analytics.js'))
 shutil.copy(os.path.join(SRC, 'member.js'), os.path.join(OUT, 'assets', 'member.js'))
 shutil.copy(os.path.join(SRC, 'space.js'), os.path.join(OUT, 'assets', 'space.js'))
+shutil.copy(os.path.join(SRC, 'account.js'), os.path.join(OUT, 'assets', 'account.js'))
 shutil.copy(os.path.join(SRC, 'tearing-room.js'), os.path.join(OUT, 'assets', 'tearing-room.js'))
 shutil.copy(os.path.join(SRC, 'live-chat.js'), os.path.join(OUT, 'assets', 'live-chat.js'))
 shutil.copy(os.path.join(SRC, 'tr-extras.js'), os.path.join(OUT, 'assets', 'tr-extras.js'))

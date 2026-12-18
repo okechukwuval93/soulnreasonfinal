@@ -1,4 +1,5 @@
-/* Member sync. Does nothing unless the visitor has signed in (the readable sr_in cookie is set by the server).
+/* Member sync and the header's account link. Does nothing unless the visitor has signed in (the readable sr_in cookie is set by the server;
+   the session itself is an HttpOnly cookie no script can read).
    Signed out, everything stays on this device exactly as before. Signed in, My Space and The Word progress are
    kept on the server so the visitor can pick up where they left off on any device. */
 (function () {
@@ -64,7 +65,21 @@
     var l = data.last && data.last.last; if (l) lset('sr-word-last', JSON.stringify(l)); else lrm('sr-word-last');
   }
 
-  function signedOut() { status.signedIn = false; status.email = ''; lrm(SNAP); emit('sr:member-changed'); }
+  function signedOut() { status.signedIn = false; status.email = ''; status.user = null; lrm(SNAP); lrm(HINT); paint(); emit('sr:member-changed'); }
+
+  /* ---- the header link: "Sign in", or the person's first name pointing at their dashboard. A hint (first name and dashboard, nothing secret)
+     is kept so the header does not flicker on every page; the server stays the only judge of who is signed in. ---- */
+  var HINT = 'sr_acct_hint';
+  function paint() {
+    var h = hasFlag() ? jparse(ls(HINT), null) : null;
+    var links = document.querySelectorAll('[data-account-link]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (h && h.n) { a.textContent = h.n; a.href = h.d || 'space.html'; a.setAttribute('aria-label', 'Your account: ' + h.n); a.classList.add('is-in'); }
+      else { a.textContent = 'Sign in'; a.href = 'account.html'; a.removeAttribute('aria-label'); a.classList.remove('is-in'); }
+    }
+  }
+  function remember(u) { if (!u) return; status.user = u; lset(HINT, JSON.stringify({ n: String(u.name || '').split(' ')[0], d: u.dashboard })); paint(); }
 
   function sync(opts) {
     opts = opts || {};
@@ -76,7 +91,7 @@
       busy = false;
       if (x.status === 401) { signedOut(); return false; }
       if (!x.json || !x.json.ok) { status.error = (x.json && x.json.error && x.json.error.message) || 'Could not sync just now.'; emit('sr:member-changed'); return false; }
-      status.signedIn = true; status.email = x.json.email || status.email; status.error = ''; status.at = Date.now(); lset(LASTOK, String(status.at));
+      status.signedIn = true; status.email = x.json.email || status.email; status.error = ''; status.at = Date.now(); lset(LASTOK, String(status.at)); remember(x.json.user);
       if (!opts.keepalive) { apply(x.json.data); lset(SNAP, JSON.stringify(snapOf(gather()))); emit('sr:member-synced'); }
       emit('sr:member-changed');
       return true;
@@ -89,29 +104,16 @@
   window.SRMember = {
     status: function () { return status; },
     sync: function (force) { return sync({ force: !!force }); },
-    requestLink: function (email, website) { return call({ action: 'link', email: email, website: website || '' }); },
     logout: function (everywhere) { return call({ action: 'logout', everywhere: !!everywhere }).then(function (x) { signedOut(); return x; }); },
     exportData: function () { return call({ action: 'export' }); },
-    remove: function () { return call({ action: 'delete', confirm: true }).then(function (x) { if (x.json && x.json.ok) { signedOut(); } return x; }); },
-    verify: function (token) {
-      return call({ action: 'verify', token: token }).then(function (x) {
-        if (x.json && x.json.ok) { status.signedIn = true; status.email = x.json.email; lrm(SNAP); return sync({ force: true }).then(function () { return x; }); }
-        return x;
-      });
-    }
+    user: function () { return status.user || null; }
   };
 
   /* ---- start-up ---- */
-  function openLink() {
-    var m = /^#t=([A-Za-z0-9_-]{20,80})$/.exec(location.hash || '');
-    if (!m || !document.querySelector('[data-space]')) return false;
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-    emit('sr:member-verifying');
-    window.SRMember.verify(m[1]).then(function (x) { status.verify = x; emit('sr:member-verified'); schedule(); });
-    return true;
-  }
-  if (!openLink() && hasFlag()) setTimeout(function () { sync().then(schedule); }, 700);
-  window.addEventListener('hashchange', openLink);   // the emailed link opened inside a tab that is already on My Space
+  // Phase-one emailed links (#t=...) pointed at My Space; they now open on the account page.
+  if (/^#t=[A-Za-z0-9_-]{20,80}$/.test(location.hash || '') && document.querySelector('[data-space]')) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  paint();
+  if (hasFlag()) setTimeout(function () { sync().then(schedule); }, 700); else lrm(HINT);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && hasFlag() && window.SRStore) sync({ keepalive: true }); });
   window.addEventListener('pagehide', function () { if (hasFlag()) sync({ keepalive: true }); });
 })();

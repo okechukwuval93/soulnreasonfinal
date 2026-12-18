@@ -22,7 +22,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
     for (const m of html[p].matchAll(/\b(?:href|src)="([^"]+)"/g)) {
       const u = m[1];
       if (/^(https?:|mailto:|tel:|data:|\/_vercel|\/api)/.test(u)) continue;
-      const [file, frag] = u.split('#');
+      const [withQuery, frag] = u.split('#'); const file = withQuery.split('?')[0];   // account.html?next=space is account.html
       if (file === '' ) { if (frag && frag !== 'top' && !ids[p].has(frag)) broken.push(p + ' -> #' + frag); continue; }
       if (!fs.existsSync(path.join(PUB, file))) { broken.push(p + ' -> ' + file); continue; }
       const t = file.replace('.html', '');

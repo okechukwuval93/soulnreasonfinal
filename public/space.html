@@ -56,6 +56,7 @@
   </nav>
   <div class="nav-right">
     <button class="nav-icon-btn" id="navSearchToggle" aria-label="Search" aria-expanded="false" aria-controls="navSearchPanel"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm9 2l-5.2-5.2"/></svg></button>
+    <a href="account.html" class="nav-account" data-account-link aria-current="page">Sign in</a>
     <a href="support.html" class="nav-support-link">Get support</a>
     <a href="join.html" class="nav-support nav-explore">Explore the Movement</a>
   </div>
@@ -76,6 +77,7 @@
     <a href="institution.html#academy" class="mp-top">Academy</a>
     <a href="join.html" class="nav-support">Explore the Movement</a>
     <a href="support.html" class="mp-top mp-sup">Get support</a>
+    <a href="account.html" class="mp-top mp-account" data-account-link>Sign in</a>
     <div class="mp-sub">Quick doors</div>
     <a href="support.html#edifying-room" class="mp-small nav-tearing">The Edifying Room</a>
     <a href="support.html#clarity-desk" class="mp-small">Clarity Desk</a>
@@ -88,8 +90,8 @@
   <div class="wrap">
     <div class="eyebrow">MY SPACE</div>
     <h1>Your private corner of <span class="accent">Soul and Reason</span>.</h1>
-    <p class="lede">Save slides, pick up where you left off, and keep private reflections. It stays on this device, or sign in to have it follow you to any phone or computer.</p>
-    <nav class="subnav" aria-label="On this page"><a href="#sp-account">Sign in</a><a href="#sp-continue">Continue</a><a href="#sp-word">The Word</a><a href="#sp-saved">Saved</a><a href="#sp-viewed">Recent</a><a href="#sp-reflect">Reflections</a><a href="#sp-data">Your data</a></nav>
+    <p class="lede">Save slides, pick up where you left off, and keep private reflections. It stays on this device, or sign in and it follows you to any phone or computer.</p>
+    <nav class="subnav" aria-label="On this page"><a href="#sp-account">Account</a><a href="#sp-continue">Continue</a><a href="#sp-word">The Word</a><a href="#sp-saved">Saved</a><a href="#sp-viewed">Recent</a><a href="#sp-reflect">Reflections</a><a href="#sp-data">Your data</a></nav>
   </div>
 </section>
 
@@ -101,23 +103,23 @@
     <div class="sp-warn" id="spWarn" role="alert" hidden>Your browser is blocking local storage (private mode or strict settings), so nothing here can be kept after you close this page.</div>
 
     <section class="sp-card sp-account" id="sp-account" aria-labelledby="sp-account-h" data-member-panel>
-      <h2 id="sp-account-h">Keep your place on every device</h2>
+      <h2 id="sp-account-h">Your account</h2>
       <div id="spOut">
-        <p class="sp-sub">Optional. Sign in with your email and everything on this page, plus your place and lines in <a href="the-word.html">The Word</a>, follows you to any phone or computer. There is no password: we email you a one-time link.</p>
-        <form id="spSignIn" class="sp-form sp-signin" novalidate>
-          <label for="spEmail">Email address</label>
-          <input id="spEmail" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
-          <div class="news-hp" aria-hidden="true"><label>Leave this empty <input type="text" id="spHp" tabindex="-1" autocomplete="off"></label></div>
-          <div class="sp-row"><button type="submit" class="btn btn-primary" id="spSignBtn">Email me a sign-in link</button><span class="sp-status" id="spSignMsg" role="status" aria-live="polite"></span></div>
-        </form>
-        <p class="sp-fine">The link works once and lasts 15 minutes. Without signing in, My Space keeps working on this device only. See the <a href="legal.html#privacy-policy">privacy notice</a>.</p>
+        <p class="sp-sub">Optional. With a free account, everything on this page, plus your place in <a href="the-word.html">The Word</a> and your Edifying Room requests, follows you to any phone or computer. Sign in once and you stay signed in on that device until you sign out.</p>
+        <div class="sp-row"><a class="btn btn-primary" href="account.html?next=space">Sign in</a><a class="btn btn-ghost" href="account.html?next=space#register">Create an account</a></div>
+        <p class="sp-fine">Without an account, My Space keeps working on this device only. See the <a href="legal.html#privacy-policy">privacy notice</a>.</p>
       </div>
       <div id="spIn" hidden>
         <p class="sp-sub">Signed in as <strong id="spWho"></strong>. <span id="spSyncState">Your place, saved slides, reflections and The Word progress are kept in sync.</span></p>
-        <div class="sp-row"><button type="button" class="btn btn-ghost" id="spSyncNow">Sync now</button><button type="button" class="btn btn-ghost" id="spAcctExport">Download my account data</button><button type="button" class="btn btn-ghost" id="spLogout">Sign out</button></div>
-        <div class="sp-row"><button type="button" class="btn btn-ghost" id="spWordMail">Also email me The Word each morning</button><button type="button" class="btn btn-ghost" id="spLogoutAll">Sign out everywhere</button><button type="button" class="btn btn-ghost sp-danger" id="spDelete">Delete my account</button></div>
+        <div class="sp-row"><button type="button" class="btn btn-ghost" id="spSyncNow">Sync now</button><a class="btn btn-ghost" href="account.html">Account settings</a><button type="button" class="btn btn-ghost" id="spAcctExport">Download my account data</button><button type="button" class="btn btn-ghost" id="spLogout">Sign out</button></div>
+        <div class="sp-row"><button type="button" class="btn btn-ghost" id="spWordMail">Also email me The Word each morning</button></div>
         <p class="sp-status" id="spAcctMsg" role="status" aria-live="polite"></p>
       </div>
+    </section>
+
+    <section class="sp-card" id="sp-requests" aria-labelledby="sp-requests-h" hidden><h2 id="sp-requests-h">Your Edifying Room requests</h2>
+      <p class="sp-sub">Requests you send while signed in appear here, with where each one stands. What you wrote stays encrypted and is read only by the care team.</p>
+      <ul id="spReq" class="sp-list sp-req"></ul><p class="sp-empty" id="spReqEmpty">None yet. <a href="support.html#edifying-room">The Edifying Room</a> is here whenever you need it.</p>
     </section>
 
     <section class="sp-card" id="sp-continue" aria-labelledby="sp-continue-h"><h2 id="sp-continue-h">Continue where you left off</h2><div id="spContinue" class="sp-body"></div></section>
@@ -144,7 +146,7 @@
     </section>
 
     <section class="sp-card sp-next" aria-labelledby="sp-next-h"><h2 id="sp-next-h">What is not here yet</h2>
-      <p class="sp-sub">Sign-in keeps your place, saved slides, reflections and The Word progress. Counsellor accounts, and a stored history for the Clarity Desk, are still to come, and we would rather say so than imply them. <a href="institution.html#roadmap">See the roadmap</a>.</p>
+      <p class="sp-sub">Your account keeps your place, saved slides, reflections, The Word progress and your Edifying Room requests. Booking appointments online, and a stored history for the Clarity Desk, are still to come, and we would rather say so than imply them. <a href="institution.html#roadmap">See the roadmap</a>.</p>
     </section>
   </div>
   <script type="application/json" id="spCatalog">[{"id": "space", "title": "Space.", "n": 9, "portrait": false}, {"id": "reality", "title": "Reality.", "n": 9, "portrait": false}, {"id": "consciousness", "title": "Consciousness.", "n": 9, "portrait": false}, {"id": "infinity", "title": "Infinity.", "n": 9, "portrait": false}, {"id": "time-and-reality", "title": "Time.", "n": 9, "portrait": false}, {"id": "the-nature-of-reality", "title": "Mind and matter.", "n": 9, "portrait": false}, {"id": "cognitive-biases", "title": "Cognitive biases.", "n": 10, "portrait": false}, {"id": "the-crowd-is-not-always-right", "title": "The crowd is not always right.", "n": 10, "portrait": false}, {"id": "when-the-lord-is-your-shepherd", "title": "When the LORD is your Shepherd.", "n": 14, "portrait": false}, {"id": "what-would-you-have-me-do", "title": "What would You have me do?", "n": 20, "portrait": false}, {"id": "salt-and-light", "title": "Salt and light.", "n": 8, "portrait": false}, {"id": "where-love-lives", "title": "Where love lives.", "n": 10, "portrait": false}, {"id": "spiritual-roles", "title": "Spiritual roles and responsibilities.", "n": 10, "portrait": false}, {"id": "fourteen-lives", "title": "14 lives that carried divine weight.", "n": 18, "portrait": false}, {"id": "gods-plan", "title": "Where are you in God’s plan?", "n": 17, "portrait": false}, {"id": "beginning-of-wisdom", "title": "The beginning of wisdom is humility.", "n": 10, "portrait": false}, {"id": "information-and-wisdom", "title": "The world has never had more information.", "n": 10, "portrait": false}, {"id": "the-plunder", "title": "The Plunder.", "n": 8, "portrait": true}, {"id": "temperament-not-destiny", "title": "Temperament is not destiny.", "n": 10, "portrait": false}, {"id": "confirmation-bias", "title": "Confirmation Bias.", "n": 8, "portrait": false}, {"id": "the-becoming", "title": "The Becoming.", "n": 11, "portrait": false}, {"id": "cup-runneth-over", "title": "My cup runneth over.", "n": 10, "portrait": false}]</script>
