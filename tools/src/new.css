@@ -2440,3 +2440,12 @@ html[dir="rtl"] .hero-verse{direction:ltr;unicode-bidi:isolate}
 .an-btn:focus-visible{outline:2px solid #E5C77A;outline-offset:2px}
 @media (max-width:900px){.an-bar{bottom:calc(76px + env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;gap:12px;padding:14px}.an-acts .an-btn{flex:1}}
 @media print{.an-bar{display:none}}
+/* Footer: the two dashboards (My Space for visitors, the counsellor desk for the care team) */
+.ft-dash{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ft-dash a{display:flex;flex-direction:column;gap:3px;min-width:150px;min-height:44px;padding:10px 14px;border:1px solid rgba(210,181,112,.45);border-radius:4px;color:#F8F6F2;text-decoration:none;transition:border-color .2s,background .2s}
+.ft-dash a:hover{border-color:#D2B570;background:rgba(210,181,112,.08)}
+.ft-dash a:focus-visible{outline:2px solid #E5C77A;outline-offset:2px}
+.ft-dash .fd-t{font-weight:700;font-size:14px;line-height:1.2}
+.ft-dash .fd-s{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#B9B4A8}
+@media (max-width:420px){.ft-dash a{flex:1 1 100%}}
+.site-footer{overflow:hidden;overflow:clip} /* clip: the big background mark can't be scrolled into view by a focus jump */

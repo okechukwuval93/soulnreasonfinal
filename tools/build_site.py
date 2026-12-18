@@ -245,6 +245,10 @@ FOOTER_TPL = '''<footer id="contact" class="site-footer">
         <span class="fb-word">SOUL <em>and</em> REASON</span>
         <p class="fb-state">An intellectual and spiritual space devoted to the pursuit of clarity, wisdom, understanding and human transformation.</p>
         <div class="ft-social" role="group" aria-label="Social platforms">@@SOCIAL@@</div>
+        <nav class="ft-dash" aria-label="Dashboards">
+          <a href="space.html"><span class="fd-t">My Space</span><span class="fd-s">Visitors' dashboard</span></a>
+          <a href="counsellor-desk.html"><span class="fd-t">Counsellor desk</span><span class="fd-s">Care team sign-in</span></a>
+        </nav>
       </div>
       <nav class="ft-cols" aria-label="Footer">
       <details class="footer-col" open>
@@ -261,7 +265,6 @@ FOOTER_TPL = '''<footer id="contact" class="site-footer">
         <a href="subjects.html">The six subjects</a>
         <a href="the-word.html">The Word, daily</a>
         <a href="daily.html#latest-carousel">Carousels</a>
-        <a href="space.html">My Space</a>
         <a href="https://payhip.com/okechukwuvalentine" target="_blank" rel="noopener">The Payhip store<span class="sr-only"> (opens in a new tab)</span> &#8599;</a>
         <a href="https://selar.com/m/okechukwu-valentine1" target="_blank" rel="noopener">The Selar store<span class="sr-only"> (opens in a new tab)</span> &#8599;</a>
       </details>
