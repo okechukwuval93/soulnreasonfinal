@@ -68,7 +68,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
   { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); const page = await ctx.newPage();
     await page.goto(srv.url + '/', { waitUntil: 'load' });
     const m = await page.evaluate(() => ({ bb: [...document.querySelectorAll('.bottombar a')].map((a) => ({ t: a.textContent.trim(), h: a.getAttribute('href'), height: a.getBoundingClientRect().height })), pc: document.getElementById('heroPrimary').getBoundingClientRect().bottom, sc: document.getElementById('heroSecondary').getBoundingClientRect().bottom, burger: getComputedStyle(document.getElementById('menuToggle')).display, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, sup: document.querySelector('.nav-support').getBoundingClientRect().right }));
-    ok('mobile: bottom bar has Edifying Room, Clarity Desk, Sign up', m.bb.map((x) => x.t).join() === 'Edifying Room,Clarity Desk,Sign up' && m.bb[0].h === 'support.html#edifying-room' && m.bb[1].h === 'support.html#clarity-desk');
+    ok('mobile: bottom bar has Edifying Room, Clarity Desk, Get updates', m.bb.map((x) => x.t).join() === 'Edifying Room,Clarity Desk,Get updates' && m.bb[0].h === 'support.html#edifying-room' && m.bb[1].h === 'support.html#clarity-desk');
     ok('mobile: bottom bar tap targets >= 44px', m.bb.every((x) => x.height >= 44));
     ok('mobile: both hero CTAs above the fold', m.pc < 844 && m.sc < 844 - 60);
     ok('mobile: Get support button stays visible in the header', m.sup <= 390 && m.burger === 'block');

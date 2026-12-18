@@ -75,8 +75,11 @@ const PW1 = 'quiet river morning light', PW2 = 'second quiet river phrase', PWO 
   ok('session cookie: HttpOnly, SameSite=Lax, kept for 60 days, invisible to scripts', !!ck && ck.httpOnly && ck.sameSite === 'Lax' && ck.expires - Date.now() / 1000 > 59 * 86400 && !(await a.evaluate(() => /sr_sid/.test(document.cookie))));
   const stores = await a.evaluate(() => JSON.stringify(Object.assign({}, localStorage)) + JSON.stringify(Object.assign({}, sessionStorage)));
   ok('the session token is in neither localStorage nor sessionStorage', !!ck && !stores.includes(ck.value));
-  await a.goto(U + '/index.html'); await a.waitForFunction(() => document.querySelector('.nav-account').classList.contains('is-in'));
-  ok('the header shows the first name and points to My Space', (await a.textContent('.nav-account')).trim() === 'Ada' && /space\.html$/.test(await a.getAttribute('.nav-account', 'href')));
+  await a.goto(U + '/index.html'); await a.waitForSelector('header .am-btn');
+  ok('the header shows an account menu with the first name, and hides "Sign in"', (await a.textContent('header .am-n')).trim() === 'Ada' && !(await a.isVisible('.nav-account')));
+  await a.click('header .am-btn');
+  ok('the account menu opens My Space; a member sees no desk or admin', /space\.html$/.test(await a.getAttribute('header .am-pop .am-space', 'href')) && !(await a.$('header .am-pop .am-desk')) && !(await a.$('header .am-pop .am-admin')));
+  await a.keyboard.press('Escape');
 
   // close the browser completely and open it again
   await A.close(); ({ c: A, p: a } = await openA());

@@ -19,7 +19,7 @@
   function msgOf(x) { return (x.json && x.json.error && x.json.error.message) || 'Something went wrong. Please try again.'; }
   function when(t) { try { return new Date(t).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return ''; } }
   function day(t) { try { return new Date(t).toLocaleDateString(undefined, { dateStyle: 'long' }); } catch (e) { return ''; } }
-  function hint(u) { try { if (u) localStorage.setItem('sr_acct_hint', JSON.stringify({ n: u.name.split(' ')[0], d: u.dashboard })); else localStorage.removeItem('sr_acct_hint'); } catch (e) {} }
+  function hint(u) { try { if (u) localStorage.setItem('sr_acct_hint', JSON.stringify({ n: u.name.split(' ')[0], d: u.dashboard, r: u.role })); else localStorage.removeItem('sr_acct_hint'); } catch (e) {} }
   function go(u, to) { hint(u); location.replace(to ? (DEST[to] || to) : (next ? DEST[next] : (u && u.dashboard) || 'space.html')); }
   function clearHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
 
@@ -126,6 +126,7 @@
     f.terms = { input: cb, err: function (m) { termsErr.textContent = m || ''; } };
     var row = el('div', 'sp-row'); form.appendChild(row); var b = button(row, 'Create account', true, 'submit'); var msg = status(form);
     var alt = el('p', 'acct-switch'); alt.appendChild(document.createTextNode('Already have an account? ')); linkBtn(alt, 'Sign in', function () { signIn(); }); c.appendChild(alt);
+    var nl = el('p', 'acct-switch acct-nl'); nl.appendChild(document.createTextNode('Only want the carousels and monthly letter by email? You don\u2019t need an account. ')); var nla = el('a', '', 'Subscribe here'); nla.href = 'join.html#newsletter'; nl.appendChild(nla); c.appendChild(nl);
 
     // live checks
     var t = 0, last = '';

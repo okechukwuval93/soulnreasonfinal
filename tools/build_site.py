@@ -202,7 +202,8 @@ def nav(key):
   </nav>
   <div class="nav-right">
     <button class="nav-icon-btn" id="navSearchToggle" aria-label="Search" aria-expanded="false" aria-controls="navSearchPanel"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm9 2l-5.2-5.2"/></svg></button>
-    <a href="account.html" class="nav-account" data-account-link{' aria-current="page"' if key in ('account', 'space') else ''}>Sign in</a>
+    <a href="account.html" class="nav-account" data-account-link{' aria-current="page"' if key == 'account' else ''}>Sign in</a>
+    <div class="acct-menu" data-account-menu hidden></div>
     <a href="support.html" class="nav-support-link"{sup_cur}>Get support</a>
     <a href="join.html" class="nav-support nav-explore">Explore the Movement</a>
   </div>
@@ -219,6 +220,7 @@ def nav(key):
     <a href="join.html" class="nav-support">Explore the Movement</a>
     <a href="support.html" class="mp-top mp-sup"{sup_cur}>Get support</a>
     <a href="account.html" class="mp-top mp-account" data-account-link>Sign in</a>
+    <div class="mp-acct" data-account-mobile hidden></div>
     <div class="mp-sub">Quick doors</div>
     <a href="support.html#edifying-room" class="mp-small nav-tearing">The Edifying Room</a>
     <a href="support.html#clarity-desk" class="mp-small">Clarity Desk</a>
@@ -230,12 +232,12 @@ def nav(key):
 '''
 
 def bottombar(key):
-    def a(href, icon, label, cls='', cur=False):
-        return f'<a href="{href}" class="{cls}"{" aria-current=\"page\"" if cur else ""}>{icon}<span>{label}</span></a>'
+    def a(href, icon, label, cls='', cur=False, extra=''):
+        return f'<a href="{href}" class="{cls}"{" aria-current=\"page\"" if cur else ""}{extra}>{icon}<span>{label}</span></a>'
     return ('<nav class="bottombar" aria-label="Quick actions">'
             + a('support.html#edifying-room', ICON_HEART, 'Edifying Room', 'bb-primary')
             + a('support.html#clarity-desk', ICON_CHAT, 'Clarity Desk')
-            + a('join.html#newsletter', ICON_MAIL, 'Sign up')
+            + a('join.html#newsletter', ICON_MAIL, 'Get updates', extra=' data-bb-account')   # signed in: My Space, or Desk for the care team (member.js)
             + '</nav>\n')
 
 FOOTER_TPL = '''<footer id="contact" class="site-footer">
@@ -319,7 +321,7 @@ NEWS = '''<section class="ft-news" id="signup-bar" aria-labelledby="ft-news-h" d
           <div class="news-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         </form>
         <div class="news-note" role="status" aria-live="polite"></div>
-        <p class="news-fine">New carousels, a monthly letter and The Word each morning. Nothing else, and never shared. Unsubscribe any time. <a href="legal.html#privacy-policy" data-open="privacy-policy">Privacy notice</a></p>
+        <p class="news-fine"><strong>No account needed.</strong> New carousels, a monthly letter and The Word each morning. Nothing else, and never shared. Unsubscribe any time. <a href="legal.html#privacy-policy" data-open="privacy-policy">Privacy notice</a></p>
       </div>
     </section>'''
 FOOTER = FOOTER_TPL.replace('@@NEWS@@', NEWS)
@@ -364,7 +366,7 @@ def page_head(key, eyebrow, h1, lede, chips=None):
 '''
 
 def signup_bar(lists='carousel', title='Get each new carousel in your inbox.', sub='One email when a new carousel is published. Nothing else unless you ask.'):
-    return f'''<section class="signup-bar" id="signup-bar" aria-label="Email sign-up" data-signup-scope data-lists="{lists}">
+    return f'''<section class="signup-bar" id="signup-bar" aria-label="Email updates" data-signup-scope data-lists="{lists}">
   <div class="wrap">
     <div><h2>{title}</h2><p class="sb-sub">{sub}</p></div>
     <div class="sb-form">
@@ -374,7 +376,7 @@ def signup_bar(lists='carousel', title='Get each new carousel in your inbox.', s
         <div class="news-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       </form>
       <div class="news-note" role="status" aria-live="polite"></div>
-      <p class="news-fine">By signing up you agree to receive these emails. Unsubscribe any time. <a href="legal.html#privacy-policy" data-open="privacy-policy">Privacy notice</a></p>
+      <p class="news-fine"><strong>No account needed.</strong> By subscribing you agree to receive these emails. Unsubscribe any time. <a href="legal.html#privacy-policy" data-open="privacy-policy">Privacy notice</a></p>
     </div>
   </div>
 </section>
@@ -1293,7 +1295,7 @@ def build_join():
     <div class="belong-grid reveal">
       <div class="belong-card"><div class="k">Read</div><h3>Start with Y.O.U.</h3><p>The founding book &mdash; the clearest entry point into the whole philosophy.</p><a class="link" href="books.html">Preview the book &rarr;</a></div>
       <div class="belong-card"><div class="k">Study</div><h3>Follow the Academy</h3><p>Structured courses when they open, with early word for subscribers.</p><a class="link" href="institution.html#roadmap">See the roadmap &rarr;</a></div>
-      <div class="belong-card"><div class="k">Follow</div><h3>Get the carousel</h3><p>Each new carousel and The Word of the day sent straight to your inbox, and the monthly letter if you want it.</p><a class="link" href="#newsletter">Sign up &rarr;</a></div>
+      <div class="belong-card"><div class="k">Follow</div><h3>Get the carousel</h3><p>Each new carousel and The Word of the day sent straight to your inbox, and the monthly letter if you want it.</p><a class="link" href="#newsletter">Get it by email &rarr;</a></div>
       <div class="belong-card"><div class="k">Support</div><h3>Stand with the movement</h3><p>Buy the book, spread the word, or partner with us.</p><a class="link" href="#support">Ways to support &rarr;</a></div>
     </div>
   </div>
@@ -1979,7 +1981,7 @@ def _word_sub(lists_note=''):
       <div class="news-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     </form>
     <div class="news-note" role="status" aria-live="polite"></div>
-    <p class="news-fine">By subscribing you agree to receive one email a day. Your address is never shared or sold. <a href="legal.html#privacy-policy" data-open="privacy-policy">Privacy notice</a></p>
+    <p class="news-fine"><strong>No account needed.</strong> By subscribing you agree to receive one email a day. Your address is never shared or sold. <a href="legal.html#privacy-policy" data-open="privacy-policy">Privacy notice</a></p>
   </div>
 </div></section>
 """

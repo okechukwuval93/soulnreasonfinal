@@ -67,19 +67,93 @@
 
   function signedOut() { status.signedIn = false; status.email = ''; status.user = null; lrm(SNAP); lrm(HINT); paint(); emit('sr:member-changed'); }
 
-  /* ---- the header link: "Sign in", or the person's first name pointing at their dashboard. A hint (first name and dashboard, nothing secret)
-     is kept so the header does not flicker on every page; the server stays the only judge of who is signed in. ---- */
+  /* ---- the account controls: "Sign in" when signed out; when signed in, a menu with the places this person can open.
+     A hint (first name, role, dashboard; nothing secret) is kept so the header does not flicker on every page.
+     The server stays the only judge: a stale hint can show a link, never open a door. ---- */
   var HINT = 'sr_acct_hint';
+  var ICON = {
+    space: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+    desk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></svg>',
+    admin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+    settings: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+    out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>',
+    caret: '<svg class="am-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+  };
+  function hint() { var h = hasFlag() ? jparse(ls(HINT), null) : null; return h && h.n ? h : null; }
+  function places(h) {
+    var staff = h.r === 'counsellor' || h.r === 'admin', out = [{ k: 'space', href: 'space.html', t: 'My Space', s: 'Your saved reading and reflections' }];
+    if (staff) out.push({ k: 'desk', href: 'counsellor-desk.html', t: 'Counsellor desk', s: 'Chats and requests assigned to you', tag: 'Care team' });
+    if (h.r === 'admin') out.push({ k: 'admin', href: 'admin.html', t: 'Admin', s: 'Requests, accounts and the audit log', tag: 'Admin' });
+    out.push({ k: 'settings', href: 'account.html', t: 'Account settings', s: 'Profile, password and devices' });
+    return out;
+  }
+  function here(href) { return (location.pathname.split('/').pop() || 'index.html') === href; }
+  function item(p, cls) {
+    var a = document.createElement('a'); a.href = p.href; a.className = cls + ' am-' + p.k; if (here(p.href)) a.setAttribute('aria-current', 'page');
+    var i = document.createElement('span'); i.className = 'am-ic'; i.innerHTML = ICON[p.k]; a.appendChild(i);
+    var w = document.createElement('span'); w.className = 'am-txt';
+    var t = document.createElement('span'); t.className = 'am-t'; t.textContent = p.t; w.appendChild(t);
+    if (p.tag) { var g = document.createElement('span'); g.className = 'am-tag'; g.textContent = p.tag; t.appendChild(g); }
+    if (p.s && cls === 'am-item') { var s = document.createElement('span'); s.className = 'am-s'; s.textContent = p.s; w.appendChild(s); }
+    a.appendChild(w); return a;
+  }
+  function outButton(cls) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = cls + ' am-out';
+    var i = document.createElement('span'); i.className = 'am-ic'; i.innerHTML = ICON.out; b.appendChild(i);
+    var t = document.createElement('span'); t.className = 'am-t'; t.textContent = 'Sign out'; b.appendChild(t);
+    b.addEventListener('click', function () { b.disabled = true; window.SRMember.logout(false).then(function () { location.reload(); }, function () { location.reload(); }); });
+    return b;
+  }
+  var menuSeq = 0;
+  function buildMenu(box, h) {
+    box.textContent = '';
+    var id = 'amPop' + (++menuSeq), btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'am-btn'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', id); btn.setAttribute('aria-label', 'Your account: ' + h.n);
+    var av = document.createElement('span'); av.className = 'am-av'; av.setAttribute('aria-hidden', 'true'); av.textContent = h.n.charAt(0).toUpperCase(); btn.appendChild(av);
+    var nm = document.createElement('span'); nm.className = 'am-n'; nm.textContent = h.n; btn.appendChild(nm);
+    btn.insertAdjacentHTML('beforeend', ICON.caret);
+    var pop = document.createElement('div'); pop.className = 'am-pop'; pop.id = id; pop.hidden = true;
+    var who = document.createElement('p'); who.className = 'am-who'; who.textContent = 'Signed in as ' + h.n; pop.appendChild(who);
+    places(h).forEach(function (p) { pop.appendChild(item(p, 'am-item')); });
+    pop.appendChild(outButton('am-item'));
+    box.appendChild(btn); box.appendChild(pop);
+    function set(open, focusBtn) { pop.hidden = !open; btn.setAttribute('aria-expanded', String(open)); box.classList.toggle('is-open', open); if (!open && focusBtn) btn.focus(); }
+    btn.addEventListener('click', function () { set(pop.hidden); if (!pop.hidden) { var f = pop.querySelector('a'); if (f) f.focus(); } });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !pop.hidden) { e.preventDefault(); set(false, true); return; }
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !pop.hidden) {
+        var all = [].slice.call(pop.querySelectorAll('a,button')), i = all.indexOf(document.activeElement);
+        e.preventDefault(); all[(i + (e.key === 'ArrowDown' ? 1 : all.length - 1)) % all.length].focus();
+      }
+    });
+    box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('click', function (e) { if (!box.contains(e.target)) set(false); });
+  }
+  var BB = { space: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+             desk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>' };
   function paint() {
-    var h = hasFlag() ? jparse(ls(HINT), null) : null;
+    var h = hint(), i;
     var links = document.querySelectorAll('[data-account-link]');
-    for (var i = 0; i < links.length; i++) {
-      var a = links[i];
-      if (h && h.n) { a.textContent = h.n; a.href = h.d || 'space.html'; a.setAttribute('aria-label', 'Your account: ' + h.n); a.classList.add('is-in'); }
-      else { a.textContent = 'Sign in'; a.href = 'account.html'; a.removeAttribute('aria-label'); a.classList.remove('is-in'); }
+    for (i = 0; i < links.length; i++) links[i].hidden = !!h;
+    var menus = document.querySelectorAll('[data-account-menu]');
+    for (i = 0; i < menus.length; i++) { var key = h ? [h.n, h.r, h.d].join('|') : ''; if (menus[i].getAttribute('data-for') !== key) { menus[i].setAttribute('data-for', key); if (h) buildMenu(menus[i], h); else menus[i].textContent = ''; } menus[i].hidden = !h; }
+    var mob = document.querySelectorAll('[data-account-mobile]');
+    for (i = 0; i < mob.length; i++) {
+      var m = mob[i]; m.hidden = !h; m.textContent = '';
+      if (!h) continue;
+      var head = document.createElement('div'); head.className = 'mp-sub'; head.textContent = 'Your account · ' + h.n; m.appendChild(head);
+      places(h).forEach(function (p) { m.appendChild(item(p, 'mp-acct-item')); });
+      m.appendChild(outButton('mp-acct-item'));
+    }
+    var bb = document.querySelectorAll('[data-bb-account]');
+    for (i = 0; i < bb.length; i++) {
+      var a = bb[i]; if (!a.hasAttribute('data-orig')) a.setAttribute('data-orig', a.getAttribute('href') + '|' + a.innerHTML);
+      var staff = h && (h.r === 'counsellor' || h.r === 'admin');
+      if (h) { var to = staff ? 'counsellor-desk.html' : 'space.html'; a.href = to; a.innerHTML = (staff ? BB.desk : BB.space) + '<span>' + (staff ? 'Desk' : 'My Space') + '</span>'; a.classList.toggle('bb-desk', staff); a.classList.toggle('bb-space', !staff); if (here(to)) a.setAttribute('aria-current', 'page'); }
+      else { var o = a.getAttribute('data-orig'), cut = o.indexOf('|'); a.href = o.slice(0, cut); a.innerHTML = o.slice(cut + 1); a.classList.remove('bb-desk', 'bb-space'); }
     }
   }
-  function remember(u) { if (!u) return; status.user = u; lset(HINT, JSON.stringify({ n: String(u.name || '').split(' ')[0], d: u.dashboard })); paint(); }
+  function remember(u) { if (!u) return; status.user = u; lset(HINT, JSON.stringify({ n: String(u.name || '').split(' ')[0], d: u.dashboard, r: u.role })); paint(); }
 
   function sync(opts) {
     opts = opts || {};

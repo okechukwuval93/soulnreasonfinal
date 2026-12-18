@@ -2508,3 +2508,44 @@ html[dir="rtl"] .hero-verse{direction:ltr;unicode-bidi:isolate}
 .adm-acct-tools .adm-label{width:100%;margin:0}
 .adm-acct-tools .adm-input{width:auto;flex:1 1 220px}
 @media (max-width:520px){.acct-devices li{flex-direction:column;align-items:flex-start}}
+
+/* ---------------- Account menu (header), phone menu and phone bar: My Space, the desk, admin ---------------- */
+[data-account-link][hidden],[data-account-menu][hidden],[data-account-mobile][hidden]{display:none !important}
+.acct-menu{position:relative;display:inline-flex}
+.am-btn{display:inline-flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;border:1px solid rgba(210,181,112,.35);border-radius:999px;background:rgba(255,255,255,.03);color:#E7E3D9;font:600 13px/1 var(--body);cursor:pointer;max-width:20ch;transition:border-color .2s,background .2s}
+.am-btn:hover,.acct-menu.is-open .am-btn{border-color:var(--gold);background:rgba(210,181,112,.08)}
+.am-btn:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+.am-av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--gold);color:var(--navy-deep);font:700 12px/1 var(--body)}
+.am-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.am-caret{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;flex:none;transition:transform .2s}
+.acct-menu.is-open .am-caret{transform:rotate(180deg)}
+.am-pop{position:absolute;right:0;top:calc(100% + 10px);z-index:200;width:300px;padding:8px;border:1px solid rgba(210,181,112,.3);border-radius:10px;background:#0b1430;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.am-pop[hidden]{display:none}
+.am-who{margin:4px 10px 8px;font:11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#9FA7BD}
+.am-item{display:flex;align-items:flex-start;gap:12px;width:100%;padding:10px;border:0;border-radius:8px;background:none;color:#E7E3D9;text-align:left;font:inherit;cursor:pointer;text-decoration:none}
+.am-item:hover,.am-item:focus-visible{background:rgba(255,255,255,.06);outline:none}
+.am-item[aria-current="page"]{background:rgba(210,181,112,.1)}
+.am-ic{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.am-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.am-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.am-t{display:flex;align-items:center;gap:8px;font:600 14px/1.2 var(--body)}
+.am-s{font-size:12.5px;line-height:1.35;color:#A9B0C3}
+.am-tag{font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 6px;border-radius:3px}
+/* My Space: gold. Counsellor desk: teal, with a "Care team" tag. Admin: crimson. */
+.am-space .am-ic{background:rgba(210,181,112,.16);color:var(--gold-bright)}
+.am-desk .am-ic{background:rgba(74,182,166,.16);color:#6FD3C3}
+.am-desk .am-tag{background:rgba(74,182,166,.18);color:#8FE3D6}
+.am-admin .am-ic{background:rgba(196,58,74,.18);color:#F08C98}
+.am-admin .am-tag{background:rgba(196,58,74,.2);color:#F6A9B2}
+.am-out{margin-top:6px;border-top:1px solid rgba(255,255,255,.08);border-radius:0 0 8px 8px;padding-top:12px}
+.am-out .am-ic{width:34px;height:20px;background:none;color:#A9B0C3}
+.am-out .am-t{font-weight:500;color:#C9CEDA}
+/* phone menu: the same places, as a short list */
+.mp-acct{display:flex;flex-direction:column;gap:4px;margin:6px 0 4px}
+.mp-acct-item{display:flex;align-items:center;gap:12px;padding:10px 4px;border:0;background:none;color:#E7E3D9;font:inherit;text-align:left;cursor:pointer;text-decoration:none}
+.mp-acct-item .am-t{font-size:17px;font-weight:500}
+.mp-acct-item[aria-current="page"] .am-t{color:var(--gold-bright)}
+.mp-acct-item.am-out{margin-top:2px;border-top:1px solid rgba(255,255,255,.08);padding-top:14px}
+/* phone bar: "Sign up" becomes My Space, or Desk for the care team */
+.bottombar a.bb-space svg{color:var(--gold-bright)}
+.bottombar a.bb-desk{color:#8FE3D6}
