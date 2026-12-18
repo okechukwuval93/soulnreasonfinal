@@ -78,6 +78,12 @@ test('WhatsApp is optional: checked, stored with its country code, seen by the p
   assert.equal(nb.whatsapp, '');
 });
 
+test('emailed sign-in links are switched off: no email is sent and old links do not sign in', async () => {
+  const r = rig(); await member(r); const sent = r.mail.length;
+  for (const action of ['link', 'login_link', 'verify']) assert.equal((await r.call({ action, email: 'ada@example.com', token: 'x'.repeat(40) }, { dev: 'b' })).status, 410);
+  assert.equal(r.mail.length, sent);
+});
+
 test('a new account is pending until the email is confirmed; the link works once', async () => {
   const r = rig();
   const out = await r.call(reg());

@@ -85,8 +85,6 @@
     var msg = status(form); if (note) msg.textContent = note;
     var more = el('p', 'acct-more'); c.appendChild(more);
     linkBtn(more, 'Forgot password?', function () { forgot(id.input.value); });
-    more.appendChild(document.createTextNode(' · '));
-    linkBtn(more, 'Email me a sign-in link instead', function () { linkSignIn(id.input.value); });
     var alt = el('p', 'acct-switch'); alt.appendChild(document.createTextNode('New to Soul and Reason? ')); linkBtn(alt, 'Create an account', function () { register(); }); c.appendChild(alt);
     form.addEventListener('submit', function (e) {
       e.preventDefault(); id.err(''); pw.err('');
@@ -103,21 +101,6 @@
       });
     });
     id.input.focus();
-  }
-
-  function linkSignIn(prefill) {
-    var c = card('Email me a sign-in link', 'We will send a one-time link to the email on your account. It lasts 15 minutes.');
-    var form = el('form', 'sp-form acct-form'); form.noValidate = true; c.appendChild(form);
-    var em = field(form, { name: 'email', label: 'Email address', type: 'email', auto: 'email', mode: 'email', max: 254, value: /@/.test(prefill || '') ? prefill : '' });
-    var row = el('div', 'sp-row'); form.appendChild(row); var b = button(row, 'Send the link', true, 'submit'); var msg = status(form);
-    var back = el('p', 'acct-more'); linkBtn(back, 'Back to sign in', function () { signIn(); }); c.appendChild(back);
-    form.addEventListener('submit', function (e) {
-      e.preventDefault(); em.err('');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(em.input.value.trim())) { em.err('Please enter a valid email address.'); em.input.focus(); return; }
-      busy(b, true, 'Sending…');
-      call({ action: 'link', email: em.input.value.trim(), next: next }).then(function (x) { busy(b, false); msg.textContent = x.json.ok ? 'If that email belongs to an account, a link is on its way. Check your inbox (and spam).' : msgOf(x); });
-    });
-    em.input.focus();
   }
 
   /* ---------- create an account ---------- */
@@ -231,15 +214,15 @@
   /* ---------- links from emails ---------- */
   function fromEmail(kind, token) {
     clearHash();
-    card(kind === 'verify' ? 'Confirming your email' : kind === 'email' ? 'Confirming your new email' : 'Signing you in', 'One moment…');
-    var action = kind === 'verify' ? 'verify_email' : kind === 'email' ? 'confirm_email' : 'login_link';
+    card(kind === 'verify' ? 'Confirming your email' : 'Confirming your new email', 'One moment…');
+    var action = kind === 'verify' ? 'verify_email' : 'confirm_email';
     call({ action: action, token: token }).then(function (x) {
       if (kind === 'email') {
         if (x.json.ok) { var c = card('Email changed', 'Your account now uses ' + x.json.email + '.'); var r = el('div', 'sp-row'); c.appendChild(r); var a = el('a', 'btn btn-primary', 'Back to my account'); a.href = 'account.html'; r.appendChild(a); }
         else signIn(msgOf(x));
         return;
       }
-      if (x.json.ok) { if (kind === 'verify') welcome(x.json.user); else go(x.json.user, x.json.next); return; }
+      if (x.json.ok) { welcome(x.json.user); return; }
       signIn(msgOf(x));
     });
   }
@@ -382,7 +365,8 @@
   }
 
   /* ---------- start ---------- */
-  var m = /^#(verify|reset|link|email)=([A-Za-z0-9_-]{30,80})$/.exec(location.hash || '');
+  var m = /^#(verify|reset|email)=([A-Za-z0-9_-]{30,80})$/.exec(location.hash || '');
+  if (/^#link=/.test(location.hash || '')) { clearHash(); signIn('Sign-in links are no longer used. Please sign in with your password, or use "Forgot password".'); return; }
   if (m) { if (m[1] === 'reset') { clearHash(); reset(m[2]); } else fromEmail(m[1], m[2]); return; }
   var wantRegister = location.hash === '#register', wantForgot = location.hash === '#forgot';
   var maybeIn = /(?:^|;\s*)sr_in=1/.test(document.cookie);
