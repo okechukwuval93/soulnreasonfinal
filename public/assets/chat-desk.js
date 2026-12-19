@@ -21,7 +21,7 @@
 
   function signIn(msg) {
     stopAll(); root.textContent = '';
-    var c = el('section', 'sp-card dk-card'); c.appendChild(el('h2', '', 'Counsellor desk'));
+    var c = el('section', 'sp-card dk-card'); c.appendChild(el('h1', 'dk-h1', 'Counsellor desk'));
     c.appendChild(el('p', 'sp-sub', 'For the Soul and Reason care team. Sign in with your own account; an administrator gives it access to the desk. Chats and requests you handle are confidential.'));
     if (msg) { var note = el('p', 'ch-err', msg); note.setAttribute('role', 'alert'); c.appendChild(note); }
     var row = el('div', 'sp-row'); var a = el('a', 'btn btn-primary', 'Sign in with your account'); a.href = 'account.html?next=desk'; row.appendChild(a); c.appendChild(row);

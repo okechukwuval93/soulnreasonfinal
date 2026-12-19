@@ -4,7 +4,7 @@
   'use strict';
   var root = document.getElementById('admin'); if (!root) return;
   var STORE = 'sr_admin', IDLE_MS = 20 * 60000, key = '', via = '', me = '', kind = 'overview', items = [], next = null, counts = {}, hideHandled = true, turn = 0, idle = null, team = [], setup = {}, canDecrypt = true;
-  var TABS = [['overview', 'Overview'], ['requests', 'Requests'], ['testimonies', 'Testimonies'], ['accounts', 'Accounts'], ['subscribers', 'Subscribers'], ['feedback', 'Feedback'], ['audit', 'Audit log']];
+  var TABS = [['overview', 'Overview'], ['requests', 'Requests'], ['testimonies', 'Testimonies'], ['accounts', 'Accounts'], ['subscribers', 'Subscribers'], ['feedback', 'Feedback'], ['treasury', 'Treasury'], ['audit', 'Audit log']];
   var ABOUT = {
     overview: 'What needs your attention across the site, and what is switched on.',
     requests: 'People who asked the Edifying Room or the Clarity Desk for a conversation. Confidential: reply from a private device and share only with the receiving team.',
@@ -12,7 +12,8 @@
     subscribers: 'Email addresses signed up through the site, and what each one asked to receive.',
     accounts: 'Everyone with an account. Change roles, approve counsellors, suspend or close accounts, and sign people out. Reflections and progress are private and never shown here.',
     audit: 'Who did what with accounts and requests, newest first. Content, passwords and messages are never recorded.',
-    feedback: 'Ratings and comments left on the Clarity Desk. Conversations are never stored.'
+    feedback: 'Ratings and comments left on the Clarity Desk. Conversations are never stored.',
+    treasury: 'Contributions and sponsorships in cryptocurrency. Every amount here is what the public blockchain shows; nothing is counted until it is confirmed there. This page never holds keys and never moves money.'
   };
   var EMPTY = { requests: 'No requests yet.', testimonies: 'No testimonies yet.', subscribers: 'No subscribers yet.', feedback: 'No feedback yet.' };
   var SHOW_AS = { full: 'full name', first: 'first name only', anonymous: 'anonymous' };
@@ -93,6 +94,7 @@
     var nav = el('nav', 'adm-nav'); nav.id = 'admTabs'; nav.setAttribute('aria-label', 'Admin sections'); grid.appendChild(nav);
     var panel = el('div', 'adm-content'); panel.id = 'admPanel'; panel.setAttribute('role', 'region'); panel.setAttribute('aria-labelledby', 'admH'); grid.appendChild(panel);
     root.appendChild(grid);
+    var hk = location.hash.slice(1); if (TABS.some(function (t) { return t[0] === hk; })) kind = hk;
     stayAwake(); tabs(); load(true);
   }
   function refreshCounts() { return api({ action: 'summary' }).then(function (j) { if (stillIn(j) && j.ok) { counts = j.counts; team = j.team || team; setup = j.setup || setup; tabs(); if (kind === 'overview') overview(); } }); }
@@ -106,13 +108,14 @@
         var c = el('span', 'adm-count' + (review && n > 0 ? ' is-due' : ''), String(n));
         c.setAttribute('aria-label', review ? n + ' to handle' : n + ' in total'); b.appendChild(c);
       }
-      b.addEventListener('click', function () { kind = t[0]; tabs(); load(true); });
+      b.addEventListener('click', function () { kind = t[0]; try { history.replaceState(null, '', '#' + t[0]); } catch (e) {} tabs(); load(true); });
       nav.appendChild(b); if (had && t[0] === kind) b.focus();
     });
   }
   function load(fresh) {
     if (kind === 'accounts') return accountsView(fresh);
     if (kind === 'audit') return auditView(fresh);
+    if (kind === 'treasury') { if (fresh) TV.sum = null; return treasuryView(); }
     var mine = ++turn, asked = kind;
     if (asked === 'overview') { items = []; next = null; overview(); if (!canDecrypt) return Promise.resolve(); asked = 'requests'; }
     if (fresh && kind !== 'overview') { items = []; next = null; draw('Loading…'); }
@@ -430,6 +433,368 @@
       t.appendChild(tb); wrap.appendChild(t); p.appendChild(wrap);
       if (next != null) p.appendChild(btn('Load more', 'adm-b-ghost adm-more', function (b) { b.disabled = true; auditView(false); }));
     });
+  }
+
+  /* ---------- treasury: contributions, sponsorships, reconciliation, Quidax log ---------- */
+  // Nothing here moves money. The wallet and Quidax are operated by people, in their own apps; this records and checks.
+  var TV = { sec: 'summary', filter: {}, items: [], next: null, total: 0, sum: null, open: '', spQ: '', spStatus: '' };
+  var TSECS = [['summary', 'Summary'], ['records', 'Contributions'], ['sponsors', 'Sponsorships'], ['reconcile', 'Reconcile'], ['moves', 'Quidax and movements'], ['settings', 'Assets and addresses'], ['log', 'Treasury log']];
+  var TONE = { confirmed: 'ok', overpaid: 'ok', underpaid: 'due', failed: 'risk', expired: 'risk', refunded: 'info', submitted: 'info', pending: 'info', processing: 'info', awaiting_payment: '' };
+  function tField(label, input, id, hint) {
+    var w = el('div', 'adm-tfield'), l = el('label', 'adm-label', label); l.htmlFor = id; input.id = id; w.appendChild(l); w.appendChild(input);
+    if (hint) w.appendChild(el('p', 'adm-fine', hint)); return w;
+  }
+  function tInput(type, attrs) { var i = el(type === 'textarea' ? 'textarea' : 'input', 'adm-input'); if (type !== 'textarea') i.type = type; for (var k in attrs || {}) i.setAttribute(k, attrs[k]); i.spellcheck = false; return i; }
+  function tSelect(opts, value) { var s = el('select', 'adm-input adm-sel'); opts.forEach(function (o) { var x = new Option(o[1], o[0]); if (o[0] === value) x.selected = true; s.appendChild(x); }); return s; }
+  function tAssets(blank) { return (blank ? [['', blank]] : []).concat(((TV.sum && TV.sum.assets) || []).map(function (a) { return [a.id, a.symbol + ' on ' + a.network]; })); }
+  function tSay(box, text, bad) { box.textContent = text; box.className = bad ? 'adm-err' : 'adm-status'; }
+  function tReply(box) { var s = el('p', 'adm-status'); s.setAttribute('role', 'status'); box.appendChild(s); return s; }
+  function tHead(p) {
+    var head = el('div', 'adm-head'), h = el('h1', 'adm-h', 'Treasury'); h.id = 'admH'; head.appendChild(h);
+    head.appendChild(el('p', 'adm-muted', ABOUT.treasury)); p.appendChild(head);
+    if (focusHead) { focusHead = false; h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    var sub = el('div', 'adm-subnav'); sub.setAttribute('role', 'group'); sub.setAttribute('aria-label', 'Treasury sections');
+    TSECS.forEach(function (s) {
+      var b = btn(s[1], 'adm-b-ghost' + (s[0] === TV.sec ? ' is-on' : ''), function () { TV.sec = s[0]; TV.open = ''; TV.items = []; TV.next = null; treasuryView(); });
+      if (s[0] === TV.sec) b.setAttribute('aria-current', 'true'); sub.appendChild(b);
+    });
+    p.appendChild(sub);
+  }
+  function treasuryView() {
+    var p = document.getElementById('admPanel'); if (!p) return; var mine = ++turn;
+    p.textContent = ''; tHead(p); var body = el('div', 'adm-tbody'); p.appendChild(body); body.appendChild(el('p', 'adm-status', 'Loading…'));
+    var need = TV.sum ? Promise.resolve({ ok: true, cached: true }) : api({ action: 'treasury_summary' });
+    return need.then(function (j) {
+      if (mine !== turn || !stillIn(j)) return;
+      if (!j.ok) { body.textContent = ''; body.appendChild(el('p', 'adm-notice', why(j))); return; }
+      if (!j.cached) TV.sum = j;
+      body.textContent = '';
+      return ({ summary: tSummary, records: tRecords, sponsors: tSponsors, reconcile: tReconcile, moves: tMoves, settings: tSettings, log: tLog })[TV.sec](body, mine);
+    });
+  }
+  function tRefresh() { TV.sum = null; return treasuryView(); }
+
+  function tSummary(body) {
+    var s = TV.sum, t = s.totals;
+    var stats = el('div', 'adm-stats');
+    [['Donations received', '$' + t.usdDonations, 'estimated US$ when confirmed', 'received', 'donation'],
+     ['Sponsorship payments', '$' + t.usdSponsorships, 'estimated US$ when confirmed', 'received', 'sponsorship'],
+     ['Being checked', String(t.open), 'submitted, waiting for the blockchain', 'open', ''],
+     ['Commitments', '$' + s.sponsorships.committedUsd, s.sponsorships.total + (s.sponsorships.total === 1 ? ' sponsorship enquiry or commitment' : ' sponsorship enquiries and commitments'), '', '']].forEach(function (x) {
+      var b = el('button', 'adm-stat' + (x[3] === 'open' && t.open ? ' is-due' : '')); b.type = 'button';
+      b.appendChild(el('span', 'adm-stat-label', x[0])); b.appendChild(el('span', 'adm-stat-value', x[1])); b.appendChild(el('span', 'adm-stat-sub', x[2]));
+      b.addEventListener('click', function () { if (x[3]) { TV.sec = 'records'; TV.filter = { status: x[3], kind: x[4] }; } else TV.sec = 'sponsors'; TV.items = []; treasuryView(); });
+      stats.appendChild(b);
+    });
+    body.appendChild(stats);
+    body.appendChild(el('p', 'adm-fine', 'Amounts are what the blockchain shows. US dollar figures are estimates at the time each gift was confirmed, from a public price service. Nothing is counted until the blockchain confirms it.'));
+    var panels = el('div', 'adm-panels');
+    var a = el('div', 'adm-panel'), ah = el('div', 'adm-panel-head'); ah.appendChild(el('h2', 'adm-panel-h', 'Received, by asset and network')); a.appendChild(ah);
+    if (!t.byAsset.length) a.appendChild(el('p', 'adm-empty-sm', 'Nothing confirmed yet.'));
+    else a.appendChild(tTable(['Asset', 'Network', 'Donations', 'Sponsorships', 'Gifts', 'About US$'], t.byAsset.map(function (r) { return [r.symbol, r.network, r.donations, r.sponsorships, String(r.count), r.usd]; })));
+    var counts = Object.keys(t.counts).map(function (k) { return [s.statuses[k] || k, String(t.counts[k])]; });
+    if (counts.length) { a.appendChild(el('h3', 'adm-panel-h adm-h3', 'All records by status')); a.appendChild(facts(counts)); }
+    panels.appendChild(a);
+    var su = el('div', 'adm-panel'), sh = el('div', 'adm-panel-head'); sh.appendChild(el('h2', 'adm-panel-h', 'How it is set up')); su.appendChild(sh);
+    var ul = el('ul', 'adm-setup');
+    [[true, 'Bitcoin checks', s.providers.bitcoin], [true, 'Ethereum checks', s.providers.ethereum], [true, 'Solana checks', s.providers.solana], [s.providers.prices !== 'Off', 'US$ estimates', s.providers.prices],
+     [s.mail, 'Emails to givers', s.mail ? 'On' : 'Off: set RESEND_API_KEY and MAIL_FROM'], [s.owners > 0, 'Owner alerts', s.owners ? s.owners + ' owner' + (s.owners === 1 ? '' : 's') : 'Set OWNER_EMAILS'],
+     [s.cron, 'Daily re-check', s.cron ? 'On' : 'Set CRON_SECRET'], [false, 'Quidax', 'Not connected. Recorded by hand.']].forEach(function (x) {
+      var li = el('li', 'adm-setup-item'), dot = el('span', 'adm-dot ' + (x[0] ? 'is-ok' : x[1] === 'Quidax' ? 'is-off' : 'is-warn')); dot.setAttribute('aria-hidden', 'true');
+      li.appendChild(dot); li.appendChild(el('span', 'adm-setup-name', x[1])); li.appendChild(el('span', 'adm-setup-state' + (x[0] ? ' is-ok' : ''), x[2])); ul.appendChild(li);
+    });
+    su.appendChild(ul);
+    var pend = Object.keys(s.pendingAddress || {});
+    if (pend.length) su.appendChild(el('p', 'adm-notice', 'A receiving address change is waiting: ' + pend.join(', ') + '. See Assets and addresses.'));
+    panels.appendChild(su); body.appendChild(panels);
+  }
+  function tTable(cols, rows, onRow) {
+    var wrap = el('div', 'adm-table-wrap'), t = el('table', 'adm-table'), th = el('thead'), tr = el('tr');
+    cols.forEach(function (c) { var h = el('th', '', c); h.scope = 'col'; tr.appendChild(h); }); th.appendChild(tr); t.appendChild(th);
+    var tb = el('tbody');
+    rows.forEach(function (r, i) {
+      var row = el('tr');
+      r.forEach(function (v, j) { var d = el('td', j === 0 ? 'adm-td-strong' : ''); d.setAttribute('data-label', cols[j]); if (v && v.nodeType) d.appendChild(v); else d.textContent = v == null ? '' : v; row.appendChild(d); });
+      if (onRow) { var d = el('td', 'adm-td-act'); d.appendChild(btn('Open', 'adm-b-text', function () { onRow(i); })); row.appendChild(d); }
+      tb.appendChild(row);
+    });
+    if (onRow) { var x = el('th', ''); x.appendChild(el('span', 'adm-sr', 'Actions')); tr.appendChild(x); }
+    t.appendChild(tb); wrap.appendChild(t); return wrap;
+  }
+
+  /* contributions */
+  function tRecords(body, mine) {
+    if (TV.open) return tRecord(body, TV.open);
+    var f = TV.filter, bar = el('form', 'adm-tfilters'); bar.noValidate = true;
+    var kind = tSelect([['', 'Donations and sponsorships'], ['donation', 'Donations'], ['sponsorship', 'Sponsorship payments']], f.kind || '');
+    var st = tSelect([['', 'Any status'], ['received', 'Received (confirmed, under- or overpaid)'], ['open', 'Being checked']].concat(Object.keys(TV.sum.statuses).map(function (k) { return [k, TV.sum.statuses[k]]; })), f.status || '');
+    var as = tSelect(tAssets('Any asset'), f.asset || ''), from = tInput('date'), to = tInput('date'), q = tInput('search', { placeholder: 'Reference, transaction, name or email', autocomplete: 'off' });
+    from.value = f.from || ''; to.value = f.to || ''; q.value = f.q || '';
+    [['Kind', kind, 'tvKind'], ['Status', st, 'tvSt'], ['Asset', as, 'tvAs'], ['From', from, 'tvFrom'], ['To', to, 'tvTo'], ['Search', q, 'tvQ']].forEach(function (x) { bar.appendChild(tField(x[0], x[1], x[2])); });
+    var go_ = el('button', 'adm-b adm-b-primary', 'Show'); go_.type = 'submit'; bar.appendChild(go_);
+    var exp = btn('Download CSV', 'adm-b-ghost', function (b) {
+      b.disabled = true;
+      api({ action: 'treasury_export', filter: TV.filter }).then(function (j) {
+        b.disabled = false; if (!stillIn(j)) return; if (!j.ok) { tSay(msg, why(j), true); return; }
+        var blob = new Blob(['\ufeff' + j.csv], { type: 'text/csv;charset=utf-8' }), a = el('a'); a.href = URL.createObjectURL(blob);
+        a.download = 'soul-and-reason-contributions-' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        tSay(msg, j.count + ' records downloaded. The download is recorded in the treasury log.');
+      });
+    });
+    bar.appendChild(exp);
+    bar.addEventListener('submit', function (e) { e.preventDefault(); TV.filter = { kind: kind.value, status: st.value, asset: as.value, from: from.value, to: to.value, q: q.value.trim() }; TV.items = []; TV.next = null; treasuryView(); });
+    body.appendChild(bar);
+    var msg = tReply(body);
+    var list = el('div'); body.appendChild(list);
+    var add = el('details', 'adm-tdetails'); add.appendChild(el('summary', '', 'Record a transfer that arrived without a submission'));
+    add.appendChild(tAddTx()); body.appendChild(add);
+    function page(offset) {
+      return api({ action: 'treasury_list', filter: TV.filter, offset: offset }).then(function (j) {
+        if (mine !== turn || !stillIn(j)) return;
+        if (!j.ok) { tSay(msg, why(j), true); return; }
+        TV.items = TV.items.concat(j.items); TV.next = j.next; TV.total = j.total;
+        list.textContent = '';
+        tSay(msg, j.total + (j.total === 1 ? ' record' : ' records') + (j.totals.received ? ', ' + j.totals.received + ' received (about US$' + (Number(j.totals.usdDonations) + Number(j.totals.usdSponsorships)).toFixed(2) + ')' : '') + '.');
+        if (!TV.items.length) { list.appendChild(el('div', 'adm-empty', 'No contributions match.')); return; }
+        list.appendChild(tTable(['Reference', 'Started', 'Kind', 'Status', 'Asset', 'Asked', 'Received', 'About US$', 'From'], TV.items.map(function (r) {
+          return [r.ref, when(r.createdAt), r.kind === 'sponsorship' ? 'Sponsorship' : 'Donation', chip(r.label, TONE[r.status]), r.assetSymbol + ' · ' + r.network, r.expectedFmt || 'any', r.receivedFmt || '', r.usdValue || '', r.anonymous ? 'Anonymous' : r.name || ''];
+        }), function (i) { TV.open = TV.items[i].ref; treasuryView(); }));
+        if (TV.next != null) list.appendChild(btn('Load more', 'adm-b-ghost adm-more', function (b) { b.disabled = true; page(TV.next); }));
+      });
+    }
+    TV.items = []; return page(0);
+  }
+  function tAddTx() {
+    var f = el('form', 'adm-tform'); f.noValidate = true;
+    var as = tSelect(tAssets('Choose the asset and network')), tx = tInput('text', { autocomplete: 'off' }), name = tInput('text', { maxlength: '80' }), sp = tInput('text', { placeholder: 'SRS-…', autocomplete: 'off' }), note = tInput('textarea', { rows: '2', maxlength: '600' });
+    f.appendChild(el('p', 'adm-fine', 'For a gift that reached the wallet but was never submitted on the site. It is recorded only if the blockchain shows a successful transfer to the current receiving address.'));
+    [['Asset and network', as, 'tvAddAs'], ['Transaction hash or signature', tx, 'tvAddTx'], ['Giver\u2019s name (leave empty for anonymous)', name, 'tvAddName'], ['Sponsorship reference (if it pays one)', sp, 'tvAddSp'], ['Note', note, 'tvAddNote']].forEach(function (x) { f.appendChild(tField(x[0], x[1], x[2])); });
+    var go_ = el('button', 'adm-b adm-b-primary', 'Check and record'); go_.type = 'submit'; f.appendChild(go_); var m = tReply(f);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); go_.disabled = true; tSay(m, 'Checking the blockchain…');
+      api({ action: 'treasury_add_tx', asset: as.value, tx: tx.value.trim(), name: name.value, sponsorRef: sp.value.trim(), note: note.value }).then(function (j) {
+        go_.disabled = false; if (!stillIn(j)) return; if (!j.ok) { tSay(m, why(j), true); return; }
+        TV.sum = null; TV.open = j.item.ref; treasuryView();
+      });
+    });
+    return f;
+  }
+  function tRecord(body, ref) {
+    body.appendChild(btn('\u2190 All contributions', 'adm-b-text adm-back', function () { TV.open = ''; treasuryView(); }));
+    var box = el('div'); body.appendChild(box); box.appendChild(el('p', 'adm-status', 'Loading…'));
+    return api({ action: 'treasury_record', ref: ref }).then(function (j) {
+      if (!stillIn(j)) return; box.textContent = '';
+      if (!j.ok) { box.appendChild(el('p', 'adm-notice', why(j))); return; }
+      var r = j.item, card = el('article', 'adm-card'), top = el('div', 'adm-card-head');
+      top.appendChild(el('h2', 'adm-name', r.ref)); top.appendChild(chip(r.label, TONE[r.status])); card.appendChild(top);
+      card.appendChild(facts([['Kind', r.kind === 'sponsorship' ? 'Sponsorship payment' + (r.sponsorRef ? ' for ' + r.sponsorRef : '') : 'Donation'], ['Asset', r.assetSymbol + ' on ' + r.network],
+        ['Receiving address', r.address], ['Asked for', r.expectedFmt ? r.expectedFmt + ' ' + r.assetSymbol + (r.quote ? ' (US$' + r.usdIntent + ' at ' + r.quote.rate + ', ' + r.quote.source + ')' : '') : 'any amount'],
+        ['Received on chain', r.receivedFmt ? r.receivedFmt + ' ' + r.assetSymbol : ''], ['Estimated value', r.usdValue ? 'US$' + r.usdValue + ' at ' + r.usdRate + ' (' + (r.usdSource || '') + ', ' + when(r.usdAt) + ')' : ''],
+        ['Transaction', r.tx || ''], ['Confirmations', r.confirmations ? String(r.confirmations) : ''], ['Verified', r.verifiedAt ? when(r.verifiedAt) : ''], ['Detail', r.detail || ''],
+        ['From', r.anonymous ? 'Anonymous' : r.name || ''], ['Email', r.email || ''], ['Message', r.message || ''], ['Started', when(r.createdAt)], ['Source', r.source === 'admin' ? 'Recorded by an administrator' : r.sessionStarted === false ? 'Submitted without starting a payment page' : 'Payment page'],
+        ['Refund', r.refund ? r.refund.tx + ' (' + r.refund.chainCheck + ') by ' + r.refund.by + ', ' + when(r.refund.at) : ''], ['Admin note', r.adminNote || '']]));
+      if (r.txLink) { var lk = el('a', 'adm-b adm-b-ghost', 'Open the transaction on a block explorer'); lk.href = r.txLink; lk.target = '_blank'; lk.rel = 'noopener noreferrer'; card.appendChild(lk); }
+      var acts = el('div', 'adm-acts'), m = tReply(card); card.appendChild(acts);
+      var again = function (jj) { if (!stillIn(jj)) return; if (!jj.ok) { tSay(m, why(jj), true); return; } TV.sum = null; treasuryView(); };
+      if (/^(submitted|pending|processing)$/.test(r.status)) acts.appendChild(btn('Check the blockchain again', 'adm-b-primary', function (b) { b.disabled = true; tSay(m, 'Checking…'); api({ action: 'treasury_recheck', ref: r.ref }).then(again); }));
+      // note
+      var nf = el('form', 'adm-tform'); nf.noValidate = true; var nt = tInput('textarea', { rows: '2', maxlength: '1000' }); nt.value = r.adminNote || '';
+      nf.appendChild(tField('Private note (only administrators see it)', nt, 'tvNote')); var ns = el('button', 'adm-b adm-b-ghost', 'Save note'); ns.type = 'submit'; nf.appendChild(ns);
+      nf.addEventListener('submit', function (e) { e.preventDefault(); ns.disabled = true; api({ action: 'treasury_note', ref: r.ref, note: nt.value }).then(function (jj) { ns.disabled = false; if (stillIn(jj)) tSay(m, jj.ok ? 'Note saved.' : why(jj), !jj.ok); }); });
+      card.appendChild(nf);
+      if (/^(awaiting_payment|submitted|pending)$/.test(r.status)) {
+        var cl = el('details', 'adm-tdetails'); cl.appendChild(el('summary', '', 'Close this record by hand'));
+        var cf = el('form', 'adm-tform'); cf.noValidate = true; var to = tSelect([['expired', 'Expired: no payment came'], ['failed', 'Failed: the payment is not valid']]), rs = tInput('text', { maxlength: '200' });
+        cf.appendChild(tField('Close as', to, 'tvCloseTo')); cf.appendChild(tField('Reason (recorded in the log)', rs, 'tvCloseWhy'));
+        var cb = el('button', 'adm-b adm-b-danger', 'Close it'); cb.type = 'submit'; cf.appendChild(cb);
+        cf.addEventListener('submit', function (e) { e.preventDefault(); if (!rs.value.trim()) { tSay(m, 'Give a reason.', true); rs.focus(); return; } cb.disabled = true; api({ action: 'treasury_close', ref: r.ref, to: to.value, reason: rs.value }).then(again); });
+        cl.appendChild(cf); card.appendChild(cl);
+      }
+      if (/^(confirmed|underpaid|overpaid)$/.test(r.status)) {
+        var rf = el('details', 'adm-tdetails'); rf.appendChild(el('summary', '', 'Record a refund'));
+        var ff = el('form', 'adm-tform'); ff.noValidate = true;
+        ff.appendChild(el('p', 'adm-fine', 'Send the refund yourself from Trust Wallet first, on the same network. Then record it here. This needs your admin account password (the admin key cannot do it).'));
+        var rtx = tInput('text', { autocomplete: 'off' }), rn = tInput('textarea', { rows: '2', maxlength: '600' }), pw = tInput('password', { autocomplete: 'current-password' });
+        ff.appendChild(tField('Refund transaction hash or signature', rtx, 'tvRtx')); ff.appendChild(tField('Note', rn, 'tvRnote')); ff.appendChild(tField('Your password', pw, 'tvRpw'));
+        var rb = el('button', 'adm-b adm-b-danger', 'Record the refund'); rb.type = 'submit'; ff.appendChild(rb);
+        ff.addEventListener('submit', function (e) { e.preventDefault(); rb.disabled = true; tSay(m, 'Checking…'); api({ action: 'treasury_refund', ref: r.ref, refundTx: rtx.value.trim(), note: rn.value, password: pw.value }).then(function (jj) { pw.value = ''; rb.disabled = false; again(jj); }); });
+        rf.appendChild(ff); card.appendChild(rf);
+      }
+      if ((r.events || []).length) {
+        card.appendChild(el('h3', 'adm-panel-h adm-h3', 'History'));
+        var ol = el('ol', 'adm-feed'); r.events.forEach(function (ev) { var li = el('li', 'adm-feed-item'); li.appendChild(el('span', 'adm-meta', when(ev.at))); li.appendChild(el('span', 'adm-feed-text', ev.detail || ev.type)); ol.appendChild(li); });
+        card.appendChild(ol);
+      }
+      box.appendChild(card);
+    });
+  }
+
+  /* sponsorships */
+  function tSponsors(body, mine) {
+    var bar = el('form', 'adm-tfilters'); bar.noValidate = true;
+    var st = tSelect([['', 'Any status']].concat(Object.keys(TV.sum.spStatuses).map(function (k) { return [k, TV.sum.spStatuses[k]]; })), TV.spStatus), q = tInput('search', { placeholder: 'Reference, name, organisation or email' }); q.value = TV.spQ;
+    bar.appendChild(tField('Status', st, 'tvSpSt')); bar.appendChild(tField('Search', q, 'tvSpQ')); var g = el('button', 'adm-b adm-b-primary', 'Show'); g.type = 'submit'; bar.appendChild(g);
+    bar.addEventListener('submit', function (e) { e.preventDefault(); TV.spStatus = st.value; TV.spQ = q.value.trim(); treasuryView(); });
+    body.appendChild(bar);
+    body.appendChild(el('p', 'adm-fine', 'An enquiry or a commitment is never money. A sponsorship shows as paid only from confirmed payments.'));
+    var list = el('div', 'adm-list'), msg = tReply(body); body.appendChild(list);
+    var all = [];
+    function page(offset) {
+      return api({ action: 'treasury_sponsorships', status: TV.spStatus, q: TV.spQ, offset: offset }).then(function (j) {
+        if (mine !== turn || !stillIn(j)) return; if (!j.ok) { tSay(msg, why(j), true); return; }
+        all = all.concat(j.items); tSay(msg, j.total + (j.total === 1 ? ' sponsorship' : ' sponsorships') + '.');
+        if (!all.length) { list.textContent = ''; list.appendChild(el('div', 'adm-empty', 'No sponsorships yet.')); return; }
+        j.items.forEach(function (s) { list.appendChild(tSponsorCard(s)); });
+        var old = body.querySelector('.adm-more'); if (old) old.remove();
+        if (j.next != null) body.appendChild(btn('Load more', 'adm-b-ghost adm-more', function (b) { b.remove(); page(j.next); }));
+      });
+    }
+    return page(0);
+  }
+  function tSponsorCard(s) {
+    var card = el('article', 'adm-card'), top = el('div', 'adm-card-head');
+    top.appendChild(el('h2', 'adm-name', (s.organisation ? s.organisation + ' · ' : '') + s.name)); top.appendChild(chip(s.label, s.status === 'paid' ? 'ok' : s.status === 'closed' ? '' : 'info')); card.appendChild(top);
+    card.appendChild(facts([['Reference', s.ref], ['Area', s.categoryLabel], ['Type', s.type === 'pledge' ? 'Commitment' : 'Enquiry'], ['Amount', s.amountUsd ? 'US$' + s.amountUsd : ''], ['Paid, confirmed on chain', 'US$' + s.paidUsd],
+      ['Preferred', s.currency ? (TV.sum.assets.filter(function (a) { return a.id === s.currency; })[0] || {}).network || s.currency : ''], ['Email', s.email], ['Message', s.message || ''], ['Received', when(s.createdAt)], ['Admin note', s.adminNote || '']]));
+    var mail = el('a', 'adm-b adm-b-ghost', 'Reply by email'); mail.href = 'mailto:' + s.email + '?subject=' + encodeURIComponent('Your sponsorship ' + s.ref); card.appendChild(mail);
+    var d = el('details', 'adm-tdetails'); d.appendChild(el('summary', '', 'Update'));
+    var f = el('form', 'adm-tform'); f.noValidate = true;
+    var to = tSelect([['pledged', 'Record as a commitment'], ['enquiry', 'Back to an enquiry'], ['closed', 'Close']], s.status === 'enquiry' ? 'pledged' : s.status === 'closed' ? 'closed' : 'pledged');
+    var amt = tInput('text', { inputmode: 'decimal' }); amt.value = s.amountUsd || ''; var note = tInput('textarea', { rows: '2', maxlength: '1000' }); note.value = s.adminNote || '';
+    f.appendChild(tField('Status', to, 'tvSpTo' + s.ref)); f.appendChild(tField('Committed amount, US$', amt, 'tvSpAmt' + s.ref, 'Recording a commitment emails the sponsor once.')); f.appendChild(tField('Private note', note, 'tvSpNote' + s.ref));
+    var go_ = el('button', 'adm-b adm-b-primary', 'Save'); go_.type = 'submit'; f.appendChild(go_); var m = tReply(f);
+    f.addEventListener('submit', function (e) { e.preventDefault(); go_.disabled = true; api({ action: 'treasury_sponsor_update', ref: s.ref, status: to.value, amountUsd: amt.value.trim(), note: note.value }).then(function (j) { go_.disabled = false; if (!stillIn(j)) return; if (!j.ok) { tSay(m, why(j), true); return; } TV.sum = null; treasuryView(); }); });
+    d.appendChild(f); card.appendChild(d); return card;
+  }
+
+  /* reconcile */
+  function tReconcile(body) {
+    body.appendChild(el('p', 'adm-muted', 'Compares what the blockchain holds with what is recorded here, and lists incoming transfers nobody submitted. It only reads public data.'));
+    var out = el('div'), m = tReply(body);
+    body.appendChild(btn('Check the blockchain now', 'adm-b-primary', function (b) {
+      b.disabled = true; tSay(m, 'Asking the blockchains… this can take a few seconds.'); out.textContent = '';
+      api({ action: 'treasury_reconcile' }).then(function (j) {
+        b.disabled = false; if (!stillIn(j)) return; if (!j.ok) { tSay(m, why(j), true); return; } tSay(m, 'Checked ' + new Date().toLocaleTimeString() + '.');
+        var panels = el('div', 'adm-panels');
+        var on = el('div', 'adm-panel'), oh = el('div', 'adm-panel-head'); oh.appendChild(el('h2', 'adm-panel-h', 'On the blockchain now')); on.appendChild(oh);
+        j.onChain.forEach(function (c) {
+          on.appendChild(el('h3', 'adm-panel-h adm-h3', c.chain.charAt(0).toUpperCase() + c.chain.slice(1)));
+          on.appendChild(el('p', 'adm-fine adm-mono', c.address));
+          on.appendChild(c.items ? facts(c.items.map(function (x) { return [x.label, x.value]; })) : el('p', 'adm-notice', 'The service did not answer. Try again later.'));
+        });
+        panels.appendChild(on);
+        var rec = el('div', 'adm-panel'), rh = el('div', 'adm-panel-head'); rh.appendChild(el('h2', 'adm-panel-h', 'Recorded here as received')); rec.appendChild(rh);
+        rec.appendChild(j.recorded.length ? tTable(['Asset', 'Network', 'Donations', 'Sponsorships'], j.recorded.map(function (r) { return [r.symbol, r.network, r.donations, r.sponsorships]; })) : el('p', 'adm-empty-sm', 'Nothing yet.'));
+        rec.appendChild(el('p', 'adm-fine', j.note + (j.refunded ? ' ' + j.refunded + ' refunded record(s) are left out.' : '')));
+        panels.appendChild(rec); out.appendChild(panels);
+        var un = el('div', 'adm-panel'), uh = el('div', 'adm-panel-head'); uh.appendChild(el('h2', 'adm-panel-h', 'Transfers nobody submitted')); un.appendChild(uh);
+        ['bitcoin', 'solana', 'ethereum'].forEach(function (c) {
+          var v = j.unclaimed[c]; un.appendChild(el('h3', 'adm-panel-h adm-h3', c.charAt(0).toUpperCase() + c.slice(1)));
+          if (typeof v === 'string') { un.appendChild(el('p', 'adm-fine', v)); return; }
+          if (!v || !v.length) { un.appendChild(el('p', 'adm-empty-sm', 'None.')); return; }
+          un.appendChild(tTable(['Transaction', 'Amount', 'When', 'Link'], v.map(function (x) { var a = el('a', '', 'Open'); a.href = x.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; return [x.tx.slice(0, 18) + '…', x.amount || 'see link', x.time ? when(x.time) : (x.confirmed ? '' : 'unconfirmed'), a]; })));
+          if (v[0] && v[0].note) un.appendChild(el('p', 'adm-fine', v[0].note));
+        });
+        un.appendChild(el('p', 'adm-fine', 'To count one of these, use Contributions, then Record a transfer that arrived without a submission.'));
+        out.appendChild(un);
+      });
+    }));
+    body.appendChild(out);
+  }
+
+  /* Quidax and other movements */
+  function tMoves(body, mine) {
+    var n = el('div', 'adm-notice');
+    n.appendChild(el('p', '', 'Quidax is not connected to this site. Its API needs a verified business account, and the public page never depends on it. Any transfer to Quidax, conversion or naira withdrawal is done by an authorised person on Quidax itself, then recorded here.'));
+    n.appendChild(el('p', '', 'Never paste a Quidax API key, password, recovery phrase or private key here or anywhere on this site. Quidax deposit addresses are never shown on the public page.'));
+    body.appendChild(n);
+    var f = el('form', 'adm-tform'); f.noValidate = true;
+    var types = TV.sum.moveTypes, type = tSelect([['', 'What was done']].concat(Object.keys(types).map(function (k) { return [k, types[k]]; })));
+    var as = tSelect(tAssets('Asset (needed to check a transaction)')), amt = tInput('text', { inputmode: 'decimal' }), tx = tInput('text', { autocomplete: 'off' }), xr = tInput('text', { maxlength: '80' }), ngn = tInput('text', { inputmode: 'decimal', maxlength: '30' }), rate = tInput('text', { maxlength: '30' }), note = tInput('textarea', { rows: '2', maxlength: '600' }), pw = tInput('password', { autocomplete: 'current-password' });
+    [['What was done', type, 'tvMvType'], ['Asset', as, 'tvMvAs'], ['Amount (in the asset)', amt, 'tvMvAmt'], ['Blockchain transaction (if any)', tx, 'tvMvTx', 'For a transfer from Trust Wallet, it is checked on the blockchain.'], ['Quidax reference (if any)', xr, 'tvMvRef'],
+     ['Naira amount (if converted or withdrawn)', ngn, 'tvMvNgn'], ['Rate used (if any)', rate, 'tvMvRate'], ['Note', note, 'tvMvNote'], ['Your password', pw, 'tvMvPw', 'Needed for every treasury record. The admin key cannot do this.']].forEach(function (x) { f.appendChild(tField(x[0], x[1], x[2], x[3])); });
+    var go_ = el('button', 'adm-b adm-b-primary', 'Record it'); go_.type = 'submit'; f.appendChild(go_); var m = tReply(f);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); go_.disabled = true; tSay(m, 'Recording…');
+      api({ action: 'treasury_move', type: type.value, asset: as.value, amount: amt.value.trim(), tx: tx.value.trim(), exchangeRef: xr.value, ngn: ngn.value, rate: rate.value, note: note.value, password: pw.value }).then(function (j) {
+        pw.value = ''; go_.disabled = false; if (!stillIn(j)) return; if (!j.ok) { tSay(m, why(j), true); return; } treasuryView();
+      });
+    });
+    var d = el('details', 'adm-tdetails'); d.appendChild(el('summary', '', 'Record a movement')); d.appendChild(f); body.appendChild(d);
+    var list = el('div'); body.appendChild(list);
+    return api({ action: 'treasury_moves' }).then(function (j) {
+      if (mine !== turn || !stillIn(j)) return; if (!j.ok) { list.appendChild(el('p', 'adm-notice', why(j))); return; }
+      if (!j.items.length) { list.appendChild(el('div', 'adm-empty', 'No movements recorded yet.')); return; }
+      list.appendChild(tTable(['When', 'What', 'Amount', 'Transaction', 'Quidax ref', 'Naira', 'By', 'Note'], j.items.map(function (x) {
+        var a = TV.sum.assets.filter(function (y) { return y.id === x.asset; })[0];
+        return [when(x.at), types[x.type] || x.type, x.amount + (a ? ' ' + a.symbol : ''), x.tx ? x.tx.slice(0, 14) + '… (' + x.chainCheck + ')' : '', x.exchangeRef, x.ngn ? '\u20a6' + x.ngn + (x.rate ? ' at ' + x.rate : '') : '', x.by, x.note];
+      })));
+    });
+  }
+
+  /* assets and receiving addresses */
+  function tSettings(body) {
+    var s = TV.sum, m = tReply(body);
+    var ap = el('div', 'adm-panel'), ah = el('div', 'adm-panel-head'); ah.appendChild(el('h2', 'adm-panel-h', 'Accepted on the public page')); ap.appendChild(ah);
+    var ul = el('ul', 'adm-setup');
+    s.assets.forEach(function (a) {
+      var li = el('li', 'adm-setup-item'), l = el('label', 'adm-switch'), c = el('input'); c.type = 'checkbox'; c.checked = a.on;
+      c.addEventListener('change', function () {
+        if (!c.checked && !confirm('Stop accepting ' + a.symbol + ' on ' + a.network + '? Open payment pages for it keep working; nobody new can choose it.')) { c.checked = true; return; }
+        c.disabled = true; api({ action: 'treasury_wallet', asset: a.id, on: c.checked }).then(function (j) { c.disabled = false; if (!stillIn(j)) return; if (!j.ok) { c.checked = !c.checked; tSay(m, why(j), true); return; } TV.sum = null; tSay(m, a.symbol + ' on ' + a.network + (c.checked ? ' is accepted again.' : ' is switched off.')); });
+      });
+      l.appendChild(c); l.appendChild(document.createTextNode(' ' + a.symbol + ' on ' + a.network + (a.kind === 'token' ? ' (token ' + a.token + ')' : '')));
+      li.appendChild(l); if (a.offBy) li.appendChild(el('span', 'adm-setup-state', 'off since ' + when(a.offBy.at) + ' by ' + a.offBy.by)); ul.appendChild(li);
+    });
+    ap.appendChild(ul); body.appendChild(ap);
+    var chains_ = [['bitcoin', 'Bitcoin'], ['ethereum', 'Ethereum (ETH, USDT, USDC)'], ['solana', 'Solana (SOL, USDC, USDT)']];
+    var addr = {}; s.assets.forEach(function (a) { addr[a.chain] = { now: a.address, def: a.defaultAddress }; });
+    var rp = el('div', 'adm-panel'), rh = el('div', 'adm-panel-head'); rh.appendChild(el('h2', 'adm-panel-h', 'Receiving addresses')); rp.appendChild(rh);
+    rp.appendChild(el('p', 'adm-fine', 'These are Soul and Reason\u2019s Trust Wallet addresses. A change needs your admin account password, the new address typed twice, and waits 24 hours before it goes live; every owner is emailed and any administrator can cancel it. Records already started keep the address they were given.'));
+    chains_.forEach(function (c) {
+      var x = addr[c[0]] || {}, w = el('div', 'adm-card');
+      w.appendChild(el('h3', 'adm-panel-h', c[1])); w.appendChild(el('p', 'adm-mono', x.now || ''));
+      if (x.now && x.def && x.now !== x.def) w.appendChild(el('p', 'adm-fine', 'Changed from the original ' + x.def));
+      var pend = s.pendingAddress && s.pendingAddress[c[0]];
+      if (pend) {
+        var pn = el('div', 'adm-notice'); pn.appendChild(el('p', '', 'Waiting to change to ' + pend.address + ' at ' + when(pend.effectiveAt) + ', asked by ' + pend.by + '.'));
+        pn.appendChild(btn('Cancel this change', 'adm-b-danger', function (b) { b.disabled = true; api({ action: 'treasury_address_cancel', chain: c[0] }).then(function (j) { if (!stillIn(j)) return; if (!j.ok) { b.disabled = false; tSay(m, why(j), true); return; } tRefresh(); }); }));
+        w.appendChild(pn);
+      } else {
+        var d = el('details', 'adm-tdetails'); d.appendChild(el('summary', '', 'Change this address'));
+        var f = el('form', 'adm-tform'); f.noValidate = true;
+        var a1 = tInput('text', { autocomplete: 'off' }), a2 = tInput('text', { autocomplete: 'off' }), pw = tInput('password', { autocomplete: 'current-password' }), ok = el('input'); ok.type = 'checkbox';
+        a2.addEventListener('paste', function (e) { e.preventDefault(); tSay(m, 'Type the address again rather than pasting it, so a mistake shows.', true); });
+        f.appendChild(tField('New address', a1, 'tvA1' + c[0])); f.appendChild(tField('The same address again', a2, 'tvA2' + c[0])); f.appendChild(tField('Your password', pw, 'tvApw' + c[0]));
+        var okl = el('label', 'adm-switch'); okl.appendChild(ok); okl.appendChild(document.createTextNode(' This address is in a wallet Soul and Reason controls, and I have checked it character by character.')); f.appendChild(okl);
+        var go_ = el('button', 'adm-b adm-b-danger', 'Request the change'); go_.type = 'submit'; f.appendChild(go_);
+        f.addEventListener('submit', function (e) {
+          e.preventDefault(); if (!ok.checked) { tSay(m, 'Tick the box to confirm you checked the address.', true); return; }
+          go_.disabled = true; api({ action: 'treasury_address', chain: c[0], address: a1.value.trim(), confirm: a2.value.trim(), password: pw.value }).then(function (j) { pw.value = ''; go_.disabled = false; if (!stillIn(j)) return; if (!j.ok) { tSay(m, why(j), true); return; } tRefresh(); });
+        });
+        d.appendChild(f); w.appendChild(d);
+      }
+      rp.appendChild(w);
+    });
+    body.appendChild(rp);
+  }
+
+  /* the treasury's own log, chained so that an edit or deletion shows */
+  function tLog(body, mine) {
+    var list = el('div'); body.appendChild(list); var rows = [];
+    function page(offset) {
+      return api({ action: 'treasury_audit', offset: offset }).then(function (j) {
+        if (mine !== turn || !stillIn(j)) return; if (!j.ok) { list.appendChild(el('p', 'adm-notice', why(j))); return; }
+        rows = rows.concat(j.items); list.textContent = '';
+        var ok = j.intact && rows.every(function (e) { return e.ok; });
+        var n = el('p', ok ? 'adm-fine' : 'adm-notice', ok ? 'Each entry is linked to the one before it. The entries shown check out: none has been changed or removed.' : 'Warning: one or more entries do not match the chain. The log may have been changed. Entries marked below are affected.');
+        n.setAttribute('role', ok ? 'status' : 'alert'); list.appendChild(n);
+        if (!rows.length) { list.appendChild(el('div', 'adm-empty', 'Nothing recorded yet.')); return; }
+        list.appendChild(tTable(['When', 'Who', 'What', 'Target', 'Detail', 'Check'], rows.map(function (e) { return [when(e.at), e.by, e.act.replace(/_/g, ' '), e.target, e.detail, e.ok ? chip('OK', 'ok') : chip('Mismatch', 'risk')]; })));
+        if (j.next != null) list.appendChild(btn('Load more', 'adm-b-ghost adm-more', function (b) { b.disabled = true; page(j.next); }));
+      });
+    }
+    return page(0);
   }
 
   try { key = sessionStorage.getItem(STORE) || ''; } catch (e) {}

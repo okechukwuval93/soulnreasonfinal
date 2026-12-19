@@ -18,7 +18,7 @@
     d.removeEventListener('keydown',finish);
   }
   o.addEventListener('click',finish);o.addEventListener('touchstart',finish,{passive:true});d.addEventListener('keydown',finish);
-  v.addEventListener('playing',function(){started=true;clearTimeout(tStart);clearTimeout(tCap);tCap=setTimeout(finish,11500);o.classList.add('is-playing');});
+  v.addEventListener('playing',function(){if(started)return;started=true;clearTimeout(tStart);clearTimeout(tCap);tCap=setTimeout(finish,11500);o.classList.add('is-playing');});  // set once: a buffering pause must not restart the clock
   v.addEventListener('ended',function(){setTimeout(finish,500);});
   v.addEventListener('error',finish);
   tStart=setTimeout(function(){if(!started)finish();},7000);  // never hold the page for a slow connection

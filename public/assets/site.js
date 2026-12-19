@@ -233,6 +233,7 @@
 
   // Scroll reveal
   const revealEls = document.querySelectorAll('.reveal');
+  window.SR_REVEAL = 1;  // tells the head script the reveal is wired up, so it keeps sections hidden until scrolled to
   if ('IntersectionObserver' in window && revealEls.length) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
@@ -342,7 +343,7 @@
       if (local) { ll.removeAttribute('target'); ll.removeAttribute('rel'); var go = ll.querySelector('.lb-go'); if (go) go.textContent = 'Read \u2192'; }
       document.getElementById('latestLabel').textContent = label;
       document.getElementById('latestText').textContent = text;
-      bar.hidden = false; document.body.classList.add('has-banner');
+      bar.hidden = false; document.body.classList.add('has-banner'); try { document.dispatchEvent(new Event('sr:layout')); } catch (e) {}
       document.getElementById('latestClose').addEventListener('click', function(){
         bar.hidden = true; document.body.classList.remove('has-banner');
         try { localStorage.setItem(key, String(d.id)); } catch (e) {}
@@ -525,3 +526,18 @@
 
 /* The Edifying Room's old address (#tearing-room) still works */
 (function(){ if (location.hash === '#tearing-room') { try { history.replaceState(null, '', location.pathname + location.search + '#edifying-room'); } catch (e) {} var t = document.getElementById('edifying-room'); if (t && t.scrollIntoView) t.scrollIntoView(); } })();
+
+/* Section links (#tr-team, #clarity-desk ...): the browser jumps before the announcement bar, images and the desk have settled,
+   so the section can end up under the header. Re-align once things settle, unless the visitor has already scrolled. */
+(function(){
+  if (location.hash.length < 2 || /=/.test(location.hash)) return;
+  var moved = false, stop = function(){ moved = true; };
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function(e){ window.addEventListener(e, stop, { passive: true, once: true }); });
+  function realign(){
+    if (moved) return; var t = null;
+    try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    if (t && t.getClientRects().length) t.scrollIntoView({ block: 'start' });
+  }
+  document.addEventListener('sr:layout', function(){ setTimeout(realign, 30); });
+  window.addEventListener('load', function(){ realign(); setTimeout(realign, 700); });
+})();

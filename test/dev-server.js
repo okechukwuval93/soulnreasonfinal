@@ -4,6 +4,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const clarity = require("../api/clarity"), feedback = require("../api/clarity-feedback"), subscribe = require("../api/subscribe"), tearing = require("../api/tearing-room"), chat = require("../api/chat"), chatOps = require("../api/chat-ops"), testimony = require("../api/testimony");
 const member = require('../api/member');
 const admin = require('../api/admin');
+const contribute = require('../api/contribute');
 const PUB = path.join(__dirname, '..', 'public');
 const vercel = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'vercel.json'), 'utf8'));
 const GLOBAL_HEADERS = (vercel.headers.find((h) => h.source === '/(.*)') || { headers: [] }).headers;
@@ -24,6 +25,8 @@ function start(port = 0) {
     if (u.pathname === '/api/chat-ops') return wrap(chatOps);
     if (u.pathname === '/api/member') return wrap(member);
     if (u.pathname === '/api/admin') return wrap(admin);
+    if (u.pathname === '/api/contribute') return wrap(contribute);
+    if (u.pathname === '/support-the-movement') { res.statusCode = 308; res.setHeader('location', '/support-the-movement.html'); return res.end(); }
     if (u.pathname === '/_vercel/insights/script.js') { res.setHeader('content-type','text/javascript'); return res.end('/* stand-in for Vercel Web Analytics (served by Vercel in production) */'); }
     let f = u.pathname === '/' ? '/index.html' : u.pathname;
     const p = path.join(PUB, f);

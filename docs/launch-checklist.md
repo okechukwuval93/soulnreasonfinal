@@ -53,6 +53,31 @@ These are separate from the keys above and stay closed until every item for them
 - [ ] Buy links go to Payhip: Y.O.U. (b/LA3g1), Codex (b/9L1zs), Human Continuum (b/5EG2X).
 - [ ] The Bible text: the KJV passages were written from recall and still need your check (or attach a KJV file and I will verify).
 
+## 2d. Support the Movement: crypto donations and sponsorships (added December 2026)
+The page is `/support-the-movement` (linked from the About menu, the phone menu, the footer and Join). It shows Soul and Reason's Trust Wallet addresses, checks every submitted transaction on the public blockchain, and counts nothing until the blockchain confirms it. It never holds keys and never moves money.
+
+- **Works with no new keys.** It uses free public services: mempool.space (Bitcoin), PublicNode (Ethereum), the Solana public RPC, and CoinGecko for US$ estimates. Upstash is the store, as for the rest of the site.
+- **Emails** (payment details, submitted, confirmed, failed, sponsorship replies, owner alerts) need `RESEND_API_KEY`, `MAIL_FROM` and `OWNER_EMAILS`, the same as accounts. Without them the page still works and says nothing about emails.
+- **Daily re-check** of payments still waiting uses `CRON_SECRET` (already in the list above) at 04:30 UTC.
+- **Optional, recommended before real volume:** keyed providers, because the free public ones are rate-limited.
+
+| Variable | What it is | Default |
+|---|---|---|
+| `BTC_API_URL` | An Esplora-style Bitcoin API | `https://mempool.space/api` |
+| `ETH_RPC_URL` | An Ethereum mainnet JSON-RPC URL (for example from Alchemy or Infura) | PublicNode |
+| `SOL_RPC_URL` | A Solana mainnet RPC URL (for example from Helius) | the Solana Foundation public RPC |
+| `BTC_CONFIRMATIONS` | Bitcoin confirmations before a gift counts | 3 |
+| `TREASURY_TOLERANCE_BP` | Allowed difference before a payment is under- or overpaid, in hundredths of a percent | 100 (1%) |
+| `TREASURY_PRICES` | `off` to stop US$ estimates | on |
+| `PRICE_API_URL` | Another CoinGecko-compatible price URL | CoinGecko |
+| `TREASURY_OFF` | `1` pauses all new contributions | not set |
+
+- **Quidax is not connected.** Its API needs a verified business account and keys that are not set up. Transfers to Quidax, conversions and naira withdrawals are done by an authorised person on Quidax itself, then recorded in Admin > Treasury > Quidax and movements. Never put a Quidax key, a wallet recovery phrase or a private key in Vercel or anywhere on the site.
+- **Admin > Treasury** shows totals, every record with its transaction, a CSV download, reconciliation against the blockchain, sponsorships, asset switches, address changes and a chained log. Refunds, Quidax records and address changes need an administrator account and its password (the admin key cannot do them). An address change waits 24 hours, emails every owner and can be cancelled.
+- [ ] Scan each QR code on the live page with Trust Wallet on a phone and check the address it reads matches, character by character.
+- [ ] Send a small real test (for example a few dollars of USDC on Solana), submit its signature, and watch it confirm in Admin > Treasury.
+- [ ] Have someone qualified read the contribution terms on the legal page (`legal.html#contribution-terms`). The site makes no tax-deductibility claim.
+
 ## 3. What each feature does until its keys are in
 - **Clarity Desk:** shows a "not switched on yet" panel and points to the Edifying Room.
 - **Sign-up form:** without Upstash, opens the visitor's own email app with a pre-filled message, so nothing is lost but nothing is stored.
@@ -78,18 +103,18 @@ The site no longer has its own language menu or translation API. Visitors use th
 
 ## Google: analytics and search (added December 2026)
 
-The site must be live on its own domain first. On 18 December 2026 https://soulandreason.com was serving a placeholder page (title "Soul and Reason", /about.html and /sitemap.xml returned 404), so Google cannot index this site until it is deployed there. www.soulandreason.com redirects to the bare domain, so every canonical link and the sitemap use https://soulandreason.com (one setting: SITE in tools/build_site.py, or SITE_URL when building).
+The site lives at https://www.soulandreason.org (soulandreason.org redirects there). Since 18 December 2026 every canonical link, social preview, the sitemap and robots.txt use that address; before then they pointed at soulandreason.com, which serves a separate placeholder page, so Google would have treated .com as the real copy. To change the address later, set SITE_URL when building (it feeds all of these) and edit public/robots.txt.
 
 Google Analytics 4 (free):
-1. At analytics.google.com create a property for Soul and Reason and a Web data stream for https://soulandreason.com. Copy the Measurement ID (G-...).
+1. At analytics.google.com create a property for Soul and Reason and a Web data stream for https://www.soulandreason.org. Copy the Measurement ID (G-...).
 2. Paste it into tools/build_site.py: GA_ID = (os.environ.get('GA_MEASUREMENT_ID') or 'G-YOURID').strip().upper()
 3. Run python tools/build_site.py, bump CACHE_NAME in public/service-worker.js, deploy.
 4. Visitors see "May we count your visit?" and nothing from Google loads until they choose Allow. The choice can be changed from "Analytics choice" in the footer. Never on My Space, admin or the counsellor desk. The privacy policy gains a Google Analytics paragraph automatically when an ID is set.
 5. In GA, Admin > Data settings > Data retention: pick what you want (2 months is the default). Leave Google signals off.
 
 Google Search Console (free; this is what gets the site into Google search):
-1. At search.google.com/search-console add a Domain property for soulandreason.com and verify it with the DNS TXT record it gives you (add it in Cloudflare DNS). Nothing changes in the site.
+1. At search.google.com/search-console add a Domain property for soulandreason.org and verify it with the DNS TXT record it gives you (add it in Cloudflare DNS). Nothing changes in the site.
    (Or a URL-prefix property with the HTML tag method: paste only the content value into GSC_VERIFY in tools/build_site.py and rebuild.)
-2. Sitemaps > submit https://soulandreason.com/sitemap.xml
+2. Sitemaps > submit https://www.soulandreason.org/sitemap.xml
 3. URL Inspection > the home page > Request indexing. Do the same for about.html, books.html and support.html.
-4. Indexing usually starts within days; ranking for "Soul and Reason" follows once Google has crawled the site. Links from the Facebook, Instagram and TikTok profiles to https://soulandreason.com help.
+4. Indexing usually starts within days; ranking for "Soul and Reason" follows once Google has crawled the site. Links from the Facebook, Instagram and TikTok profiles to https://www.soulandreason.org help.

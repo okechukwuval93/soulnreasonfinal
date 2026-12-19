@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
 OUT = os.path.join(HERE, '..', 'public')
 ROOT = os.path.join(HERE, '..')
-SITE = os.environ.get('SITE_URL', 'https://soulandreason.com').rstrip('/')
+SITE = os.environ.get('SITE_URL', 'https://www.soulandreason.org').rstrip('/')
 # Google Analytics 4: paste the Measurement ID (looks like G-ABC123XYZ) between the quotes, or set GA_MEASUREMENT_ID when building.
 # Empty = no analytics code on any page. Visitors are asked first; nothing loads until they say yes (tools/src/analytics.js).
 GA_ID = (os.environ.get('GA_MEASUREMENT_ID') or '').strip().upper()
@@ -58,6 +58,7 @@ PAGES = {
  'tearing':     dict(file='edifying-room.html', title='The Edifying Room — Soul and Reason', desc='A private place to be heard. How the Edifying Room works, what it is and is not, how your information is handled, and what is and is not available yet.'),
  'scriptures':  dict(file='scriptures.html',  title='The 300 Scriptures — Soul and Reason', desc='Three hundred passages for the formation of mind and soul, in ten themes, quoted in full from the King James Version.'),
  'account':     dict(file='account.html',     title='Your account — Soul and Reason', desc='Sign in to Soul and Reason, create an account, or reset your password.'),
+ 'movement':    dict(file='support-the-movement.html', title='Support the Movement — Soul and Reason', desc='Give to Soul and Reason in Bitcoin, Ether, USDT, USDC or Solana, or sponsor a programme. Every gift is checked on the public blockchain before it is counted.'),
  'legal':       dict(file='legal.html',       title='Privacy, Terms and Accessibility — Soul and Reason', desc='Plain-language privacy policy, terms of use and accessibility statement for Soul and Reason: what we collect, how we use it, and the choices you have.'),
 }
 NAV = [('index', 'Home'), ('subjects', 'Explore'), ('daily', 'Insights'), ('books', 'Books'), ('institution', 'Institution'), ('about', 'About'), ('join', 'Join')]
@@ -100,6 +101,7 @@ def head(key, extra_desc=None):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(d){{d.classList.add('sr-js');setTimeout(function(){{if(!window.SR_REVEAL)d.classList.remove('sr-js');}},4000);}})(document.documentElement)</script>
 <meta name="theme-color" content="#0B132B">
 <meta name="author" content="Okechukwu Valentine">
 {'<meta name="robots" content="noindex">' if key == 'scriptures' else ''}{'<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">' if key == 'account' else ''}{f'<meta name="google-site-verification" content="{GSC_VERIFY}">' if GSC_VERIFY and key == 'index' else ''}
@@ -152,12 +154,13 @@ CHEV = '<svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true" focusab
 def _menus():
     subj = [(f'subject-{x["id"]}.html', x['name']) for x in SUBJECTS]
     return [
-        ('about', 'About', 'about.html', ['about', 'institution'], [
+        ('about', 'About', 'about.html', ['about', 'institution', 'movement'], [
             ('about.html', 'About Soul and Reason', 'Who we are and why'),
             ('about.html#philosophy', 'Our Philosophy', 'The six pillars'),
             ('about.html#about-founder', 'The Founder', 'Okechukwu Valentine'),
             ('institution.html', 'The Institution', 'The five houses, honestly staged'),
-            ('about.html#faq', 'Questions', 'Plain answers')]),
+            ('about.html#faq', 'Questions', 'Plain answers'),
+            ('support-the-movement.html', 'Support the Movement', 'Donate or sponsor a programme')]),
         ('philosophy', 'Philosophy', 'subjects.html', ['subjects'] + ['subject-' + x['id'] for x in SUBJECTS], [
             ('subjects.html', 'All six subjects', 'One conversation, six disciplines')] + [(h, n, '') for h, n in subj]),
         ('journal', 'The Journal', 'the-word.html', ['the-word', 'daily'] + ['the-word-' + _mm for _mm in ['january','february','march','april','may','june','july','august','september','october','november','december']] + ['the-word-%s-%d' % (_mm, _y) for _y in (2028, 2029) for _mm in ['january','february','march','april','may','june','july','august','september','october','november','december']] + ['read-' + i for i in ITEMS], [
@@ -224,6 +227,7 @@ def nav(key):
     <div class="mp-sub">Quick doors</div>
     <a href="support.html#edifying-room" class="mp-small nav-tearing">The Edifying Room</a>
     <a href="support.html#clarity-desk" class="mp-small">Clarity Desk</a>
+    <a href="support-the-movement.html" class="mp-small">Support the Movement</a>
     <a href="https://payhip.com/okechukwuvalentine" class="mp-small" target="_blank" rel="noopener">Payhip store &#8599;</a>
     <a href="https://selar.com/m/okechukwu-valentine1" class="mp-small" target="_blank" rel="noopener">Selar store &#8599;</a>
     <a href="legal.html#privacy-policy" class="mp-small">Privacy</a>
@@ -278,6 +282,7 @@ FOOTER_TPL = '''<footer id="contact" class="site-footer">
         <a href="support.html">Get support</a>
         <a href="edifying-room.html">The Edifying Room</a>
         <a href="join.html">Join the movement</a>
+        <a href="support-the-movement.html">Support the Movement</a>
         <a href="mailto:soulandreason2026@gmail.com?subject=Soul%20and%20Reason%20Edifying%20Room&amp;body=Hello%20there%2C%20I%27m%20reaching%20out%20to%20you%20from%20Soul%20and%20Reason%20Edifying%20Room">Email Us</a>
         <a href="https://wa.me/2348039776450?text=Hello%20there%2C%20I%27m%20reaching%20out%20to%20you%20from%20Soul%20and%20Reason%20Edifying%20Room" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://www.tiktok.com/@soulandreason2026" target="_blank" rel="noopener">Follow on TikTok</a>
@@ -1346,6 +1351,23 @@ def build_scriptures():
     out.append('<section class="belong tight"><div class="wrap"><p class="sp-fine" id="scNone" hidden>Nothing matches that search. Try a shorter word.</p></div></section>')
     return '<main id="main">' + DIV.join(out) + '</main>\n'
 
+CONTRIB_TERMS = ('<details id="contribution-terms" style="padding:24px 0;border-bottom:1px solid var(--line);">'
+  '<summary style="cursor:pointer;font-family:var(--serif);font-size:19px;color:var(--ivory);">Contribution Terms</summary>'
+  '<div style="margin-top:14px;color:#B9B5AC;font-size:14.5px;display:flex;flex-direction:column;gap:12px;">'
+  '<p><strong style="color:var(--ivory);">Voluntary gifts.</strong> A donation is a voluntary gift to support the work of Soul and Reason. You receive nothing in return for it. '
+  'A sponsorship supports a particular programme; it is not a purchase of goods, services or advertising unless a separate written agreement says so.</p>'
+  '<p><strong style="color:var(--ivory);">Enquiries, commitments and payments are different things.</strong> An enquiry starts a conversation. A commitment records an amount you intend to give. Neither is money: only payments confirmed on the blockchain are counted as received.</p>'
+  '<p><strong style="color:var(--ivory);">No tax claims.</strong> Soul and Reason does not claim that contributions are tax-deductible or carry any tax advantage in any country. Our emails are acknowledgements, not tax receipts. Please take your own advice.</p>'
+  '<p><strong style="color:var(--ivory);">Blockchain payments are final.</strong> You send from your own wallet, and we cannot reverse a payment. Check the coin, the network and the address before you send. '
+  'Funds sent on a network we do not list, or to any other address, may be lost; we will try to help but cannot promise recovery.</p>'
+  '<p><strong style="color:var(--ivory);">When a gift counts.</strong> A contribution is counted only when the public blockchain shows a successful, final transfer to our address. A screenshot or a message is not proof of payment. '
+  'Amounts are recorded exactly as the blockchain shows them. US dollar values are estimates from a public price service at the time of confirmation.</p>'
+  '<p><strong style="color:var(--ivory);">Refunds.</strong> If you made a mistake, write to hello@soulandreason.org within 30 days with your reference. Any refund is at our discretion, goes back on the same network to the sending address (or one you show is yours), and network fees may be deducted.</p>'
+  '<p><strong style="color:var(--ivory);">Declining a gift.</strong> We may decline or return a contribution we cannot accept, for example if we have reason to think the funds are unlawful.</p>'
+  '<p><strong style="color:var(--ivory);">Your keys stay yours.</strong> We never ask for a recovery phrase, seed phrase or private key, and never will. Anyone who asks is not Soul and Reason.</p>'
+  '<p><strong style="color:var(--ivory);">After it arrives.</strong> Soul and Reason may convert some contributions to naira through a regulated exchange, only by a deliberate decision of its administrators. This does not change your gift.</p>'
+  '</div></details>')
+
 def build_legal():
     leg = sec('legal-notice')
     # analytics disclosure
@@ -1366,10 +1388,67 @@ def build_legal():
     new += '</p><p><strong style="color:var(--ivory);">My Space.</strong> If you do not sign in, the My Space page keeps your saved slides, reading position and any reflections you write <em>only in your own browser</em> (local storage on your device). None of it is sent to Soul and Reason, to the Clarity Desk or to any server, and clearing your browser data removes it. You can export or erase it at any time from the My Space page.'
     new += '</p><p><strong style="color:var(--ivory);">Member accounts (optional).</strong> If you create an account, we store your name, username, email address, your WhatsApp number if you choose to give one (seen only by the Soul and Reason team, never shown publicly), the date you accepted these terms, and a copy of what you keep on My Space and in The Word: saved slides, how far you got in each carousel, reflections and lines you write, the days you have read in stillness and where you stopped. This is what lets you pick up where you left off on another device. Your password is never stored: we keep only a one-way scrypt hash of it, which cannot be turned back into the password. We email you to confirm your address, to reset a forgotten password, when your password or email changes, and if someone tries to register with your address; those emails are sent through Resend. To keep you signed in we use one private cookie (it cannot be read by scripts on the page) for up to 60 days after your last visit, plus a small flag cookie so pages know whether to sync. For each signed-in device we keep the browser and system name (for example "Chrome on Windows") and when it was last active, so you can see and sign out your devices; we do not keep your IP address with your account. If you send an Edifying Room request while signed in, its reference is linked to your account so you can see where it stands; what you wrote stays encrypted. Your reflections are not read by anyone here and are never used to train a model or shown to counsellors or administrators. Counsellor and administrator accounts are approved by an administrator, and changes to accounts (role, suspension, sign-outs) are recorded in an internal audit log with who made them, never with anything you wrote. Your account data is held in our database provider (Upstash). You can download everything in your account from My Space, change your email or password, sign out any device, or delete the account and its data at any time from your account page. If you do nothing, no account exists.'
     new += '</p><p><strong style="color:var(--ivory);">The Edifying Room.</strong> If the private request form is switched on and you use it, we store your age confirmation, reply email, chosen channel, the optional details you add and your consent record. Those details are encrypted before storage, readable only by authorised members of the receiving team, and kept until the receiving team deletes them. You can ask us to delete your request at any time. They are never used for advertising, profiling or AI training. The form does not save drafts on your device. There is no age limit and visitors are not asked their age. Information may be shared only where needed to protect someone from serious harm or where the law requires it. Email sent to the team is handled in the ordinary way by the email provider.'
+    new += ('</p><p><strong style="color:var(--ivory);">Contributions in cryptocurrency (optional).</strong> If you give or sponsor through Support the Movement, we store the coin, network, amount, receiving address and the public transaction reference, '
+            'and only if you give them, your name, email and message (or, for a sponsorship, your organisation and proposed amount). We use your email only to send the payment details, the verification result and replies. '
+            'Blockchain payments are public by nature: anyone can see the sending and receiving addresses and the amounts, but we never publish names with them. '
+            'To check a transaction we ask public blockchain services (mempool.space for Bitcoin, PublicNode for Ethereum, the Solana public network service) about the transaction reference or our own address, and a public price service (CoinGecko) for estimated US dollar values. We never send them your name or email. '
+            'These records are kept as our financial records. Your browser keeps a short list of your recent contributions so you can check them later; you can remove each one on the page.')
     leg = leg.replace(old.group(0), new)
+    leg = leg.replace('<details id="terms"', CONTRIB_TERMS + '<details id="terms"', 1)
+    assert 'id="contribution-terms"' in leg, 'legal: contribution terms not inserted'
     body = [page_head('legal', 'LEGAL', 'Privacy, Terms &amp; <span class="accent">Accessibility</span>.', 'Plain-language notices about what we collect and how we use it.',
-                      [('privacy-policy', 'Privacy'), ('terms', 'Terms'), ('accessibility-statement', 'Accessibility')]), leg]
+                      [('privacy-policy', 'Privacy'), ('terms', 'Terms'), ('contribution-terms', 'Contributions'), ('accessibility-statement', 'Accessibility')]), leg]
     return '<main id="main">' + DIV.join(body) + '</main>\n'
+
+def _treasury_assets():
+    # The same list the server uses (lib/treasury.js), so the page can never describe an asset the server does not accept.
+    import subprocess, json as _j
+    out = subprocess.run(['node', '-e', "const T=require('./lib/treasury');console.log(JSON.stringify(T.ASSETS.filter(a=>a.valid).map(a=>({id:a.id,symbol:a.symbol,name:a.name,chain:a.chain,network:a.network,kind:a.kind,standard:a.standard||'',token:a.token||''}))))"],
+                         cwd=os.path.join(HERE, '..'), capture_output=True, text=True, check=True)
+    return _j.loads(out.stdout)
+
+def build_movement():
+    import html as _h
+    assets = _treasury_assets()
+    head_ = page_head('movement', 'SUPPORT THE MOVEMENT', 'Support <span class="accent">the work.</span>',
+                      'Give in cryptocurrency, or sponsor a programme. Every gift goes to Soul and Reason&rsquo;s own wallet, and we count it only once the public blockchain confirms it.',
+                      [('give', 'Give or sponsor'), ('how', 'How it works'), ('accept', 'What we accept'), ('safety', 'Your safety'), ('questions', 'Questions')])
+    give = """<section class="sp stm-sec" id="give" aria-labelledby="give-h">
+  <div class="wrap">
+    <h2 id="give-h" class="sr-only">Give or sponsor</h2>
+    <div id="stm" class="stm"><noscript><p class="stm-note">Giving here needs JavaScript, because the payment details are checked live. You can also email <a href="mailto:hello@soulandreason.org">hello@soulandreason.org</a>.</p></noscript><p class="stm-note">Loading the payment details&hellip;</p></div>
+  </div>
+</section>"""
+    steps = [('Choose', 'Pick an amount, the cryptocurrency and its network. Give your name, or give anonymously.'),
+             ('Send', 'Your wallet sends it straight to Soul and Reason&rsquo;s address. Scan the QR code or copy the address.'),
+             ('Submit', 'Paste the transaction hash (on Solana, the signature) from your wallet into this page.'),
+             ('Confirmed', 'We check the transaction on the public blockchain. It counts only once it is final: three blocks on Bitcoin, Ethereum&rsquo;s own finality, or Solana&rsquo;s.')]
+    how = '<section class="belong tight" id="how" aria-labelledby="how-h"><div class="wrap"><div class="eyebrow">HOW IT WORKS</div><h2 id="how-h">Four steps, checked on the blockchain.</h2><ol class="stm-steps">%s</ol>' % ''.join(
+        '<li><span class="stm-step-n">%d</span><h3>%s</h3><p>%s</p></li>' % (i + 1, t, d) for i, (t, d) in enumerate(steps)) + \
+        '<p class="sp-fine">Blockchain transactions can take from under a minute (Solana) to about an hour (Bitcoin) to be final. Until then your contribution shows as submitted, pending or processing, never as received.</p></div></section>'
+    rows = ''.join('<tr><th scope="row">%s <span class="stm-muted">%s</span></th><td>%s</td><td>%s</td></tr>' % (
+        _h.escape(a['symbol']), _h.escape(a['name']), _h.escape(a['network']),
+        'Native coin' if a['kind'] == 'native' else '%s token, %s <code translate="no">%s</code>' % (_h.escape(re.sub(r' token$', '', a['standard'])), 'mint' if a['chain'] == 'solana' else 'contract', _h.escape(a['token']))) for a in assets)
+    accept = '<section class="belong tight" id="accept" aria-labelledby="accept-h"><div class="wrap"><div class="eyebrow">WHAT WE ACCEPT</div><h2 id="accept-h">Only these coins, only on these networks.</h2>' \
+        '<div class="stm-table-wrap"><table class="stm-table"><caption class="sr-only">Supported cryptocurrencies and networks</caption><thead><tr><th scope="col">Cryptocurrency</th><th scope="col">Network</th><th scope="col">Type</th></tr></thead><tbody>%s</tbody></table></div>' \
+        '<p class="stm-warnline"><strong>Not supported:</strong> Tron (TRC-20), BNB Smart Chain (BEP-20), Polygon, Arbitrum, Optimism, Base, Lightning, and any wrapped or bridged version. USDT or USDC on one network is not the same as on another. Sending on an unsupported network can lose the funds for good.</p></div></section>' % rows
+    safety = """<section class="belong tight" id="safety" aria-labelledby="safety-h"><div class="wrap"><div class="eyebrow">YOUR SAFETY</div><h2 id="safety-h">What we will never do.</h2>
+<ul class="stm-safe">
+<li><strong>We never ask for your recovery phrase, seed phrase or private key.</strong> Nobody from Soul and Reason ever will. Anyone who asks is not us.</li>
+<li><strong>We never hold or move your crypto.</strong> You send from your own wallet. This page only shows our address and checks the public record.</li>
+<li><strong>The address on this page is the one to use.</strong> It comes from our server each time. Check the first and last characters in your wallet before you send.</li>
+<li><strong>A screenshot is not proof.</strong> Only the blockchain is. We confirm every gift there before we count it or thank you for it.</li>
+<li><strong>No tax claims.</strong> Soul and Reason does not claim that contributions are tax-deductible in any country. Our emails are acknowledgements, not tax receipts.</li>
+</ul><p class="sp-fine">Read the <a href="legal.html#contribution-terms">contribution terms</a> and the <a href="legal.html#privacy-policy">privacy notice</a>.</p></div></section>"""
+    faq = [('What is a transaction hash?', 'It is the public reference for your payment, a long code your wallet shows in its history (on Solana it is called the signature). Paste it here so we can find the payment on the blockchain. It reveals nothing private beyond what the blockchain already shows.'),
+           ('Can I give anonymously?', 'Yes. Leave your name empty and tick Give anonymously. Payments on a public blockchain are visible to anyone by address, but we never publish names with them.'),
+           ('I sent less, or more, than I chose.', 'We record exactly what the blockchain shows. A payment below the amount you chose shows as underpaid, and above it as overpaid. Both are counted as received.'),
+           ('I used the wrong network.', 'Email hello@soulandreason.org with the transaction hash straight away. We will look, but funds sent on an unsupported network may not be recoverable.'),
+           ('Can I get a refund?', 'Blockchain payments cannot be reversed by us. If you made a mistake, write within 30 days. Any refund is at our discretion and is sent back on the same network, less network fees.'),
+           ('What is a sponsorship?', 'Support for a particular part of the work: education, publications, media, outreach or the Academy. You can start with an enquiry, record a commitment, and pay in one or more payments. A commitment is never counted as money until payments are confirmed.')]
+    q = '<section class="belong tight" id="questions" aria-labelledby="questions-h"><div class="wrap"><div class="eyebrow">QUESTIONS</div><h2 id="questions-h">Plain answers.</h2><div class="stm-faq">%s</div></div></section>' % ''.join(
+        '<details><summary>%s</summary><p>%s</p></details>' % (t, d) for t, d in faq)
+    return '<main id="main">' + DIV.join([head_, give, how, accept, safety, q]) + '</main>\n'
 
 # ---------------------------------------------------------------- compose + link rewrite
 
@@ -2171,7 +2250,7 @@ def living_section():
             '<div class="lv-copy"><p class="eyebrow">THE LIVING WORD</p><h2 id="lv-h">Three years. One day at a time.</h2><p class="lv-line" id="lvLine">The Word opens on 1 January 2027 and runs for 1,096 days.</p><p class="lv-theme" id="lvTheme"></p>'
             '<p class="lv-acts"><a class="btn btn-primary" id="lvGo" href="the-word.html">Open today&rsquo;s reading</a> <a class="link" href="journey.html">See the whole journey &rarr;</a> <button type="button" class="link lv-inst" id="lvInstall" hidden>Add to your home screen</button></p><p class="lv-seal" id="lvSeal" hidden></p></div></div></section>') % (js, rings)
 
-BUILDERS = {'journey': build_journey, 'index': build_home, 'the-word': build_word, **{'the-word-' + k: (lambda k=k: build_word_month(k)) for k in WORD_VOLS}, 'daily': build_daily, 'support': build_support, 'books': build_books, 'institution': build_institution, 'about': build_about, 'join': build_join, 'space': build_space, 'account': build_account, 'tearing': build_tearing, 'scriptures': build_scriptures, 'legal': build_legal}
+BUILDERS = {'journey': build_journey, 'index': build_home, 'the-word': build_word, **{'the-word-' + k: (lambda k=k: build_word_month(k)) for k in WORD_VOLS}, 'daily': build_daily, 'support': build_support, 'movement': build_movement, 'books': build_books, 'institution': build_institution, 'about': build_about, 'join': build_join, 'space': build_space, 'account': build_account, 'tearing': build_tearing, 'scriptures': build_scriptures, 'legal': build_legal}
 bodies = {k: f() for k, f in BUILDERS.items()}
 
 def ids_in(html):
@@ -2232,7 +2311,7 @@ def add_list_cards(html):
 
 
 for k, b in bodies.items():
-    scripts = ('crisis.js', 'speak.js', 'guide.js', 'clarity.js') if k == 'support' else (('space.js',) if k == 'space' else (('account.js',) if k == 'account' else (('live-chat.js', 'tr-extras.js') if k == 'tearing' else (('journey.js',) if k == 'journey' else (('today.js', 'living.js') if k == 'index' else (('today.js',) if k == 'daily' else (('the-word.js',) if k.startswith('the-word') else (('scriptures.js',) if k == 'scriptures' else ()))))))))
+    scripts = ('crisis.js', 'speak.js', 'guide.js', 'clarity.js') if k == 'support' else (('space.js',) if k == 'space' else (('account.js',) if k == 'account' else (('qr.js', 'support-movement.js') if k == 'movement' else (('live-chat.js', 'tr-extras.js') if k == 'tearing' else (('journey.js',) if k == 'journey' else (('today.js', 'living.js') if k == 'index' else (('today.js',) if k == 'daily' else (('the-word.js',) if k.startswith('the-word') else (('scriptures.js',) if k == 'scriptures' else ())))))))))
     hd = head(k)
     if k == 'index':
         hd = hd.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n' + INTRO_PRELOAD, 1).replace('</head>', INTRO_CSS + '</head>', 1).replace('<body data-page="index">', '<body data-page="index">\n' + INTRO_HTML, 1)
@@ -2285,6 +2364,8 @@ shutil.copy(os.path.join(SRC, 'analytics.js'), os.path.join(OUT, 'assets', 'anal
 shutil.copy(os.path.join(SRC, 'member.js'), os.path.join(OUT, 'assets', 'member.js'))
 shutil.copy(os.path.join(SRC, 'space.js'), os.path.join(OUT, 'assets', 'space.js'))
 shutil.copy(os.path.join(SRC, 'account.js'), os.path.join(OUT, 'assets', 'account.js'))
+shutil.copy(os.path.join(SRC, 'qr.js'), os.path.join(OUT, 'assets', 'qr.js'))
+shutil.copy(os.path.join(SRC, 'support-movement.js'), os.path.join(OUT, 'assets', 'support-movement.js'))
 shutil.copy(os.path.join(SRC, 'tearing-room.js'), os.path.join(OUT, 'assets', 'tearing-room.js'))
 shutil.copy(os.path.join(SRC, 'live-chat.js'), os.path.join(OUT, 'assets', 'live-chat.js'))
 shutil.copy(os.path.join(SRC, 'tr-extras.js'), os.path.join(OUT, 'assets', 'tr-extras.js'))

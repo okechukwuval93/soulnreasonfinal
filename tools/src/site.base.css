@@ -343,7 +343,9 @@
 
   .divider{height:1px;max-width:1180px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--gold-soft),transparent);}
 
-  .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.9s ease, transform 0.9s ease;}
+  .reveal{transition:opacity 0.9s ease, transform 0.9s ease;}
+  /* hidden only while the site script is running (sr-js), so a blocked or failed script never leaves sections invisible */
+  :where(html.sr-js) .reveal:not(.in){opacity:0;transform:translateY(28px);}
   .reveal.in{opacity:1;transform:translateY(0);}
 
   /* ---------- MISSION ---------- */

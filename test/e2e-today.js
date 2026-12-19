@@ -6,7 +6,7 @@ let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PAS
 const root = path.join(__dirname, '..'), evFile = path.join(root, 'tools', 'src', 'events.json'), newsFile = path.join(root, 'tools', 'src', 'whats-new.json');
 const readPool = () => { const h = fs.readFileSync(path.join(root, 'public', 'daily.html'), 'utf8'); return JSON.parse(h.match(/<script type="application\/json" id="dailyData">([\s\S]*?)<\/script>/)[1]); };
 const daily = readPool();
-const rebuild = () => execSync('python3 tools/build_site.py', { cwd: root, stdio: 'ignore' });
+const rebuild = () => execSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')) + ' tools/build_site.py', { cwd: root, stdio: 'ignore' });
 (async () => {
   const srv = await dev.start(); const b = await chromium.launch();
   const mk = async (o, time) => { const c = await b.newContext(Object.assign({ viewport: { width: 1280, height: 900 }, locale: 'en-US' }, o || {})); await c.addInitScript(() => { try { sessionStorage.setItem('sr_intro', '1'); } catch (e) {} });

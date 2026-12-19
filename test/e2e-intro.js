@@ -14,7 +14,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
     ok('intro shows on first visit', await vis(p));
     ok('intro covers viewport', await p.evaluate(() => { const r = document.getElementById('intro').getBoundingClientRect(); return r.width >= innerWidth && r.height >= innerHeight; }));
     ok('plays the supplied logo video (muted, inline)', await p.evaluate(() => { const v = document.querySelector('#intro video'); return !!v && v.muted && v.hasAttribute('playsinline'); }));
-    ok('phone gets the portrait cut', await p.evaluate(() => /logo-reveal-portrait\.mp4/.test(document.querySelector('#intro video').src)));
+    ok('phone plays the same logo film (one cut since the 2026 logo)', await p.evaluate(() => /logo-reveal\.mp4/.test(document.querySelector('#intro video').src)));
     await p.waitForFunction(() => { const v = document.querySelector('#intro video'); return v && v.currentTime > 0.5; }, null, { timeout: 8000 }).then(() => ok('video is actually playing', true), () => ok('video is actually playing', false));
     ok('has a visible Skip button', await p.isVisible('#intro .in-skip'));
     await p.click('#intro .in-skip'); await p.waitForTimeout(900); ok('Skip dismisses it', !(await vis(p)));
@@ -24,7 +24,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
   }
   { const { c, p } = await fresh({ viewport: { width: 1366, height: 800 } }); await p.goto(srv.url + '/');
     ok('desktop gets the landscape cut', await p.evaluate(() => /logo-reveal\.mp4/.test(document.querySelector('#intro video').src)));
-    await p.waitForTimeout(9500); ok('ends by itself and the page is free (about 8 s)', !(await vis(p))); await c.close(); }
+    await p.waitForTimeout(13500); ok('ends by itself and the page is free (the film is 10.6 s)', !(await vis(p))); await c.close(); }
   { const { c, p } = await fresh({ viewport: { width: 1366, height: 800 } }); await p.goto(srv.url + '/#where'); ok('skipped for deep links', !(await vis(p))); await c.close(); }
   { const c = await b.newContext({ viewport: { width: 1366, height: 800 }, reducedMotion: 'reduce' }); const p = await c.newPage(); await p.goto(srv.url + '/'); ok('skipped for reduced motion', !(await vis(p))); await c.close(); }
   await b.close(); srv.server.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

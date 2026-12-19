@@ -61,12 +61,12 @@ let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PAS
   const file = path.join(__dirname, '..', 'tools', 'src', 'testimonies.json'), orig = fs.readFileSync(file, 'utf8');
   try {
     fs.writeFileSync(file, JSON.stringify([{ name: 'Ada', country: 'Ghana', issue: 'grief', story: 'Listened to at last. <img src=x onerror=alert(1)> I sleep again.' }, { name: 'Anonymous', country: '', issue: '', story: 'short' }]));
-    execSync('python3 tools/build_site.py', { cwd: path.join(__dirname, '..'), stdio: 'ignore' });
+    execSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')) + ' tools/build_site.py', { cwd: path.join(__dirname, '..'), stdio: 'ignore' });
     const { c: c2, p: p2 } = await mk(); let dialog = false; p2.on('dialog', () => { dialog = true; }); await p2.goto(srv.url + '/edifying-room.html'); await p2.waitForTimeout(500);
     ok('approved testimony shows name, country and issue; too-short entries are skipped', (await p2.$$('.tr-story')).length === 1 && /Ada, Ghana/.test(await p2.textContent('.tr-story footer')) && /grief/.test(await p2.textContent('.tr-story footer')));
     ok('testimony text is escaped (no HTML injection)', !dialog && !(await p2.$('.tr-story img')) && /<img/.test(await p2.textContent('.tr-story p')));
     await c2.close();
-  } finally { fs.writeFileSync(file, orig); execSync('python3 tools/build_site.py', { cwd: path.join(__dirname, '..'), stdio: 'ignore' }); }
+  } finally { fs.writeFileSync(file, orig); execSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')) + ' tools/build_site.py', { cwd: path.join(__dirname, '..'), stdio: 'ignore' }); }
 
   // 6. mobile
   { const { c: c3, p: p3 } = await mk({ viewport: { width: 360, height: 740 }, isMobile: true }); await p3.goto(srv.url + '/edifying-room.html'); await p3.waitForTimeout(600); await p3.click('[data-choose="counsellor"]'); await p3.waitForTimeout(500);
