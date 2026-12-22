@@ -40,7 +40,7 @@ ICON_PAUSE = ('<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true
 
 
 def hero_verse():
-    """The rotating scripture in the home hero: all 101 in order, one a minute (tools/src/hundred.js)."""
+    """The rotating scripture in the home hero: all 101 in order, each for a time set by its length, two minutes at most (tools/src/hundred.js)."""
     first = ITEMS[0]
     data = {'c': ['%s &middot; %s' % (ROMAN[c['n'] - 1], c['title']) for c in CATS],
             'v': [[i['n'], i['ref'], i['text'], CAT[i['cat']]['n'] - 1] for i in ITEMS]}

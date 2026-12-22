@@ -1,7 +1,7 @@
 'use strict';
-// The 100 Scriptures (101 passages): the data, the home carousel (60 s, in order, looping, pause/resume, prev/next,
+// The 100 Scriptures (101 passages): the data, the home carousel (time set by length, 2 min at most, in order, looping, pause/resume, prev/next,
 // hidden tab, off-screen, one timer), the permanent foundational scripture, the library (search, copy, share, deep links),
-// and phone/tablet/desktop layouts. The carousel's minute runs on Playwright's fake clock.
+// and phone/tablet/desktop layouts. The carousel's timer runs on Playwright's fake clock.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++; console.log('FAIL', n); } };
 const root = path.join(__dirname, '..');
@@ -38,44 +38,52 @@ const D = JSON.parse(fs.readFileSync(path.join(root, 'tools/src/hundred.json'), 
     const fd = await p.evaluate(() => ({ h: document.querySelector('#foundation .fd-h').textContent, ref: document.querySelector('#foundation .fd-ref').textContent.replace(/\s+/g, ' ').trim(), t: document.querySelector('#foundation .fd-text').textContent, after: document.getElementById('top').compareDocumentPosition(document.getElementById('foundation')) & 4, btn: document.querySelectorAll('#foundation button').length, tt: getComputedStyle(document.querySelector('#foundation .fd-h')).textTransform }));
     ok('the foundational scripture has its own section after the hero: heading, "Romans 12:2 \u2014 KJV", and the verse', /^The Foundational Scripture of Soul & Reason$/.test(fd.h) && fd.tt === 'uppercase' && fd.ref === 'Romans 12:2 \u2014 KJV' && fd.t === '\u201C' + I[10].text + '\u201D' && fd.after && fd.btn === 0);
 
-    await c.clock.fastForward(59000); ok('after 59 seconds the scripture has not changed', (await at(p)).i === 0);
+    const dw = (k) => p.evaluate((k) => document.getElementById('heroVerse')._carousel.dwell(k), k);
+    const D = await p.evaluate(() => { const v = JSON.parse(document.getElementById('hvData').textContent).v, f = document.getElementById('heroVerse')._carousel.dwell; return v.map((x, k) => ({ n: x[2].length, ms: f(k) })); });
+    const longest = Math.max(...D.map((x) => x.n));
+    ok('time on screen follows length: the longest passage gets exactly 2 minutes, none gets more', D.find((x) => x.n === longest).ms === 120000 && D.every((x) => x.ms <= 120000));
+    ok('longer passages never get less time than shorter ones, and none gets under 15 seconds', D.every((a) => D.every((b) => a.n <= b.n ? a.ms <= b.ms : true)) && D.every((x) => x.ms >= 15000));
+    ok('the time is proportional to the characters (same reading pace for all but the shortest)', D.filter((x) => x.ms > 15000).every((x) => Math.abs(x.ms - 120000 * x.n / longest) <= 1));
+    const d0 = await dw(0);
+    await c.clock.fastForward(d0 - 1000); ok('a second before its time is up, scripture 1 is still showing', (await at(p)).i === 0);
     await c.clock.fastForward(1500); s = await at(p);
-    ok('at 60 seconds it moves to scripture 2, Psalm 42:1\u20132, and the explore link follows it', s.i === 1 && s.ref === 'Psalm 42:1\u20132' && s.all === 'the-100-scriptures.html#s-2');
+    ok('when its time is up it moves to scripture 2, Psalm 42:1\u20132, and the explore link follows it', s.i === 1 && s.ref === 'Psalm 42:1\u20132' && s.all === 'the-100-scriptures.html#s-2');
     const geo0 = await p.evaluate(() => ({ h: document.getElementById('hvStage').offsetHeight, f: document.getElementById('foundation').getBoundingClientRect().top + scrollY }));
     await p.click('#hvNext'); await c.clock.fastForward(500); s = await at(p); ok('Next moves to scripture 3', s.i === 2 && s.ref === 'Psalm 103:1\u20135');
-    await c.clock.fastForward(58000); ok('Next started a fresh minute: nothing changes 58 seconds later', (await at(p)).i === 2);
-    await c.clock.fastForward(2500); ok('... and it moves on at the full minute', (await at(p)).i === 3);
+    const d2 = await dw(2);
+    await c.clock.fastForward(d2 - 2000); ok('Next started scripture 3 on its full time: nothing changes until it is nearly up', (await at(p)).i === 2);
+    await c.clock.fastForward(2500); ok('... and it moves on when its own time is up', (await at(p)).i === 3);
     await p.click('#hvPrev'); await c.clock.fastForward(500); ok('Previous goes back one', (await at(p)).i === 2);
     await p.click('#hvPause'); const pressed = await p.getAttribute('#hvPause', 'aria-pressed'), label = await p.getAttribute('#hvPause', 'aria-label');
     await c.clock.fastForward(300000); ok('Pause holds the scripture for five minutes and says so', (await at(p)).i === 2 && pressed === 'true' && label === 'Resume the scriptures');
-    await p.click('#hvPause'); await c.clock.fastForward(59000); ok('Resume gives the scripture a fresh minute', (await at(p)).i === 2 && (await p.getAttribute('#hvPause', 'aria-pressed')) === 'false');
+    await p.click('#hvPause'); await c.clock.fastForward(d2 - 1000); ok('Resume gives the scripture its full time again', (await at(p)).i === 2 && (await p.getAttribute('#hvPause', 'aria-pressed')) === 'false');
     await c.clock.fastForward(1500); ok('... then the carousel carries on by itself', (await at(p)).i === 3);
     await p.evaluate(() => document.getElementById('heroVerse')._carousel.go(10)); await c.clock.fastForward(500); s = await at(p);
     ok('Romans 12:2 also takes its place as scripture 11 in the carousel', s.ref === 'Romans 12:2' && /II \u00b7 The Mind, Intellect and Reason/.test(s.cat));
     const fd2 = await p.textContent('#foundation .fd-text'); ok('the foundational section never changes while the carousel turns', fd2 === fd.t);
     await p.evaluate(() => document.getElementById('heroVerse')._carousel.go(100)); await c.clock.fastForward(500); ok('scripture 101 is 3 John 1:2', (await at(p)).ref === '3 John 1:2');
-    await c.clock.fastForward(60500); s = await at(p); ok('after the last it loops back to scripture 1', s.i === 0 && s.ref === 'Genesis 2:7');
+    await c.clock.fastForward((await dw(100)) + 500); s = await at(p); ok('after the last it loops back to scripture 1', s.i === 0 && s.ref === 'Genesis 2:7');
     // the long passages: one steady stage, the passage scrolls inside it, the page below never moves
     const geo = [];
     for (const k of [85, 66, 0, 99]) { await p.evaluate((k) => document.getElementById('heroVerse')._carousel.go(k), k); await c.clock.fastForward(500); geo.push(await p.evaluate(() => { const st = document.getElementById('hvStage'); return { h: st.offsetHeight, f: document.getElementById('foundation').getBoundingClientRect().top + scrollY, scroll: st.classList.contains('hv-scroll'), tab: st.tabIndex, sh: st.scrollHeight, ch: st.clientHeight }; })); }
     ok('the stage keeps one height for every passage, so nothing below it moves', geo.every((g) => g.h === geo0.h && Math.abs(g.f - geo0.f) < 1));
     ok('Romans 7:15\u201325 is shown in full: it fits the stage, or scrolls inside it and can be scrolled by keyboard', geo.every((g) => (g.scroll && g.tab === 0 && g.sh > g.ch) || (!g.scroll && g.sh <= g.ch + 2)) && !geo[2].scroll);
-    // tab hidden: the minute stops, and no catch-up rush when it returns
+    // tab hidden: the time stops, and no catch-up rush when it returns
     await p.evaluate(() => document.getElementById('heroVerse')._carousel.go(5)); await c.clock.fastForward(500);
     await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
     await c.clock.fastForward(600000); ok('while the tab is hidden the scripture does not change (ten minutes)', (await at(p)).i === 5);
     await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => false }); document.dispatchEvent(new Event('visibilitychange')); });
-    await c.clock.fastForward(59000); ok('back on the tab, the minute carries on where it stopped, with no catch-up', (await at(p)).i === 5);
+    await c.clock.fastForward((await dw(5)) - 1000); ok('back on the tab, the time carries on where it stopped, with no catch-up', (await at(p)).i === 5);
     await c.clock.fastForward(1500); ok('... and it moves on just once', (await at(p)).i === 6);
     // scrolled away: it waits
     await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(400); await c.clock.fastForward(10);
     await c.clock.fastForward(300000); ok('scrolled out of sight, the carousel waits', (await at(p)).i === 6);
     await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(400); await c.clock.fastForward(10);
-    // one timer: hammer the controls, then exactly one step per minute
+    // one timer: hammer the controls, then exactly one step per scripture's time
     for (let k = 0; k < 6; k++) { await p.click('#hvPause'); }
     await p.click('#hvNext'); await p.click('#hvPrev'); await c.clock.fastForward(500); const base = (await at(p)).i;
-    await c.clock.fastForward(60000); const one = (await at(p)).i; await c.clock.fastForward(60000); const two = (await at(p)).i;
-    ok('no duplicate timers: after many presses it still moves exactly one step a minute', one === base + 1 && two === base + 2);
+    await c.clock.fastForward((await dw(base)) + 10); const one = (await at(p)).i; await c.clock.fastForward((await dw(base + 1)) + 10); const two = (await at(p)).i;
+    ok('no duplicate timers: after many presses it still moves exactly one step each time a scripture\'s time is up', one === base + 1 && two === base + 2);
     // copy and explore
     await p.click('#hvCopy'); await c.clock.fastForward(50); const clip = await p.evaluate(() => navigator.clipboard.readText()); s = await at(p);
     ok('Copy puts the passage, its reference and a link on the clipboard', clip.includes(s.ref + ' (KJV)') && clip.includes(s.text.slice(1, 40)) && clip.includes('the-100-scriptures.html#s-' + (s.i + 1)) && /Copied/.test(await p.textContent('#hvSay')));

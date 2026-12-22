@@ -1,7 +1,8 @@
 /* The 100 Scriptures (101 passages, tools/src/hundred.json).
-   1. Home: the hero carousel. One scripture at a time, in order, one minute each, looping from the last back to the first.
-      The minute counts only while the carousel can be seen: it stops while the tab is hidden or the carousel is scrolled away,
-      and carries on from where it stopped. One timer only; Previous, Next and Resume start a fresh minute. Pause holds it until Resume.
+   1. Home: the hero carousel. One scripture at a time, in order, looping from the last back to the first. Each stays up for a time
+      set by its length: the longest passage gets two minutes and the rest the same reading pace, never under fifteen seconds.
+      Its time counts only while the carousel can be seen: it stops while the tab is hidden or the carousel is scrolled away,
+      and carries on from where it stopped. One timer only; Previous, Next and Resume start its time afresh. Pause holds it until Resume.
    2. The library page: search across references, books, words and themes; copy and share each passage.
    No network calls; copying and sharing use the browser's own clipboard and share sheet. */
 (function () {
@@ -35,12 +36,14 @@
   if (hv && hv.classList.contains('hv-100')) (function () {
     var D; try { D = JSON.parse(document.getElementById('hvData').textContent); } catch (e) { return; }
     var V = D.v, C = D.c; if (!V || V.length < 2) return;
-    var STEP = 60000, OUT = RM ? 0 : 380;
+    // Time on screen follows the passage's length: the longest gets MAX, every other one the same pace, never less than MIN.
+    var MAX = 120000, MIN = 15000, OUT = RM ? 0 : 380, LONGEST = V.reduce(function (m, v) { return Math.max(m, v[2].length); }, 1);
+    function dwell(k) { return Math.min(MAX, Math.max(MIN, Math.round(MAX * V[k][2].length / LONGEST))); }
     var q = document.getElementById('hvText'), stage = document.getElementById('hvStage'), ref = document.getElementById('hvRef'), cat = document.getElementById('hvCat');
     var pos = document.getElementById('hvPos'), bar = document.getElementById('hvBar'), all = document.getElementById('hvAll'), sayEl = document.getElementById('hvSay');
     var pauseBtn = document.getElementById('hvPause'), PAUSE = pauseBtn.innerHTML;
     var PLAY = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9.3-5.8a.8.8 0 0 0 0-1.4L5.2 1.5A.8.8 0 0 0 4 2.2z" fill="currentColor"/></svg>';
-    var i = 0, held = false, inView = true, left = STEP, startedAt = 0, timer = 0, swap = 0;
+    var i = 0, held = false, inView = true, left = dwell(0), startedAt = 0, timer = 0, swap = 0;
 
     function lenClass(t) { var n = t.length; return n <= 170 ? 's' : n <= 360 ? 'm' : n <= 640 ? 'l' : 'xl'; }
     function paint(k) {
@@ -51,7 +54,7 @@
       stage.classList.toggle('hv-scroll', stage.scrollHeight > stage.clientHeight + 2);
       stage.tabIndex = stage.classList.contains('hv-scroll') ? 0 : -1;
     }
-    // The minute: one setTimeout at most, re-armed with whatever time is left.
+    // The timer: one setTimeout at most, re-armed with whatever time is left.
     function running() { return !held && inView && !document.hidden; }
     function stop() { if (timer) { clearTimeout(timer); timer = 0; left = Math.max(0, left - (Date.now() - startedAt)); } }
     function arm() {
@@ -60,9 +63,9 @@
       if (!on) return;
       startedAt = Date.now(); timer = setTimeout(function () { timer = 0; go(i + 1); }, left);
     }
-    function restartBar() { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; bar.style.animationDuration = STEP + 'ms'; }
+    function restartBar() { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; bar.style.animationDuration = dwell(i) + 'ms'; }
     function go(k) {
-      stop(); i = (k + V.length) % V.length; left = STEP;
+      stop(); i = (k + V.length) % V.length; left = dwell(i);
       clearTimeout(swap);
       if (!OUT) { paint(i); restartBar(); arm(); return; }
       hv.classList.add('hv-leaving');
@@ -95,7 +98,7 @@
       pauseBtn.setAttribute('aria-label', held ? 'Resume the scriptures' : 'Pause the scriptures');
       pauseBtn.innerHTML = held ? PLAY : PAUSE;
       q.setAttribute('aria-live', held ? 'polite' : 'off');
-      if (!held) { left = STEP; restartBar(); }   // Resume starts a fresh minute on the scripture in view
+      if (!held) { left = dwell(i); restartBar(); }   // Resume gives the scripture in view its full time again
       arm();
     });
     document.getElementById('hvPrev').addEventListener('click', function () { go(i - 1); });
@@ -110,7 +113,7 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[es.length - 1].isIntersecting; arm(); }, { threshold: 0.25 }).observe(hv);
     window.addEventListener('pagehide', stop);
     window.addEventListener('pageshow', function (e) { if (e.persisted) arm(); });
-    hv._carousel = { index: function () { return i; }, running: running, go: go };   // read by the browser tests
+    hv._carousel = { index: function () { return i; }, running: running, go: go, dwell: dwell };   // read by the browser tests
     arm();
   })();
 

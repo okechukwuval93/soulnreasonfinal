@@ -3059,8 +3059,9 @@ html[dir="rtl"] .hero-support{direction:ltr;unicode-bidi:isolate;text-align:righ
 /* hero: the foundational scripture and twenty more, one every five seconds */
 .hero-content .hero-sub{margin-left:auto;margin-right:auto}
 .hero-content .hero-ctas,.hero-content .hero-more{justify-content:center;text-align:center}
-.hero-verse{margin:clamp(30px,4.5vh,48px) auto 0;max-width:780px;padding:clamp(20px,3vh,30px) clamp(16px,3vw,36px) 18px;border-top:1px solid rgba(210,181,112,.35);border-bottom:1px solid rgba(210,181,112,.35);position:relative;text-align:center}
-.hero-verse::before{content:"\2726";position:absolute;top:-.8em;left:50%;transform:translateX(-50%);padding:0 14px;color:var(--gold-bright,#EBD596);background:#070D1E;font-size:15px;line-height:1.6}
+.hero-verse{margin:clamp(30px,4.5vh,48px) auto 0;max-width:780px;padding:clamp(20px,3vh,30px) clamp(16px,3vw,36px) 18px;position:relative;text-align:center}
+.hero-verse::before,.hero-verse::after{content:"";position:absolute;left:12%;right:12%;height:1px;background:linear-gradient(90deg,rgba(210,181,112,0),rgba(210,181,112,.55) 50%,rgba(210,181,112,0));pointer-events:none}
+.hero-verse::before{top:0}.hero-verse::after{bottom:0}
 .hero-verse .hv-k{display:block;font:600 11px/1.2 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-bright,#EBD596);margin-bottom:12px;transition:opacity .4s}
 .hero-content .hero-verse .hero-quote{margin:0 auto;font-size:clamp(19px,2.1vw,27px);line-height:1.5;letter-spacing:0;color:var(--gold-bright,#EBD596);max-width:none;quotes:none;padding:0;border:0;transition:opacity .45s ease}
 .hero-verse .hero-quote.hv-out{opacity:0}
@@ -3681,6 +3682,9 @@ h3,.wh-card h3,.ah-card h3,.bk-mini h3{font-weight:700}
 .hd-btn:hover,.hd-btn:focus-visible{color:var(--gold-bright,#EBD596);border-color:rgba(235,213,150,.7);outline:none}
 .hd-btn:focus-visible{outline:2px solid var(--gold-bright,#EBD596);outline-offset:2px}
 .hd-say{font-size:12.5px;color:var(--gold-bright,#EBD596)}
+
+/* The theme label stays for screen readers only; sighted visitors see just the scripture. */
+.hero-verse .hv-k{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* ===== Two departments, one institution =====================================================================
    The Edifying Room (data-room="edifying"): a reading room. Warm paper, serif display type, roman-numeral sections,
