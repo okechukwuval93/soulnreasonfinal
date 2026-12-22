@@ -77,6 +77,6 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
   // no-JS
   { const c4 = await b.newContext({ javaScriptEnabled: false }); const p4 = await c4.newPage(); await p4.goto(srv.url + '/space.html');
     ok('no-JS: explanation shown, page renders', await p4.isVisible('.sp-nojs')); await c4.close(); }
-  await b.close(); srv.close && srv.close();
-  console.log(`\n${pass} passed, ${fail} failed`); if (fail) { console.log(failed.join('\n')); process.exit(1); }
+  await b.close(); srv.server.close();
+  console.log(`\n${pass} passed, ${fail} failed`); if (fail) console.log(failed.join('\n')); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
