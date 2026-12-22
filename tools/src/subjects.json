@@ -39,6 +39,7 @@
   "question": "What is right, and what does it cost?",
   "blurb": "Love as sacrifice, commitment and truth; character that changes the atmosphere around it.",
   "items": [
+   "the-plunder-greed",
    "where-love-lives",
    "salt-and-light",
    "the-crowd-is-not-always-right"
@@ -67,7 +68,8 @@
    "when-the-lord-is-your-shepherd",
    "what-would-you-have-me-do",
    "spiritual-roles",
-   "the-plunder"
+   "the-plunder",
+   "the-plunder-greed"
   ]
  },
  {
@@ -82,6 +84,7 @@
    "spiritual-roles",
    "confirmation-bias",
    "the-plunder",
+   "the-plunder-greed",
    "when-the-lord-is-your-shepherd",
    "what-would-you-have-me-do",
    "cup-runneth-over",

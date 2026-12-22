@@ -124,7 +124,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
     const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500 }); const page = await ctx.newPage();
     await page.goto(srv.url + '/'); await page.waitForSelector('#latestBar:not([hidden])');
     const g = await page.evaluate(() => ({ href: document.getElementById('latestLink').href, bar: document.getElementById('latestBar').getBoundingClientRect(), nav: document.getElementById('siteNav').getBoundingClientRect(), card: !!document.getElementById('latestBar'), rel: document.getElementById('latestLink').rel, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
-    ok(label + ': latest notice shows and links to the new reading page in the same tab', /read-space\.html$/.test(g.href) && g.rel === '');
+    ok(label + ': latest notice shows and links to the new reading page in the same tab', /read-the-plunder-greed\.html$/.test(g.href) && g.rel === '');
     ok(label + ': notice sits above the nav without overlapping it', g.bar.bottom <= g.nav.top + 1 && g.card && g.sw <= g.cw);
     await page.click('#latestClose'); ok(label + ': dismiss hides it and the nav returns to the top', (await page.$eval('#siteNav', (e) => e.getBoundingClientRect().top)) < 2);
     await page.goto(srv.url + '/books.html'); await page.waitForTimeout(400);
@@ -143,22 +143,22 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
 
   // ---- carousels on the site + TikTok follow
   const slideCount = (id) => fs.readdirSync(path.join(PUB, 'assets/carousel/' + id)).filter((f) => /\.jpg$/.test(f)).length;
-  ok('home has twenty-two carousels (9 + 9 + 9 + 9 + 9 + 9 + 10 + 10 + 14 + 20 + 8 + 10 + 10 + 18 + 17 + 10 + 10 + 8 + 10 + 8 + 11 + 10 slides), every slide has alt text, files match, text versions present', slideCount('space') === 9 && slideCount('reality') === 9 && slideCount('consciousness') === 9 && slideCount('infinity') === 9 && slideCount('time-and-reality') === 9 && slideCount('the-nature-of-reality') === 9 && slideCount('cognitive-biases') === 10 && slideCount('the-crowd-is-not-always-right') === 10 && slideCount('when-the-lord-is-your-shepherd') === 14 && slideCount('what-would-you-have-me-do') === 20 && slideCount('salt-and-light') === 8 && slideCount('where-love-lives') === 10 && slideCount('spiritual-roles') === 10 && slideCount('fourteen-lives') === 18 && slideCount('gods-plan') === 17 && slideCount('beginning-of-wisdom') === 10 && slideCount('information-and-wisdom') === 10 && slideCount('the-plunder') === 8 && slideCount('temperament-not-destiny') === 10 && slideCount('confirmation-bias') === 8 && slideCount('the-becoming') === 11 && slideCount('cup-runneth-over') === 10 && (html.daily.match(/class="cs-slide"/g) || []).length === 238 && (html.daily.match(/<img src="assets\/carousel\/[a-z-]+\/slide-\d\d\.jpg" alt="[^"]{12,}/g) || []).length === 238 && (html.daily.match(/Read this carousel as text/g) || []).length === 22);
+  ok('home has twenty-three carousels (8 + 9 + 9 + 9 + 9 + 9 + 9 + 10 + 10 + 14 + 20 + 8 + 10 + 10 + 18 + 17 + 10 + 10 + 8 + 10 + 8 + 11 + 10 slides), every slide has alt text, files match, text versions present', slideCount('the-plunder-greed') === 8 && slideCount('space') === 9 && slideCount('reality') === 9 && slideCount('consciousness') === 9 && slideCount('infinity') === 9 && slideCount('time-and-reality') === 9 && slideCount('the-nature-of-reality') === 9 && slideCount('cognitive-biases') === 10 && slideCount('the-crowd-is-not-always-right') === 10 && slideCount('when-the-lord-is-your-shepherd') === 14 && slideCount('what-would-you-have-me-do') === 20 && slideCount('salt-and-light') === 8 && slideCount('where-love-lives') === 10 && slideCount('spiritual-roles') === 10 && slideCount('fourteen-lives') === 18 && slideCount('gods-plan') === 17 && slideCount('beginning-of-wisdom') === 10 && slideCount('information-and-wisdom') === 10 && slideCount('the-plunder') === 8 && slideCount('temperament-not-destiny') === 10 && slideCount('confirmation-bias') === 8 && slideCount('the-becoming') === 11 && slideCount('cup-runneth-over') === 10 && (html.daily.match(/class="cs-slide"/g) || []).length === 246 && (html.daily.match(/<img src="assets\/carousel\/[a-z-]+\/slide-\d\d\.jpg" alt="[^"]{12,}/g) || []).length === 246 && (html.daily.match(/Read this carousel as text/g) || []).length === 23);
   ok('"Follow Soul and Reason on TikTok for more" is on the home and Join pages and in the footer', /Follow Soul and Reason on TikTok for more/.test(html.daily) && /Follow Soul and Reason on TikTok for more/.test(html.join) && PAGES.every((p) => /Follow on TikTok/.test(html[p])));
   for (const [w, h, label, mob] of [[1366, 768, 'desktop', false], [390, 844, 'mobile', true]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: mob, hasTouch: mob }); const page = await ctx.newPage();
     await page.goto(srv.url + '/daily.html#latest-carousel'); await page.waitForTimeout(700);
     const A = '.cs-panel.is-active ';
     const g = await page.evaluate((A) => { const t = document.querySelector(A + '.cs-track').getBoundingClientRect(), f = document.querySelector(A + '.cs-follow'); return { w: t.width, h: t.height, href: f.href, rel: f.rel, tgt: f.target, count: document.querySelector(A + '.cs-count').textContent, prev: document.querySelector(A + '.cs-prev').disabled, active: document.querySelector('.cs-tab.is-active').textContent, panels: [...document.querySelectorAll('.cs-panel')].filter((p) => getComputedStyle(p).display !== 'none').length, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }; }, A);
-    ok(label + ': newest carousel (Space) shows first, square, slide 1 of 9, only one panel visible', /Space/.test(g.active) && /Newest/.test(g.active) && g.panels === 1 && Math.abs(g.w - g.h) < 2 && g.count === '01 / 09' && g.prev && g.sw <= g.cw);
+    ok(label + ': newest carousel (Plunder part 4) shows first, portrait, slide 1 of 8, only one panel visible', /Plunder: Part 4/.test(g.active) && /Newest/.test(g.active) && g.panels === 1 && Math.abs(g.h / g.w - 1.25) < 0.02 && g.count === '01 / 08' && g.prev && g.sw <= g.cw);
     ok(label + ': follow button opens TikTok safely', g.href === 'https://www.tiktok.com/@soulandreason2026' && g.tgt === '_blank' && /noopener/.test(g.rel));
     await page.click(A + '.cs-next'); await page.waitForTimeout(900); await page.click(A + '.cs-next'); await page.waitForTimeout(900);
-    ok(label + ': next button advances (03 / 09)', (await page.textContent(A + '.cs-count')) === '03 / 09');
+    ok(label + ': next button advances (03 / 08)', (await page.textContent(A + '.cs-count')) === '03 / 08');
     await page.focus(A + '.cs-track'); await page.keyboard.press('ArrowLeft'); await page.waitForTimeout(900);
-    ok(label + ': arrow keys move back (02 / 09)', (await page.textContent(A + '.cs-count')) === '02 / 09');
+    ok(label + ': arrow keys move back (02 / 08)', (await page.textContent(A + '.cs-count')) === '02 / 08');
     for (let i = 0; i < 20; i++) { await page.keyboard.press('ArrowRight'); await page.waitForTimeout(350); }
     await page.waitForTimeout(700);
-    ok(label + ': last slide disables Next (09 / 09)', (await page.textContent(A + '.cs-count')) === '09 / 09' && await page.$eval(A + '.cs-next', (e) => e.disabled));
+    ok(label + ': last slide disables Next (08 / 08)', (await page.textContent(A + '.cs-count')) === '08 / 08' && await page.$eval(A + '.cs-next', (e) => e.disabled));
     await page.click('#tab-the-becoming');
     ok(label + ': tabs switch between carousels (The Becoming 11 slides, then My cup runneth over 10), the others hide', (await page.textContent('.cs-panel.is-active .cs-count')) === '01 / 11' && (await page.$eval('#tab-the-becoming', (e) => e.getAttribute('aria-selected'))) === 'true' && !(await page.isVisible('#panel-confirmation-bias')));
     await page.focus('#tab-the-becoming'); await page.keyboard.press('ArrowRight');
@@ -167,11 +167,11 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
   }
   { const ctx = await b.newContext(); const page = await ctx.newPage(); await page.goto(srv.url + '/daily.html');
     await page.evaluate(() => document.querySelectorAll('.cs-slide img').forEach((i) => { i.loading = 'eager'; })); await page.waitForTimeout(5000);
-    ok('all 238 carousel images load', await page.$$eval('.cs-slide img', (imgs) => imgs.length === 238 && imgs.every((i) => i.complete && (i.naturalWidth === 1080 || i.naturalWidth === 1440))));
+    ok('all 246 carousel images load', await page.$$eval('.cs-slide img', (imgs) => imgs.length === 246 && imgs.every((i) => i.complete && (i.naturalWidth === 1080 || i.naturalWidth === 1440))));
     await page.goto(srv.url + '/join.html');
     ok('Join page follow band links to TikTok', (await page.$eval('.follow-band a', (a) => a.href)) === 'https://www.tiktok.com/@soulandreason2026'); await ctx.close(); }
   { const ctx = await b.newContext({ javaScriptEnabled: false }); const page = await ctx.newPage(); await page.goto(srv.url + '/daily.html');
-    ok('without JavaScript all twenty-two carousels are still present and scrollable', (await page.$$eval('.cs-panel', (p) => p.filter((x) => getComputedStyle(x).display !== 'none').length)) === 22); await ctx.close(); }
+    ok('without JavaScript all twenty-three carousels are still present and scrollable', (await page.$$eval('.cs-panel', (p) => p.filter((x) => getComputedStyle(x).display !== 'none').length)) === 23); await ctx.close(); }
 
   await b.close(); srv.server.close();
   console.log(`\n${pass}/${pass + fail} passed`); if (fail) { console.log('FAILED:', failed.join('; ')); process.exit(1); }
