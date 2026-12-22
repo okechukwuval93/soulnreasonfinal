@@ -11,12 +11,12 @@ let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PAS
   const decoded = (h, k) => decodeURIComponent((h.split(k + '=')[1] || '').split('&')[0]);
 
   // 1. without JavaScript everything stays visible
-  { const c = await b.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } }); const p = await c.newPage(); await p.goto(srv.url + '/edifying-room.html');
+  { const c = await b.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } }); const p = await c.newPage(); await p.goto(srv.url + '/be-heard.html');
     ok('no JS: both the direct panel and counsellor contacts are visible, chooser buttons are not', await p.isVisible('#tr-direct') && await p.isVisible('.tr-contact') && !(await p.isVisible('[data-choose]')));
     ok('no JS: testimony email fallback is there', await p.isVisible('#tmMount a[href^="mailto:"]')); await c.close(); }
 
   // 2. chooser with JS
-  const { c, p } = await mk(); await p.goto(srv.url + '/edifying-room.html'); await p.waitForSelector('[data-choose="direct"]:visible');
+  const { c, p } = await mk(); await p.goto(srv.url + '/be-heard.html'); await p.waitForSelector('[data-choose="direct"]:visible');
   ok('chooser asks who to message, with two choices', /Who would you like to message/.test(await p.textContent('#tr-message')) && (await p.$$('[data-choose]')).length === 2);
   ok('before a choice is made, the direct panel is hidden but counsellor contact buttons are visible on every card', !(await p.isVisible('#tr-direct')) && (await p.$$eval('.tr-contact', (e) => e.filter((x) => x.offsetParent).length)) === 14);
   await p.click('[data-choose="direct"]');
@@ -40,7 +40,7 @@ let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PAS
   // 4. switched on
   const up = await upstash.start(); const KEY = crypto.randomBytes(32).toString('hex');
   Object.assign(process.env, { UPSTASH_REDIS_REST_URL: up.url, UPSTASH_REDIS_REST_TOKEN: 'test-token', TEARING_ROOM_KEY: KEY, TESTIMONY_OPEN: '1', CLARITY_HASH_SALT: 'x' });
-  const M = await mk(); const q = M.p; await q.goto(srv.url + '/edifying-room.html'); await q.waitForSelector('#tmMount button');
+  const M = await mk(); const q = M.p; await q.goto(srv.url + '/be-heard.html'); await q.waitForSelector('#tmMount button');
   await q.click('#tmMount button'); await q.waitForSelector('#tmStory');
   ok('form asks for testimony, issue, name, country, name display, optional email, consent', !!(await q.$('#tmIssue')) && !!(await q.$('#tmName')) && !!(await q.$('#tmCountry')) && !!(await q.$('#tmEmail')) && !!(await q.$('#tmConsent')) && (await q.$$('input[name=tmShow]')).length === 3);
   ok('name appears as Anonymous by default', await q.isChecked('input[name=tmShow][value=anonymous]'));
@@ -62,14 +62,14 @@ let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PAS
   try {
     fs.writeFileSync(file, JSON.stringify([{ name: 'Ada', country: 'Ghana', issue: 'grief', story: 'Listened to at last. <img src=x onerror=alert(1)> I sleep again.' }, { name: 'Anonymous', country: '', issue: '', story: 'short' }]));
     execSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')) + ' tools/build_site.py', { cwd: path.join(__dirname, '..'), stdio: 'ignore' });
-    const { c: c2, p: p2 } = await mk(); let dialog = false; p2.on('dialog', () => { dialog = true; }); await p2.goto(srv.url + '/edifying-room.html'); await p2.waitForTimeout(500);
+    const { c: c2, p: p2 } = await mk(); let dialog = false; p2.on('dialog', () => { dialog = true; }); await p2.goto(srv.url + '/be-heard.html'); await p2.waitForTimeout(500);
     ok('approved testimony shows name, country and issue; too-short entries are skipped', (await p2.$$('.tr-story')).length === 1 && /Ada, Ghana/.test(await p2.textContent('.tr-story footer')) && /grief/.test(await p2.textContent('.tr-story footer')));
     ok('testimony text is escaped (no HTML injection)', !dialog && !(await p2.$('.tr-story img')) && /<img/.test(await p2.textContent('.tr-story p')));
     await c2.close();
   } finally { fs.writeFileSync(file, orig); execSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')) + ' tools/build_site.py', { cwd: path.join(__dirname, '..'), stdio: 'ignore' }); }
 
   // 6. mobile
-  { const { c: c3, p: p3 } = await mk({ viewport: { width: 360, height: 740 }, isMobile: true }); await p3.goto(srv.url + '/edifying-room.html'); await p3.waitForTimeout(600); await p3.click('[data-choose="counsellor"]'); await p3.waitForTimeout(500);
+  { const { c: c3, p: p3 } = await mk({ viewport: { width: 360, height: 740 }, isMobile: true }); await p3.goto(srv.url + '/be-heard.html'); await p3.waitForTimeout(600); await p3.click('[data-choose="counsellor"]'); await p3.waitForTimeout(500);
     ok('mobile: no horizontal scroll', await p3.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await c3.close(); }
 
   await b.close(); await up.close(); srv.server.close();

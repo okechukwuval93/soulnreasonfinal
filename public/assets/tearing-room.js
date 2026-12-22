@@ -34,7 +34,7 @@
     var w = el('div'); w.appendChild(head(WELCOME[0]));
     WELCOME.slice(1).forEach(function(t){ w.appendChild(el('p', 'tr-p', t)); });
     var note = el('p', 'tr-note'); note.appendChild(el('strong', '', 'Before you begin. ')); note.appendChild(document.createTextNode('What you share is confidential. We will not share it without your permission unless someone is at risk of serious harm or the law requires it, and we will tell you first wherever we safely can. This is human listening and guidance, not clinical treatment or an emergency service. '));
-    var rd = el('a', 'tr-link', 'How the Edifying Room works'); rd.href = 'edifying-room.html'; note.appendChild(rd); w.appendChild(note);
+    var rd = el('a', 'tr-link', 'How the Edifying Room works'); rd.href = 'be-heard.html'; note.appendChild(rd); w.appendChild(note);
     w.appendChild(emergency());
     var list = el('div', 'tr-opts');
     if (!state.checked) { list.appendChild(el('p', 'tr-status', 'Checking whether requests are open…')); }
@@ -53,7 +53,7 @@
   function notReady(){
     var w = el('div'); w.appendChild(head('That is completely fine.'));
     w.appendChild(el('p', 'tr-p', 'You do not need to explain anything, give your name, or decide anything today. Nothing has been collected from you.'));
-    var a = el('a', 'btn btn-primary tr-btn', 'Read how the Edifying Room works'); a.href = 'edifying-room.html'; w.appendChild(a);
+    var a = el('a', 'btn btn-primary tr-btn', 'Read how the Edifying Room works'); a.href = 'be-heard.html'; w.appendChild(a);
     var b = el('button', 'btn btn-ghost tr-btn', 'Close'); b.type = 'button'; b.addEventListener('click', close); w.appendChild(b); w.appendChild(emergency()); show(w);
   }
   function field(id, label, ctrl, hint){ var d = el('div', 'tr-f'); var l = el('label', '', label); l.htmlFor = id; d.appendChild(l); if (hint) { var h = el('span', 'tr-hint', hint); h.id = id + 'H'; ctrl.setAttribute('aria-describedby', h.id); d.appendChild(h); } ctrl.id = id; d.appendChild(ctrl); return d; }

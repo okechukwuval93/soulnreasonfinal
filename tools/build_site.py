@@ -3,6 +3,7 @@
 Run:  python3 tools/build_site.py
 """
 import re, os, sys, json, shutil
+import hundred as H100   # the 100 Scriptures: one data source for the home carousel, the foundational scripture and the library
 CREDIT_HTML = '''<p class="footer-credit" translate="no"><span class="fcr-seal" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><circle class="fcr-circ" cx="32" cy="32" r="30"/><circle class="fcr-circ" cx="32" cy="32" r="17.5"/><g class="fcr-ring"><defs><path id="crArc" d="M32 32m-23.5 0a23.5 23.5 0 1 1 47 0a23.5 23.5 0 1 1 -47 0"/></defs><text><textPath href="#crArc" textLength="145" lengthAdjust="spacing">DESIGNED BY · OKECHUKWU VALENTINE · </textPath></text></g><text class="fcr-mono" x="32" y="38.5">OV</text></svg></span><span class="fcr-txt"><span class="fcr-lab">Designed by</span><em>Okechukwu Valentine</em><svg class="fcr-flo" viewBox="0 0 200 12" aria-hidden="true" focusable="false"><path d="M2 8.5C28 1.5 46 12 78 6.5S138 2 198 7"/></svg></span></p>'''
 CREDIT_CSS = ''.join(l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src', 'credit.css'), encoding='utf-8'))
 
@@ -49,13 +50,15 @@ base_css = re.sub(r'/\* =+\s*PRODUCTION NOTES.*?=+ \*/', '', base_css, flags=re.
 PAGES = {
  'index':       dict(file='index.html',       title='Soul and Reason — Where the Mind Meets the Soul', desc='Where the Mind Meets the Soul: philosophy, psychology and Scripture together, with a private Edifying Room, a reflective Clarity Desk and the book Y.O.U.'),
  'daily':       dict(file='daily.html',       title='Insights, news and carousels — Soul and Reason', desc='Today\'s reading of The Word, what is new, and every swipeable carousel with its reading series and a text version of each slide.'),
- 'support':     dict(file='support.html',     title='Get support — Soul and Reason', desc='A private Edifying Room read by a real person, and the Clarity Desk: guided paths with honest questions, Scripture and practical next steps for a heavy situation.'),
+ 'edifying':    dict(file='edifying-room.html', title='The Edifying Room — Soul and Reason', desc='The Edifying Room: a library for the expansion of thought. Reflections and essays across philosophy, psychology, metaphysics, spirituality, ethics and Scripture, with series to follow and a private room to be heard.'),
+ 'desk':        dict(file='clarity-desk.html', title='Clarity Desk — Soul and Reason', desc='Clarity Desk: where questions meet understanding. A workspace to interrogate ideas, examine perspectives and think a question through, with guided paths written by Soul and Reason.'),
  'books':       dict(file='books.html',       title='Books — Soul and Reason', desc='Y.O.U. by Okechukwu Valentine, available now with a free sample, and the titles in preparation.'),
  'institution': dict(file='institution.html', title='The Institution — Soul and Reason', desc='Publishing House, Academy, Research Institute: the phases being built, and an honest account of what exists today.'),
  'about':       dict(file='about.html',       title='About — Soul and Reason', desc='The philosophy, mission and founder behind Soul and Reason: where the mind meets the soul.'),
  'join':        dict(file='join.html',         title='Join — Soul and Reason', desc='Get each new carousel in your inbox, find your place, support the work or partner with the movement.'),
  'space':       dict(file='space.html',       title='My Space — Soul and Reason', desc='Your private corner of Soul and Reason: saved slides, where you left off, and reflections that stay on your own device. No account needed.'),
- 'tearing':     dict(file='edifying-room.html', title='The Edifying Room — Soul and Reason', desc='A private place to be heard. How the Edifying Room works, what it is and is not, how your information is handled, and what is and is not available yet.'),
+ 'tearing':     dict(file='be-heard.html', title='Be heard: the private room of the Edifying Room — Soul and Reason', desc='A private place to be heard. How the Edifying Room works, what it is and is not, how your information is handled, and what is and is not available yet.'),
+ 'hundred':     dict(file='the-100-scriptures.html', title='The 100 Scriptures — Soul and Reason', desc='The foundational scripture of Soul and Reason, Romans 12:2, and the 100 Scriptures: passages in ten themes from the nature of the soul to eternity, quoted in full from the King James Version, with search.'),
  'scriptures':  dict(file='scriptures.html',  title='The 300 Scriptures — Soul and Reason', desc='Three hundred passages for the formation of mind and soul, in ten themes, quoted in full from the King James Version.'),
  'account':     dict(file='account.html',     title='Your account — Soul and Reason', desc='Sign in to Soul and Reason, create an account, or reset your password.'),
  'movement':    dict(file='support-the-movement.html', title='Support the Movement — Soul and Reason', desc='Give to Soul and Reason in Bitcoin, Ether, USDT, USDC or Solana, or sponsor a programme. Every gift is checked on the public blockchain before it is counted.'),
@@ -190,14 +193,17 @@ def nav(key):
                 h, ' target="_blank" rel="noopener"' if h.startswith('http') else '', t,
                 ' <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span>' if h.startswith('http') else '',
                 f'<span class="dd-d">{d}</span>' if d else '') for h, t, d in items)
-        parts.append(f'<div class="dd" data-dd><a href="{href}" class="dd-top"{cur}>{label}</a><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-{mid}" aria-label="{label.replace("&amp;","and")} menu">{CHEV}</button><div class="dd-panel" id="dd-{mid}" role="menu" aria-label="{label.replace("&amp;","and")}">{lis}</div></div>')
+        top = label.replace(' &amp; Publications', '<span class="nav-long"> &amp; Publications</span>')
+        parts.append(f'<div class="dd" data-dd><a href="{href}" class="dd-top"{cur}>{top}</a><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-{mid}" aria-label="{label.replace("&amp;","and")} menu">{CHEV}</button><div class="dd-panel" id="dd-{mid}" role="menu" aria-label="{label.replace("&amp;","and")}">{lis}</div></div>')
         mlis = ''.join('<a href="%s"%s>%s</a>' % (h, ' target="_blank" rel="noopener"' if h.startswith('http') else '', t + (' &#8599;' if h.startswith('http') else '')) for h, t, d in items)
         mparts.append(f'<details class="mp-group"><summary>{label}</summary><a href="{href}" class="mp-all"{cur}>Overview</a>{mlis}</details>')
+    parts.insert(1, f'<a href="edifying-room.html"{active(["edifying", "tearing"])} class="nav-room">Edifying Room</a>')
+    parts.insert(2, f'<a href="clarity-desk.html"{active(["desk"])} class="nav-desk">Clarity Desk</a>')
     parts.append(f'<a href="institution.html#academy"{active(["institution"])} class="nav-academy">Academy</a>')
     mparts.append('<a href="institution.html#academy" class="mp-top">Academy</a>')
     links = '\n    '.join(parts)
     mlinks = '\n    '.join(mparts)
-    sup_cur = ' aria-current="page"' if key == 'support' else ''
+    sup_cur = ' aria-current="page"' if key == 'tearing' else ''
     return f'''<header class="site-nav" id="siteNav">
   <a href="index.html" class="brand" aria-label="Soul and Reason, home"><img src="assets/img/brand-mark.png" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name" translate="no">SOUL <em>and</em> REASON</span><span class="brand-desc">WHERE THE MIND MEETS THE SOUL</span></span></a>
   <nav class="links" aria-label="Main">
@@ -207,7 +213,7 @@ def nav(key):
     <button class="nav-icon-btn" id="navSearchToggle" aria-label="Search" aria-expanded="false" aria-controls="navSearchPanel"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm9 2l-5.2-5.2"/></svg></button>
     <a href="account.html" class="nav-account" data-account-link{' aria-current="page"' if key == 'account' else ''}>Sign in</a>
     <div class="acct-menu" data-account-menu hidden></div>
-    <a href="support.html" class="nav-support-link"{sup_cur}>Get support</a>
+    <a href="be-heard.html" class="nav-support-link"{sup_cur}>Get support</a>
     <a href="join.html" class="nav-support nav-explore">Explore the Movement</a>
   </div>
   <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobilePanel">&#9776;</button>
@@ -221,12 +227,13 @@ def nav(key):
   <div class="mobile-panel-links">
     {mlinks}
     <a href="join.html" class="nav-support">Explore the Movement</a>
-    <a href="support.html" class="mp-top mp-sup"{sup_cur}>Get support</a>
+    <a href="be-heard.html" class="mp-top mp-sup"{sup_cur}>Get support</a>
     <a href="account.html" class="mp-top mp-account" data-account-link>Sign in</a>
     <div class="mp-acct" data-account-mobile hidden></div>
     <div class="mp-sub">Quick doors</div>
-    <a href="support.html#edifying-room" class="mp-small nav-tearing">The Edifying Room</a>
-    <a href="support.html#clarity-desk" class="mp-small">Clarity Desk</a>
+    <a href="edifying-room.html" class="mp-small nav-tearing">The Edifying Room</a>
+    <a href="clarity-desk.html" class="mp-small">Clarity Desk</a>
+    <a href="be-heard.html" class="mp-small">Talk to a counsellor</a>
     <a href="support-the-movement.html" class="mp-small">Support the Movement</a>
     <a href="https://payhip.com/okechukwuvalentine" class="mp-small" target="_blank" rel="noopener">Payhip store &#8599;</a>
     <a href="https://selar.com/m/okechukwu-valentine1" class="mp-small" target="_blank" rel="noopener">Selar store &#8599;</a>
@@ -240,13 +247,13 @@ def bottombar(key):
     # script runs) and kept in step by site.js: on the support page it follows the section on screen; it also follows taps,
     # back/forward, refreshes, direct links and the account swap of the third button. Anywhere else, the Edifying Room keeps it.
     # data-bb-match: the pages (and page#section) each button stands for; without it, the button's own href decides.
-    on = {'join': 2, 'space': 2}.get(key, 0)
+    on = {'join': 2, 'space': 2, 'desk': 1}.get(key, 0)
     def a(i, href, icon, label, match='', extra=''):
-        return (f'<a href="{href}" class="{"bb-primary" if i == on else ""}"{" aria-current=\"page\"" if i == on and key in ("join", "space", "tearing") else ""}'
+        return (f'<a href="{href}" class="{"bb-primary" if i == on else ""}"{" aria-current=\"page\"" if i == on and key in ("join", "space", "edifying", "tearing", "desk") else ""}'
                 f'{f" data-bb-match=\"{match}\"" if match else ""}{extra}>{icon}<span>{label}</span></a>')
     return ('<nav class="bottombar" aria-label="Quick actions">'
-            + a(0, 'support.html#edifying-room', ICON_HEART, 'Edifying Room', match='support#edifying-room edifying-room')
-            + a(1, 'support.html#clarity-desk', ICON_CHAT, 'Clarity Desk', match='support#clarity-desk')
+            + a(0, 'edifying-room.html', ICON_HEART, 'Edifying Room', match='edifying-room be-heard')
+            + a(1, 'clarity-desk.html', ICON_CHAT, 'Clarity Desk', match='clarity-desk')
             + a(2, 'join.html#newsletter', ICON_MAIL, 'Get updates', extra=' data-bb-account')   # signed in: My Space, or Desk for the care team (member.js)
             + '</nav>\n')
 
@@ -285,8 +292,9 @@ FOOTER_TPL = '''<footer id="contact" class="site-footer">
       </details>
       <details class="footer-col" open>
         <summary><h4 role="heading" aria-level="2">Connect</h4></summary>
-        <a href="support.html">Get support</a>
         <a href="edifying-room.html">The Edifying Room</a>
+        <a href="clarity-desk.html">Clarity Desk</a>
+        <a href="be-heard.html">Get support: be heard</a>
         <a href="join.html">Join the movement</a>
         <a href="support-the-movement.html">Support the Movement</a>
         <a href="mailto:soulandreason2026@gmail.com?subject=Soul%20and%20Reason%20Edifying%20Room&amp;body=Hello%20there%2C%20I%27m%20reaching%20out%20to%20you%20from%20Soul%20and%20Reason%20Edifying%20Room">Email Us</a>
@@ -350,7 +358,7 @@ FOOTER = FOOTER_TPL.replace('@@NEWS@@', NEWS)
 def footer(k):
     return FOOTER_TPL.replace('@@NEWS@@', '' if (k == 'join' or k.startswith('the-word')) else NEWS)
 
-FAB = '<a href="edifying-room.html" id="trFab" class="tr-fab" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Talk to someone</span></a>\n'
+FAB = '<a href="be-heard.html" id="trFab" class="tr-fab" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Talk to someone</span></a>\n'
 
 def tail(key, scripts=()):
     s = FAB + '<script defer src="assets/site.js"></script>\n<script defer src="assets/member.js"></script>\n<script defer src="assets/tearing-room.js"></script>\n<script defer src="assets/depth.js"></script>\n<script defer src="assets/campaign.js"></script>\n'
@@ -896,9 +904,9 @@ REACH_SHEET = '''
     <div class="reach-opts">
       <a class="btn btn-primary" href="%(wa)s" target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
       <a class="btn btn-ghost" href="%(em)s">Email</a>
-      <a class="btn btn-ghost" href="edifying-room.html#tr-team">Meet the counsellors</a>
+      <a class="btn btn-ghost" href="be-heard.html#tr-team">Meet the counsellors</a>
     </div>
-    <p class="reach-fine">Prefer to write privately? <a href="edifying-room.html">Enter the Edifying Room</a>. This is not an emergency service: in danger or crisis, please contact your local emergency services first.</p>
+    <p class="reach-fine">Prefer to write privately? <a href="be-heard.html">Write to a counsellor in the Edifying Room</a>. This is not an emergency service: in danger or crisis, please contact your local emergency services first.</p>
   </div>
 </div>
 ''' % REACH
@@ -952,16 +960,10 @@ def build_home():
     <p class="hero-sub">What is real? Who am I? What is right? Soul and Reason answers the questions we carry into every decision &mdash; philosophy, psychology, metaphysics, spirituality, morality and Scripture meeting in one place, so the whole person is renewed.</p>
     <div class="hero-ctas">
       <a href="join.html#paths" class="btn btn-primary" id="heroPrimary">Find your path</a>
-      <a href="edifying-room.html#tr-team" class="btn btn-reach" data-reach id="heroReach"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg>Reach out to a counsellor</a>
+      <a href="be-heard.html#tr-team" class="btn btn-reach" data-reach id="heroReach"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg>Reach out to a counsellor</a>
     </div>
-    <p class="hero-more"><a href="#subjects" id="heroSecondary">Explore the six subjects</a><span class="hm-dot" aria-hidden="true"> · </span><span class="hm-heavy">Carrying something heavy? <a href="support.html#edifying-room">Enter the Edifying Room</a></span></p>
-    <figure class="hero-verse" id="heroVerse" aria-label="Scripture, KJV">
-      <span class="hv-k">The foundational scripture</span>
-      <blockquote class="hero-quote" id="hvText" translate="no" lang="en">&ldquo;And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.&rdquo;</blockquote>
-      <figcaption class="hv-ref"><cite id="hvRef">Romans 12:2</cite> <span class="hv-kjv">KJV</span></figcaption>
-      <div class="hv-ctl" hidden><button type="button" class="hv-btn" id="hvPrev" aria-label="Previous scripture">&#8249;</button><button type="button" class="hv-btn" id="hvPause" aria-label="Pause the scriptures" aria-pressed="false"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.4" height="12" rx="1" fill="currentColor"/><rect x="9.6" y="2" width="3.4" height="12" rx="1" fill="currentColor"/></svg></button><button type="button" class="hv-btn" id="hvNext" aria-label="Next scripture">&#8250;</button><span class="hv-n" id="hvN" aria-hidden="true">1 / 21</span><span class="hv-bar" aria-hidden="true"><i id="hvBar"></i></span></div>
-      <script type="application/json" id="hvData">[["Romans 12:2", "And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God."], ["3 John 1:2", "Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth."], ["Proverbs 4:23", "Keep thy heart with all diligence; for out of it are the issues of life."], ["Isaiah 26:3", "Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee."], ["2 Timothy 1:7", "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."], ["Proverbs 3:5–6", "Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths."], ["Philippians 4:8", "Finally, brethren, whatsoever things are true, whatsoever things are honest, whatsoever things are just, whatsoever things are pure, whatsoever things are lovely, whatsoever things are of good report; if there be any virtue, and if there be any praise, think on these things."], ["Ephesians 4:23–24", "And be renewed in the spirit of your mind; And that ye put on the new man, which after God is created in righteousness and true holiness."], ["Colossians 3:2", "Set your affection on things above, not on things on the earth."], ["Proverbs 23:7", "For as he thinketh in his heart, so is he."], ["James 1:5", "If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him."], ["Psalm 119:105", "Thy word is a lamp unto my feet, and a light unto my path."], ["Psalm 23:1–3", "The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul: he leadeth me in the paths of righteousness for his name's sake."], ["Psalm 42:5", "Why art thou cast down, O my soul? and why art thou disquieted within me? hope thou in God: for I shall yet praise him for the help of his countenance."], ["Psalm 62:1–2", "Truly my soul waiteth upon God: from him cometh my salvation. He only is my rock and my salvation; he is my defence; I shall not be greatly moved."], ["Psalm 107:9", "For he satisfieth the longing soul, and filleth the hungry soul with goodness."], ["Matthew 11:28–29", "Come unto me, all ye that labour and are heavy laden, and I will give you rest. Take my yoke upon you, and learn of me; for I am meek and lowly in heart: and ye shall find rest unto your souls."], ["Mark 8:36–37", "For what shall it profit a man, if he shall gain the whole world, and lose his own soul? Or what shall a man give in exchange for his soul?"], ["Matthew 22:37", "Jesus said unto him, Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind."], ["John 8:32", "And ye shall know the truth, and the truth shall make you free."], ["Proverbs 18:15", "The heart of the prudent getteth knowledge; and the ear of the wise seeketh knowledge."]]</script>
-    </figure>
+    <p class="hero-more"><a href="#subjects" id="heroSecondary">Explore the six subjects</a><span class="hm-dot" aria-hidden="true"> · </span><span class="hm-heavy">Carrying something heavy? <a href="be-heard.html#edifying-room">Enter the Edifying Room</a></span></p>
+    @@HV100@@
     <div class="hero-pillars" aria-label="The six subjects">@@PILLARS@@</div>
   </div>
 </section>
@@ -998,12 +1000,12 @@ def build_home():
       <p class="lede">A spiritual and mental support space to help renew your mind and keep your soul right again. Choose the kind of help that fits tonight.</p>
     </div>
     <div class="hub reveal">
-      <div class="hub-card human"><div class="k">A real person</div><h3>The Edifying Room</h3><p>Write privately. A member of the Soul and Reason team reads it personally &mdash; no bot, no queue. One line is enough.</p><a class="go" href="support.html#edifying-room">Enter the Edifying Room</a></div>
-      <div class="hub-card"><div class="k">Guided and curated</div><h3>Clarity Desk</h3><p>Bring one situation. A guided path asks the questions that matter and gives Scripture and practical next steps you can copy and keep.</p><a class="go" href="support.html#clarity-desk">Open the Clarity Desk</a></div>
-      <div class="hub-card"><div class="k">Talk now</div><h3>Reach us directly</h3><p>WhatsApp is usually the fastest way to reach someone. Email works too. Every message is read by a person.</p><a class="go" href="support.html#talk-to-a-person">Contact options</a></div>
+      <div class="hub-card human"><div class="k">A real person</div><h3>Be heard</h3><p>Write privately. A member of the Soul and Reason team reads it personally &mdash; no bot, no queue. One line is enough.</p><a class="go" href="be-heard.html#edifying-room">Write to the team</a></div>
+      <div class="hub-card"><div class="k">Guided and curated</div><h3>Clarity Desk</h3><p>Bring one situation. A guided path asks the questions that matter and gives Scripture and practical next steps you can copy and keep.</p><a class="go" href="clarity-desk.html">Open the Clarity Desk</a></div>
+      <div class="hub-card"><div class="k">Talk now</div><h3>Reach us directly</h3><p>WhatsApp is usually the fastest way to reach someone. Email works too. Every message is read by a person.</p><a class="go" href="be-heard.html#talk-to-a-person">Contact options</a></div>
     </div>
     <div class="reach-strip reveal" id="reach-strip"><div><div class="k">Prefer to message a counsellor directly?</div><p>One message is enough. It opens with a short hello already written for you.</p></div>
-      <div class="reach-btns"><a class="btn btn-primary" href="%(wa)s" target="_blank" rel="noopener">WhatsApp a counsellor</a><a class="btn btn-ghost" href="%(em)s">Email a counsellor</a><a class="link" href="edifying-room.html#tr-team">Meet the counsellors</a></div></div>
+      <div class="reach-btns"><a class="btn btn-primary" href="%(wa)s" target="_blank" rel="noopener">WhatsApp a counsellor</a><a class="btn btn-ghost" href="%(em)s">Email a counsellor</a><a class="link" href="be-heard.html#tr-team">Meet the counsellors</a></div></div>
     <p class="crisis-note reveal"><strong>In danger or crisis right now?</strong> Please contact your local emergency services or a crisis line first. Our inbox is not monitored in real time, and the Clarity Desk offers guided reflection, not emergency help.</p>
   </div>
 </section>
@@ -1022,7 +1024,7 @@ def build_home():
     <div class="ai-seal reveal" aria-hidden="true"><svg viewBox="0 0 200 250" focusable="false"><path class="is-arch" d="M14 242V118a86 86 0 0 1 172 0v124"/><path class="is-arch is-arch2" d="M36 242V120a64 64 0 0 1 128 0v122"/><path class="is-base" d="M0 242H200"/></svg><img src="assets/img/emblem.png" alt="" width="307" height="400" loading="lazy" decoding="async"></div>
     <div class="reveal"><div class="eyebrow">THE CLARITY DESK</div><h2 id="ai-h">Guidance, honestly labelled.</h2>
     <p>The Clarity Desk walks with you through one situation at a time: a short explanation, honest questions, Scripture in the King James Version and practical next steps you can keep. Its guided paths are written by Soul and Reason, not generated by AI, and nothing you type into them leaves your device. It is not a therapist, doctor or pastor.</p>
-    <p class="ai-links"><a class="btn btn-primary" href="support.html#clarity-desk">Open the Clarity Desk</a><a class="link" href="support.html#edifying-room">Or write to a real person</a></p></div>
+    <p class="ai-links"><a class="btn btn-primary" href="clarity-desk.html">Open the Clarity Desk</a><a class="link" href="be-heard.html#edifying-room">Or write to a real person</a></p></div>
   </div>
 </section>
 '''
@@ -1044,17 +1046,19 @@ def build_home():
       <a class="ah-card" href="daily.html#insights"><div class="k">Insights</div><h3>Reflections to read slowly</h3><p>Verse by verse, idea by idea, each with its full text.</p><span class="go">Read the reflections &rarr;</span></a>
       <a class="ah-card" href="about.html#the-idea"><div class="k">The idea</div><h3>Reason builds. Soul gives it life.</h3><p>Why the mind and the soul were never meant to be separated.</p><span class="go">Read the idea &rarr;</span></a>
       <a class="ah-card" href="institution.html#academy"><div class="k">The Academy</div><h3>Being built in the open</h3><p>Not open yet. See the shape it is taking and its honest status.</p><span class="go">See the Academy &rarr;</span></a>
-      <a class="ah-card" href="support.html#clarity-desk"><div class="k">The Clarity Desk</div><h3>Guided paths, honestly labelled</h3><p>Curated guidance for one situation at a time. Not a therapist, doctor or pastor.</p><span class="go">Open the Clarity Desk &rarr;</span></a>
+      <a class="ah-card" href="clarity-desk.html"><div class="k">The Clarity Desk</div><h3>Guided paths, honestly labelled</h3><p>Curated guidance for one situation at a time. Not a therapist, doctor or pastor.</p><span class="go">Open the Clarity Desk &rarr;</span></a>
     </div>
   </div>
 </section>
 '''
-    body = hero + DIV.join(['', living_section(), RESUME, today_section(True), build_subjects_home(), books, hub, more, closing]) + REACH_SHEET + '</main>\n'
+    body = hero + DIV + H100.foundation() + DIV.join(['', living_section(), RESUME, today_section(True), build_subjects_home(), books, hub, more, closing]) + REACH_SHEET + '</main>\n'
 
+    body = body.replace('@@HV100@@', H100.hero_verse())
     return body.replace('@@PILLARS@@', ''.join('<a href="subject-%s.html">%s</a>' % (v, k) for k, v in SUBJ_FOR_NAME.items()))
 
 # ================================================================= SUPPORT
-def build_support():
+def _wing_parts():
+    # The private room's request form (the old support page's #edifying-room section) and the direct-contact block.
     tr = sec('tearing-room').replace('id="tearing-room"', 'id="edifying-room"', 1)
     faq_m = re.search(r'\s*<div class="tearing-faq reveal">.*?</div>\s*(?=<p class="line reveal">)', tr, re.S)
     assert faq_m
@@ -1068,11 +1072,6 @@ def build_support():
       <summary>Questions people ask first (6)</summary>
       ''' + faq + '''
     </details>
-    <div class="tr-team reveal" id="tr-team">
-      <div class="k">Who reads what you send</div>
-      <h3>The Soul and Reason team</h3>
-      <p>Every message sent through the Edifying Room is read by a real person &mdash; never a bot, never a queue. <a href="edifying-room.html" style="color:var(--gold);border-bottom:1px dotted var(--gold);">How the Edifying Room works, and what is available today</a>. Today, that person is a member of the Soul and Reason receiving team: a team of counsellors, Valentine among them, who are introduced by name with their photos on the Edifying Room page, and more names are added there as members join. Nothing here is outsourced, automated, or anonymous. (The Clarity Desk is different: its guided paths are curated reading, any AI it offers is clearly labelled, and neither is a substitute for a person.)</p>
-    </div>
 '''
     tr = tr[:close_end + len('</div>')] + team + tr[close_end + len('</div>'):]
     tr = sub(tr, 'href="#contact">Write to us privately', 'href="#talk-to-a-person">Write to us privately')
@@ -1091,10 +1090,8 @@ def build_support():
     </div>
   </div>
 </section>'''
-    head_ = page_head('support', 'GET SUPPORT', 'You do not have to carry it <span class="accent">alone</span>.',
-                      'Choose the help that fits: a private room read by a real person, guided paths for a heavy situation, or a direct line to the team.',
-                      [('edifying-room', 'Edifying Room'), ('clarity-desk', 'Clarity Desk'), ('talk-to-a-person', 'Talk to a person'), ('tr-faq', 'Common questions')])
-    return '<main id="main">' + head_ + DIV + tr + DIV + desk + DIV + person + '</main>\n'
+    return tr, person
+
 
 # ================================================================= BOOKS
 def codex_section(sid, full=False):
@@ -1287,7 +1284,7 @@ def build_about():
   <div class="wrap">
     <div class="section-head reveal" style="margin-bottom:26px;"><div class="eyebrow">WHO'S BEHIND SOUL AND REASON</div><h2>The Care Team</h2></div>
     <div class="reveal" style="max-width:680px;">
-      <p style="font-size:16px;line-height:1.8;color:#D9D5CC;">What you send through the Edifying Room is read by a member of the Soul and Reason receiving team: a team of counsellors, Valentine among them, introduced by name with their photos on the Edifying Room page. More members are added there as they join, and a member&rsquo;s background is shown only once it has been confirmed. What is open today is also explained on that page. <a href="edifying-room.html#tr-team" style="color:var(--gold);border-bottom:1px dotted var(--gold-soft);">Meet the receiving team &rarr;</a></p>
+      <p style="font-size:16px;line-height:1.8;color:#D9D5CC;">What you send through the Edifying Room is read by a member of the Soul and Reason receiving team: a team of counsellors, Valentine among them, introduced by name with their photos on the Edifying Room page. More members are added there as they join, and a member&rsquo;s background is shown only once it has been confirmed. What is open today is also explained on that page. <a href="be-heard.html#tr-team" style="color:var(--gold);border-bottom:1px dotted var(--gold-soft);">Meet the receiving team &rarr;</a></p>
     </div>
   </div>
 </section>'''
@@ -1341,7 +1338,7 @@ def build_scriptures():
     chips = [(x['id'], '%s. %s' % (x['roman'], esc(x['title']))) for x in secs]
     out = [page_head('scriptures', 'THE 300', 'Scriptures for the formation of <span class="accent">mind and soul</span>.',
                      'Three hundred passages in ten themes, quoted in full. Read one a day, search for a word or a need, or follow a theme from start to finish.', chips)]
-    out.append('<section class="belong tight" id="sc-tools"><div class="wrap sc-tools"><label class="sc-find"><span class="sr-only">Search the scriptures</span><input type="search" id="scFind" placeholder="Search a word, a reference or a theme (for example: anxiety, Romans, justice)" autocomplete="off" aria-controls="scList"></label><p class="sp-fine" id="scCount" role="status" aria-live="polite">300 passages</p><p class="sp-fine">Text: %s. Each reference is quoted from the King James Version; verse numbers are left out so the passage reads as it flows.</p></div></section>' % esc(label))
+    out.append('<section class="belong tight" id="sc-tools"><div class="wrap sc-tools"><label class="sc-find"><span class="sr-only">Search the scriptures</span><input type="search" id="scFind" placeholder="Search a word, a reference or a theme (for example: anxiety, Romans, justice)" autocomplete="off" aria-controls="scList"></label><p class="sp-fine" id="scCount" role="status" aria-live="polite">300 passages</p><p class="sp-fine">Text: %s. Each reference is quoted from the King James Version; verse numbers are left out so the passage reads as it flows. See also <a href="the-100-scriptures.html">the 100 Scriptures</a>, with the foundational scripture of Soul and Reason.</p></div></section>' % esc(label))
     for x in secs:
         cards = []
         for i in x['items']:
@@ -1397,7 +1394,7 @@ def build_legal():
     new += ('</p><p><strong style="color:var(--ivory);">Contributions in cryptocurrency (optional).</strong> If you give or sponsor through Support the Movement, we store the coin, network, amount, receiving address and the public transaction reference, '
             'and only if you give them, your name, email and message (or, for a sponsorship, your organisation and proposed amount). We use your email only to send the payment details, the verification result and replies. '
             'Blockchain payments are public by nature: anyone can see the sending and receiving addresses and the amounts, but we never publish names with them. '
-            'To check a transaction we ask public blockchain services (mempool.space for Bitcoin, PublicNode for Ethereum and BNB Smart Chain, the Solana public network service) about the transaction reference or our own address, and a public price service (CoinGecko) for estimated US dollar values. We never send them your name or email. '
+            'To check a transaction we ask public blockchain services (mempool.space for Bitcoin, PublicNode for Ethereum, the Solana public network service) about the transaction reference or our own address, and a public price service (CoinGecko) for estimated US dollar values. We never send them your name or email. '
             'These records are kept as our financial records. Your browser keeps a short list of your recent contributions so you can check them later; you can remove each one on the page.')
     leg = leg.replace(old.group(0), new)
     leg = leg.replace('<details id="terms"', CONTRIB_TERMS + '<details id="terms"', 1)
@@ -1428,7 +1425,7 @@ def build_movement():
     steps = [('Choose', 'Pick an amount, the cryptocurrency and its network. Give your name, or give anonymously.'),
              ('Send', 'Your wallet sends it straight to Soul and Reason&rsquo;s address. Scan the QR code or copy the address.'),
              ('Submit', 'Paste the transaction hash (on Solana, the signature) from your wallet into this page.'),
-             ('Confirmed', 'We check the transaction on the public blockchain. It counts only once it is final: three blocks on Bitcoin, or the network&rsquo;s own finality on Ethereum, BNB Smart Chain and Solana.')]
+             ('Confirmed', 'We check the transaction on the public blockchain. It counts only once it is final: three blocks on Bitcoin, or the network&rsquo;s own finality on Ethereum and Solana.')]
     how = '<section class="belong tight" id="how" aria-labelledby="how-h"><div class="wrap"><div class="eyebrow">HOW IT WORKS</div><h2 id="how-h">Four steps, checked on the blockchain.</h2><ol class="stm-steps">%s</ol>' % ''.join(
         '<li><span class="stm-step-n">%d</span><h3>%s</h3><p>%s</p></li>' % (i + 1, t, d) for i, (t, d) in enumerate(steps)) + \
         '<p class="sp-fine">Blockchain transactions can take from under a minute (Solana) to about an hour (Bitcoin) to be final. Until then your contribution shows as submitted, pending or processing, never as received.</p></div></section>'
@@ -1437,7 +1434,7 @@ def build_movement():
         'Native coin' if a['kind'] == 'native' else '%s token, %s <code translate="no">%s</code>' % (_h.escape(re.sub(r' token$', '', a['standard'])), 'mint' if a['chain'] == 'solana' else 'contract', _h.escape(a['token']))) for a in assets)
     accept = '<section class="belong tight" id="accept" aria-labelledby="accept-h"><div class="wrap"><div class="eyebrow">WHAT WE ACCEPT</div><h2 id="accept-h">Only these coins, only on these networks.</h2>' \
         '<div class="stm-table-wrap"><table class="stm-table"><caption class="sr-only">Supported cryptocurrencies and networks</caption><thead><tr><th scope="col">Cryptocurrency</th><th scope="col">Network</th><th scope="col">Type</th></tr></thead><tbody>%s</tbody></table></div>' \
-        '<p class="stm-warnline"><strong>Not supported:</strong> Tron (TRC-20), Polygon, Arbitrum, Optimism, Base, opBNB, Lightning, BNB itself, and any wrapped or bridged version. On BNB Smart Chain we accept only USDT and USDC (BEP-20). USDT or USDC on one network is not the same as on another. Sending on an unsupported network can lose the funds for good.</p></div></section>' % rows
+        '<p class="stm-warnline"><strong>Not supported:</strong> Tron (TRC-20), BNB Smart Chain (BEP-20), Polygon, Arbitrum, Optimism, Base, Lightning, and any wrapped or bridged version. USDT or USDC on one network is not the same as on another. Sending on an unsupported network can lose the funds for good.</p></div></section>' % rows
     safety = """<section class="belong tight" id="safety" aria-labelledby="safety-h"><div class="wrap"><div class="eyebrow">YOUR SAFETY</div><h2 id="safety-h">What we will never do.</h2>
 <ul class="stm-safe">
 <li><strong>We never ask for your recovery phrase, seed phrase or private key.</strong> Nobody from Soul and Reason ever will. Anyone who asks is not us.</li>
@@ -1488,7 +1485,7 @@ def build_space():
 
     <section class="sp-card" id="sp-requests" aria-labelledby="sp-requests-h" hidden><h2 id="sp-requests-h">Your Edifying Room requests</h2>
       <p class="sp-sub">Requests you send while signed in appear here, with where each one stands. What you wrote stays encrypted and is read only by the care team.</p>
-      <ul id="spReq" class="sp-list sp-req"></ul><p class="sp-empty" id="spReqEmpty">None yet. <a href="support.html#edifying-room">The Edifying Room</a> is here whenever you need it.</p>
+      <ul id="spReq" class="sp-list sp-req"></ul><p class="sp-empty" id="spReqEmpty">None yet. <a href="be-heard.html#edifying-room">The Edifying Room</a> is here whenever you need it.</p>
     </section>
 
     <section class="sp-card" id="sp-continue" aria-labelledby="sp-continue-h"><h2 id="sp-continue-h">Continue where you left off</h2><div id="spContinue" class="sp-body"></div></section>
@@ -1497,7 +1494,7 @@ def build_space():
     <section class="sp-card" id="sp-viewed" aria-labelledby="sp-viewed-h"><h2 id="sp-viewed-h">Recently viewed carousels</h2><ul id="spViewed" class="sp-list"></ul><p class="sp-empty" id="spViewedEmpty">Carousels you swipe through will appear here, with how far you got.</p></section>
 
     <section class="sp-card" id="sp-reflect" aria-labelledby="sp-reflect-h"><h2 id="sp-reflect-h">Private reflections</h2>
-      <p class="sp-sub">A place to think on paper. Entries are saved on this device. If you are signed in they are also kept in your account so they follow you, and either way they are private: <strong>nobody reads them</strong>. If you want a real person to read what you write, use <a href="support.html#edifying-room">the Edifying Room</a> instead.</p>
+      <p class="sp-sub">A place to think on paper. Entries are saved on this device. If you are signed in they are also kept in your account so they follow you, and either way they are private: <strong>nobody reads them</strong>. If you want a real person to read what you write, use <a href="be-heard.html#edifying-room">the Edifying Room</a> instead.</p>
       <form id="spForm" class="sp-form" novalidate>
         <label for="spTitle">Title <span class="sp-opt">(optional)</span></label>
         <input id="spTitle" type="text" maxlength="120" autocomplete="off">
@@ -1506,7 +1503,7 @@ def build_space():
         <div class="sp-row"><button type="submit" class="btn btn-primary" id="spSaveNote">Save reflection</button><button type="button" class="btn btn-ghost" id="spCancel" hidden>Cancel editing</button><span class="sp-status" id="spStatus" role="status" aria-live="polite"></span></div>
       </form>
       <ul id="spNotes" class="sp-notes"></ul><p class="sp-empty" id="spNotesEmpty">No reflections yet.</p>
-      <p class="sp-fine">If you are in danger or thinking about harming yourself, please contact your local emergency number or someone you trust now. See <a href="support.html#talk-to-a-person">how to reach a person</a>.</p>
+      <p class="sp-fine">If you are in danger or thinking about harming yourself, please contact your local emergency number or someone you trust now. See <a href="be-heard.html#talk-to-a-person">how to reach a person</a>.</p>
     </section>
 
     <section class="sp-card" id="sp-data" aria-labelledby="sp-data-h"><h2 id="sp-data-h">Your data</h2>
@@ -1598,9 +1595,9 @@ def build_tearing():
     import json, html as _h
     # Receiving team is always listed alphabetically by name (first name), so new members slot in automatically.
     _team = render_team(sorted(json.load(open(os.path.join(SRC, 'team.json'), encoding='utf-8')), key=lambda m: m['name'].casefold()), _load_roster())
-    head_ = page_head('tearing', 'THE EDIFYING ROOM', 'A place to be <span class="accent">heard</span>.',
+    head_ = page_head('tearing', 'THE EDIFYING ROOM &middot; THE PRIVATE ROOM', 'A place to be <span class="accent">heard</span>.',
                       'People are received before they are advised. Here is exactly how this works, what it is not, and what is available today.',
-                      [('tr-what', 'What it is'), ('tr-message', 'Message us'), ('tr-stories', 'Testimonies'), ('tr-chat', 'Live chat'), ('tr-today', 'Available today'), ('tr-privacy', 'Privacy'), ('tr-limits', 'Limits & safety'), ('tr-principles', 'Our principles')])
+                      [('edifying-room', 'Write a request'), ('tr-what', 'What it is'), ('tr-message', 'Message us'), ('tr-stories', 'Testimonies'), ('tr-chat', 'Live chat'), ('tr-today', 'Available today'), ('tr-privacy', 'Privacy'), ('tr-limits', 'Limits & safety'), ('tr-principles', 'Our principles')])
     body = """<section class="sp tr-page" id="tr-page">
   <div class="wrap">
     <div class="sp-notice"><strong>If you are in immediate danger</strong> or thinking about ending your life, contact your local emergency services or a trusted person now. The Edifying Room is not an emergency service and cannot respond in real time.</div>
@@ -1699,7 +1696,116 @@ def build_tearing():
     body = (body.replace("__WAORG__", _q(_org)).replace("__SUBJ__", _q(TR_SUBJECT)).replace("__BODYORG__", _q(_org + '\n\n'))
                 .replace("__STORIES__", render_stories()).replace("__SUBJT__", _q('Soul and Reason Edifying Room testimony'))
                 .replace("__BODYT__", _q('Sent through the Soul and Reason Edifying Room.\n\nMy testimony:\n\n\nName I am happy to be shown as (or Anonymous):\nCountry (optional):\nNature of the issue I was helped with (optional):\n\nI agree that this may be reviewed and, if approved, published on the Soul and Reason website. I understand I can ask for it to be removed.')))
-    return "<main id=\"main\">" + DIV.join([head_, body]) + "</main>\n"
+    tr, person = _wing_parts()
+    return "<main id=\"main\">" + DIV.join([head_, tr, body, person]) + "</main>\n"
+
+# ================================================================= THE EDIFYING ROOM (library) AND THE CLARITY DESK (workspace)
+# Two departments of one institution: the Edifying Room is where people read and learn (edifying-room.html, with its private
+# room, be-heard.html, as a wing); the Clarity Desk is where people ask and reason (clarity-desk.html). Neither page carries the other.
+def _trail(k):
+    if k.startswith('read-') or k.startswith('subject') or k == 'tearing':
+        last = 'The private room' if k == 'tearing' else ('The disciplines' if k.startswith('subject') else 'Reading')
+        return ('<nav class="er-trail" aria-label="Breadcrumb"><div class="wrap"><a href="index.html">Soul and Reason</a><span aria-hidden="true">/</span>'
+                '<a href="edifying-room.html">The Edifying Room</a><span aria-hidden="true">/</span><span aria-current="page">%s</span></div></nav>' % last)
+    return ''
+
+def _put_trail(html, k):
+    # The header is fixed over the top of the page, so the trail goes inside the page's own heading block, which already clears it.
+    t = _trail(k)
+    if not t: return html
+    m = re.search(r'<section class="page-head"[^>]*>\s*<div class="wrap">', html)
+    if m: return html[:m.end()] + t.replace('class="er-trail"', 'class="er-trail er-trail-in"').replace('<div class="wrap">', '', 1).replace('</div></nav>', '</nav>', 1) + html[m.end():]
+    return html.replace('<main id="main">', '<main id="main">' + t, 1)
+
+def build_edifying():
+    arts = [it for it in ITEMS.values() if it['kind'] == 'article']; cars = [it for it in ITEMS.values() if it['kind'] == 'carousel']
+    feat = [ITEMS[k] for k in ('when-the-lord-is-your-shepherd', 'information-and-wisdom', 'temperament-not-destiny') if k in ITEMS]
+    def subj_line(it): return ' &middot; '.join(SUBJ[x]['name'] for x in it['subjects'])
+    def kind(it): return ('Essay' if it['kind'] == 'article' else 'Illustrated series, %d plates' % it['n']) + ' &middot; %d min read' % _read_mins(it)
+    lead, rest = feat[0], feat[1:]
+    featured = ('<section class="er-sec" id="er-featured" aria-labelledby="er-f-h"><div class="wrap">'
+        '<header class="er-sec-h"><span class="er-num" aria-hidden="true">I</span><div><p class="er-k">Featured</p><h2 id="er-f-h">From the reading desk</h2></div></header>'
+        '<div class="er-feat"><a class="er-lead" href="read-%s.html"><p class="er-meta">%s</p><h3>%s</h3><p>%s</p><p class="er-subj">%s</p><span class="er-go">Read the piece</span></a>'
+        '<div class="er-side">%s</div></div></div></section>') % (
+        lead['id'], kind(lead), lead['title'], _clip(lead['blurb'], 260), subj_line(lead),
+        ''.join('<a class="er-hl" href="read-%s.html"><p class="er-meta">%s</p><h3>%s</h3><p>%s</p></a>' % (it['id'], kind(it), it['title'], _clip(it['blurb'], 140)) for it in rest))
+    disc = ''.join('<a class="er-disc" href="subject-%s.html"><span class="er-dn">%02d</span><h3>%s</h3><p>%s</p><span class="er-dc">%s</span></a>' % (
+        x['id'], n, x['name'], x['question'], ('%d to read' % len(x['items'])) if x['items'] else 'In preparation') for n, x in enumerate(SUBJECTS, 1))
+    disciplines = ('<section class="er-sec er-sec-alt" id="er-disciplines" aria-labelledby="er-d-h"><div class="wrap">'
+        '<header class="er-sec-h"><span class="er-num" aria-hidden="true">II</span><div><p class="er-k">The disciplines</p><h2 id="er-d-h">Six ways into one question</h2>'
+        '<p class="er-intro">Philosophy, psychology, metaphysics, spirituality, ethics and Scripture, read together because the person is one.</p></div></header>'
+        '<div class="er-discs">%s</div></div></section>') % disc
+    order = sorted(arts, key=lambda it: it.get('published') or '', reverse=True) + cars
+    rows = ''.join('<li class="er-item" data-s="%s"><a href="read-%s.html"><p class="er-meta">%s</p><h3>%s</h3><p class="er-blurb">%s</p><p class="er-subj">%s</p></a></li>' % (
+        ' '.join(it['subjects']), it['id'], kind(it), it['title'], _clip(it['blurb'], 170), subj_line(it)) for it in order)
+    chips = '<button type="button" class="er-chip" aria-pressed="true" data-f="">All <span>%d</span></button>' % len(order) + ''.join(
+        '<button type="button" class="er-chip" aria-pressed="false" data-f="%s">%s <span>%d</span></button>' % (x['id'], x['name'], len(x['items'])) for x in SUBJECTS if x['items'])
+    library = ('<section class="er-sec" id="er-library" aria-labelledby="er-l-h"><div class="wrap">'
+        '<header class="er-sec-h"><span class="er-num" aria-hidden="true">III</span><div><p class="er-k">The library</p><h2 id="er-l-h">Essays, reflections and illustrated series</h2>'
+        '<p class="er-intro">%d essays and %d illustrated series, each with its full text. Choose a discipline to narrow the shelf.</p></div></header>'
+        '<div class="er-chips" role="group" aria-label="Filter by discipline" hidden>%s</div><p class="er-count sr-only" id="erCount" role="status" aria-live="polite"></p>'
+        '<ol class="er-list" id="erList">%s</ol></div></section>') % (len(arts), len(cars), chips, rows)
+    ser = __import__('json').load(open(os.path.join(SRC, 'series.json'), encoding='utf-8'))
+    series_cards = ''.join('<a class="er-study" href="read-%s.html"><p class="er-meta">Reading series &middot; %d parts</p><h3>%s</h3><p>%s</p><span class="er-go">Begin at part one</span></a>' % (
+        g['items'][0], len(g['items']), _hh.escape(g['title']), _clip(g['blurb'], 150)) for g in ser)
+    study = ('<section class="er-sec er-sec-alt" id="er-series" aria-labelledby="er-s-h"><div class="wrap">'
+        '<header class="er-sec-h"><span class="er-num" aria-hidden="true">IV</span><div><p class="er-k">Series and study</p><h2 id="er-s-h">To follow from beginning to end</h2></div></header>'
+        '<div class="er-studies">%s'
+        '<a class="er-study" href="the-word.html"><p class="er-meta">Daily study &middot; 1,096 readings</p><h3>The Word</h3><p>A reading for every day from 1 January 2027 to the end of 2029: the passage, a reflection and an examination.</p><span class="er-go">Open The Word</span></a>'
+        '<a class="er-study" href="the-100-scriptures.html"><p class="er-meta">Scripture &middot; King James Version</p><h3>The 100 Scriptures</h3><p>Romans 12:2, the foundational scripture of Soul and Reason, and a library of passages in ten themes, quoted in full.</p><span class="er-go">Read the passages</span></a>'
+        '<a class="er-study" href="books.html"><p class="er-meta">Publications &middot; 3 books</p><h3>Books by Okechukwu Valentine</h3><p>Y.O.U., The Mind Declutter Codex and The Human Continuum, each with a free sample to read first.</p><span class="er-go">See the books</span></a>'
+        '</div><p class="er-note">The Academy&rsquo;s structured courses are <a href="institution.html#academy">in preparation</a>; they will be listed here when they open.</p></div></section>') % series_cards
+    wing = ('<section class="er-wing" id="er-wing" aria-labelledby="er-w-h"><div class="wrap er-wing-in">'
+        '<div><p class="er-k">A wing of the Edifying Room</p><h2 id="er-w-h">The private room: a place to be heard.</h2>'
+        '<p>Not everything is solved by reading. If you are carrying something, a member of the Soul and Reason receiving team will read what you write, personally. No bot, no queue, and it stays private.</p></div>'
+        '<p class="er-wing-cta"><a class="btn btn-primary" href="be-heard.html">Enter the private room</a><a class="link" href="be-heard.html#tr-team">Meet the counsellors</a></p>'
+        '</div></section>')
+    hero = ('<section class="er-hero" id="top" tabindex="-1"><div class="wrap">'
+        '<nav class="er-trail er-trail-in" aria-label="Breadcrumb"><a href="index.html">Soul and Reason</a><span aria-hidden="true">/</span><span aria-current="page">The Edifying Room</span></nav>'
+        '<p class="er-mast">The Edifying Room</p>'
+        '<h1>An environment for the expansion of thought, the refinement of understanding and the edification of the human person.</h1>'
+        '<p class="er-lede">Where ideas are examined, perspectives are challenged, knowledge is cultivated and understanding finds deeper expression.</p>'
+        '<dl class="er-facts"><div><dt>Pieces to read</dt><dd>%d</dd></div><div><dt>Disciplines</dt><dd>6</dd></div><div><dt>Daily readings</dt><dd>1,096</dd></div></dl>'
+        '</div></section>'
+        '<nav class="er-nav" aria-label="The Edifying Room"><div class="wrap"><a href="#er-featured">Featured</a><a href="#er-disciplines">Disciplines</a><a href="#er-library">Library</a><a href="#er-series">Series and study</a><a href="be-heard.html" class="er-nav-wing">The private room</a></div></nav>') % len(order)
+    return '<main id="main" class="er">' + hero + featured + disciplines + library + study + wing + '</main>\n'
+
+def build_desk():
+    desk = sec('clarity-desk')
+    for a_, b_ in (('href="#edifying-room"', 'href="be-heard.html#edifying-room"'), ('href="#talk-to-a-person"', 'href="be-heard.html#talk-to-a-person"'), ('href="#tearing-room"', 'href="be-heard.html#edifying-room"')):
+        desk = desk.replace(a_, b_)
+    desk = sub(desk, '<p class="eyebrow reveal">Guided reflection</p>', '<p class="eyebrow">The workspace</p>')
+    desk = sub(desk, '<h2 id="cd-title" class="reveal">The Clarity Desk.</h2>', '<h2 id="cd-title" class="sr-only">The Clarity Desk workspace</h2>')
+    desk = re.sub(r'<p class="cd-lede reveal">.*?</p>', '<p class="cd-lede">Bring a question, an idea or a situation. Walk a guided path written by Soul and Reason, or, when it is switched on, reason it through with the AI thinking partner.</p>', desk, count=1, flags=re.S)
+    desk = desk.replace(' reveal"', '"').replace(' class="reveal"', '')
+    head_ = ('<section class="dk-head" id="top" tabindex="-1"><div class="wrap">'
+        '<nav class="dk-trail" aria-label="Breadcrumb"><a href="index.html">Soul and Reason</a><span aria-hidden="true">/</span><span aria-current="page">Clarity Desk</span></nav>'
+        '<div class="dk-title"><p class="dk-mast"><span class="dk-dot" aria-hidden="true"></span>Clarity Desk</p>'
+        '<h1>Where questions meet understanding.</h1>'
+        '<p class="dk-lede">A space to interrogate ideas, examine perspectives, explore complex subjects and bring greater clarity to the things that matter.</p></div>'
+        '<ol class="dk-flow" aria-label="How a session goes"><li>Ask</li><li>Explore</li><li>Analyse</li><li>Understand</li></ol>'
+        '</div></section>'
+        '<nav class="dk-nav" aria-label="Clarity Desk"><div class="wrap"><a href="#clarity-desk">Workspace</a><a href="#dk-inquiry" data-dk-ai hidden>Ways to begin</a><a href="#dk-how">How it works</a>'
+        '<button type="button" class="dk-new" id="dkNew" hidden>New conversation</button><a href="be-heard.html#talk-to-a-person" class="dk-human">Talk to a person</a></div></nav>')
+    starters = [('Examine an idea', ['What is the strongest argument against the view that suffering has a purpose, and how might a Christian thinker answer it?', 'Is it possible to be certain of anything? Walk me through the main positions.']),
+                ('Clarify a concept', ['What is the difference between guilt and shame, psychologically and biblically?', 'Explain the difference between knowledge, understanding and wisdom.']),
+                ('Read Scripture carefully', ['What does Romans 12:2 mean by the renewing of the mind, and how have readers understood it?', 'How should I read a hard passage without forcing it to say what I want?']),
+                ('Think a decision through', ['I am weighing a decision and keep going round in circles. Help me see what actually matters.', 'How do I tell the difference between a conviction and a fear?'])]
+    inq = ''.join('<div class="dk-q"><h3>%s</h3>%s</div>' % (t, ''.join('<button type="button" class="dk-ask" data-ask="%s">%s</button>' % (_hh.escape(q, quote=True), _hh.escape(q)) for q in qs)) for t, qs in starters)
+    inquiry = ('<section class="dk-sec" id="dk-inquiry" aria-labelledby="dk-i-h" data-dk-ai hidden><div class="wrap">'
+        '<h2 id="dk-i-h" class="dk-h">Ways to begin</h2><p class="dk-sub">Choose a question to place it in the message box. Change it as you like before you send it.</p>'
+        '<div class="dk-qs">%s</div></div></section>') % inq
+    how = ('<section class="dk-sec" id="dk-how" aria-labelledby="dk-h-h"><div class="wrap">'
+        '<h2 id="dk-h-h" class="dk-h">How it works</h2>'
+        '<dl class="dk-spec">'
+        '<div><dt>Two modes</dt><dd>Guided paths are written by Soul and Reason and work at any time, with nothing you type leaving this page. The AI thinking partner opens only when the service is switched on, and says so plainly.</dd></div>'
+        '<div><dt>How it reasons</dt><dd>It asks before it advises, keeps established fact, interpretation and speculation apart, and says when it is unsure. It does not invent Scripture, sources or studies.</dd></div>'
+        '<div><dt>Your conversation</dt><dd>Not saved, by design. There is no conversation history: it is cleared when you start a new conversation, leave or reload, and after 15 minutes left unattended.</dd></div>'
+        '<div><dt>Language</dt><dd>Write in your own language and the thinking partner replies in it. Your browser can translate the rest of the page.</dd></div>'
+        '<div><dt>What it is not</dt><dd>An AI, not a person. Not a pastor, therapist, doctor, lawyer or financial adviser, and not an emergency service. For a human reply, <a href="be-heard.html">the Edifying Room&rsquo;s private room</a> is read by a real person.</dd></div>'
+        '</dl></div></section>')
+    return '<main id="main" class="dk">' + head_ + desk + inquiry + how + '</main>\n'
+
 
 # ================================================================= DISCOVERY (subjects, reading pages, articles)
 import html as _hh
@@ -1997,6 +2103,7 @@ def write_discovery():
         if k.startswith('read-'): hd = hd.replace('</head>', _jsonld_read(ITEMS[k[5:]]) + '</head>', 1)
         scripts = ('explore.js',) if k == 'subjects' else ()
         html = hd + LATEST + nav(k) + '<main id="main">' + b + '</main>\n' + footer(k) + bottombar(k) + tail(k, scripts)
+        html = _put_trail(html, k)
         open(os.path.join(OUT, PAGES[k]['file']), 'w', encoding='utf-8').write(html)
     # search index for the header search (merged lazily by site.js)
     idx = [dict(title='Explore the six subjects', url='subjects.html', desc='Every subject and every piece, with search and reading pathways.', tags='subjects explore reading library pathways series')]
@@ -2031,7 +2138,7 @@ def write_landing():
         extra += '<style>' + CREDIT_CSS + '.footer-site{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:0 0 14px}.footer-site a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:#B4BCD2;font-size:14px;text-decoration:underline;text-underline-offset:3px}.footer-site a:hover,.footer-site a:focus-visible{color:#EBC872}</style>\n'
         h = h.replace('</head>', extra + '</head>', 1)
         h = h.replace('</footer>', '<div style="margin:30px auto 110px;display:flex;justify-content:center">' + CREDIT_HTML + '</div></footer>', 1)
-        h = h.replace('<p class="footer-motto">', '<nav class="footer-site" aria-label="Soul and Reason site"><a href="index.html">Soul and Reason home</a><a href="books.html">All books</a><a href="subjects.html">Explore</a><a href="support.html">Get support</a><a href="legal.html">Privacy and terms</a></nav>\n      <p class="footer-motto">', 1)
+        h = h.replace('<p class="footer-motto">', '<nav class="footer-site" aria-label="Soul and Reason site"><a href="index.html">Soul and Reason home</a><a href="books.html">All books</a><a href="subjects.html">Explore</a><a href="be-heard.html">Get support</a><a href="legal.html">Privacy and terms</a></nav>\n      <p class="footer-motto">', 1)
         open(os.path.join(OUT, tag + '.html'), 'w', encoding='utf-8').write(h)
 write_landing()
 
@@ -2256,7 +2363,7 @@ def living_section():
             '<div class="lv-copy"><p class="eyebrow">THE LIVING WORD</p><h2 id="lv-h">Three years. One day at a time.</h2><p class="lv-line" id="lvLine">The Word opens on 1 January 2027 and runs for 1,096 days.</p><p class="lv-theme" id="lvTheme"></p>'
             '<p class="lv-acts"><a class="btn btn-primary" id="lvGo" href="the-word.html">Open today&rsquo;s reading</a> <a class="link" href="journey.html">See the whole journey &rarr;</a> <button type="button" class="link lv-inst" id="lvInstall" hidden>Add to your home screen</button></p><p class="lv-seal" id="lvSeal" hidden></p></div></div></section>') % (js, rings)
 
-BUILDERS = {'journey': build_journey, 'index': build_home, 'the-word': build_word, **{'the-word-' + k: (lambda k=k: build_word_month(k)) for k in WORD_VOLS}, 'daily': build_daily, 'support': build_support, 'movement': build_movement, 'books': build_books, 'institution': build_institution, 'about': build_about, 'join': build_join, 'space': build_space, 'account': build_account, 'tearing': build_tearing, 'scriptures': build_scriptures, 'legal': build_legal}
+BUILDERS = {'hundred': lambda: H100.build_library(page_head, DIV), 'journey': build_journey, 'index': build_home, 'the-word': build_word, **{'the-word-' + k: (lambda k=k: build_word_month(k)) for k in WORD_VOLS}, 'daily': build_daily, 'edifying': build_edifying, 'desk': build_desk, 'movement': build_movement, 'books': build_books, 'institution': build_institution, 'about': build_about, 'join': build_join, 'space': build_space, 'account': build_account, 'tearing': build_tearing, 'scriptures': build_scriptures, 'legal': build_legal}
 bodies = {k: f() for k, f in BUILDERS.items()}
 
 def ids_in(html):
@@ -2289,10 +2396,10 @@ def rewrite(key, html):
 os.makedirs(OUT, exist_ok=True)
 
 RELATED = {
- 'books': [('institution.html', 'The Institution', 'Where the books fit in the wider plan.'), ('about.html', 'About Soul and Reason', 'The philosophy behind the writing.'), ('edifying-room.html', 'The Edifying Room', 'A private place to share what you are carrying.')],
+ 'books': [('institution.html', 'The Institution', 'Where the books fit in the wider plan.'), ('about.html', 'About Soul and Reason', 'The philosophy behind the writing.'), ('edifying-room.html', 'The Edifying Room', 'The library: reflections, subjects and series to study.')],
  'institution': [('books.html', 'Books', 'Y.O.U. and the titles in preparation.'), ('about.html', 'About Soul and Reason', 'The framework and the pillars.'), ('join.html', 'Join', 'Ways to take part and to support the work.')],
- 'about': [('books.html', 'Books', 'Start with Y.O.U.'), ('institution.html', 'The Institution', 'What exists today and what is being built.'), ('edifying-room.html', 'The Edifying Room', 'Share something privately.')],
- 'join': [('about.html', 'About Soul and Reason', 'Read the philosophy first.'), ('books.html', 'Books', 'Y.O.U. with a free sample.'), ('support.html', 'Get support', 'The Edifying Room and the Clarity Desk.')],
+ 'about': [('books.html', 'Books', 'Start with Y.O.U.'), ('institution.html', 'The Institution', 'What exists today and what is being built.'), ('be-heard.html', 'Be heard', 'Share something privately with a counsellor.')],
+ 'join': [('about.html', 'About Soul and Reason', 'Read the philosophy first.'), ('books.html', 'Books', 'Y.O.U. with a free sample.'), ('edifying-room.html', 'The Edifying Room', 'The library, and a private room to be heard.'), ('clarity-desk.html', 'Clarity Desk', 'Think a question through.')],
 }
 def related_block(k):
     if k not in RELATED: return ''
@@ -2317,11 +2424,14 @@ def add_list_cards(html):
 
 
 for k, b in bodies.items():
-    scripts = ('crisis.js', 'speak.js', 'guide.js', 'clarity.js') if k == 'support' else (('space.js',) if k == 'space' else (('account.js',) if k == 'account' else (('qr.js', 'support-movement.js') if k == 'movement' else (('live-chat.js', 'tr-extras.js') if k == 'tearing' else (('journey.js',) if k == 'journey' else (('today.js', 'living.js') if k == 'index' else (('today.js',) if k == 'daily' else (('the-word.js',) if k.startswith('the-word') else (('scriptures.js',) if k == 'scriptures' else ())))))))))
+    scripts = ('crisis.js', 'speak.js', 'guide.js', 'clarity.js', 'rooms.js') if k == 'desk' else (('rooms.js',) if k == 'edifying' else (('space.js',) if k == 'space' else (('account.js',) if k == 'account' else (('qr.js', 'support-movement.js') if k == 'movement' else (('live-chat.js', 'tr-extras.js') if k == 'tearing' else (('journey.js',) if k == 'journey' else (('today.js', 'living.js') if k == 'index' else (('today.js',) if k == 'daily' else (('the-word.js',) if k.startswith('the-word') else (('scriptures.js',) if k == 'scriptures' else ()))))))))))
+    if k in ('index', 'hundred'): scripts = tuple(scripts) + ('hundred.js',)
     hd = head(k)
     if k == 'index':
         hd = hd.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n' + INTRO_PRELOAD, 1).replace('</head>', INTRO_CSS + '</head>', 1).replace('<body data-page="index">', '<body data-page="index">\n' + INTRO_HTML, 1)
     html = hd + LATEST + nav(k) + b + related_block(k) + footer(k) + bottombar(k) + tail(k, scripts)
+    html = _put_trail(html, k)
+    if k in ('edifying', 'desk', 'tearing'): html = html.replace('<body data-page="%s"' % k, '<body data-page="%s" data-room="%s"' % (k, 'desk' if k == 'desk' else 'edifying'), 1)
     html = rewrite(k, html)
     html = add_list_cards(html)
     open(os.path.join(OUT, PAGES[k]['file']), 'w', encoding='utf-8').write(html)
@@ -2331,8 +2441,17 @@ if problems:
 
 # ---------------------------------------------------------------- assets
 os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
-open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8').write(base_css + '\n' + new_css + '\n' + open(os.path.join(SRC, 'typography.css'), encoding='utf-8').read())
+open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8').write(base_css + '\n' + new_css + '\n' + open(os.path.join(SRC, 'typography.css'), encoding='utf-8').read() + '\n' + open(os.path.join(SRC, 'hundred.css'), encoding='utf-8').read() + '\n' + open(os.path.join(SRC, 'rooms.css'), encoding='utf-8').read())
 shutil.copy(os.path.join(SRC, 'clarity.js'), os.path.join(OUT, 'assets', 'clarity.js'))
+shutil.copy(os.path.join(SRC, 'rooms.js'), os.path.join(OUT, 'assets', 'rooms.js'))
+# The old shared support page is gone: its address forwards each part to its own place (old links, bookmarks, emails).
+open(os.path.join(OUT, 'support.html'), 'w', encoding='utf-8').write('''<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get support — Soul and Reason</title><meta name="robots" content="noindex"><link rel="canonical" href="''' + SITE + '''/be-heard.html">
+<script>(function(){var h=location.hash||'';location.replace(/^#(clarity-desk|cd-|gd-)/.test(h)?'clarity-desk.html'+(h==='#clarity-desk'?'':h):'be-heard.html'+(h==='#tearing-room'?'#edifying-room':h));})();</script>
+<noscript><meta http-equiv="refresh" content="0;url=be-heard.html"></noscript></head>
+<body><p>This page has moved. <a href="be-heard.html">The Edifying Room&rsquo;s private room</a> &middot; <a href="clarity-desk.html">Clarity Desk</a> &middot; <a href="edifying-room.html">The Edifying Room</a></p></body></html>
+''')
 shutil.copy(os.path.join(SRC, 'speak.js'), os.path.join(OUT, 'assets', 'speak.js'))
 # Clarity Desk guided paths: curated content, checked here so a broken reference can never ship.
 # Every scripture must be one of The 300 (KJV); its text is copied in, never written by hand.
@@ -2392,6 +2511,7 @@ for _f in sorted(os.listdir(os.path.join(SRC, 'team-cut'))):
 for _f in (sorted(os.listdir(os.path.join(SRC, 'scripture-img'))) if os.path.isdir(os.path.join(SRC, 'scripture-img')) else []):  # the zip ships these only under public/assets/scripture
     if _f.endswith('.jpg'): shutil.copy(os.path.join(SRC, 'scripture-img', _f), os.path.join(OUT, 'assets', 'scripture', _f))
 shutil.copy(os.path.join(SRC, 'scriptures.js'), os.path.join(OUT, 'assets', 'scriptures.js'))
+shutil.copy(os.path.join(SRC, 'hundred.js'), os.path.join(OUT, 'assets', 'hundred.js'))
 shutil.copy(os.path.join(SRC, 'chat-desk.js'), os.path.join(OUT, 'assets', 'chat-desk.js'))
 # Private counsellor desk: not linked from the site, not in the sitemap, noindex, no tracking.
 open(os.path.join(OUT, 'counsellor-desk.html'), 'w', encoding='utf-8').write('''<!doctype html>
@@ -2433,8 +2553,9 @@ open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write('''<!doctype ht
 <ul class="nf-links">
 <li><a href="/index.html">Home &mdash; today&rsquo;s scripture</a></li>
 <li><a href="/books.html">Books &mdash; Y.O.U. and what is coming</a></li>
-<li><a href="/edifying-room.html">The Edifying Room &mdash; a private place to share</a></li>
-<li><a href="/support.html">Get support</a></li>
+<li><a href="/edifying-room.html">The Edifying Room &mdash; the library</a></li>
+<li><a href="/clarity-desk.html">Clarity Desk &mdash; think a question through</a></li>
+<li><a href="/be-heard.html">Be heard &mdash; a private place to share</a></li>
 <li><a href="/about.html">About Soul and Reason</a></li>
 </ul>
 </main></body></html>

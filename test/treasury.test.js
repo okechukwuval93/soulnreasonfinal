@@ -72,7 +72,8 @@ async function rig(over = {}) {
 const start = (r, o, ip) => r.call({ action: 'start', kind: 'donation', name: 'Ada', email: 'ada@example.test', ...o }, ip);
 
 test('the supplied wallets, contracts and mints all validate; every pair is listed with its own warning', async () => {
-  assert.ok(T.ASSETS.every((a) => a.valid), 'nothing is offered that does not validate');
+  assert.ok(T.ASSETS.every((a) => a.valid || a.retired), 'nothing is offered that does not validate');
+  assert.deepStrictEqual(T.ASSETS.filter((a) => a.retired).map((a) => a.id), ['usdt-bsc', 'usdc-bsc'], 'BNB Smart Chain is retired, never offered');
   assert.deepStrictEqual(T.ASSETS.map((a) => a.id), ['btc', 'eth', 'usdt-eth', 'usdc-eth', 'sol', 'usdc-sol', 'usdt-sol', 'usdt-bsc', 'usdc-bsc']);
   assert.deepStrictEqual(T.WALLETS, { bitcoin: 'bc1qm46kmj5kqwsuxtywdx4ner9zq74cl3lfplrg9n', ethereum: '0x35462b0fdd3a1BC3E2c7b3Cf34b53e24e98205cA', bsc: '0x35462b0fdd3a1BC3E2c7b3Cf34b53e24e98205cA', solana: '7jjHStwwMscSAGhJTZZiB1w1yNQJkswA1Q4PW2D4mmNU' });
   const r = await rig(); const g = await r.get();
@@ -81,12 +82,12 @@ test('the supplied wallets, contracts and mints all validate; every pair is list
   assert.strictEqual(by.btc.address, BTC); assert.strictEqual(by['usdt-eth'].address, ETH); assert.strictEqual(by['usdc-sol'].address, SOL);
   assert.match(by['usdt-eth'].network, /ERC-20/); assert.match(by['usdt-eth'].warning, /Tron \(TRC-20\)/); assert.match(by['usdc-sol'].network, /SPL/);
   assert.strictEqual(by['usdc-eth'].token, '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48');
-  assert.strictEqual(by['usdt-bsc'].address, ETH); assert.match(by['usdt-bsc'].network, /BNB Smart Chain mainnet \(BEP-20\)/); assert.match(by['usdt-bsc'].warning, /Not Ethereum/);
-  assert.strictEqual(by['usdt-bsc'].decimals, 18); assert.match(by['usdt-bsc'].explorer, /^https:\/\/bscscan\.com\/address\//);
+  assert.deepStrictEqual(Object.keys(by), ['btc', 'eth', 'usdt-eth', 'usdc-eth', 'sol', 'usdc-sol', 'usdt-sol'], 'seven pairs offered; no BNB Smart Chain');
+  assert.match(by['usdt-eth'].warning, /Not BNB Smart Chain/);
   await r.close();
   // No database: the wallets still show, but nothing can be recorded.
   const g2 = await T.handleContribute({ method: 'GET', headers: H }, { env: { CLARITY_HASH_SALT: 's' } });
-  assert.strictEqual(g2.json.open, false); assert.strictEqual(g2.json.assets.length, 9);
+  assert.strictEqual(g2.json.open, false); assert.strictEqual(g2.json.assets.length, 7);
   const p = await T.handleContribute({ method: 'POST', headers: H, body: { action: 'start', asset: 'btc' } }, { env: { CLARITY_HASH_SALT: 's' } });
   assert.strictEqual(p.status, 503);
 });
@@ -125,27 +126,9 @@ test('a donation in USDT: details emailed, hash checked, confirmed only once fin
   await r.close();
 });
 
-test('BNB Smart Chain: BEP-20 USDT with 18 decimals is confirmed; the same hash on Ethereum is a different payment', async () => {
-  const r = await rig(), BUSDT = T.ASSET['usdt-bsc'].token, BUSDC = T.ASSET['usdc-bsc'].token;
-  const s = await start(r, { asset: 'usdt-bsc', usd: '25' });
-  assert.strictEqual(s.json.record.expected, '25'); assert.strictEqual(s.json.record.address, ETH);
-  r.w.bscToken(TXH(31), BUSDT, ETH, 25n * 10n ** 18n);
-  const bad = await r.call({ action: 'submit', ref: s.json.record.ref, token: s.json.token, tx: '0x12' });
-  assert.match(bad.json.error.message, /BNB Smart Chain transaction hash/);
-  const ok = (await r.call({ action: 'submit', ref: s.json.record.ref, token: s.json.token, tx: TXH(31) })).json.record;
-  assert.strictEqual(ok.status, 'confirmed'); assert.strictEqual(ok.received, '25'); assert.strictEqual(ok.usdValue, '25.00'); assert.match(ok.txLink, /^https:\/\/bscscan\.com\/tx\//);
-  // BEP-20 USDC sent but USDT chosen: not counted.
-  r.w.bscToken(TXH(32), BUSDC, ETH, 10n * 10n ** 18n);
-  const s2 = await start(r, { asset: 'usdt-bsc' });
-  assert.strictEqual((await r.call({ action: 'submit', ref: s2.json.record.ref, token: s2.json.token, tx: TXH(32) })).json.record.status, 'failed');
-  // Sent as USDT on Ethereum, but "USDT on BNB Smart Chain" chosen: the BNB Chain has no such transaction, so it waits and is never counted.
-  r.w.ethToken(TXH(33), USDT, ETH, 5000000, 900);
-  const s3 = await start(r, { asset: 'usdt-bsc' });
-  assert.strictEqual((await r.call({ action: 'submit', ref: s3.json.record.ref, token: s3.json.token, tx: TXH(33) })).json.record.status, 'pending');
-  // The dedupe lock is per network, so the BNB Chain hash does not block an unrelated Ethereum record (and vice versa).
-  r.w.ethToken(TXH(31), USDT, ETH, 5000000, 900);
-  const s4 = await start(r, { asset: 'usdt-eth' });
-  assert.strictEqual((await r.call({ action: 'submit', ref: s4.json.record.ref, token: s4.json.token, tx: TXH(31) })).json.record.status, 'confirmed');
+test('BNB Smart Chain is no longer offered: a new gift or a sponsorship in it is refused', async () => {
+  const r = await rig();
+  for (const asset of ['usdt-bsc', 'usdc-bsc']) { const s = await start(r, { asset, usd: '25' }); assert.strictEqual(s.status, 400); assert.strictEqual(s.json.error.code, 'asset'); }
   await r.close();
 });
 

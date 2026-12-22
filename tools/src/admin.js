@@ -593,7 +593,7 @@
     panels.appendChild(a);
     var su = el('div', 'adm-panel'), sh = el('div', 'adm-panel-head'); sh.appendChild(el('h2', 'adm-panel-h', 'How it is set up')); su.appendChild(sh);
     var ul = el('ul', 'adm-setup');
-    [[true, 'Bitcoin checks', s.providers.bitcoin], [true, 'Ethereum checks', s.providers.ethereum], [true, 'BNB Smart Chain checks', s.providers.bsc], [true, 'Solana checks', s.providers.solana], [s.providers.prices !== 'Off', 'US$ estimates', s.providers.prices],
+    [[true, 'Bitcoin checks', s.providers.bitcoin], [true, 'Ethereum checks', s.providers.ethereum], [true, 'Solana checks', s.providers.solana], [s.providers.prices !== 'Off', 'US$ estimates', s.providers.prices],
      [s.mail, 'Emails to givers', s.mail ? 'On' : 'Off: set RESEND_API_KEY and MAIL_FROM'], [s.owners > 0, 'Owner alerts', s.owners ? s.owners + ' owner' + (s.owners === 1 ? '' : 's') : 'Set OWNER_EMAILS'],
      [s.cron, 'Daily re-check', s.cron ? 'On' : 'Set CRON_SECRET'], [false, 'Quidax', 'Not connected. Recorded by hand.']].forEach(function (x) {
       var li = el('li', 'adm-setup-item'), dot = el('span', 'adm-dot ' + (x[0] ? 'is-ok' : x[1] === 'Quidax' ? 'is-off' : 'is-warn')); dot.setAttribute('aria-hidden', 'true');
@@ -784,7 +784,7 @@
         rec.appendChild(el('p', 'adm-fine', j.note + (j.refunded ? ' ' + j.refunded + ' refunded record(s) are left out.' : '')));
         panels.appendChild(rec); out.appendChild(panels);
         var un = el('div', 'adm-panel'), uh = el('div', 'adm-panel-head'); uh.appendChild(el('h2', 'adm-panel-h', 'Transfers nobody submitted')); un.appendChild(uh);
-        ['bitcoin', 'solana', 'ethereum', 'bsc'].forEach(function (c) {
+        ['bitcoin', 'solana', 'ethereum'].forEach(function (c) {
           var v = j.unclaimed[c]; un.appendChild(el('h3', 'adm-panel-h adm-h3', CHAIN_NAME[c]));
           if (typeof v === 'string') { un.appendChild(el('p', 'adm-fine', v)); return; }
           if (!v || !v.length) { un.appendChild(el('p', 'adm-empty-sm', 'None.')); return; }
@@ -843,7 +843,7 @@
       li.appendChild(l); if (a.offBy) li.appendChild(el('span', 'adm-setup-state', 'off since ' + when(a.offBy.at) + ' by ' + a.offBy.by)); ul.appendChild(li);
     });
     ap.appendChild(ul); body.appendChild(ap);
-    var chains_ = [['bitcoin', 'Bitcoin'], ['ethereum', 'Ethereum (ETH, USDT, USDC)'], ['bsc', 'BNB Smart Chain (USDT, USDC)'], ['solana', 'Solana (SOL, USDC, USDT)']];
+    var chains_ = [['bitcoin', 'Bitcoin'], ['ethereum', 'Ethereum (ETH, USDT, USDC)'], ['solana', 'Solana (SOL, USDC, USDT)']];
     var addr = {}; s.assets.forEach(function (a) { addr[a.chain] = { now: a.address, def: a.defaultAddress }; });
     var rp = el('div', 'adm-panel'), rh = el('div', 'adm-panel-head'); rh.appendChild(el('h2', 'adm-panel-h', 'Receiving addresses')); rp.appendChild(rh);
     rp.appendChild(el('p', 'adm-fine', 'These are Soul and Reason\u2019s Trust Wallet addresses. A change needs your admin account password, the new address typed twice, and waits 24 hours before it goes live; every owner is emailed and any administrator can cancel it. Records already started keep the address they were given.'));

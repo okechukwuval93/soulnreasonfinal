@@ -1425,9 +1425,9 @@ nav.links .dd-panel .dd-d{font-size:12.5px;color:#A9A59B;font-family:var(--body)
 a.nav-explore{background:var(--crimson);border-color:var(--crimson)}
 a.nav-explore:hover{background:var(--crimson-bright)}
 .nav-support-link{display:none}
-@media (min-width:1520px){.nav-support-link{display:inline-flex}}
+@media (min-width:1760px){.nav-support-link{display:inline-flex}}
 nav.links{gap:4px 18px}nav.links>a,nav.links .dd-top{letter-spacing:.1em;font-size:11.5px}
-@media (min-width:1520px){nav.links{gap:6px 24px}nav.links>a,nav.links .dd-top{letter-spacing:.13em;font-size:12px}}
+@media (min-width:1760px){nav.links{gap:6px 24px}nav.links>a,nav.links .dd-top{letter-spacing:.13em;font-size:12px}}
 a.nav-explore{font-size:10.5px;padding:11px 14px;letter-spacing:.1em}
 /* mobile: full-screen structured menu */
 .mobile-panel{background:radial-gradient(120% 70% at 50% 0,#10204f 0,#070D1E 70%) !important}
@@ -2732,3 +2732,7 @@ html.ny-lock{overflow:hidden}
 /* the highlighted bottom-bar button keeps its ivory text even when it is My Space or the Desk */
 .bottombar a.bb-primary.bb-desk,.bottombar a.bb-primary.bb-space svg{color:var(--ivory)}
 @media (prefers-reduced-motion:reduce){.bottombar a{transition:none}}
+
+/* The header carries two rooms; the long books label returns once there is room for it. */
+.nav-long{display:none}
+@media (min-width:1600px){.nav-long{display:inline}}

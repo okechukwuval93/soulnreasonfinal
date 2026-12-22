@@ -69,7 +69,7 @@ test('the built guided desk carries the curated content and needs no AI key', ()
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|indexedDB/.test(js), 'guided paths must not send or store anything');
   for (const p of guidance.paths) for (const r of p.scriptures) assert.ok(js.includes(JSON.stringify(kjv.get(r))), `${r} text missing`);
 
-  const html = read('public/support.html');
+  const html = read('public/clarity-desk.html');
   const order = ['assets/crisis.js', 'assets/speak.js', 'assets/guide.js', 'assets/clarity.js'].map((s) => html.indexOf(s));
   assert.ok(order.every((i) => i > 0) && order[0] < order[1] && order[1] < order[2], 'scripts in the wrong order');
   assert.ok(html.includes('id="cd-guide"') && html.includes('id="cd-ai" hidden'), 'guided desk first, AI hidden');
@@ -86,5 +86,5 @@ test('Phase 3: reflection, search and saving only on request', () => {
   // Search text and reflections are screened by the crisis check before anything else happens.
   assert.ok((js.match(/SRCrisis\.detectCrisis/g) || []).length >= 3, 'crisis check must cover answers, reflections and search');
   // The privacy notice tells visitors what saving does.
-  assert.ok(read('public/legal.html').includes('Save to My Space') || read('public/support.html').includes('Save to My Space'));
+  assert.ok(read('public/legal.html').includes('Save to My Space') || read('public/clarity-desk.html').includes('Save to My Space'));
 });

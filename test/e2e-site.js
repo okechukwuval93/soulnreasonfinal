@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const dev = require('./dev-server');
 const PUB = path.join(__dirname, '..', 'public');
-const PAGES = ['index', 'daily', 'support', 'books', 'institution', 'about', 'join', 'space', 'edifying-room', 'scriptures', 'legal'];
+const PAGES = ['index', 'daily', 'clarity-desk', 'books', 'institution', 'about', 'join', 'space', 'edifying-room', 'be-heard', 'scriptures', 'legal'];
 let pass = 0, fail = 0; const failed = [];
 const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++; failed.push(n); console.log('FAIL', n); } };
 
@@ -56,7 +56,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
       const r = (s) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(), cs = getComputedStyle(e); return { shown: cs.display !== 'none' && b.width > 0, top: b.top, bottom: b.bottom, right: b.right }; };
       return { links: [...document.querySelectorAll('nav.links > a, nav.links .dd-top')].map((a) => a.textContent.trim()), navShown: r('nav.links'), support: r('.nav-explore'), burger: r('#menuToggle'), brand: r('.brand'), pCta: r('#heroPrimary'), sCta: r('#heroSecondary'), bb: r('.bottombar'), sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth };
     });
-    ok(`${w}px: six-item nav + Explore the Movement button visible, no hamburger`, vis.links.join() === 'Home,About,Philosophy,The Journal,Books & Publications,Academy' && vis.navShown.shown && vis.support.shown && !vis.burger.shown);
+    ok(`${w}px: eight-item nav (two rooms first) + Explore the Movement button visible, no hamburger`, vis.links.join() === 'Home,Edifying Room,Clarity Desk,About,Philosophy,The Journal,Books & Publications,Academy' && vis.navShown.shown && vis.support.shown && !vis.burger.shown);
     ok(`${w}px: nav items do not collide with brand or button`, vis.navShown.shown && (await page.evaluate(() => { const a = document.querySelector('.brand').getBoundingClientRect().right, n = document.querySelector('nav.links').getBoundingClientRect(), s = document.querySelector('.nav-right').getBoundingClientRect(); return n.left > a && n.right < s.left; })));
     ok(`${w}x${h}: hero primary + secondary CTA are above the fold`, vis.pCta.bottom < h && vis.sCta.bottom < h && vis.pCta.top > 0);
     ok(`${w}px: bottom bar hidden on desktop`, !vis.bb.shown);
@@ -68,7 +68,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
   { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); const page = await ctx.newPage();
     await page.goto(srv.url + '/', { waitUntil: 'load' });
     const m = await page.evaluate(() => ({ bb: [...document.querySelectorAll('.bottombar a')].map((a) => ({ t: a.textContent.trim(), h: a.getAttribute('href'), height: a.getBoundingClientRect().height })), pc: document.getElementById('heroPrimary').getBoundingClientRect().bottom, sc: document.getElementById('heroSecondary').getBoundingClientRect().bottom, burger: getComputedStyle(document.getElementById('menuToggle')).display, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, sup: document.querySelector('.nav-support').getBoundingClientRect().right }));
-    ok('mobile: bottom bar has Edifying Room, Clarity Desk, Get updates', m.bb.map((x) => x.t).join() === 'Edifying Room,Clarity Desk,Get updates' && m.bb[0].h === 'support.html#edifying-room' && m.bb[1].h === 'support.html#clarity-desk');
+    ok('mobile: bottom bar has Edifying Room, Clarity Desk, Get updates', m.bb.map((x) => x.t).join() === 'Edifying Room,Clarity Desk,Get updates' && m.bb[0].h === 'edifying-room.html' && m.bb[1].h === 'clarity-desk.html');
     ok('mobile: bottom bar tap targets >= 44px', m.bb.every((x) => x.height >= 44));
     ok('mobile: both hero CTAs above the fold', m.pc < 844 && m.sc < 844 - 60);
     ok('mobile: Get support button stays visible in the header', m.sup <= 390 && m.burger === 'block');
@@ -76,7 +76,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
     await page.click('#menuToggle'); await page.waitForTimeout(500);
     ok('mobile: menu lists the six groups, Explore the Movement and Get support', (await page.$$eval('#mobilePanel .mobile-panel-links > a, #mobilePanel .mobile-panel-links > details > summary', (as) => as.map((a) => a.textContent.trim()))).slice(0, 8).join() === 'Home,About,Philosophy,The Journal,Books & Publications,Academy,Explore the Movement,Get support');
     await page.keyboard.press('Escape');
-    await page.goto(srv.url + '/support.html', { waitUntil: 'load' });
+    await page.goto(srv.url + '/clarity-desk.html', { waitUntil: 'load' });
     ok('mobile bottom bar is present on inner pages too', (await page.$$('.bottombar a')).length === 3);
     await ctx.close(); }
 
@@ -86,12 +86,12 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
     ok('"Find your path" scrolls to the path chooser', (await page.evaluate(() => location.hash)) === '#paths');
     await page.goto(srv.url + '/'); await page.click('#heroSecondary'); await page.waitForURL(/#subjects$/);
     ok('hero secondary action scrolls to the six subjects', await page.isVisible('#subjects'));
-    await page.goto(srv.url + '/'); await page.click('.hero-more a >> nth=1'); await page.waitForURL(/support\.html#edifying-room/);
-    ok('"Enter the Edifying Room" lands on the Edifying Room block', await page.isVisible('#edifying-room'));
+    await page.goto(srv.url + '/'); await page.click('.hero-more a >> nth=1'); await page.waitForURL(/be-heard\.html#edifying-room/);
+    ok('"Enter the Edifying Room" (for someone carrying something heavy) lands on the request form in its private room', await page.isVisible('#edifying-room'));
     await page.goto(srv.url + '/'); await page.click('.nav-explore'); await page.waitForURL(/join\.html$/);
     ok('Explore the Movement opens the Join page', (await page.title()).startsWith('Join'));
-    await page.goto(srv.url + '/support.html');
-    ok('Edifying Room FAQ is collapsed and care team sits beside it', !(await page.$eval('#tr-faq', (e) => e.open)) && (await page.$eval('#tr-team', (e) => e.closest('#edifying-room') !== null)));
+    await page.goto(srv.url + '/be-heard.html');
+    ok('Edifying Room FAQ is collapsed and the care team follows the request form on the same page', !(await page.$eval('#tr-faq', (e) => e.open)) && (await page.evaluate(() => !!(document.getElementById('edifying-room').compareDocumentPosition(document.getElementById('tr-team')) & Node.DOCUMENT_POSITION_FOLLOWING))));
     await ctx.close(); }
 
   // ---- home sign-up bar posts to the API (disabled backend -> mailto fallback path still reports)
@@ -113,8 +113,8 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
   // ---- search crosses pages
   { const ctx = await b.newContext({ viewport: { width: 1366, height: 768 } }); const page = await ctx.newPage();
     await page.goto(srv.url + '/'); await page.click('#navSearchToggle'); await page.fill('#navSearchInput', 'tearing'); await page.waitForTimeout(200);
-    ok('search result links to the right page', (await page.$eval('#navSearchResults a', (a) => a.getAttribute('href'))) === 'support.html#edifying-room');
-    await page.keyboard.press('Enter'); await page.waitForURL(/support\.html#edifying-room/);
+    ok('search result links to the right page', (await page.$eval('#navSearchResults a', (a) => a.getAttribute('href'))) === 'be-heard.html');
+    await page.keyboard.press('Enter'); await page.waitForURL(/be-heard\.html$/);
     ok('search Enter navigates', true); await ctx.close(); }
 
 

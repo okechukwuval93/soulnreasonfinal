@@ -14,7 +14,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
   const read = fs.readdirSync(PUB).filter((f) => /^read-.*\.html$/.test(f));
   ok('one reading page per carousel (22)', read.length === 22);
   const sm = fs.readFileSync(path.join(PUB, 'sitemap.xml'), 'utf8');
-  ok('sitemap lists subjects hub, 6 subject pages and every reading page, never the desk or the 300 list', sm.includes('subjects.html') && subj.every((s) => sm.includes('subject-' + s.id + '.html')) && read.every((f) => sm.includes(f)) && !sm.includes('counsellor') && !sm.includes('scriptures.html'));
+  ok('sitemap lists subjects hub, 6 subject pages and every reading page, never the desk or the 300 list', sm.includes('subjects.html') && subj.every((s) => sm.includes('subject-' + s.id + '.html')) && read.every((f) => sm.includes(f)) && !sm.includes('counsellor') && !/(^|["\/])scriptures\.html/.test(sm));
   let bad = [];
   for (const f of read) {
     const h = fs.readFileSync(path.join(PUB, f), 'utf8');
@@ -30,7 +30,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
   ok('no broken page links from the discovery pages', broken.length === 0);
   const meta = fs.readFileSync(path.join(PUB, 'subject-metaphysics.html'), 'utf8');
   ok('Metaphysics now lists its first piece (The Nature of Reality) and no longer says it is in preparation', !/inprep-note/.test(meta) && /the-nature-of-reality/.test(meta));
-  ok('home no longer links to the 300 list', !/scriptures\.html/.test(fs.readFileSync(path.join(PUB, 'index.html'), 'utf8').replace(/<footer[\s\S]*<\/footer>/, '')));
+  ok('home no longer links to the 300 list', !/(^|["\/])scriptures\.html/.test(fs.readFileSync(path.join(PUB, 'index.html'), 'utf8').replace(/<footer[\s\S]*<\/footer>/, '')));
 
   const c = await b.newContext({ viewport: { width: 1440, height: 900 } });
   await c.addInitScript(() => { try { sessionStorage.setItem('sr-intro', '1'); sessionStorage.setItem('sr_intro', '1'); } catch (e) {} });

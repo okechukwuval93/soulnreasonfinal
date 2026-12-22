@@ -207,7 +207,7 @@
       .forEach(function (t) { add(how, el('li', '', t)); });
     add(box, el('h3', 'stm-h3', 'How to send'), how);
     var f = el('form', 'stm-form stm-submit'); f.noValidate = true;
-    var tx = input('text', 'tx', { autocomplete: 'off', spellcheck: 'false', placeholder: a.chain === 'ethereum' || a.chain === 'bsc' ? '0x…' : '' }), err = errBox(), go = el('button', 'btn btn-primary', 'Submit for verification'); go.type = 'submit';
+    var tx = input('text', 'tx', { autocomplete: 'off', spellcheck: 'false', placeholder: a.chain === 'ethereum' ? '0x…' : '' }), err = errBox(), go = el('button', 'btn btn-primary', 'Submit for verification'); go.type = 'submit';
     add(f, el('h3', 'stm-h3', '4. Submit your transaction'), field('Transaction ' + (a.chain === 'solana' ? 'signature' : 'hash'), tx, 'In Trust Wallet: open the transaction in your history, then More details, then copy the transaction ID. We check it on the blockchain; a screenshot is not proof of payment.', 'stmTx'), err, go);
     f.addEventListener('submit', function (e) {
       e.preventDefault(); err.textContent = '';

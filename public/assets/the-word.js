@@ -272,7 +272,7 @@
       art.appendChild(j);
       var nx = el('section', 'wd-next'); nx.setAttribute('aria-label', 'If this spoke to you'); nx.appendChild(el('h3', null, 'If this spoke to you'));
       var ul = el('ul'); [].slice.call(art.querySelectorAll('.wd-pillars a.wd-chip')).slice(0, 2).forEach(function (a) { var li = el('li'), l = el('a', null, 'Read more on ' + a.textContent.trim().toLowerCase()); l.href = a.getAttribute('href'); li.appendChild(l); ul.appendChild(li); });
-      [['journey.html', 'See where you are on the three-year road'], ['edifying-room.html', 'Carrying something heavy? Talk to someone in the Edifying Room'], ['daily.html', 'More insights and carousels']].forEach(function (x) { var li = el('li'), l = el('a', null, x[1]); l.href = x[0]; li.appendChild(l); ul.appendChild(li); });
+      [['journey.html', 'See where you are on the three-year road'], ['be-heard.html', 'Carrying something heavy? Talk to someone in the Edifying Room'], ['daily.html', 'More insights and carousels']].forEach(function (x) { var li = el('li'), l = el('a', null, x[1]); l.href = x[0]; li.appendChild(l); ul.appendChild(li); });
       nx.appendChild(ul); art.appendChild(nx);
     });
     window.addEventListener('pagehide', function () { if (window.speechSynthesis) window.speechSynthesis.cancel(); });

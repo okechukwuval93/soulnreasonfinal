@@ -54,9 +54,9 @@ These are separate from the keys above and stay closed until every item for them
 - [ ] The Bible text: the KJV passages were written from recall and still need your check (or attach a KJV file and I will verify).
 
 ## 2d. Support the Movement: crypto donations and sponsorships (added December 2026)
-The page is `/support-the-movement` (linked from the About menu, the phone menu, the footer and Join). It shows Soul and Reason's wallet addresses (changed on 22 December 2026; Bitcoin, Ethereum and BNB Smart Chain, Solana), checks every submitted transaction on the public blockchain, and counts nothing until the blockchain confirms it. It never holds keys and never moves money.
+The page is `/support-the-movement` (linked from the About menu, the phone menu, the footer and Join). It shows Soul and Reason's wallet addresses (changed on 22 December 2026; Bitcoin, Ethereum, Solana; BNB Smart Chain was offered briefly and removed the same day), checks every submitted transaction on the public blockchain, and counts nothing until the blockchain confirms it. It never holds keys and never moves money.
 
-- **Works with no new keys.** It uses free public services: mempool.space (Bitcoin), PublicNode (Ethereum and BNB Smart Chain), the Solana public RPC, and CoinGecko for US$ estimates. Upstash is the store, as for the rest of the site.
+- **Works with no new keys.** It uses free public services: mempool.space (Bitcoin), PublicNode (Ethereum), the Solana public RPC, and CoinGecko for US$ estimates. Upstash is the store, as for the rest of the site.
 - **Emails** (payment details, submitted, confirmed, failed, sponsorship replies, owner alerts) need `RESEND_API_KEY`, `MAIL_FROM` and `OWNER_EMAILS`, the same as accounts. Without them the page still works and says nothing about emails.
 - **Daily re-check** of payments still waiting uses `CRON_SECRET` (already in the list above) at 04:30 UTC.
 - **Optional, recommended before real volume:** keyed providers, because the free public ones are rate-limited.
@@ -65,7 +65,6 @@ The page is `/support-the-movement` (linked from the About menu, the phone menu,
 |---|---|---|
 | `BTC_API_URL` | An Esplora-style Bitcoin API | `https://mempool.space/api` |
 | `ETH_RPC_URL` | An Ethereum mainnet JSON-RPC URL (for example from Alchemy or Infura) | PublicNode |
-| `BSC_RPC_URL` | A BNB Smart Chain mainnet JSON-RPC URL | PublicNode |
 | `SOL_RPC_URL` | A Solana mainnet RPC URL (for example from Helius) | the Solana Foundation public RPC |
 | `BTC_CONFIRMATIONS` | Bitcoin confirmations before a gift counts | 3 |
 | `TREASURY_TOLERANCE_BP` | Allowed difference before a payment is under- or overpaid, in hundredths of a percent | 100 (1%) |

@@ -36,9 +36,10 @@
   // everything lives on this one page. Add an entry here whenever a new
   // section/anchor is added to the site.
   const SEARCH_INDEX = [
-    { title: 'The Edifying Room', url: 'support.html#edifying-room', desc: 'A private space read by a real person, for what you have been carrying.', tags: 'edifying room tearing room support private prayer pain grief heal talk' },
-    { title: 'Clarity Desk', url: 'support.html#clarity-desk', desc: 'An AI thinking partner: talk a situation through and get a short action plan you can copy.', tags: 'ai chat clarity desk plan decision overwhelm assistant thinking' },
-    { title: 'Talk to a person', url: 'support.html#talk-to-a-person', desc: 'WhatsApp or email, read by a real person.', tags: 'contact whatsapp email person help reach' },
+    { title: 'The Edifying Room', url: 'edifying-room.html', desc: 'The library: essays, reflections and series across the six disciplines, and a private room to be heard.', tags: 'edifying room library read essays reflections philosophy psychology study' },
+    { title: 'Be heard: the private room', url: 'be-heard.html', desc: 'Write privately to the Soul and Reason receiving team. A real person reads it.', tags: 'edifying room private room tearing support prayer pain grief heal talk counsellor counselor' },
+    { title: 'Clarity Desk', url: 'clarity-desk.html', desc: 'Where questions meet understanding: guided paths and an AI thinking partner to reason a question through.', tags: 'ai chat clarity desk question inquiry idea plan decision assistant thinking' },
+    { title: 'Talk to a person', url: 'be-heard.html#talk-to-a-person', desc: 'WhatsApp or email, read by a real person.', tags: 'contact whatsapp email person help reach' },
     { title: 'Y.O.U. \u2014 the book', url: 'books.html#book', desc: 'Okechukwu Valentine\u2019s book on identity, purpose, and potential, with a free sample.', tags: 'book you buy purchase read sample identity purpose potential' },
     { title: 'The Word: a reading for every day', url: 'the-word.html', desc: 'One reading a day from 2027 into 2029: scripture, reflection, practical response and prayer. Twelve monthly volumes, each with its own theme.', tags: 'Daily reading' },
     { title: 'The Word, January 2027: The Nature of God', url: 'the-word-january.html', desc: 'One reading a day for January 2027. January 2027 opens the three-year journey of THE WORD. Its 31 readings examine the nature of God and the.', tags: 'Daily reading' },

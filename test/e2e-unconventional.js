@@ -8,8 +8,8 @@ let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PAS
     const p = await c.newPage(); p.errors = []; p.on('pageerror', (e) => p.errors.push(String(e))); return { c, p }; };
   const clockAt = async (c, iso) => { await c.addInitScript((t) => { const R = Date, f = new R(t).getTime(); class D extends R { constructor(...a) { if (a.length) super(...a); else super(f); } static now() { return f; } } window.Date = D; }, iso); };
   { const { c, p } = await mk(); await p.goto(srv.url + '/index.html'); await p.waitForTimeout(1500);
-    ok('hero opens on Romans 12:2, and 3 John 1:2 is among the rotating verses', await p.evaluate(() => { const d = JSON.parse(document.getElementById('hvData').textContent); return d[0][0] === 'Romans 12:2' && /be ye transformed by the renewing of your mind/.test(d[0][1]) && d.some((v) => v[0] === '3 John 1:2') && d.some((v) => document.querySelector('.hero-quote').textContent.includes(v[1].slice(0, 30))); }));
-    ok('hero quote words are wrapped', (await p.$$('.hero-quote .hq-w')).length > 15);
+    ok('hero carries the 100 Scriptures in order: 101 passages, Genesis 2:7 first, Romans 12:2 at 11, 3 John 1:2 last', await p.evaluate(() => { const d = JSON.parse(document.getElementById('hvData').textContent); return d.v.length === 101 && d.v[0][1] === 'Genesis 2:7' && d.v[10][1] === 'Romans 12:2' && /be ye transformed by the renewing of your mind/.test(d.v[10][2]) && d.v[100][1] === '3 John 1:2'; }));
+    ok('hero quote is one readable passage (a brief fade, no word-by-word animation)', (await p.$$('.hero-quote .hq-w')).length === 0 && (await p.textContent('#hvText')).length > 20);
     ok('hero has a time of day', ['dawn', 'day', 'dusk', 'night'].includes(await p.getAttribute('#top', 'data-tod')));
     await p.mouse.move(300, 300); await p.waitForTimeout(200); ok('the quote reacts to the pointer', await p.evaluate(() => document.getElementById('top').classList.contains('hq-live')));
     ok('pre-launch clock counts days to go', /until The Word opens/.test(await p.textContent('#lvOf')) && /^\d/.test(await p.textContent('#lvDay')));

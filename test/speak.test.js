@@ -99,7 +99,7 @@ test('the desk form is the only part that sends, only to the intake, and keeps n
   assert.ok(urls.length >= 2 && urls.every((u) => u.includes("'/api/tearing-room'")), 'speak.js talks only to the intake');
   assert.ok(!/localStorage|sessionStorage|indexedDB|innerHTML/.test(speak));
   assert.ok(/o\.s === 200 && o\.j\.ok && o\.j\.ref/.test(speak), 'confirmation only after the server saved it');
-  const html = read('public/support.html');
+  const html = read('public/clarity-desk.html');
   const order = ['assets/crisis.js', 'assets/speak.js', 'assets/guide.js'].map((s) => html.indexOf(s));
   assert.ok(order.every((i, n) => i > 0 && (n === 0 || i > order[n - 1])));
   assert.ok(read('public/service-worker.js').includes('./assets/speak.js'));

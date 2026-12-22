@@ -11,7 +11,7 @@ const SA = 'a'.repeat(30), SB = 'b'.repeat(30);
     const p = await c.newPage(); p.errors = []; p.posts = []; p.on('pageerror', (e) => p.errors.push(String(e))); p.on('request', (r) => { if (r.method() === 'POST' && /\/api\/chat/.test(r.url())) p.posts.push(r.postData()); }); return { c, p }; };
 
   // 1. switched off
-  { const { c, p } = await mk(); await p.goto(srv.url + '/edifying-room.html'); await p.waitForTimeout(500);
+  { const { c, p } = await mk(); await p.goto(srv.url + '/be-heard.html'); await p.waitForTimeout(500);
     ok('off: says live chat is not open, offers no start form', /not open yet/.test(await p.textContent('#chatStatus')) && !(await p.$('#tr-chat form')) && /Not available yet/.test(await p.textContent('#chatRow')));
     ok('off: nothing was posted', p.posts.length === 0); await c.close(); }
   { const { c, p } = await mk(); await p.goto(srv.url + '/counsellor-desk.html'); await p.click('.dk-legacy summary'); await p.fill('#dkName', 'Ada'); await p.fill('#dkSecret', SA); await p.click('button:has-text("Sign in")'); await p.waitForTimeout(500);
@@ -21,7 +21,7 @@ const SA = 'a'.repeat(30), SB = 'b'.repeat(30);
   Object.assign(process.env, { UPSTASH_REDIS_REST_URL: up.url, UPSTASH_REDIS_REST_TOKEN: 'test-token', TEARING_ROOM_KEY: KEY, CHAT_OPEN: '1', CHAT_OPERATORS: `Ada:${SA},Ben:${SB}`, CLARITY_HASH_SALT: 'x' });
 
   // 2. on, but nobody on duty
-  { const { c, p } = await mk(); await p.goto(srv.url + '/edifying-room.html'); await p.waitForSelector('#tr-chat button:has-text("Check again")');
+  { const { c, p } = await mk(); await p.goto(srv.url + '/be-heard.html'); await p.waitForSelector('#tr-chat button:has-text("Check again")');
     ok('no one on duty: says so plainly, cannot start', /no counsellor is on duty/.test(await p.textContent('#chatStatus')) && !(await p.$('#tr-chat form')) && /no one is on duty/.test(await p.textContent('#chatRow'))); await c.close(); }
 
   // 3. desk: sign-in
@@ -36,7 +36,7 @@ const SA = 'a'.repeat(30), SB = 'b'.repeat(30);
   { const j = await (await fetch(srv.url + '/api/chat')).json(); ok('going on duty makes chat available', j.onDuty === true); }
 
   // 4. visitor flow
-  const V = await mk(); const vp = V.p; await vp.goto(srv.url + '/edifying-room.html'); await vp.waitForSelector('#tr-chat form');
+  const V = await mk(); const vp = V.p; await vp.goto(srv.url + '/be-heard.html'); await vp.waitForSelector('#tr-chat form');
   ok('visitor sees the start form with consent and an optional name, and no age question', /A counsellor is on duty/.test(await vp.textContent('#chatStatus')) && !(await vp.$('input[name=chAge]')) && !/18 or over|under 18/.test(await vp.textContent('#chatMount')) && !!(await vp.$('#chConsent')) && /Open now/.test(await vp.textContent('#chatRow')));
   ok('consent text states limits and not-emergency', /not clinical treatment or an emergency service/.test(await vp.textContent('.ch-consent')) && /confidential/.test(await vp.textContent('.ch-consent')) && /24 hours/.test(await vp.textContent('.ch-consent')));
   await vp.click('button:has-text("Start chat")'); ok('consent is required', /agree/.test(await vp.textContent('.ch-err')) && vp.posts.length === 0);
@@ -86,7 +86,7 @@ const SA = 'a'.repeat(30), SB = 'b'.repeat(30);
   await V.c.close(); await D.c.close();
 
   // 10. mobile
-  { await fetch(srv.url + '/api/chat'); const { c, p } = await mk({ viewport: { width: 360, height: 740 }, isMobile: true }); await p.goto(srv.url + '/edifying-room.html'); await p.waitForTimeout(600);
+  { await fetch(srv.url + '/api/chat'); const { c, p } = await mk({ viewport: { width: 360, height: 740 }, isMobile: true }); await p.goto(srv.url + '/be-heard.html'); await p.waitForTimeout(600);
     ok('mobile: edifying room page has no horizontal scroll', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await p.goto(srv.url + '/counsellor-desk.html'); await p.waitForTimeout(300); ok('mobile: desk has no horizontal scroll', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await c.close(); }
 

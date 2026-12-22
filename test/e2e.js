@@ -25,7 +25,7 @@ const SHOTS = process.env.SHOTS || '/tmp/claude-0/-home-claude/b66c3340-82eb-523
     page.on('console', (c) => { if (/Content Security Policy|Refused to/i.test(c.text())) csp.push(c.text()); });
     page.on('dialog', (d) => { errors.push('DIALOG ' + d.message()); d.dismiss(); });
     if (init) await init(page, ctx);
-    await page.goto(srv.url + '/support.html#clarity-desk');
+    await page.goto(srv.url + '/clarity-desk.html');
     await page.evaluate(() => document.querySelectorAll('.reveal').forEach((e) => e.classList.add('in', 'visible', 'revealed')));
     await page.waitForTimeout(400);
     // Clarity Desk 2.0: the guided paths come first; the AI sits behind a clearly labelled card, offered only when it is switched on
@@ -169,7 +169,7 @@ const SHOTS = process.env.SHOTS || '/tmp/claude-0/-home-claude/b66c3340-82eb-523
   /* ================= no backend: friendly state ================= */
   const ctx2 = await browser.newContext(); const p2 = await ctx2.newPage();
   await p2.route('**/api/clarity', (r) => r.fulfill({ status: 404, body: 'nf' }));
-  await p2.goto(srv.url + '/support.html#clarity-desk'); await p2.waitForTimeout(800);
+  await p2.goto(srv.url + '/clarity-desk.html'); await p2.waitForTimeout(800);
   ok('no backend => the guided paths still work and no AI is offered', !(await p2.isVisible('#cd-notice')) && (await p2.getByText('Ask the AI thinking partner').count()) === 0 && await p2.evaluate(() => { const r = document.querySelector('[data-ai]'); return !!r && r.getAttribute('data-ai') === 'off'; }) && (await p2.locator('#clarity-desk button:visible, #clarity-desk a:visible').count()) > 2);
   await ctx2.close();
 

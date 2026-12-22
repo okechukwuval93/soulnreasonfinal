@@ -5,7 +5,7 @@ const crypto = require('crypto');
 const dev = require('./dev-server'); const upstash = require('./mock-upstash'); const tr = require('../lib/tearing-room');
 let pass = 0, fail = 0; const failed = [];
 const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++; failed.push(n); console.log('FAIL', n); } };
-const PAGES = ['index', 'support', 'books', 'institution', 'about', 'join', 'space', 'edifying-room', 'legal'];
+const PAGES = ['index', 'clarity-desk', 'books', 'institution', 'about', 'join', 'space', 'edifying-room', 'be-heard', 'legal'];
 (async () => {
   for (const k of ['ANTHROPIC_API_KEY', 'UPSTASH_REDIS_REST_URL', 'TEARING_ROOM_OPEN', 'TEARING_ROOM_KEY']) process.env[k] = '';
   const srv = await dev.start(); const b = await chromium.launch();
@@ -13,7 +13,7 @@ const PAGES = ['index', 'support', 'books', 'institution', 'about', 'join', 'spa
   const dlgOpen = (p) => p.evaluate(() => { const o = document.querySelector('.tr-overlay'); return !!o && !o.hidden; });
 
   { const { c, p } = await mk(); let all = true; for (const k of PAGES) { await p.goto(srv.url + '/' + (k === 'index' ? '' : k + '.html')); if (!(await p.$('#trFab'))) all = false; }
-    ok('floating button is on every page', all); ok('button is a real link (works without JS)', (await p.getAttribute('#trFab', 'href')) === 'edifying-room.html'); await c.close(); }
+    ok('floating button is on every page', all); ok('button is a real link (works without JS)', (await p.getAttribute('#trFab', 'href')) === 'be-heard.html'); await c.close(); }
   { const { c, p } = await mk({ javaScriptEnabled: false }); await p.goto(srv.url + '/'); ok('no-JS: button still present as a link', !!(await p.$('a#trFab'))); await c.close(); }
 
   { const { c, p } = await mk(); await p.goto(srv.url + '/'); await p.evaluate(() => window.scrollTo(0, 900)); await p.waitForTimeout(400); await p.click('#trFab'); await p.waitForSelector('.tr-opt'); await p.waitForTimeout(600);
@@ -32,7 +32,7 @@ const PAGES = ['index', 'support', 'books', 'institution', 'about', 'join', 'spa
 
   const up = await upstash.start(); const KEY = crypto.randomBytes(32).toString('hex');
   Object.assign(process.env, { UPSTASH_REDIS_REST_URL: up.url, UPSTASH_REDIS_REST_TOKEN: 'test-token', TEARING_ROOM_KEY: KEY, TEARING_ROOM_OPEN: '1', CLARITY_HASH_SALT: 'x' });
-  { const { c, p } = await mk(); await p.goto(srv.url + '/edifying-room.html'); await p.click('.tr-cta a[data-tearing-room]'); await p.waitForSelector('.tr-opt'); await p.waitForTimeout(600);
+  { const { c, p } = await mk(); await p.goto(srv.url + '/be-heard.html'); await p.click('.tr-cta a[data-tearing-room]'); await p.waitForSelector('.tr-opt'); await p.waitForTimeout(600);
     ok('page CTA opens the dialog; open state offers the three request channels', (await p.$$('.tr-opt')).length === 4 && /Request a voice conversation/.test(await p.textContent('.tr-box')));
     ok('open state still promises no response time', /do not promise an immediate reply/.test(await p.textContent('.tr-box')));
     await p.click('text=Request a private text conversation'); await p.waitForSelector('#trEmail');
@@ -64,10 +64,10 @@ const PAGES = ['index', 'support', 'books', 'institution', 'about', 'join', 'spa
     await p.waitForTimeout(500); ok('mobile: at the very top the button stays out of the way (hero has its own counsellor button)', await p.evaluate(() => getComputedStyle(document.getElementById('trFab')).opacity === '0'));
     await p.evaluate(() => window.scrollTo(0, 900)); await p.waitForTimeout(400); await p.click('#trFab'); await p.waitForSelector('.tr-opt'); ok('mobile: dialog fits, no horizontal scroll', await p.evaluate(() => { const x = document.querySelector('.tr-box').getBoundingClientRect(); return x.width <= innerWidth && x.height <= innerHeight && document.documentElement.scrollWidth <= innerWidth + 1; }));
     await p.keyboard.press('Tab'); ok('keyboard focus stays inside the dialog', await p.evaluate(() => !!document.activeElement.closest('.tr-box'))); await c.close(); }
-  { const { c, p } = await mk(); await p.goto(srv.url + '/edifying-room.html'); const pt = await p.textContent('#tr-confidential');
+  { const { c, p } = await mk(); await p.goto(srv.url + '/be-heard.html'); const pt = await p.textContent('#tr-confidential');
     ok('page has a prominent confidentiality commitment that states its limits and never says "absolute"', /What you share is confidential/.test(pt) && /unless someone is at risk of serious harm or the law requires it/.test(pt) && /tell you first/.test(pt) && !/absolute/i.test(await p.textContent('#tr-page')));
     ok('confidentiality box sits above the entry button', await p.evaluate(() => document.getElementById('tr-confidential').getBoundingClientRect().top < document.querySelector('.tr-cta').getBoundingClientRect().top)); await c.close(); }
-  { const fs = require('fs'), path = require('path'); const { c, p } = await mk(); await p.goto(srv.url + '/edifying-room.html');
+  { const fs = require('fs'), path = require('path'); const { c, p } = await mk(); await p.goto(srv.url + '/be-heard.html');
     await p.waitForSelector('.tr-member img'); await p.evaluate(() => document.querySelector('.tr-member img').scrollIntoView()); await p.waitForFunction(() => document.querySelector('.tr-member img').complete, null, { timeout: 8000 }).catch(() => {});
     ok('receiving team section shows the member with photo and alt text', await p.evaluate(() => { const i = document.querySelector('.tr-member img'); return /Chiamaka Elijah/.test(document.getElementById("tr-team").textContent) && /Okechukwu Valentine/.test(document.getElementById("tr-team").textContent) && /Abimbola Ibitoye/.test(document.getElementById("tr-team").textContent) && document.querySelectorAll(".tr-member").length === 14 && i.naturalWidth > 0 && i.alt.includes('Abimbola Ibitoye'); }));
     ok('team is described as the receiving team (counsellors); requests are assigned, and messaging one directly is offered in Message us', /receiving team/.test(await p.textContent('#tr-team')) && /a member of the team is assigned to you/.test(await p.textContent('#tr-team')) && /Message us/.test(await p.textContent('#tr-team')) && !/twelve|12/.test(await p.textContent('#tr-team')));
@@ -77,10 +77,10 @@ const PAGES = ['index', 'support', 'books', 'institution', 'about', 'join', 'spa
     ok('contact buttons are on every card and the page invites private sharing and states honestly how each route is protected', (await p.$$('.trm-foot .tr-contact a')).length === 28 && /free to share sensitive things privately/.test(await p.textContent('#tr-team')));
     const fs2 = require('fs'), pa2 = require('path'); const walk2 = (d) => fs2.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk2(pa2.join(d, e.name)) : [pa2.join(d, e.name)]);
     const where = walk2(pa2.join(__dirname, '..', 'public')).filter((f) => /\.(html|js|json|xml|txt|css|webmanifest)$/.test(f)).filter((f) => /celijah168|abimbola_ibitoye|okechukwuval93|efejogbamu|drngozi.ugorji|Promise.copy|tamaramiebi.tarasele|ex\.sails|2348036190422|onyigweanthonyjoshua|2348056062884|2348119123004|2347017054576|2348134950096|2348066186645|2348095383381|2348064428370/.test(fs2.readFileSync(f, 'utf8'))).map((f) => pa2.basename(f));
-    ok('member contact details appear only on the Edifying Room page', where.length === 1 && where[0] === 'edifying-room.html');
+    ok('member contact details appear only on the private-room page', where.length === 1 && where[0] === 'be-heard.html');
     ok('private roster lives outside public/ and holds the contact details', fs.existsSync(path.join(__dirname, '..', 'internal', 'team-roster.json')) && !fs.existsSync(path.join(__dirname, '..', 'public', 'internal')));
     await c.close(); }
-  { const { c, p } = await mk({ viewport: { width: 360, height: 740 }, isMobile: true }); await p.goto(srv.url + '/edifying-room.html'); ok('mobile: team section causes no horizontal scroll', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await c.close(); }
+  { const { c, p } = await mk({ viewport: { width: 360, height: 740 }, isMobile: true }); await p.goto(srv.url + '/be-heard.html'); ok('mobile: team section causes no horizontal scroll', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await c.close(); }
   await up.close(); await b.close(); srv.server && srv.server.close();
   console.log(`\n${pass} passed, ${fail} failed`); if (fail) console.log(failed.join('\n')); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

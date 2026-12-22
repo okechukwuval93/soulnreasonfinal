@@ -44,7 +44,7 @@
 
   function closed(holder){
     var p = el('p', null, 'Online requests are not open yet, so nothing typed here could be sent. A person does read email and WhatsApp: ');
-    var a = el('a', null, 'reach us directly'); a.href = '#talk-to-a-person'; p.appendChild(a);
+    var a = el('a', null, 'reach us directly'); a.href = 'be-heard.html#talk-to-a-person'; p.appendChild(a);
     p.appendChild(document.createTextNode(', or ')); p.appendChild(mailLink()); p.appendChild(document.createTextNode('.'));
     holder.appendChild(p);
   }

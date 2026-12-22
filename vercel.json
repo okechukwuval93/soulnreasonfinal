@@ -143,13 +143,32 @@
     },
     {
       "source": "/tearing-room.html",
-      "destination": "/edifying-room.html",
+      "destination": "/be-heard.html",
       "permanent": true
     },
     {
       "source": "/support-the-movement",
       "destination": "/support-the-movement.html",
       "permanent": true
+    },
+    {
+      "source": "/edifying-room/:slug",
+      "destination": "/read-:slug.html",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/edifying-room",
+      "destination": "/edifying-room.html"
+    },
+    {
+      "source": "/clarity-desk",
+      "destination": "/clarity-desk.html"
+    },
+    {
+      "source": "/be-heard",
+      "destination": "/be-heard.html"
     }
   ],
   "crons": [

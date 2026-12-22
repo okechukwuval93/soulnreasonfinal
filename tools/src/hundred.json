@@ -1,0 +1,1068 @@
+{
+ "label": "King James Version (public domain)",
+ "note": "One source for the home carousel, the library, search and sharing. Texts checked word for word against two independent KJV sources (bible-api.com and bolls.life) on 22 December 2026; Psalm headings are not part of the verse text.",
+ "categories": [
+  {
+   "id": "c01",
+   "n": 1,
+   "title": "The Nature of the Human Soul"
+  },
+  {
+   "id": "c02",
+   "n": 2,
+   "title": "The Mind, Intellect and Reason"
+  },
+  {
+   "id": "c03",
+   "n": 3,
+   "title": "Wisdom, Knowledge and Understanding"
+  },
+  {
+   "id": "c04",
+   "n": 4,
+   "title": "Human Psychology, the Heart, Will and Emotions"
+  },
+  {
+   "id": "c05",
+   "n": 5,
+   "title": "Philosophy of Life, Purpose and Existence"
+  },
+  {
+   "id": "c06",
+   "n": 6,
+   "title": "Morality, Character and Conduct"
+  },
+  {
+   "id": "c07",
+   "n": 7,
+   "title": "Spirituality, Faith and the Knowledge of God"
+  },
+  {
+   "id": "c08",
+   "n": 8,
+   "title": "Metaphysics, Truth and the Nature of Reality"
+  },
+  {
+   "id": "c09",
+   "n": 9,
+   "title": "Transformation, Renewal and Human Becoming"
+  },
+  {
+   "id": "c10",
+   "n": 10,
+   "title": "Love, Humanity, Legacy and Eternity"
+  }
+ ],
+ "items": [
+  {
+   "id": "genesis-2-7",
+   "n": 1,
+   "book": "Genesis",
+   "chapter": 2,
+   "verses": "7",
+   "ref": "Genesis 2:7",
+   "cat": "c01",
+   "text": "And the LORD God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul."
+  },
+  {
+   "id": "psalm-42-1-2",
+   "n": 2,
+   "book": "Psalm",
+   "chapter": 42,
+   "verses": "1–2",
+   "ref": "Psalm 42:1–2",
+   "cat": "c01",
+   "text": "As the hart panteth after the water brooks, so panteth my soul after thee, O God. My soul thirsteth for God, for the living God: when shall I come and appear before God?"
+  },
+  {
+   "id": "psalm-103-1-5",
+   "n": 3,
+   "book": "Psalm",
+   "chapter": 103,
+   "verses": "1–5",
+   "ref": "Psalm 103:1–5",
+   "cat": "c01",
+   "text": "Bless the LORD, O my soul: and all that is within me, bless his holy name. Bless the LORD, O my soul, and forget not all his benefits: Who forgiveth all thine iniquities; who healeth all thy diseases; Who redeemeth thy life from destruction; who crowneth thee with lovingkindness and tender mercies; Who satisfieth thy mouth with good things; so that thy youth is renewed like the eagle's."
+  },
+  {
+   "id": "psalm-139-13-16",
+   "n": 4,
+   "book": "Psalm",
+   "chapter": 139,
+   "verses": "13–16",
+   "ref": "Psalm 139:13–16",
+   "cat": "c01",
+   "text": "For thou hast possessed my reins: thou hast covered me in my mother's womb. I will praise thee; for I am fearfully and wonderfully made: marvellous are thy works; and that my soul knoweth right well. My substance was not hid from thee, when I was made in secret, and curiously wrought in the lowest parts of the earth. Thine eyes did see my substance, yet being unperfect; and in thy book all my members were written, which in continuance were fashioned, when as yet there was none of them."
+  },
+  {
+   "id": "ecclesiastes-3-11",
+   "n": 5,
+   "book": "Ecclesiastes",
+   "chapter": 3,
+   "verses": "11",
+   "ref": "Ecclesiastes 3:11",
+   "cat": "c01",
+   "text": "He hath made every thing beautiful in his time: also he hath set the world in their heart, so that no man can find out the work that God maketh from the beginning to the end."
+  },
+  {
+   "id": "matthew-16-26",
+   "n": 6,
+   "book": "Matthew",
+   "chapter": 16,
+   "verses": "26",
+   "ref": "Matthew 16:26",
+   "cat": "c01",
+   "text": "For what is a man profited, if he shall gain the whole world, and lose his own soul? or what shall a man give in exchange for his soul?"
+  },
+  {
+   "id": "proverbs-20-27",
+   "n": 7,
+   "book": "Proverbs",
+   "chapter": 20,
+   "verses": "27",
+   "ref": "Proverbs 20:27",
+   "cat": "c01",
+   "text": "The spirit of man is the candle of the LORD, searching all the inward parts of the belly."
+  },
+  {
+   "id": "job-32-8",
+   "n": 8,
+   "book": "Job",
+   "chapter": 32,
+   "verses": "8",
+   "ref": "Job 32:8",
+   "cat": "c01",
+   "text": "But there is a spirit in man: and the inspiration of the Almighty giveth them understanding."
+  },
+  {
+   "id": "1-thessalonians-5-23",
+   "n": 9,
+   "book": "1 Thessalonians",
+   "chapter": 5,
+   "verses": "23",
+   "ref": "1 Thessalonians 5:23",
+   "cat": "c01",
+   "text": "And the very God of peace sanctify you wholly; and I pray God your whole spirit and soul and body be preserved blameless unto the coming of our Lord Jesus Christ."
+  },
+  {
+   "id": "luke-12-15",
+   "n": 10,
+   "book": "Luke",
+   "chapter": 12,
+   "verses": "15",
+   "ref": "Luke 12:15",
+   "cat": "c01",
+   "text": "And he said unto them, Take heed, and beware of covetousness: for a man's life consisteth not in the abundance of the things which he possesseth."
+  },
+  {
+   "id": "romans-12-2",
+   "n": 11,
+   "book": "Romans",
+   "chapter": 12,
+   "verses": "2",
+   "ref": "Romans 12:2",
+   "cat": "c02",
+   "text": "And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God."
+  },
+  {
+   "id": "proverbs-4-7",
+   "n": 12,
+   "book": "Proverbs",
+   "chapter": 4,
+   "verses": "7",
+   "ref": "Proverbs 4:7",
+   "cat": "c02",
+   "text": "Wisdom is the principal thing; therefore get wisdom: and with all thy getting get understanding."
+  },
+  {
+   "id": "proverbs-18-15",
+   "n": 13,
+   "book": "Proverbs",
+   "chapter": 18,
+   "verses": "15",
+   "ref": "Proverbs 18:15",
+   "cat": "c02",
+   "text": "The heart of the prudent getteth knowledge; and the ear of the wise seeketh knowledge."
+  },
+  {
+   "id": "hosea-4-6",
+   "n": 14,
+   "book": "Hosea",
+   "chapter": 4,
+   "verses": "6",
+   "ref": "Hosea 4:6",
+   "cat": "c02",
+   "text": "My people are destroyed for lack of knowledge: because thou hast rejected knowledge, I will also reject thee, that thou shalt be no priest to me: seeing thou hast forgotten the law of thy God, I will also forget thy children."
+  },
+  {
+   "id": "isaiah-1-18",
+   "n": 15,
+   "book": "Isaiah",
+   "chapter": 1,
+   "verses": "18",
+   "ref": "Isaiah 1:18",
+   "cat": "c02",
+   "text": "Come now, and let us reason together, saith the LORD: though your sins be as scarlet, they shall be as white as snow; though they be red like crimson, they shall be as wool."
+  },
+  {
+   "id": "philippians-4-8",
+   "n": 16,
+   "book": "Philippians",
+   "chapter": 4,
+   "verses": "8",
+   "ref": "Philippians 4:8",
+   "cat": "c02",
+   "text": "Finally, brethren, whatsoever things are true, whatsoever things are honest, whatsoever things are just, whatsoever things are pure, whatsoever things are lovely, whatsoever things are of good report; if there be any virtue, and if there be any praise, think on these things."
+  },
+  {
+   "id": "2-timothy-2-7",
+   "n": 17,
+   "book": "2 Timothy",
+   "chapter": 2,
+   "verses": "7",
+   "ref": "2 Timothy 2:7",
+   "cat": "c02",
+   "text": "Consider what I say; and the Lord give thee understanding in all things."
+  },
+  {
+   "id": "colossians-2-2-3",
+   "n": 18,
+   "book": "Colossians",
+   "chapter": 2,
+   "verses": "2–3",
+   "ref": "Colossians 2:2–3",
+   "cat": "c02",
+   "text": "That their hearts might be comforted, being knit together in love, and unto all riches of the full assurance of understanding, to the acknowledgement of the mystery of God, and of the Father, and of Christ; In whom are hid all the treasures of wisdom and knowledge."
+  },
+  {
+   "id": "proverbs-14-15",
+   "n": 19,
+   "book": "Proverbs",
+   "chapter": 14,
+   "verses": "15",
+   "ref": "Proverbs 14:15",
+   "cat": "c02",
+   "text": "The simple believeth every word: but the prudent man looketh well to his going."
+  },
+  {
+   "id": "ephesians-4-23",
+   "n": 20,
+   "book": "Ephesians",
+   "chapter": 4,
+   "verses": "23",
+   "ref": "Ephesians 4:23",
+   "cat": "c02",
+   "text": "And be renewed in the spirit of your mind;"
+  },
+  {
+   "id": "proverbs-2-1-6",
+   "n": 21,
+   "book": "Proverbs",
+   "chapter": 2,
+   "verses": "1–6",
+   "ref": "Proverbs 2:1–6",
+   "cat": "c03",
+   "text": "My son, if thou wilt receive my words, and hide my commandments with thee; So that thou incline thine ear unto wisdom, and apply thine heart to understanding; Yea, if thou criest after knowledge, and liftest up thy voice for understanding; If thou seekest her as silver, and searchest for her as for hid treasures; Then shalt thou understand the fear of the LORD, and find the knowledge of God. For the LORD giveth wisdom: out of his mouth cometh knowledge and understanding."
+  },
+  {
+   "id": "james-1-5",
+   "n": 22,
+   "book": "James",
+   "chapter": 1,
+   "verses": "5",
+   "ref": "James 1:5",
+   "cat": "c03",
+   "text": "If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him."
+  },
+  {
+   "id": "ecclesiastes-7-12",
+   "n": 23,
+   "book": "Ecclesiastes",
+   "chapter": 7,
+   "verses": "12",
+   "ref": "Ecclesiastes 7:12",
+   "cat": "c03",
+   "text": "For wisdom is a defence, and money is a defence: but the excellency of knowledge is, that wisdom giveth life to them that have it."
+  },
+  {
+   "id": "proverbs-3-13-18",
+   "n": 24,
+   "book": "Proverbs",
+   "chapter": 3,
+   "verses": "13–18",
+   "ref": "Proverbs 3:13–18",
+   "cat": "c03",
+   "text": "Happy is the man that findeth wisdom, and the man that getteth understanding. For the merchandise of it is better than the merchandise of silver, and the gain thereof than fine gold. She is more precious than rubies: and all the things thou canst desire are not to be compared unto her. Length of days is in her right hand; and in her left hand riches and honour. Her ways are ways of pleasantness, and all her paths are peace. She is a tree of life to them that lay hold upon her: and happy is every one that retaineth her."
+  },
+  {
+   "id": "proverbs-9-10",
+   "n": 25,
+   "book": "Proverbs",
+   "chapter": 9,
+   "verses": "10",
+   "ref": "Proverbs 9:10",
+   "cat": "c03",
+   "text": "The fear of the LORD is the beginning of wisdom: and the knowledge of the holy is understanding."
+  },
+  {
+   "id": "daniel-2-21",
+   "n": 26,
+   "book": "Daniel",
+   "chapter": 2,
+   "verses": "21",
+   "ref": "Daniel 2:21",
+   "cat": "c03",
+   "text": "And he changeth the times and the seasons: he removeth kings, and setteth up kings: he giveth wisdom unto the wise, and knowledge to them that know understanding:"
+  },
+  {
+   "id": "job-28-28",
+   "n": 27,
+   "book": "Job",
+   "chapter": 28,
+   "verses": "28",
+   "ref": "Job 28:28",
+   "cat": "c03",
+   "text": "And unto man he said, Behold, the fear of the Lord, that is wisdom; and to depart from evil is understanding."
+  },
+  {
+   "id": "proverbs-16-16",
+   "n": 28,
+   "book": "Proverbs",
+   "chapter": 16,
+   "verses": "16",
+   "ref": "Proverbs 16:16",
+   "cat": "c03",
+   "text": "How much better is it to get wisdom than gold! and to get understanding rather to be chosen than silver!"
+  },
+  {
+   "id": "colossians-1-9-10",
+   "n": 29,
+   "book": "Colossians",
+   "chapter": 1,
+   "verses": "9–10",
+   "ref": "Colossians 1:9–10",
+   "cat": "c03",
+   "text": "For this cause we also, since the day we heard it, do not cease to pray for you, and to desire that ye might be filled with the knowledge of his will in all wisdom and spiritual understanding; That ye might walk worthy of the Lord unto all pleasing, being fruitful in every good work, and increasing in the knowledge of God;"
+  },
+  {
+   "id": "psalm-90-12",
+   "n": 30,
+   "book": "Psalm",
+   "chapter": 90,
+   "verses": "12",
+   "ref": "Psalm 90:12",
+   "cat": "c03",
+   "text": "So teach us to number our days, that we may apply our hearts unto wisdom."
+  },
+  {
+   "id": "proverbs-4-23",
+   "n": 31,
+   "book": "Proverbs",
+   "chapter": 4,
+   "verses": "23",
+   "ref": "Proverbs 4:23",
+   "cat": "c04",
+   "text": "Keep thy heart with all diligence; for out of it are the issues of life."
+  },
+  {
+   "id": "jeremiah-17-9-10",
+   "n": 32,
+   "book": "Jeremiah",
+   "chapter": 17,
+   "verses": "9–10",
+   "ref": "Jeremiah 17:9–10",
+   "cat": "c04",
+   "text": "The heart is deceitful above all things, and desperately wicked: who can know it? I the LORD search the heart, I try the reins, even to give every man according to his ways, and according to the fruit of his doings."
+  },
+  {
+   "id": "1-samuel-16-7",
+   "n": 33,
+   "book": "1 Samuel",
+   "chapter": 16,
+   "verses": "7",
+   "ref": "1 Samuel 16:7",
+   "cat": "c04",
+   "text": "But the LORD said unto Samuel, Look not on his countenance, or on the height of his stature; because I have refused him: for the LORD seeth not as man seeth; for man looketh on the outward appearance, but the LORD looketh on the heart."
+  },
+  {
+   "id": "psalm-19-14",
+   "n": 34,
+   "book": "Psalm",
+   "chapter": 19,
+   "verses": "14",
+   "ref": "Psalm 19:14",
+   "cat": "c04",
+   "text": "Let the words of my mouth, and the meditation of my heart, be acceptable in thy sight, O LORD, my strength, and my redeemer."
+  },
+  {
+   "id": "proverbs-16-2",
+   "n": 35,
+   "book": "Proverbs",
+   "chapter": 16,
+   "verses": "2",
+   "ref": "Proverbs 16:2",
+   "cat": "c04",
+   "text": "All the ways of a man are clean in his own eyes; but the LORD weigheth the spirits."
+  },
+  {
+   "id": "psalm-139-23-24",
+   "n": 36,
+   "book": "Psalm",
+   "chapter": 139,
+   "verses": "23–24",
+   "ref": "Psalm 139:23–24",
+   "cat": "c04",
+   "text": "Search me, O God, and know my heart: try me, and know my thoughts: And see if there be any wicked way in me, and lead me in the way everlasting."
+  },
+  {
+   "id": "proverbs-15-13",
+   "n": 37,
+   "book": "Proverbs",
+   "chapter": 15,
+   "verses": "13",
+   "ref": "Proverbs 15:13",
+   "cat": "c04",
+   "text": "A merry heart maketh a cheerful countenance: but by sorrow of the heart the spirit is broken."
+  },
+  {
+   "id": "matthew-12-34-35",
+   "n": 38,
+   "book": "Matthew",
+   "chapter": 12,
+   "verses": "34–35",
+   "ref": "Matthew 12:34–35",
+   "cat": "c04",
+   "text": "O generation of vipers, how can ye, being evil, speak good things? for out of the abundance of the heart the mouth speaketh. A good man out of the good treasure of the heart bringeth forth good things: and an evil man out of the evil treasure bringeth forth evil things."
+  },
+  {
+   "id": "galatians-5-22-23",
+   "n": 39,
+   "book": "Galatians",
+   "chapter": 5,
+   "verses": "22–23",
+   "ref": "Galatians 5:22–23",
+   "cat": "c04",
+   "text": "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, Meekness, temperance: against such there is no law."
+  },
+  {
+   "id": "philemon-1-14",
+   "n": 40,
+   "book": "Philemon",
+   "chapter": 1,
+   "verses": "14",
+   "ref": "Philemon 1:14",
+   "cat": "c04",
+   "text": "But without thy mind would I do nothing; that thy benefit should not be as it were of necessity, but willingly."
+  },
+  {
+   "id": "ecclesiastes-1-2-3",
+   "n": 41,
+   "book": "Ecclesiastes",
+   "chapter": 1,
+   "verses": "2–3",
+   "ref": "Ecclesiastes 1:2–3",
+   "cat": "c05",
+   "text": "Vanity of vanities, saith the Preacher, vanity of vanities; all is vanity. What profit hath a man of all his labour which he taketh under the sun?"
+  },
+  {
+   "id": "micah-6-8",
+   "n": 42,
+   "book": "Micah",
+   "chapter": 6,
+   "verses": "8",
+   "ref": "Micah 6:8",
+   "cat": "c05",
+   "text": "He hath shewed thee, O man, what is good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?"
+  },
+  {
+   "id": "acts-17-26-28",
+   "n": 43,
+   "book": "Acts",
+   "chapter": 17,
+   "verses": "26–28",
+   "ref": "Acts 17:26–28",
+   "cat": "c05",
+   "text": "And hath made of one blood all nations of men for to dwell on all the face of the earth, and hath determined the times before appointed, and the bounds of their habitation; That they should seek the Lord, if haply they might feel after him, and find him, though he be not far from every one of us: For in him we live, and move, and have our being; as certain also of your own poets have said, For we are also his offspring."
+  },
+  {
+   "id": "ecclesiastes-12-13-14",
+   "n": 44,
+   "book": "Ecclesiastes",
+   "chapter": 12,
+   "verses": "13–14",
+   "ref": "Ecclesiastes 12:13–14",
+   "cat": "c05",
+   "text": "Let us hear the conclusion of the whole matter: Fear God, and keep his commandments: for this is the whole duty of man. For God shall bring every work into judgment, with every secret thing, whether it be good, or whether it be evil."
+  },
+  {
+   "id": "ephesians-2-10",
+   "n": 45,
+   "book": "Ephesians",
+   "chapter": 2,
+   "verses": "10",
+   "ref": "Ephesians 2:10",
+   "cat": "c05",
+   "text": "For we are his workmanship, created in Christ Jesus unto good works, which God hath before ordained that we should walk in them."
+  },
+  {
+   "id": "jeremiah-1-5",
+   "n": 46,
+   "book": "Jeremiah",
+   "chapter": 1,
+   "verses": "5",
+   "ref": "Jeremiah 1:5",
+   "cat": "c05",
+   "text": "Before I formed thee in the belly I knew thee; and before thou camest forth out of the womb I sanctified thee, and I ordained thee a prophet unto the nations."
+  },
+  {
+   "id": "psalm-8-3-6",
+   "n": 47,
+   "book": "Psalm",
+   "chapter": 8,
+   "verses": "3–6",
+   "ref": "Psalm 8:3–6",
+   "cat": "c05",
+   "text": "When I consider thy heavens, the work of thy fingers, the moon and the stars, which thou hast ordained; What is man, that thou art mindful of him? and the son of man, that thou visitest him? For thou hast made him a little lower than the angels, and hast crowned him with glory and honour. Thou madest him to have dominion over the works of thy hands; thou hast put all things under his feet:"
+  },
+  {
+   "id": "james-4-14",
+   "n": 48,
+   "book": "James",
+   "chapter": 4,
+   "verses": "14",
+   "ref": "James 4:14",
+   "cat": "c05",
+   "text": "Whereas ye know not what shall be on the morrow. For what is your life? It is even a vapour, that appeareth for a little time, and then vanisheth away."
+  },
+  {
+   "id": "romans-14-7-8",
+   "n": 49,
+   "book": "Romans",
+   "chapter": 14,
+   "verses": "7–8",
+   "ref": "Romans 14:7–8",
+   "cat": "c05",
+   "text": "For none of us liveth to himself, and no man dieth to himself. For whether we live, we live unto the Lord; and whether we die, we die unto the Lord: whether we live therefore, or die, we are the Lord's."
+  },
+  {
+   "id": "1-corinthians-10-31",
+   "n": 50,
+   "book": "1 Corinthians",
+   "chapter": 10,
+   "verses": "31",
+   "ref": "1 Corinthians 10:31",
+   "cat": "c05",
+   "text": "Whether therefore ye eat, or drink, or whatsoever ye do, do all to the glory of God."
+  },
+  {
+   "id": "matthew-7-12",
+   "n": 51,
+   "book": "Matthew",
+   "chapter": 7,
+   "verses": "12",
+   "ref": "Matthew 7:12",
+   "cat": "c06",
+   "text": "Therefore all things whatsoever ye would that men should do to you, do ye even so to them: for this is the law and the prophets."
+  },
+  {
+   "id": "proverbs-11-3",
+   "n": 52,
+   "book": "Proverbs",
+   "chapter": 11,
+   "verses": "3",
+   "ref": "Proverbs 11:3",
+   "cat": "c06",
+   "text": "The integrity of the upright shall guide them: but the perverseness of transgressors shall destroy them."
+  },
+  {
+   "id": "galatians-6-7-8",
+   "n": 53,
+   "book": "Galatians",
+   "chapter": 6,
+   "verses": "7–8",
+   "ref": "Galatians 6:7–8",
+   "cat": "c06",
+   "text": "Be not deceived; God is not mocked: for whatsoever a man soweth, that shall he also reap. For he that soweth to his flesh shall of the flesh reap corruption; but he that soweth to the Spirit shall of the Spirit reap life everlasting."
+  },
+  {
+   "id": "romans-12-17-21",
+   "n": 54,
+   "book": "Romans",
+   "chapter": 12,
+   "verses": "17–21",
+   "ref": "Romans 12:17–21",
+   "cat": "c06",
+   "text": "Recompense to no man evil for evil. Provide things honest in the sight of all men. If it be possible, as much as lieth in you, live peaceably with all men. Dearly beloved, avenge not yourselves, but rather give place unto wrath: for it is written, Vengeance is mine; I will repay, saith the Lord. Therefore if thine enemy hunger, feed him; if he thirst, give him drink: for in so doing thou shalt heap coals of fire on his head. Be not overcome of evil, but overcome evil with good."
+  },
+  {
+   "id": "james-3-13-18",
+   "n": 55,
+   "book": "James",
+   "chapter": 3,
+   "verses": "13–18",
+   "ref": "James 3:13–18",
+   "cat": "c06",
+   "text": "Who is a wise man and endued with knowledge among you? let him shew out of a good conversation his works with meekness of wisdom. But if ye have bitter envying and strife in your hearts, glory not, and lie not against the truth. This wisdom descendeth not from above, but is earthly, sensual, devilish. For where envying and strife is, there is confusion and every evil work. But the wisdom that is from above is first pure, then peaceable, gentle, and easy to be intreated, full of mercy and good fruits, without partiality, and without hypocrisy. And the fruit of righteousness is sown in peace of them that make peace."
+  },
+  {
+   "id": "proverbs-22-1",
+   "n": 56,
+   "book": "Proverbs",
+   "chapter": 22,
+   "verses": "1",
+   "ref": "Proverbs 22:1",
+   "cat": "c06",
+   "text": "A good name is rather to be chosen than great riches, and loving favour rather than silver and gold."
+  },
+  {
+   "id": "philippians-2-3-4",
+   "n": 57,
+   "book": "Philippians",
+   "chapter": 2,
+   "verses": "3–4",
+   "ref": "Philippians 2:3–4",
+   "cat": "c06",
+   "text": "Let nothing be done through strife or vainglory; but in lowliness of mind let each esteem other better than themselves. Look not every man on his own things, but every man also on the things of others."
+  },
+  {
+   "id": "matthew-5-16",
+   "n": 58,
+   "book": "Matthew",
+   "chapter": 5,
+   "verses": "16",
+   "ref": "Matthew 5:16",
+   "cat": "c06",
+   "text": "Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven."
+  },
+  {
+   "id": "proverbs-10-9",
+   "n": 59,
+   "book": "Proverbs",
+   "chapter": 10,
+   "verses": "9",
+   "ref": "Proverbs 10:9",
+   "cat": "c06",
+   "text": "He that walketh uprightly walketh surely: but he that perverteth his ways shall be known."
+  },
+  {
+   "id": "1-corinthians-13-4-7",
+   "n": 60,
+   "book": "1 Corinthians",
+   "chapter": 13,
+   "verses": "4–7",
+   "ref": "1 Corinthians 13:4–7",
+   "cat": "c06",
+   "text": "Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up, Doth not behave itself unseemly, seeketh not her own, is not easily provoked, thinketh no evil; Rejoiceth not in iniquity, but rejoiceth in the truth; Beareth all things, believeth all things, hopeth all things, endureth all things."
+  },
+  {
+   "id": "john-4-23-24",
+   "n": 61,
+   "book": "John",
+   "chapter": 4,
+   "verses": "23–24",
+   "ref": "John 4:23–24",
+   "cat": "c07",
+   "text": "But the hour cometh, and now is, when the true worshippers shall worship the Father in spirit and in truth: for the Father seeketh such to worship him. God is a Spirit: and they that worship him must worship him in spirit and in truth."
+  },
+  {
+   "id": "hebrews-11-6",
+   "n": 62,
+   "book": "Hebrews",
+   "chapter": 11,
+   "verses": "6",
+   "ref": "Hebrews 11:6",
+   "cat": "c07",
+   "text": "But without faith it is impossible to please him: for he that cometh to God must believe that he is, and that he is a rewarder of them that diligently seek him."
+  },
+  {
+   "id": "proverbs-3-5-6",
+   "n": 63,
+   "book": "Proverbs",
+   "chapter": 3,
+   "verses": "5–6",
+   "ref": "Proverbs 3:5–6",
+   "cat": "c07",
+   "text": "Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths."
+  },
+  {
+   "id": "john-17-3",
+   "n": 64,
+   "book": "John",
+   "chapter": 17,
+   "verses": "3",
+   "ref": "John 17:3",
+   "cat": "c07",
+   "text": "And this is life eternal, that they might know thee the only true God, and Jesus Christ, whom thou hast sent."
+  },
+  {
+   "id": "2-peter-1-3-4",
+   "n": 65,
+   "book": "2 Peter",
+   "chapter": 1,
+   "verses": "3–4",
+   "ref": "2 Peter 1:3–4",
+   "cat": "c07",
+   "text": "According as his divine power hath given unto us all things that pertain unto life and godliness, through the knowledge of him that hath called us to glory and virtue: Whereby are given unto us exceeding great and precious promises: that by these ye might be partakers of the divine nature, having escaped the corruption that is in the world through lust."
+  },
+  {
+   "id": "romans-8-5-6",
+   "n": 66,
+   "book": "Romans",
+   "chapter": 8,
+   "verses": "5–6",
+   "ref": "Romans 8:5–6",
+   "cat": "c07",
+   "text": "For they that are after the flesh do mind the things of the flesh; but they that are after the Spirit the things of the Spirit. For to be carnally minded is death; but to be spiritually minded is life and peace."
+  },
+  {
+   "id": "1-corinthians-2-10-16",
+   "n": 67,
+   "book": "1 Corinthians",
+   "chapter": 2,
+   "verses": "10–16",
+   "ref": "1 Corinthians 2:10–16",
+   "cat": "c07",
+   "text": "But God hath revealed them unto us by his Spirit: for the Spirit searcheth all things, yea, the deep things of God. For what man knoweth the things of a man, save the spirit of man which is in him? even so the things of God knoweth no man, but the Spirit of God. Now we have received, not the spirit of the world, but the spirit which is of God; that we might know the things that are freely given to us of God. Which things also we speak, not in the words which man's wisdom teacheth, but which the Holy Ghost teacheth; comparing spiritual things with spiritual. But the natural man receiveth not the things of the Spirit of God: for they are foolishness unto him: neither can he know them, because they are spiritually discerned. But he that is spiritual judgeth all things, yet he himself is judged of no man. For who hath known the mind of the Lord, that he may instruct him? But we have the mind of Christ."
+  },
+  {
+   "id": "psalm-46-10",
+   "n": 68,
+   "book": "Psalm",
+   "chapter": 46,
+   "verses": "10",
+   "ref": "Psalm 46:10",
+   "cat": "c07",
+   "text": "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth."
+  },
+  {
+   "id": "john-8-32",
+   "n": 69,
+   "book": "John",
+   "chapter": 8,
+   "verses": "32",
+   "ref": "John 8:32",
+   "cat": "c07",
+   "text": "And ye shall know the truth, and the truth shall make you free."
+  },
+  {
+   "id": "hebrews-5-14",
+   "n": 70,
+   "book": "Hebrews",
+   "chapter": 5,
+   "verses": "14",
+   "ref": "Hebrews 5:14",
+   "cat": "c07",
+   "text": "But strong meat belongeth to them that are of full age, even those who by reason of use have their senses exercised to discern both good and evil."
+  },
+  {
+   "id": "hebrews-11-3",
+   "n": 71,
+   "book": "Hebrews",
+   "chapter": 11,
+   "verses": "3",
+   "ref": "Hebrews 11:3",
+   "cat": "c08",
+   "text": "Through faith we understand that the worlds were framed by the word of God, so that things which are seen were not made of things which do appear."
+  },
+  {
+   "id": "2-corinthians-4-18",
+   "n": 72,
+   "book": "2 Corinthians",
+   "chapter": 4,
+   "verses": "18",
+   "ref": "2 Corinthians 4:18",
+   "cat": "c08",
+   "text": "While we look not at the things which are seen, but at the things which are not seen: for the things which are seen are temporal; but the things which are not seen are eternal."
+  },
+  {
+   "id": "colossians-1-16-17",
+   "n": 73,
+   "book": "Colossians",
+   "chapter": 1,
+   "verses": "16–17",
+   "ref": "Colossians 1:16–17",
+   "cat": "c08",
+   "text": "For by him were all things created, that are in heaven, and that are in earth, visible and invisible, whether they be thrones, or dominions, or principalities, or powers: all things were created by him, and for him: And he is before all things, and by him all things consist."
+  },
+  {
+   "id": "john-1-1-3",
+   "n": 74,
+   "book": "John",
+   "chapter": 1,
+   "verses": "1–3",
+   "ref": "John 1:1–3",
+   "cat": "c08",
+   "text": "In the beginning was the Word, and the Word was with God, and the Word was God. The same was in the beginning with God. All things were made by him; and without him was not any thing made that was made."
+  },
+  {
+   "id": "romans-1-20",
+   "n": 75,
+   "book": "Romans",
+   "chapter": 1,
+   "verses": "20",
+   "ref": "Romans 1:20",
+   "cat": "c08",
+   "text": "For the invisible things of him from the creation of the world are clearly seen, being understood by the things that are made, even his eternal power and Godhead; so that they are without excuse:"
+  },
+  {
+   "id": "ecclesiastes-3-14",
+   "n": 76,
+   "book": "Ecclesiastes",
+   "chapter": 3,
+   "verses": "14",
+   "ref": "Ecclesiastes 3:14",
+   "cat": "c08",
+   "text": "I know that, whatsoever God doeth, it shall be for ever: nothing can be put to it, nor any thing taken from it: and God doeth it, that men should fear before him."
+  },
+  {
+   "id": "job-38-4-7",
+   "n": 77,
+   "book": "Job",
+   "chapter": 38,
+   "verses": "4–7",
+   "ref": "Job 38:4–7",
+   "cat": "c08",
+   "text": "Where wast thou when I laid the foundations of the earth? declare, if thou hast understanding. Who hath laid the measures thereof, if thou knowest? or who hath stretched the line upon it? Whereupon are the foundations thereof fastened? or who laid the corner stone thereof; When the morning stars sang together, and all the sons of God shouted for joy?"
+  },
+  {
+   "id": "1-corinthians-15-44-49",
+   "n": 78,
+   "book": "1 Corinthians",
+   "chapter": 15,
+   "verses": "44–49",
+   "ref": "1 Corinthians 15:44–49",
+   "cat": "c08",
+   "text": "It is sown a natural body; it is raised a spiritual body. There is a natural body, and there is a spiritual body. And so it is written, The first man Adam was made a living soul; the last Adam was made a quickening spirit. Howbeit that was not first which is spiritual, but that which is natural; and afterward that which is spiritual. The first man is of the earth, earthy: the second man is the Lord from heaven. As is the earthy, such are they also that are earthy: and as is the heavenly, such are they also that are heavenly. And as we have borne the image of the earthy, we shall also bear the image of the heavenly."
+  },
+  {
+   "id": "psalm-19-1-4",
+   "n": 79,
+   "book": "Psalm",
+   "chapter": 19,
+   "verses": "1–4",
+   "ref": "Psalm 19:1–4",
+   "cat": "c08",
+   "text": "The heavens declare the glory of God; and the firmament sheweth his handywork. Day unto day uttereth speech, and night unto night sheweth knowledge. There is no speech nor language, where their voice is not heard. Their line is gone out through all the earth, and their words to the end of the world. In them hath he set a tabernacle for the sun,"
+  },
+  {
+   "id": "isaiah-55-8-9",
+   "n": 80,
+   "book": "Isaiah",
+   "chapter": 55,
+   "verses": "8–9",
+   "ref": "Isaiah 55:8–9",
+   "cat": "c08",
+   "text": "For my thoughts are not your thoughts, neither are your ways my ways, saith the LORD. For as the heavens are higher than the earth, so are my ways higher than your ways, and my thoughts than your thoughts."
+  },
+  {
+   "id": "2-corinthians-5-17",
+   "n": 81,
+   "book": "2 Corinthians",
+   "chapter": 5,
+   "verses": "17",
+   "ref": "2 Corinthians 5:17",
+   "cat": "c09",
+   "text": "Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new."
+  },
+  {
+   "id": "ezekiel-36-26-27",
+   "n": 82,
+   "book": "Ezekiel",
+   "chapter": 36,
+   "verses": "26–27",
+   "ref": "Ezekiel 36:26–27",
+   "cat": "c09",
+   "text": "A new heart also will I give you, and a new spirit will I put within you: and I will take away the stony heart out of your flesh, and I will give you an heart of flesh. And I will put my spirit within you, and cause you to walk in my statutes, and ye shall keep my judgments, and do them."
+  },
+  {
+   "id": "ephesians-3-16-19",
+   "n": 83,
+   "book": "Ephesians",
+   "chapter": 3,
+   "verses": "16–19",
+   "ref": "Ephesians 3:16–19",
+   "cat": "c09",
+   "text": "That he would grant you, according to the riches of his glory, to be strengthened with might by his Spirit in the inner man; That Christ may dwell in your hearts by faith; that ye, being rooted and grounded in love, May be able to comprehend with all saints what is the breadth, and length, and depth, and height; And to know the love of Christ, which passeth knowledge, that ye might be filled with all the fulness of God."
+  },
+  {
+   "id": "2-corinthians-3-18",
+   "n": 84,
+   "book": "2 Corinthians",
+   "chapter": 3,
+   "verses": "18",
+   "ref": "2 Corinthians 3:18",
+   "cat": "c09",
+   "text": "But we all, with open face beholding as in a glass the glory of the Lord, are changed into the same image from glory to glory, even as by the Spirit of the Lord."
+  },
+  {
+   "id": "philippians-1-6",
+   "n": 85,
+   "book": "Philippians",
+   "chapter": 1,
+   "verses": "6",
+   "ref": "Philippians 1:6",
+   "cat": "c09",
+   "text": "Being confident of this very thing, that he which hath begun a good work in you will perform it until the day of Jesus Christ:"
+  },
+  {
+   "id": "romans-7-15-25",
+   "n": 86,
+   "book": "Romans",
+   "chapter": 7,
+   "verses": "15–25",
+   "ref": "Romans 7:15–25",
+   "cat": "c09",
+   "text": "For that which I do I allow not: for what I would, that do I not; but what I hate, that do I. If then I do that which I would not, I consent unto the law that it is good. Now then it is no more I that do it, but sin that dwelleth in me. For I know that in me (that is, in my flesh,) dwelleth no good thing: for to will is present with me; but how to perform that which is good I find not. For the good that I would I do not: but the evil which I would not, that I do. Now if I do that I would not, it is no more I that do it, but sin that dwelleth in me. I find then a law, that, when I would do good, evil is present with me. For I delight in the law of God after the inward man: But I see another law in my members, warring against the law of my mind, and bringing me into captivity to the law of sin which is in my members. O wretched man that I am! who shall deliver me from the body of this death? I thank God through Jesus Christ our Lord. So then with the mind I myself serve the law of God; but with the flesh the law of sin."
+  },
+  {
+   "id": "psalm-51-10-12",
+   "n": 87,
+   "book": "Psalm",
+   "chapter": 51,
+   "verses": "10–12",
+   "ref": "Psalm 51:10–12",
+   "cat": "c09",
+   "text": "Create in me a clean heart, O God; and renew a right spirit within me. Cast me not away from thy presence; and take not thy holy spirit from me. Restore unto me the joy of thy salvation; and uphold me with thy free spirit."
+  },
+  {
+   "id": "colossians-3-9-10",
+   "n": 88,
+   "book": "Colossians",
+   "chapter": 3,
+   "verses": "9–10",
+   "ref": "Colossians 3:9–10",
+   "cat": "c09",
+   "text": "Lie not one to another, seeing that ye have put off the old man with his deeds; And have put on the new man, which is renewed in knowledge after the image of him that created him:"
+  },
+  {
+   "id": "2-peter-3-18",
+   "n": 89,
+   "book": "2 Peter",
+   "chapter": 3,
+   "verses": "18",
+   "ref": "2 Peter 3:18",
+   "cat": "c09",
+   "text": "But grow in grace, and in the knowledge of our Lord and Saviour Jesus Christ. To him be glory both now and for ever. Amen."
+  },
+  {
+   "id": "hebrews-12-1-2",
+   "n": 90,
+   "book": "Hebrews",
+   "chapter": 12,
+   "verses": "1–2",
+   "ref": "Hebrews 12:1–2",
+   "cat": "c09",
+   "text": "Wherefore seeing we also are compassed about with so great a cloud of witnesses, let us lay aside every weight, and the sin which doth so easily beset us, and let us run with patience the race that is set before us, Looking unto Jesus the author and finisher of our faith; who for the joy that was set before him endured the cross, despising the shame, and is set down at the right hand of the throne of God."
+  },
+  {
+   "id": "matthew-22-37-40",
+   "n": 91,
+   "book": "Matthew",
+   "chapter": 22,
+   "verses": "37–40",
+   "ref": "Matthew 22:37–40",
+   "cat": "c10",
+   "text": "Jesus said unto him, Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind. This is the first and great commandment. And the second is like unto it, Thou shalt love thy neighbour as thyself. On these two commandments hang all the law and the prophets."
+  },
+  {
+   "id": "1-john-4-7-8",
+   "n": 92,
+   "book": "1 John",
+   "chapter": 4,
+   "verses": "7–8",
+   "ref": "1 John 4:7–8",
+   "cat": "c10",
+   "text": "Beloved, let us love one another: for love is of God; and every one that loveth is born of God, and knoweth God. He that loveth not knoweth not God; for God is love."
+  },
+  {
+   "id": "philippians-2-5",
+   "n": 93,
+   "book": "Philippians",
+   "chapter": 2,
+   "verses": "5",
+   "ref": "Philippians 2:5",
+   "cat": "c10",
+   "text": "Let this mind be in you, which was also in Christ Jesus:"
+  },
+  {
+   "id": "john-13-34-35",
+   "n": 94,
+   "book": "John",
+   "chapter": 13,
+   "verses": "34–35",
+   "ref": "John 13:34–35",
+   "cat": "c10",
+   "text": "A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another. By this shall all men know that ye are my disciples, if ye have love one to another."
+  },
+  {
+   "id": "1-corinthians-16-14",
+   "n": 95,
+   "book": "1 Corinthians",
+   "chapter": 16,
+   "verses": "14",
+   "ref": "1 Corinthians 16:14",
+   "cat": "c10",
+   "text": "Let all your things be done with charity."
+  },
+  {
+   "id": "proverbs-13-22",
+   "n": 96,
+   "book": "Proverbs",
+   "chapter": 13,
+   "verses": "22",
+   "ref": "Proverbs 13:22",
+   "cat": "c10",
+   "text": "A good man leaveth an inheritance to his children's children: and the wealth of the sinner is laid up for the just."
+  },
+  {
+   "id": "matthew-25-35-40",
+   "n": 97,
+   "book": "Matthew",
+   "chapter": 25,
+   "verses": "35–40",
+   "ref": "Matthew 25:35–40",
+   "cat": "c10",
+   "text": "For I was an hungred, and ye gave me meat: I was thirsty, and ye gave me drink: I was a stranger, and ye took me in: Naked, and ye clothed me: I was sick, and ye visited me: I was in prison, and ye came unto me. Then shall the righteous answer him, saying, Lord, when saw we thee an hungred, and fed thee? or thirsty, and gave thee drink? When saw we thee a stranger, and took thee in? or naked, and clothed thee? Or when saw we thee sick, or in prison, and came unto thee? And the King shall answer and say unto them, Verily I say unto you, Inasmuch as ye have done it unto one of the least of these my brethren, ye have done it unto me."
+  },
+  {
+   "id": "daniel-12-3",
+   "n": 98,
+   "book": "Daniel",
+   "chapter": 12,
+   "verses": "3",
+   "ref": "Daniel 12:3",
+   "cat": "c10",
+   "text": "And they that be wise shall shine as the brightness of the firmament; and they that turn many to righteousness as the stars for ever and ever."
+  },
+  {
+   "id": "2-timothy-4-7-8",
+   "n": 99,
+   "book": "2 Timothy",
+   "chapter": 4,
+   "verses": "7–8",
+   "ref": "2 Timothy 4:7–8",
+   "cat": "c10",
+   "text": "I have fought a good fight, I have finished my course, I have kept the faith: Henceforth there is laid up for me a crown of righteousness, which the Lord, the righteous judge, shall give me at that day: and not to me only, but unto all them also that love his appearing."
+  },
+  {
+   "id": "revelation-21-1-5",
+   "n": 100,
+   "book": "Revelation",
+   "chapter": 21,
+   "verses": "1–5",
+   "ref": "Revelation 21:1–5",
+   "cat": "c10",
+   "text": "And I saw a new heaven and a new earth: for the first heaven and the first earth were passed away; and there was no more sea. And I John saw the holy city, new Jerusalem, coming down from God out of heaven, prepared as a bride adorned for her husband. And I heard a great voice out of heaven saying, Behold, the tabernacle of God is with men, and he will dwell with them, and they shall be his people, and God himself shall be with them, and be their God. And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain: for the former things are passed away. And he that sat upon the throne said, Behold, I make all things new. And he said unto me, Write: for these words are true and faithful."
+  },
+  {
+   "id": "3-john-1-2",
+   "n": 101,
+   "book": "3 John",
+   "chapter": 1,
+   "verses": "2",
+   "ref": "3 John 1:2",
+   "cat": "c10",
+   "text": "Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth."
+  }
+ ]
+}
