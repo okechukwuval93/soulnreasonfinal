@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const upstash = require('./mock-upstash'); const chains = require('../lib/chains');
 let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++; console.log('FAIL', n); } };
-const ETH = '0x72B1E609a56486fB2030dF279A5D2972D15182d4', USDT = '0xdAC17F958D2ee523a2206206994597C13D831ec7', SOL = '3X7egRbAhgGnE6QaMawQ3Trk5BXNS76pEfaCGHWafSQV';
+const ETH = '0x35462b0fdd3a1BC3E2c7b3Cf34b53e24e98205cA', USDT = '0xdAC17F958D2ee523a2206206994597C13D831ec7', SOL = '7jjHStwwMscSAGhJTZZiB1w1yNQJkswA1Q4PW2D4mmNU', BTC = 'bc1qm46kmj5kqwsuxtywdx4ner9zq74cl3lfplrg9n';
 (async () => {
   const up = await upstash.start();
   Object.assign(process.env, { UPSTASH_REDIS_REST_URL: up.url, UPSTASH_REDIS_REST_TOKEN: 'test-token', CLARITY_HASH_SALT: 'e2e', RESEND_API_KEY: '', MAIL_FROM: '', TREASURY_OFF: '' });
@@ -27,9 +27,9 @@ const ETH = '0x72B1E609a56486fB2030dF279A5D2972D15182d4', USDT = '0xdAC17F958D2e
   };
   const dev = require('./dev-server'); const srv = await dev.start();
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'support-the-movement.html'), 'utf8');
-  ok('the page carries no receiving address in its HTML (addresses come only from the server, so a stale copy cannot be shown)', ![ETH, SOL, 'bc1q9nc44ykj6uj78rahlk9ppdxccmggr2u3epd3mz'].some((a) => html.includes(a)));
-  ok('the accepted-assets table lists all seven coin-network pairs with the official token contracts and mints', ['0xdAC17F958D2ee523a2206206994597C13D831ec7', '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', 'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB'].every((t) => html.includes(t)) && (html.match(/<tr><th scope="row">/g) || []).length === 7);
-  ok('it warns plainly about networks that are not supported, and never asks for a recovery phrase', /Not supported:<\/strong> Tron \(TRC-20\), BNB Smart Chain/.test(html) && /never ask for your recovery phrase/.test(html));
+  ok('the page carries no receiving address in its HTML (addresses come only from the server, so a stale copy cannot be shown)', ![ETH, SOL, BTC].some((a) => html.includes(a)));
+  ok('the accepted-assets table lists all nine coin-network pairs with the official token contracts and mints', ['0xdAC17F958D2ee523a2206206994597C13D831ec7', '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', 'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB', '0x55d398326f99059fF775485246999027B3197955', '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d'].every((t) => html.includes(t)) && (html.match(/<tr><th scope="row">/g) || []).length === 9);
+  ok('it warns plainly about networks that are not supported, and never asks for a recovery phrase', /Not supported:<\/strong> Tron \(TRC-20\)/.test(html) && /On BNB Smart Chain we accept only USDT and USDC \(BEP-20\)/.test(html) && /never ask for your recovery phrase/.test(html));
   ok('it makes no tax-deductibility claim', !/is tax[- ]deductible(?! in any)/i.test(html.replace(/does not claim that contributions are tax-deductible/g, '').replace(/no claim that it is tax-deductible/g, '')));
   const about = fs.readFileSync(path.join(__dirname, '..', 'public', 'about.html'), 'utf8');
   ok('every page links to it: the About menu, the phone menu and the footer', (about.match(/href="support-the-movement.html"/g) || []).length >= 3);
@@ -42,7 +42,7 @@ const ETH = '0x72B1E609a56486fB2030dF279A5D2972D15182d4', USDT = '0xdAC17F958D2e
     const p = await c.newPage(); p.errors = []; p.on('pageerror', (e) => p.errors.push(String(e)));
     await p.goto(srv.url + '/support-the-movement'); await p.waitForSelector('#stmTab-donate');
     ok(name + ': /support-the-movement opens the page, with the donation path chosen', /support-the-movement\.html$/.test(p.url()) && (await p.getAttribute('#stmTab-donate', 'aria-selected')) === 'true');
-    ok(name + ': the coins are grouped by network and marked native or token', await p.evaluate(() => [...document.querySelectorAll('.stm-net-h')].map((x) => x.textContent).join('|') === 'Bitcoin network|Ethereum network|Solana network' && /ERC-20 token/.test(document.querySelector('input[value="usdt-eth"]').closest('label').textContent) && /SPL token$/.test(document.querySelector('input[value="usdc-sol"]').closest('label').textContent)));
+    ok(name + ': the coins are grouped by network and marked native or token', await p.evaluate(() => [...document.querySelectorAll('.stm-net-h')].map((x) => x.textContent).join('|') === 'Bitcoin network|Ethereum network|Solana network|BNB Smart Chain network' && /ERC-20 token/.test(document.querySelector('input[value="usdt-eth"]').closest('label').textContent) && /SPL token$/.test(document.querySelector('input[value="usdc-sol"]').closest('label').textContent)));
     await p.click('.stm-go'); ok(name + ': it will not go on without a coin and network', /Choose a cryptocurrency and network/.test(await p.textContent('.stm-err')));
     await p.click('label:has(input[value="usdt-eth"])'); await p.click('.stm-go');
     ok(name + ': nor without the contribution terms', /contribution terms/.test(await p.textContent('.stm-err')) && await p.evaluate(() => document.activeElement.name === 'agree'));

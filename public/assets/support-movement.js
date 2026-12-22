@@ -109,7 +109,7 @@
     add(f2, el('p', 'stm-hint', 'Choose the coin and the network you will send it on. The same coin on another network is a different thing, and only the networks below reach us.'));
     var groups = {};
     usable().forEach(function (a) {
-      var g = groups[a.chain]; if (!g) { g = groups[a.chain] = el('div', 'stm-net'); add(g, el('p', 'stm-net-h', a.chain === 'bitcoin' ? 'Bitcoin network' : a.chain === 'ethereum' ? 'Ethereum network' : 'Solana network')); var row = el('div', 'stm-assets'); g.row = row; add(g, row); add(f2, g); }
+      var g = groups[a.chain]; if (!g) { g = groups[a.chain] = el('div', 'stm-net'); add(g, el('p', 'stm-net-h', a.chain === 'bitcoin' ? 'Bitcoin network' : a.chain === 'ethereum' ? 'Ethereum network' : a.chain === 'bsc' ? 'BNB Smart Chain network' : 'Solana network')); var row = el('div', 'stm-assets'); g.row = row; add(g, row); add(f2, g); }
       var l = el('label', 'stm-asset'), r = input('radio', 'asset', { value: a.id, required: '' }); if (st.asset === a.id) r.checked = true;
       r.addEventListener('change', function () { st.asset = a.id; sync(); });
       var t = el('span', 'stm-asset-t'); add(t, el('strong', '', a.symbol), el('span', '', ' ' + a.name));
@@ -207,7 +207,7 @@
       .forEach(function (t) { add(how, el('li', '', t)); });
     add(box, el('h3', 'stm-h3', 'How to send'), how);
     var f = el('form', 'stm-form stm-submit'); f.noValidate = true;
-    var tx = input('text', 'tx', { autocomplete: 'off', spellcheck: 'false', placeholder: a.chain === 'ethereum' ? '0x…' : '' }), err = errBox(), go = el('button', 'btn btn-primary', 'Submit for verification'); go.type = 'submit';
+    var tx = input('text', 'tx', { autocomplete: 'off', spellcheck: 'false', placeholder: a.chain === 'ethereum' || a.chain === 'bsc' ? '0x…' : '' }), err = errBox(), go = el('button', 'btn btn-primary', 'Submit for verification'); go.type = 'submit';
     add(f, el('h3', 'stm-h3', '4. Submit your transaction'), field('Transaction ' + (a.chain === 'solana' ? 'signature' : 'hash'), tx, 'In Trust Wallet: open the transaction in your history, then More details, then copy the transaction ID. We check it on the blockchain; a screenshot is not proof of payment.', 'stmTx'), err, go);
     f.addEventListener('submit', function (e) {
       e.preventDefault(); err.textContent = '';

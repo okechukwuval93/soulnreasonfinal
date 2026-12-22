@@ -541,3 +541,74 @@
   document.addEventListener('sr:layout', function(){ setTimeout(realign, 30); });
   window.addEventListener('load', function(){ realign(); setTimeout(realign, 700); });
 })();
+
+/* Phone bottom bar: the red highlight (bb-primary) follows where the visitor actually is, never just the last button tapped.
+   Each button stands for pages (data-bb-match, else its own href) and, on the support page, a section of it.
+   Kept in step on load, taps (same-page jumps), back/forward, bfcache returns, scrolling between sections, and the account
+   swap of the third button (member.js changes its href). Exactly one button is highlighted; off its pages the Edifying Room keeps it. */
+(function(){
+  var bar = document.querySelector('.bottombar'); if (!bar) return;
+  var links = Array.prototype.slice.call(bar.querySelectorAll('a'));
+  if (!links.length) return;
+  function pageOf(path){ var f = String(path).replace(/[?#].*$/, '').replace(/\/+$/, ''); f = f.slice(f.lastIndexOf('/') + 1).replace(/\.html$/, ''); return f || 'index'; }
+  function tokens(a){
+    var m = a.getAttribute('data-bb-match');
+    if (m) return m.split(/\s+/).filter(Boolean).map(function(t){ var i = t.indexOf('#'); return i < 0 ? { page: t, sec: '' } : { page: t.slice(0, i), sec: t.slice(i + 1) }; });
+    return [{ page: pageOf(a.getAttribute('href') || ''), sec: '' }];
+  }
+  var forced = '', forcedUntil = 0;
+  function sectionsHere(here){
+    var ids = [];
+    links.forEach(function(a){ tokens(a).forEach(function(t){ if (t.page === here && t.sec && ids.indexOf(t.sec) < 0 && document.getElementById(t.sec)) ids.push(t.sec); }); });
+    return ids;
+  }
+  function sectionInView(ids){
+    if (!ids.length) return '';
+    var h = location.hash.slice(1);
+    if (forced && Date.now() < forcedUntil && ids.indexOf(forced) >= 0) return forced;   // just jumped there: show it at once
+    var line = window.innerHeight * 0.5, cur = '';
+    ids.map(function(id){ return document.getElementById(id); })
+      .sort(function(x, y){ return x.getBoundingClientRect().top - y.getBoundingClientRect().top; })
+      .forEach(function(el){ if (el.getBoundingClientRect().top <= line) cur = el.id; });
+    if (!cur && ids.indexOf(h) >= 0) cur = h;
+    return cur || ids[0];
+  }
+  function sync(){
+    var here = pageOf(location.pathname), ids = sectionsHere(here), sec = sectionInView(ids), best = null, kind = '';
+    links.forEach(function(a){
+      tokens(a).forEach(function(t){
+        if (t.page !== here) return;
+        if (t.sec) { if (t.sec === sec && kind !== 'location') { best = a; kind = 'location'; } }
+        else if (!best) { best = a; kind = 'page'; }
+      });
+    });
+    var on = best || links[0];
+    links.forEach(function(a){
+      var is = a === on;
+      if (a.classList.contains('bb-primary') !== is) a.classList.toggle('bb-primary', is);
+      if (is && best) a.setAttribute('aria-current', kind); else a.removeAttribute('aria-current');
+    });
+  }
+  // A tap on a button for a section of this page: highlight it now, before the scroll arrives.
+  links.forEach(function(a){
+    a.addEventListener('click', function(){
+      var here = pageOf(location.pathname);
+      tokens(a).forEach(function(t){ if (t.page === here && t.sec && document.getElementById(t.sec)) { forced = t.sec; forcedUntil = Date.now() + 1500; } });
+      requestAnimationFrame(sync);
+    });
+  });
+  window.addEventListener('hashchange', function(){
+    var h = location.hash.slice(1); if (h && sectionsHere(pageOf(location.pathname)).indexOf(h) >= 0) { forced = h; forcedUntil = Date.now() + 1500; }
+    sync();
+  });
+  window.addEventListener('popstate', sync);
+  window.addEventListener('pageshow', sync);            // back/forward from the cache
+  var ticking = false;
+  function onScroll(){ if (ticking) return; ticking = true; requestAnimationFrame(function(){ ticking = false; sync(); }); }
+  if (sectionsHere(pageOf(location.pathname)).length) { window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); window.addEventListener('scrollend', function(){ forcedUntil = 0; sync(); });
+    if (window.ResizeObserver) new ResizeObserver(onScroll).observe(document.body); }   // content above growing moves the sections without a scroll event
+  if (window.MutationObserver) new MutationObserver(sync).observe(bar, { subtree: true, attributes: true, attributeFilter: ['href'] });
+  // Opened straight at a section (a link, a refresh): trust the address until the browser has scrolled there.
+  var h0 = location.hash.slice(1); if (h0 && sectionsHere(pageOf(location.pathname)).indexOf(h0) >= 0) { forced = h0; forcedUntil = Date.now() + 2500; }
+  sync();
+})();

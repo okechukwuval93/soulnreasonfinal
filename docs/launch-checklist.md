@@ -54,9 +54,9 @@ These are separate from the keys above and stay closed until every item for them
 - [ ] The Bible text: the KJV passages were written from recall and still need your check (or attach a KJV file and I will verify).
 
 ## 2d. Support the Movement: crypto donations and sponsorships (added December 2026)
-The page is `/support-the-movement` (linked from the About menu, the phone menu, the footer and Join). It shows Soul and Reason's Trust Wallet addresses, checks every submitted transaction on the public blockchain, and counts nothing until the blockchain confirms it. It never holds keys and never moves money.
+The page is `/support-the-movement` (linked from the About menu, the phone menu, the footer and Join). It shows Soul and Reason's wallet addresses (changed on 22 December 2026; Bitcoin, Ethereum and BNB Smart Chain, Solana), checks every submitted transaction on the public blockchain, and counts nothing until the blockchain confirms it. It never holds keys and never moves money.
 
-- **Works with no new keys.** It uses free public services: mempool.space (Bitcoin), PublicNode (Ethereum), the Solana public RPC, and CoinGecko for US$ estimates. Upstash is the store, as for the rest of the site.
+- **Works with no new keys.** It uses free public services: mempool.space (Bitcoin), PublicNode (Ethereum and BNB Smart Chain), the Solana public RPC, and CoinGecko for US$ estimates. Upstash is the store, as for the rest of the site.
 - **Emails** (payment details, submitted, confirmed, failed, sponsorship replies, owner alerts) need `RESEND_API_KEY`, `MAIL_FROM` and `OWNER_EMAILS`, the same as accounts. Without them the page still works and says nothing about emails.
 - **Daily re-check** of payments still waiting uses `CRON_SECRET` (already in the list above) at 04:30 UTC.
 - **Optional, recommended before real volume:** keyed providers, because the free public ones are rate-limited.
@@ -65,6 +65,7 @@ The page is `/support-the-movement` (linked from the About menu, the phone menu,
 |---|---|---|
 | `BTC_API_URL` | An Esplora-style Bitcoin API | `https://mempool.space/api` |
 | `ETH_RPC_URL` | An Ethereum mainnet JSON-RPC URL (for example from Alchemy or Infura) | PublicNode |
+| `BSC_RPC_URL` | A BNB Smart Chain mainnet JSON-RPC URL | PublicNode |
 | `SOL_RPC_URL` | A Solana mainnet RPC URL (for example from Helius) | the Solana Foundation public RPC |
 | `BTC_CONFIRMATIONS` | Bitcoin confirmations before a gift counts | 3 |
 | `TREASURY_TOLERANCE_BP` | Allowed difference before a payment is under- or overpaid, in hundredths of a percent | 100 (1%) |
@@ -77,6 +78,25 @@ The page is `/support-the-movement` (linked from the About menu, the phone menu,
 - [ ] Scan each QR code on the live page with Trust Wallet on a phone and check the address it reads matches, character by character.
 - [ ] Send a small real test (for example a few dollars of USDC on Solana), submit its signature, and watch it confirm in Admin > Treasury.
 - [ ] Have someone qualified read the contribution terms on the legal page (`legal.html#contribution-terms`). The site makes no tax-deductibility claim.
+
+## 2e. Happy New Year 2027 (added December 2026)
+
+Nothing to switch on for the website: the flyer appears by itself on **1 January 2027 at 12:00 AM Lagos time (WAT)** and is hidden again from 1 January 2028. The server decides from its own clock, so a visitor's device clock or time zone makes no difference, and before midnight nothing about it (not even the picture) is served. Visitors see it once in a pop-up; after that it stays one click away all year (a footer link on every page and a card on the home page).
+
+The email goes by itself to everyone on **The Letter** list (not to people who chose only The Word or only carousels: the sign-up box promises them "nothing else"). It needs, in Vercel, before 31 December:
+
+| Variable | Needed for |
+|---|---|
+| `RESEND_API_KEY`, `MAIL_FROM` | Sending (MAIL_FROM on the verified soulandreason.org domain) |
+| `UNSUBSCRIBE_SECRET` | The unsubscribe link in the email (24+ random characters; the same one The Word uses) |
+| `CRON_SECRET` | Lets Vercel run the scheduled send |
+
+- **When it goes:** the Vercel Cron `0 23 31 12 *` (23:00 UTC on 31 December = midnight in Lagos). On the Hobby plan Vercel runs a cron at some point *within* that hour, so emails arrive between 12:00 and 1:00 AM Lagos time. (Pro runs it within the minute.)
+- **Never twice:** each address is recorded once Resend accepts it; a repeated or overlapping run skips it.
+- **If something goes wrong** (Resend down, the daily email limit, time running out): what is left waits. The daily email job (05:00 Lagos) carries it on each day for a week, and the admin's **Campaigns** tab has a button to send to whoever is still waiting. An address Resend refuses three times is given up on and listed there.
+- **Resend's free plan allows 100 emails a day.** On 1 January The Word (Day 1) also goes out, so with more than about 50 people on both lists some emails will wait for the next day. Check the count in Campaigns, or upgrade Resend for the day.
+- **Test it:** Admin > Campaigns > *Send a test to one address* (it does not count; before midnight its picture will not load yet). To see the site as it will look, open a Vercel **preview** deployment (or the local test server) with `?sr-clock=2027-01-01T00:00:00%2B01:00` at the end of the address. The live site ignores that.
+- **The flyer** is in `lib/campaign/` (the original WebP for the site, a JPEG copy for email). The repository is public, so anyone browsing GitHub can see it once it is pushed.
 
 ## 3. What each feature does until its keys are in
 - **Clarity Desk:** shows a "not switched on yet" panel and points to the Edifying Room.

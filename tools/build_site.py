@@ -236,12 +236,18 @@ def nav(key):
 '''
 
 def bottombar(key):
-    def a(href, icon, label, cls='', cur=False, extra=''):
-        return f'<a href="{href}" class="{cls}"{" aria-current=\"page\"" if cur else ""}{extra}>{icon}<span>{label}</span></a>'
+    # The red highlight (bb-primary) marks where the visitor is. It is set here for the page being built (so it is right before any
+    # script runs) and kept in step by site.js: on the support page it follows the section on screen; it also follows taps,
+    # back/forward, refreshes, direct links and the account swap of the third button. Anywhere else, the Edifying Room keeps it.
+    # data-bb-match: the pages (and page#section) each button stands for; without it, the button's own href decides.
+    on = {'join': 2, 'space': 2}.get(key, 0)
+    def a(i, href, icon, label, match='', extra=''):
+        return (f'<a href="{href}" class="{"bb-primary" if i == on else ""}"{" aria-current=\"page\"" if i == on and key in ("join", "space", "tearing") else ""}'
+                f'{f" data-bb-match=\"{match}\"" if match else ""}{extra}>{icon}<span>{label}</span></a>')
     return ('<nav class="bottombar" aria-label="Quick actions">'
-            + a('support.html#edifying-room', ICON_HEART, 'Edifying Room', 'bb-primary')
-            + a('support.html#clarity-desk', ICON_CHAT, 'Clarity Desk')
-            + a('join.html#newsletter', ICON_MAIL, 'Get updates', extra=' data-bb-account')   # signed in: My Space, or Desk for the care team (member.js)
+            + a(0, 'support.html#edifying-room', ICON_HEART, 'Edifying Room', match='support#edifying-room edifying-room')
+            + a(1, 'support.html#clarity-desk', ICON_CHAT, 'Clarity Desk', match='support#clarity-desk')
+            + a(2, 'join.html#newsletter', ICON_MAIL, 'Get updates', extra=' data-bb-account')   # signed in: My Space, or Desk for the care team (member.js)
             + '</nav>\n')
 
 FOOTER_TPL = '''<footer id="contact" class="site-footer">
@@ -347,7 +353,7 @@ def footer(k):
 FAB = '<a href="edifying-room.html" id="trFab" class="tr-fab" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Talk to someone</span></a>\n'
 
 def tail(key, scripts=()):
-    s = FAB + '<script defer src="assets/site.js"></script>\n<script defer src="assets/member.js"></script>\n<script defer src="assets/tearing-room.js"></script>\n<script defer src="assets/depth.js"></script>\n'
+    s = FAB + '<script defer src="assets/site.js"></script>\n<script defer src="assets/member.js"></script>\n<script defer src="assets/tearing-room.js"></script>\n<script defer src="assets/depth.js"></script>\n<script defer src="assets/campaign.js"></script>\n'
     for x in scripts:
         s += f'<script defer src="assets/{x}"></script>\n'
     # Cookieless, first-party page-view counts (Vercel Web Analytics). Does nothing off Vercel.
@@ -1391,7 +1397,7 @@ def build_legal():
     new += ('</p><p><strong style="color:var(--ivory);">Contributions in cryptocurrency (optional).</strong> If you give or sponsor through Support the Movement, we store the coin, network, amount, receiving address and the public transaction reference, '
             'and only if you give them, your name, email and message (or, for a sponsorship, your organisation and proposed amount). We use your email only to send the payment details, the verification result and replies. '
             'Blockchain payments are public by nature: anyone can see the sending and receiving addresses and the amounts, but we never publish names with them. '
-            'To check a transaction we ask public blockchain services (mempool.space for Bitcoin, PublicNode for Ethereum, the Solana public network service) about the transaction reference or our own address, and a public price service (CoinGecko) for estimated US dollar values. We never send them your name or email. '
+            'To check a transaction we ask public blockchain services (mempool.space for Bitcoin, PublicNode for Ethereum and BNB Smart Chain, the Solana public network service) about the transaction reference or our own address, and a public price service (CoinGecko) for estimated US dollar values. We never send them your name or email. '
             'These records are kept as our financial records. Your browser keeps a short list of your recent contributions so you can check them later; you can remove each one on the page.')
     leg = leg.replace(old.group(0), new)
     leg = leg.replace('<details id="terms"', CONTRIB_TERMS + '<details id="terms"', 1)
@@ -1422,7 +1428,7 @@ def build_movement():
     steps = [('Choose', 'Pick an amount, the cryptocurrency and its network. Give your name, or give anonymously.'),
              ('Send', 'Your wallet sends it straight to Soul and Reason&rsquo;s address. Scan the QR code or copy the address.'),
              ('Submit', 'Paste the transaction hash (on Solana, the signature) from your wallet into this page.'),
-             ('Confirmed', 'We check the transaction on the public blockchain. It counts only once it is final: three blocks on Bitcoin, Ethereum&rsquo;s own finality, or Solana&rsquo;s.')]
+             ('Confirmed', 'We check the transaction on the public blockchain. It counts only once it is final: three blocks on Bitcoin, or the network&rsquo;s own finality on Ethereum, BNB Smart Chain and Solana.')]
     how = '<section class="belong tight" id="how" aria-labelledby="how-h"><div class="wrap"><div class="eyebrow">HOW IT WORKS</div><h2 id="how-h">Four steps, checked on the blockchain.</h2><ol class="stm-steps">%s</ol>' % ''.join(
         '<li><span class="stm-step-n">%d</span><h3>%s</h3><p>%s</p></li>' % (i + 1, t, d) for i, (t, d) in enumerate(steps)) + \
         '<p class="sp-fine">Blockchain transactions can take from under a minute (Solana) to about an hour (Bitcoin) to be final. Until then your contribution shows as submitted, pending or processing, never as received.</p></div></section>'
@@ -1431,7 +1437,7 @@ def build_movement():
         'Native coin' if a['kind'] == 'native' else '%s token, %s <code translate="no">%s</code>' % (_h.escape(re.sub(r' token$', '', a['standard'])), 'mint' if a['chain'] == 'solana' else 'contract', _h.escape(a['token']))) for a in assets)
     accept = '<section class="belong tight" id="accept" aria-labelledby="accept-h"><div class="wrap"><div class="eyebrow">WHAT WE ACCEPT</div><h2 id="accept-h">Only these coins, only on these networks.</h2>' \
         '<div class="stm-table-wrap"><table class="stm-table"><caption class="sr-only">Supported cryptocurrencies and networks</caption><thead><tr><th scope="col">Cryptocurrency</th><th scope="col">Network</th><th scope="col">Type</th></tr></thead><tbody>%s</tbody></table></div>' \
-        '<p class="stm-warnline"><strong>Not supported:</strong> Tron (TRC-20), BNB Smart Chain (BEP-20), Polygon, Arbitrum, Optimism, Base, Lightning, and any wrapped or bridged version. USDT or USDC on one network is not the same as on another. Sending on an unsupported network can lose the funds for good.</p></div></section>' % rows
+        '<p class="stm-warnline"><strong>Not supported:</strong> Tron (TRC-20), Polygon, Arbitrum, Optimism, Base, opBNB, Lightning, BNB itself, and any wrapped or bridged version. On BNB Smart Chain we accept only USDT and USDC (BEP-20). USDT or USDC on one network is not the same as on another. Sending on an unsupported network can lose the funds for good.</p></div></section>' % rows
     safety = """<section class="belong tight" id="safety" aria-labelledby="safety-h"><div class="wrap"><div class="eyebrow">YOUR SAFETY</div><h2 id="safety-h">What we will never do.</h2>
 <ul class="stm-safe">
 <li><strong>We never ask for your recovery phrase, seed phrase or private key.</strong> Nobody from Soul and Reason ever will. Anyone who asks is not us.</li>
@@ -2360,6 +2366,7 @@ def build_guidance():
     shutil.copy(os.path.join(ROOT, 'lib', 'crisis.js'), os.path.join(OUT, 'assets', 'crisis.js'))
 build_guidance()
 shutil.copy(os.path.join(SRC, 'site.js'), os.path.join(OUT, 'assets', 'site.js'))
+shutil.copy(os.path.join(SRC, 'campaign.js'), os.path.join(OUT, 'assets', 'campaign.js'))
 shutil.copy(os.path.join(SRC, 'analytics.js'), os.path.join(OUT, 'assets', 'analytics.js'))
 shutil.copy(os.path.join(SRC, 'member.js'), os.path.join(OUT, 'assets', 'member.js'))
 shutil.copy(os.path.join(SRC, 'space.js'), os.path.join(OUT, 'assets', 'space.js'))

@@ -28,10 +28,12 @@
       "maxDuration": 10
     },
     "api/admin.js": {
-      "maxDuration": 30
+      "maxDuration": 30,
+      "includeFiles": "lib/campaign/**"
     },
     "api/send-daily.js": {
-      "maxDuration": 60
+      "maxDuration": 60,
+      "includeFiles": "lib/campaign/**"
     },
     "api/unsubscribe.js": {
       "maxDuration": 10
@@ -158,6 +160,10 @@
     {
       "path": "/api/contribute?cron=1",
       "schedule": "30 4 * * *"
+    },
+    {
+      "path": "/api/send-daily",
+      "schedule": "0 23 31 12 *"
     }
   ]
 }

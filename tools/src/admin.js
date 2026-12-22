@@ -4,7 +4,7 @@
   'use strict';
   var root = document.getElementById('admin'); if (!root) return;
   var STORE = 'sr_admin', IDLE_MS = 20 * 60000, key = '', via = '', me = '', kind = 'overview', items = [], next = null, counts = {}, hideHandled = true, turn = 0, idle = null, team = [], setup = {}, canDecrypt = true;
-  var TABS = [['overview', 'Overview'], ['requests', 'Requests'], ['testimonies', 'Testimonies'], ['accounts', 'Accounts'], ['subscribers', 'Subscribers'], ['feedback', 'Feedback'], ['treasury', 'Treasury'], ['audit', 'Audit log']];
+  var TABS = [['overview', 'Overview'], ['requests', 'Requests'], ['testimonies', 'Testimonies'], ['accounts', 'Accounts'], ['subscribers', 'Subscribers'], ['feedback', 'Feedback'], ['treasury', 'Treasury'], ['campaigns', 'Campaigns'], ['audit', 'Audit log']];
   var ABOUT = {
     overview: 'What needs your attention across the site, and what is switched on.',
     requests: 'People who asked the Edifying Room or the Clarity Desk for a conversation. Confidential: reply from a private device and share only with the receiving team.',
@@ -13,6 +13,7 @@
     accounts: 'Everyone with an account. Change roles, approve counsellors, suspend or close accounts, and sign people out. Reflections and progress are private and never shown here.',
     audit: 'Who did what with accounts and requests, newest first. Content, passwords and messages are never recorded.',
     feedback: 'Ratings and comments left on the Clarity Desk. Conversations are never stored.',
+    campaigns: 'Dated announcements and their emails. The Happy New Year 2027 greeting appears on the site and goes out by email on its own at the start, to everyone on The Letter list; this shows how it is going.',
     treasury: 'Contributions and sponsorships in cryptocurrency. Every amount here is what the public blockchain shows; nothing is counted until it is confirmed there. This page never holds keys and never moves money.'
   };
   var EMPTY = { requests: 'No requests yet.', testimonies: 'No testimonies yet.', subscribers: 'No subscribers yet.', feedback: 'No feedback yet.' };
@@ -116,6 +117,7 @@
     if (kind === 'accounts') return accountsView(fresh);
     if (kind === 'audit') return auditView(fresh);
     if (kind === 'treasury') { if (fresh) TV.sum = null; return treasuryView(); }
+    if (kind === 'campaigns') return campaignsView();
     var mine = ++turn, asked = kind;
     if (asked === 'overview') { items = []; next = null; overview(); if (!canDecrypt) return Promise.resolve(); asked = 'requests'; }
     if (fresh && kind !== 'overview') { items = []; next = null; draw('Loading…'); }
@@ -408,7 +410,7 @@
     card.appendChild(acts); card.appendChild(note);
     return card;
   }
-  var AUDIT = { register: 'created an account', verify_email: 'confirmed their email', password_reset: 'reset their password', password_change: 'changed their password', email_change: 'changed their email',
+  var AUDIT = { campaign_test_sent: 'sent a campaign test email', campaign_send_resumed: 'sent the campaign email to those waiting', register: 'created an account', verify_email: 'confirmed their email', password_reset: 'reset their password', password_change: 'changed their password', email_change: 'changed their email',
     sign_out_everywhere: 'signed out everywhere', sign_out_others: 'signed out other devices', account_delete: 'deleted their account', counsellor_apply: 'asked to join the care team',
     role: 'changed the role of', status: 'changed the status of', revoke_sessions: 'signed out every device of', application_declined: 'declined the application of',
     marked_handled: 'marked as handled', marked_open: 'marked as not handled', assigned: 'assigned', unassigned: 'unassigned', deleted: 'deleted', subscriber_removed: 'removed a subscriber', request_handled: 'answered' };
@@ -435,10 +437,104 @@
     });
   }
 
+  /* ---------- campaigns: dated announcements and their email (lib/campaign.js) ---------- */
+  var CP_EMAIL = { scheduled: ['Scheduled', 'info'], due: ['Due now', 'due'], sending: ['Sending', 'info'], partial: ['Partly sent, carrying on', 'due'], completed: ['Sent', 'ok'], not_sent: ['Not sent', 'risk'] };
+  var CP_SITE = { before: ['Hidden until the start', 'info'], live: ['Showing on the site', 'ok'], after: ['Ended, hidden', ''] };
+  var CP_RUN = { cron: 'Scheduled send', daily: 'Daily follow-up', admin: 'Sent from here', test: 'Test email' };
+  function campaignsView() {
+    var p = document.getElementById('admPanel'); if (!p) return; var mine = ++turn;
+    p.textContent = '';
+    var head = el('div', 'adm-head'), h = el('h1', 'adm-h', 'Campaigns'); h.id = 'admH'; head.appendChild(h);
+    head.appendChild(el('p', 'adm-muted', ABOUT.campaigns)); p.appendChild(head);
+    if (focusHead) { focusHead = false; h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    var body = el('div', 'adm-tbody'); p.appendChild(body); body.appendChild(el('p', 'adm-status', 'Loading…'));
+    return api({ action: 'campaign_summary', id: 'ny2027' }).then(function (j) {
+      if (mine !== turn || !stillIn(j)) return;
+      body.textContent = '';
+      if (!j.ok) { body.appendChild(el('p', 'adm-notice', why(j))); return; }
+      var c = j.campaign, e = j.email, site = CP_SITE[j.website.phase] || [j.website.phase, ''], mail = CP_EMAIL[e.status] || [e.status, ''];
+      var top = el('div', 'adm-panel'), th = el('div', 'adm-panel-head'); th.appendChild(el('h2', 'adm-panel-h', c.name)); top.appendChild(th);
+      var tb = el('div', 'adm-panel-body'); top.appendChild(tb);
+      var chips = el('div', 'adm-chips'); chips.appendChild(chip('Website: ' + site[0], site[1])); chips.appendChild(chip('Email: ' + mail[0], mail[1])); tb.appendChild(chips);
+      tb.appendChild(facts([['Starts', c.startLabel], ['Your local time', when(c.start)], ['On the site until', c.endLabel],
+        ['How it starts', 'By itself. The site checks the time on the server, and the email is sent by the scheduled job (it may take up to an hour on the Vercel Hobby plan).']]));
+      body.appendChild(top);
+      if (e.setup.length || !e.cron) {
+        var miss = e.setup.slice(); if (!e.cron) miss.push('CRON_SECRET');
+        body.appendChild(el('p', 'adm-notice', 'The email cannot be sent until these are set in Vercel (Settings, Environment Variables), followed by a redeploy: ' + miss.join(', ') + '. The website part works without them.'));
+      }
+      var stats = el('div', 'adm-stats');
+      [['Eligible subscribers', e.eligible, 'on The Letter list now'], ['Accepted for delivery', e.sent, 'taken by Resend'], ['Failed', e.failed, 'given up after 3 tries'],
+       ['To retry', e.retrying, 'tried, will try again'], ['Not sent yet', e.status === 'scheduled' ? e.eligible : e.pending, e.status === 'scheduled' ? 'waiting for the start' : 'waiting']].forEach(function (x) {
+        var s = el('div', 'adm-stat' + ((x[0] === 'Failed' && x[1] > 0) ? ' is-due' : ''));
+        s.appendChild(el('span', 'adm-stat-label', x[0])); s.appendChild(el('span', 'adm-stat-value', String(x[1]))); s.appendChild(el('span', 'adm-stat-sub', x[2])); stats.appendChild(s);
+      });
+      body.appendChild(stats);
+      body.appendChild(el('p', 'adm-fine', 'Accepted for delivery means the email service took the email. Bounces and spam-folder placement are shown in your Resend dashboard. Nobody is emailed twice: every address is recorded once it is accepted.'));
+      if (e.startedAt || e.lastRunAt) body.appendChild(facts([['Started', e.startedAt ? when(e.startedAt) : ''], ['Finished', e.completedAt ? when(e.completedAt) : ''], ['Last run', e.lastRunAt ? when(e.lastRunAt) : ''], ['Last problem', e.lastError || '']]));
+
+      var act = el('div', 'adm-panel'), ah = el('div', 'adm-panel-head'); ah.appendChild(el('h2', 'adm-panel-h', 'Send')); act.appendChild(ah);
+      var actPanel = act; act = el('div', 'adm-panel-body'); actPanel.appendChild(act);
+      var say = tReply(act);
+      if (e.canResume) {
+        act.appendChild(el('p', 'adm-fine', 'Sends to everyone still waiting, and retries the ones that failed. People who already have it are skipped. If the scheduled job is already sending, nothing extra starts.'));
+        act.appendChild(btn('Send to the ' + e.pending + ' still waiting', 'adm-b-primary', function (b) {
+          if (!confirm('Send the New Year email now to the ' + e.pending + ' subscribers still waiting? Those who already have it are skipped.')) return;
+          b.disabled = true; tSay(say, 'Sending… this can take a little while.');
+          api({ action: 'campaign_resume', id: 'ny2027' }).then(function (r) {
+            if (!stillIn(r)) return; b.disabled = false;
+            if (!r.ok) { tSay(say, why(r), true); return; }
+            var x = r.result; tSay(say, 'Sent ' + x.sent + '. ' + (x.remaining ? x.remaining + ' still waiting (it carries on in the next run).' : 'Everyone eligible now has it.'));
+            setTimeout(campaignsView, 1500);
+          });
+        }));
+      } else act.appendChild(el('p', 'adm-fine', e.status === 'scheduled' ? 'Nothing can be sent before the start, and nothing needs doing: it goes by itself.' : e.status === 'completed' ? 'Everyone eligible has it.' : 'Nothing is waiting.'));
+      var tf = el('div', 'adm-tform'), ti = tInput('email', { autocomplete: 'email', placeholder: 'you@example.com' });
+      tf.appendChild(tField('Send a test to one address', ti, 'cpTestTo', 'One email, marked [Test]. It does not count, and the address still gets the real one. Before the start, the picture in it will not load yet.'));
+      tf.appendChild(btn('Send test', 'adm-b-ghost', function (b) {
+        b.disabled = true; tSay(say, 'Sending a test…');
+        api({ action: 'campaign_test', id: 'ny2027', to: ti.value }).then(function (r) { if (!stillIn(r)) return; b.disabled = false; tSay(say, r.ok ? 'Test sent to ' + ti.value.trim() + '.' : why(r), !r.ok); });
+      }));
+      act.appendChild(tf); body.appendChild(actPanel);
+
+      if (j.failures.length) {
+        var fp = el('div', 'adm-panel'), fh = el('div', 'adm-panel-head'); fh.appendChild(el('h2', 'adm-panel-h', 'Failed addresses')); fp.appendChild(fh); var fpb = el('div', 'adm-panel-body'); fp.appendChild(fpb);
+        var fw = el('div', 'adm-table-wrap'), ft = el('table', 'adm-table'), fth = el('thead'), fr = el('tr');
+        ['Address', 'Tries', 'Reason', 'When'].forEach(function (x) { fr.appendChild(el('th', '', x)); }); fth.appendChild(fr); ft.appendChild(fth);
+        var fb = el('tbody');
+        j.failures.forEach(function (f) { var r = el('tr'); [['Address', f.email + (f.gaveUp ? ' (given up)' : '')], ['Tries', String(f.tries)], ['Reason', f.reason], ['When', when(f.at)]].forEach(function (x) { var d = el('td', '', x[1]); d.setAttribute('data-label', x[0]); r.appendChild(d); }); fb.appendChild(r); });
+        ft.appendChild(fb); fw.appendChild(ft); fpb.appendChild(fw); body.appendChild(fp);
+      }
+
+      var hp = el('div', 'adm-panel'), hh = el('div', 'adm-panel-head'); hh.appendChild(el('h2', 'adm-panel-h', 'History')); hp.appendChild(hh); var hpb = el('div', 'adm-panel-body'); hp.appendChild(hpb);
+      if (!j.history.length) hpb.appendChild(el('p', 'adm-fine', 'Nothing has run yet.'));
+      else {
+        var hw = el('div', 'adm-table-wrap'), ht = el('table', 'adm-table'), hth = el('thead'), hr = el('tr');
+        ['When', 'What', 'Result', 'Sent', 'Still waiting'].forEach(function (x) { hr.appendChild(el('th', '', x)); }); hth.appendChild(hr); ht.appendChild(hth);
+        var hb = el('tbody');
+        j.history.forEach(function (x) {
+          var r = el('tr'), res = x.outcome === 'completed' ? 'Finished' : x.outcome === 'partial' ? 'Part done' + (x.stopped ? ' (' + ({ time: 'out of time', quota: 'daily email limit', transient: 'email service unavailable', config: 'email key refused' }[x.stopped] || x.stopped) + ')' : '')
+            : x.outcome === 'test_sent' ? 'Test sent' + (x.by ? ' by ' + x.by : '') : x.outcome === 'not_configured' ? 'Not set up: ' + (x.missing || []).join(', ') : x.outcome === 'error' ? 'Error: ' + (x.error || '') : x.outcome;
+          [['When', when(x.at)], ['What', (CP_RUN[x.trigger] || x.trigger) + (x.by && x.trigger === 'admin' ? ' (' + x.by + ')' : '')], ['Result', res], ['Sent', x.sent != null ? String(x.sent) : ''], ['Still waiting', x.remaining != null ? String(x.remaining) : '']].forEach(function (y) { var d = el('td', '', y[1]); d.setAttribute('data-label', y[0]); r.appendChild(d); });
+          hb.appendChild(r);
+        });
+        ht.appendChild(hb); hw.appendChild(ht); hpb.appendChild(hw);
+      }
+      body.appendChild(hp);
+
+      var pp = el('div', 'adm-panel'), ph = el('div', 'adm-panel-head'); ph.appendChild(el('h2', 'adm-panel-h', 'What people will see')); pp.appendChild(ph); var ppb = el('div', 'adm-panel-body'); pp.appendChild(ppb);
+      var img = el('img', 'adm-cp-art'); img.src = j.preview.image; img.alt = j.preview.alt; img.width = 600; img.height = 600; ppb.appendChild(img);
+      ppb.appendChild(facts([['Email subject', j.preview.subject]]));
+      var det = el('details', 'adm-tdetails'); det.appendChild(el('summary', '', 'The email text')); det.appendChild(el('pre', 'adm-cp-text', j.preview.text)); ppb.appendChild(det);
+      body.appendChild(pp);
+    });
+  }
+
   /* ---------- treasury: contributions, sponsorships, reconciliation, Quidax log ---------- */
   // Nothing here moves money. The wallet and Quidax are operated by people, in their own apps; this records and checks.
   var TV = { sec: 'summary', filter: {}, items: [], next: null, total: 0, sum: null, open: '', spQ: '', spStatus: '' };
   var TSECS = [['summary', 'Summary'], ['records', 'Contributions'], ['sponsors', 'Sponsorships'], ['reconcile', 'Reconcile'], ['moves', 'Quidax and movements'], ['settings', 'Assets and addresses'], ['log', 'Treasury log']];
+  var CHAIN_NAME = { bitcoin: 'Bitcoin', ethereum: 'Ethereum', bsc: 'BNB Smart Chain', solana: 'Solana' };
   var TONE = { confirmed: 'ok', overpaid: 'ok', underpaid: 'due', failed: 'risk', expired: 'risk', refunded: 'info', submitted: 'info', pending: 'info', processing: 'info', awaiting_payment: '' };
   function tField(label, input, id, hint) {
     var w = el('div', 'adm-tfield'), l = el('label', 'adm-label', label); l.htmlFor = id; input.id = id; w.appendChild(l); w.appendChild(input);
@@ -497,7 +593,7 @@
     panels.appendChild(a);
     var su = el('div', 'adm-panel'), sh = el('div', 'adm-panel-head'); sh.appendChild(el('h2', 'adm-panel-h', 'How it is set up')); su.appendChild(sh);
     var ul = el('ul', 'adm-setup');
-    [[true, 'Bitcoin checks', s.providers.bitcoin], [true, 'Ethereum checks', s.providers.ethereum], [true, 'Solana checks', s.providers.solana], [s.providers.prices !== 'Off', 'US$ estimates', s.providers.prices],
+    [[true, 'Bitcoin checks', s.providers.bitcoin], [true, 'Ethereum checks', s.providers.ethereum], [true, 'BNB Smart Chain checks', s.providers.bsc], [true, 'Solana checks', s.providers.solana], [s.providers.prices !== 'Off', 'US$ estimates', s.providers.prices],
      [s.mail, 'Emails to givers', s.mail ? 'On' : 'Off: set RESEND_API_KEY and MAIL_FROM'], [s.owners > 0, 'Owner alerts', s.owners ? s.owners + ' owner' + (s.owners === 1 ? '' : 's') : 'Set OWNER_EMAILS'],
      [s.cron, 'Daily re-check', s.cron ? 'On' : 'Set CRON_SECRET'], [false, 'Quidax', 'Not connected. Recorded by hand.']].forEach(function (x) {
       var li = el('li', 'adm-setup-item'), dot = el('span', 'adm-dot ' + (x[0] ? 'is-ok' : x[1] === 'Quidax' ? 'is-off' : 'is-warn')); dot.setAttribute('aria-hidden', 'true');
@@ -678,7 +774,7 @@
         var panels = el('div', 'adm-panels');
         var on = el('div', 'adm-panel'), oh = el('div', 'adm-panel-head'); oh.appendChild(el('h2', 'adm-panel-h', 'On the blockchain now')); on.appendChild(oh);
         j.onChain.forEach(function (c) {
-          on.appendChild(el('h3', 'adm-panel-h adm-h3', c.chain.charAt(0).toUpperCase() + c.chain.slice(1)));
+          on.appendChild(el('h3', 'adm-panel-h adm-h3', CHAIN_NAME[c.chain] || c.chain));
           on.appendChild(el('p', 'adm-fine adm-mono', c.address));
           on.appendChild(c.items ? facts(c.items.map(function (x) { return [x.label, x.value]; })) : el('p', 'adm-notice', 'The service did not answer. Try again later.'));
         });
@@ -688,8 +784,8 @@
         rec.appendChild(el('p', 'adm-fine', j.note + (j.refunded ? ' ' + j.refunded + ' refunded record(s) are left out.' : '')));
         panels.appendChild(rec); out.appendChild(panels);
         var un = el('div', 'adm-panel'), uh = el('div', 'adm-panel-head'); uh.appendChild(el('h2', 'adm-panel-h', 'Transfers nobody submitted')); un.appendChild(uh);
-        ['bitcoin', 'solana', 'ethereum'].forEach(function (c) {
-          var v = j.unclaimed[c]; un.appendChild(el('h3', 'adm-panel-h adm-h3', c.charAt(0).toUpperCase() + c.slice(1)));
+        ['bitcoin', 'solana', 'ethereum', 'bsc'].forEach(function (c) {
+          var v = j.unclaimed[c]; un.appendChild(el('h3', 'adm-panel-h adm-h3', CHAIN_NAME[c]));
           if (typeof v === 'string') { un.appendChild(el('p', 'adm-fine', v)); return; }
           if (!v || !v.length) { un.appendChild(el('p', 'adm-empty-sm', 'None.')); return; }
           un.appendChild(tTable(['Transaction', 'Amount', 'When', 'Link'], v.map(function (x) { var a = el('a', '', 'Open'); a.href = x.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; return [x.tx.slice(0, 18) + '…', x.amount || 'see link', x.time ? when(x.time) : (x.confirmed ? '' : 'unconfirmed'), a]; })));
@@ -747,7 +843,7 @@
       li.appendChild(l); if (a.offBy) li.appendChild(el('span', 'adm-setup-state', 'off since ' + when(a.offBy.at) + ' by ' + a.offBy.by)); ul.appendChild(li);
     });
     ap.appendChild(ul); body.appendChild(ap);
-    var chains_ = [['bitcoin', 'Bitcoin'], ['ethereum', 'Ethereum (ETH, USDT, USDC)'], ['solana', 'Solana (SOL, USDC, USDT)']];
+    var chains_ = [['bitcoin', 'Bitcoin'], ['ethereum', 'Ethereum (ETH, USDT, USDC)'], ['bsc', 'BNB Smart Chain (USDT, USDC)'], ['solana', 'Solana (SOL, USDC, USDT)']];
     var addr = {}; s.assets.forEach(function (a) { addr[a.chain] = { now: a.address, def: a.defaultAddress }; });
     var rp = el('div', 'adm-panel'), rh = el('div', 'adm-panel-head'); rh.appendChild(el('h2', 'adm-panel-h', 'Receiving addresses')); rp.appendChild(rh);
     rp.appendChild(el('p', 'adm-fine', 'These are Soul and Reason\u2019s Trust Wallet addresses. A change needs your admin account password, the new address typed twice, and waits 24 hours before it goes live; every owner is emailed and any administrator can cancel it. Records already started keep the address they were given.'));

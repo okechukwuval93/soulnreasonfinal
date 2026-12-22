@@ -182,7 +182,7 @@ a.path-card:hover .go{text-decoration:underline;text-underline-offset:4px;}
     font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#E7E3D9;border-radius:3px;}
   .bottombar a svg{width:18px;height:18px;}
   .bottombar a.bb-primary{color:var(--ivory);background:var(--crimson);}
-  .bottombar a[aria-current="page"]{color:var(--gold);}
+  .bottombar a{transition:background-color .28s ease,color .28s ease;}
   body{padding-bottom:70px;}
   .back-to-top{bottom:86px;}
   .cd-quick-exit{bottom:auto;}
@@ -2694,3 +2694,41 @@ textarea.stm-input{resize:vertical}
 .adm-card .adm-facts dd{word-break:break-word}
 .adm-card .adm-acts{margin-top:10px}
 .adm-panel .adm-card{margin-top:12px}
+
+/* ---------- Dated announcement: Happy New Year 2027 (tools/src/campaign.js; shown only when the server says so) ---------- */
+.ny-dialog{position:fixed;inset:0;margin:auto;height:fit-content;padding:0;border:0;background:transparent;max-width:none;max-height:none;width:min(92vw,calc(88svh - 80px),720px);overflow:visible;color:#F6F1E3}
+.ny-dialog::backdrop{background:rgba(4,8,20,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.ny-dialog[open]{animation:ny-in .55s cubic-bezier(.2,.7,.2,1) both}
+.ny-dialog[open]::backdrop{animation:ny-fade .45s ease both}
+.ny-dialog.ny-leaving{animation:ny-out .18s ease both}
+@keyframes ny-in{from{opacity:0;transform:translateY(14px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes ny-out{to{opacity:0;transform:translateY(6px) scale(.985)}}
+@keyframes ny-fade{from{opacity:0}to{opacity:1}}
+.ny-inner{position:relative}
+.ny-figure{margin:0;line-height:0;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(210,181,112,.28);background:#0B1330}
+.ny-art{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.ny-close{position:absolute;top:-14px;right:-14px;z-index:1;width:44px;height:44px;border-radius:50%;border:1px solid rgba(210,181,112,.6);background:#0B1330;color:#F6F1E3;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.ny-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.ny-close:hover{background:#B22222;border-color:#B22222}
+.ny-close:focus-visible{outline:2px solid #EBD596;outline-offset:3px}
+.ny-foot{margin:14px 4px 0;font:400 .95rem/1.5 var(--body);color:#E9E3D2;text-align:center}
+.ny-again{display:block;color:#B9B3A2;font-size:.85rem;margin-top:2px}
+.ny-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.ny-lock{overflow:hidden}
+@media (max-width:560px){.ny-close{top:-10px;right:-6px;width:40px;height:40px}.ny-dialog{width:min(94vw,calc(86svh - 90px))}}
+.ny-home-wrap{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:clamp(20px,4vw,48px);align-items:center}
+.ny-thumb{padding:0;border:0;background:none;cursor:zoom-in;line-height:0;box-shadow:0 18px 40px -18px rgba(0,0,0,.6),0 0 0 1px rgba(210,181,112,.3);transition:transform .3s ease}
+.ny-thumb:hover{transform:translateY(-2px)}
+.ny-thumb:focus-visible{outline:2px solid #EBD596;outline-offset:4px}
+.ny-thumb-img{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.ny-home-txt h2{margin:.25em 0 .4em}
+.ny-home-txt p{max-width:46ch;font-family:var(--quote);font-style:italic;margin:0 0 1.2em}
+@media (max-width:640px){.ny-home-wrap{grid-template-columns:1fr;justify-items:center;text-align:center}.ny-thumb{width:min(70vw,260px)}}
+.ny-foot-link{color:var(--gold-bright)!important}
+@media (prefers-reduced-motion:reduce){.ny-dialog[open],.ny-dialog[open]::backdrop,.ny-dialog.ny-leaving{animation:none}.ny-thumb{transition:none}}
+.adm-cp-art{display:block;width:min(100%,420px);height:auto;margin:4px 0 16px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.adm-cp-text{white-space:pre-wrap;font:400 .9rem/1.6 var(--body);margin:10px 0 0;max-width:70ch}
+
+/* the highlighted bottom-bar button keeps its ivory text even when it is My Space or the Desk */
+.bottombar a.bb-primary.bb-desk,.bottombar a.bb-primary.bb-space svg{color:var(--ivory)}
+@media (prefers-reduced-motion:reduce){.bottombar a{transition:none}}
