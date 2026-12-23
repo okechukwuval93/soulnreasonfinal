@@ -27,3 +27,10 @@ The desk already had guided paths (no AI needed), an optional Claude thinking pa
 - Search only knows what is on the site, so many questions will find little.
 - Search answers show passages; they do not write an answer.
 - `test/e2e-rooms.js` has one page-error failure (view transition) that also happens without these changes.
+
+## Stage 2: private book search (23 December 2026)
+- Owner uploads Word files at `/admin-books.html` (admin account or `ADMIN_KEY`). Text is stored in Upstash, never in this repository.
+- The desk shows short excerpts (about 400 characters) with title and chapter. No page numbers.
+- Limits: 10 searches a minute and 40 a day per visitor, 3,000 a day in total. A determined person could still collect many excerpts over time.
+- Word matching only. Tested with a local stand-in database, not yet with the live one.
+- Needs `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, and an admin sign-in or `ADMIN_KEY` set on the host.

@@ -1,4 +1,4 @@
-/* Clarity Desk landing: search of what Soul and Reason has published. Runs in the browser; the question is never sent or stored.
+/* Clarity Desk landing: search of what Soul and Reason has published. The site's writing is searched in the browser; the books are searched on our server. Questions are not stored.
    This is keyword and related-word matching, not AI. */
 (function(){
   var form = document.getElementById('ch-form'); if (!form) return;
@@ -77,7 +77,7 @@
         var r=el('div','ch-row'); paths.forEach(function(p){ r.appendChild(btn(p.title,function(){ workspace('cd:open-path',{path:p.id}); })); }); out.appendChild(r);
       }
       if (!docs.length && !scr.length && !paths.length){
-        out.appendChild(el('p',null,'I found nothing in what Soul and Reason has published that answers this. Try other words, begin with a subject below, or ask a person.'));
+        out.appendChild(el('p','ch-none','I found nothing in what Soul and Reason has published that answers this. Try other words, begin with a subject below, or ask a person.'));
       } else {
         if (m==='reflect') pathBlock();
         if (docs.length){
@@ -95,6 +95,7 @@
         }
         if (m!=='reflect') pathBlock();
       }
+      var books=el('div'); out.appendChild(books); fromBooks(q, m, books);
       var root=document.getElementById('clarity-desk');
       out.appendChild(el('h3',null,'Go further'));
       var row=el('div','ch-row');
@@ -103,6 +104,21 @@
       row.appendChild(btn('New question',function(){ input.value=''; out.hidden=true; input.focus(); }));
       out.appendChild(row);
     }).catch(function(){ out.textContent=''; out.appendChild(el('p',null,'Search could not load. Check your connection and press Explore again. The guided paths below still work.')); });
+  }
+  // The books are searched on our server: their text is private, so only short excerpts come back.
+  function fromBooks(q, m, box){
+    fetch('/api/clarity', {method:'POST', headers:{'content-type':'application/json','x-clarity-client':'1'}, body:JSON.stringify({books:'search', q:q, mode:m})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (!j || !j.ok || !j.hits.length) return;
+        box.appendChild(el('h3',null,'From the books'));
+        j.hits.forEach(function(x){
+          var h=el('article','ch-hit'); h.appendChild(el('strong',null,x.title));
+          if (x.chapter) h.appendChild(el('span','ch-src',' · '+x.chapter));
+          h.appendChild(el('p',null,x.text)); box.appendChild(h);
+        });
+        var none=out.querySelector('.ch-none'); if (none) none.remove();
+      }).catch(function(){});
   }
   function submit(){ var q=input.value.trim(); if(!q){ input.focus(); return; } show(q); }
   form.addEventListener('submit', function(e){ e.preventDefault(); submit(); });
