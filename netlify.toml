@@ -37,6 +37,12 @@
     Cache-Control = "no-cache"
 
 [[headers]]
+  for = "/admin-books.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[headers]]
   for = "/admin.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"

@@ -1796,7 +1796,7 @@ def desk_home():
       '<p class="ch-lede">A place for your questions, your curiosity and the things you seek to understand. Every meaningful question deserves thoughtful exploration. Bring what you are trying to understand. Let&rsquo;s find clarity together.</p>'
       '<form id="ch-form" role="search" autocomplete="off"><label for="ch-q">What would you like clarity on today?</label>'
       '<div class="ch-field"><textarea id="ch-q" rows="2" maxlength="600" aria-describedby="ch-hint"></textarea><button type="submit">Explore</button></div>'
-      '<p id="ch-hint">Ask a question, explore an idea or find a new perspective. This searches what Soul and Reason has published. Your question stays on your device.</p>'
+      '<p id="ch-hint">Ask a question, explore an idea or find a new perspective. This searches what Soul and Reason has published, including its books. Your question is sent to our server for the search and is not saved.</p>'
       '<fieldset class="ch-modes"><legend>How would you like to explore? <span>(optional)</span></legend>%s</fieldset></form>'
       '<div id="ch-results" role="region" aria-label="Results" aria-live="polite" hidden></div>'
       '</div></section>'
@@ -2558,6 +2558,9 @@ open(os.path.join(OUT, 'counsellor-desk.html'), 'w', encoding='utf-8').write('''
 
 # Private owner's admin: same rules as the desk above (unlinked, noindex, no tracking).
 _paths = {p['id']: p['title'] for p in json.load(open(os.path.join(SRC, 'guidance.json'), encoding='utf-8'))['paths']}
+shutil.copy(os.path.join(ROOT, 'lib', 'book-text.js'), os.path.join(OUT, 'assets', 'book-text.js'))
+shutil.copy(os.path.join(SRC, 'admin-books.js'), os.path.join(OUT, 'assets', 'admin-books.js'))
+shutil.copy(os.path.join(SRC, 'admin-books.html'), os.path.join(OUT, 'admin-books.html'))
 _adm = open(os.path.join(SRC, 'admin.js'), encoding='utf-8').read()
 assert '/*@@PATHS@@*/{}' in _adm
 open(os.path.join(OUT, 'assets', 'admin.js'), 'w', encoding='utf-8').write(_adm.replace('/*@@PATHS@@*/{}', json.dumps(_paths, ensure_ascii=False).replace('</', '<\\/')))
