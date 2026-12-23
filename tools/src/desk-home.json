@@ -1,0 +1,119 @@
+{
+ "categories": [
+  {
+   "name": "Understanding myself",
+   "questions": [
+    "Why do I sometimes struggle to understand myself?",
+    "What shapes human identity?",
+    "How do temperament and personality differ?",
+    "Why do I repeat certain behavioural patterns?"
+   ]
+  },
+  {
+   "name": "The human mind",
+   "questions": [
+    "How does the mind influence decision-making?",
+    "What are cognitive biases?",
+    "Why do people resist change?",
+    "How do emotions influence perception?"
+   ]
+  },
+  {
+   "name": "Philosophy of life",
+   "questions": [
+    "What gives human existence meaning?",
+    "What is the difference between knowledge and wisdom?",
+    "Can intelligence exist without wisdom?",
+    "What does it mean to live intentionally?"
+   ]
+  },
+  {
+   "name": "Spirituality and faith",
+   "questions": [
+    "What is the relationship between faith and reason?",
+    "What is spiritual maturity?",
+    "How should difficult biblical passages be interpreted?",
+    "What does the Bible teach about renewing the mind?"
+   ]
+  },
+  {
+   "name": "Relationships and behaviour",
+   "questions": [
+    "Why do people struggle with vulnerability?",
+    "What makes relationships sustainable?",
+    "What is the difference between love and attachment?",
+    "How do boundaries influence relationships?"
+   ]
+  },
+  {
+   "name": "Morality and ethics",
+   "questions": [
+    "What makes an action morally right?",
+    "Can good intentions justify wrong decisions?",
+    "How should conflicting moral obligations be examined?"
+   ]
+  }
+ ],
+ "subjects": [
+  [
+   "Philosophy of Life",
+   "subject-philosophy-of-life.html"
+  ],
+  [
+   "Human Psychology",
+   "subject-human-psychology.html"
+  ],
+  [
+   "Morality and Ethics",
+   "subject-morality-and-ethics.html"
+  ],
+  [
+   "Metaphysics",
+   "subject-metaphysics.html"
+  ],
+  [
+   "Spirituality",
+   "subject-spirituality.html"
+  ],
+  [
+   "Biblical Integration",
+   "subject-biblical-integration.html"
+  ]
+ ],
+ "books": [
+  {
+   "title": "Y.O.U.",
+   "url": "you.html",
+   "cover": "assets/books/you-b0e6ee91d7.jpg",
+   "author": "Okechukwu Valentine Onwudiachi",
+   "about": "On identity, purpose and potential.",
+   "subjects": [
+    "Philosophy of Life",
+    "Personal development"
+   ]
+  },
+  {
+   "title": "The Mind Declutter Codex",
+   "url": "codex.html",
+   "cover": "assets/books/codex-ae9fa6de57.jpg",
+   "author": "Okechukwu Valentine Onwudiachi",
+   "about": "A twelve-month journey from inner noise to lasting legacy.",
+   "subjects": [
+    "Human Psychology",
+    "Spirituality"
+   ]
+  },
+  {
+   "title": "The Human Continuum",
+   "url": "human-continuum.html",
+   "cover": "assets/books/continuum-aac2739ca0.jpg",
+   "author": "Okechukwu Valentine Onwudiachi",
+   "about": "Understanding human existence, formation and transformation.",
+   "subjects": [
+    "Philosophy of Life",
+    "Human Psychology",
+    "Biblical Integration"
+   ]
+  }
+ ]
+}

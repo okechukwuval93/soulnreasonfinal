@@ -1780,6 +1780,33 @@ def build_edifying():
         '<nav class="er-nav" aria-label="The Edifying Room"><div class="wrap"><a href="#er-featured">Featured</a><a href="#er-disciplines">Disciplines</a><a href="#er-library">Library</a><a href="#er-series">Series and study</a><a href="be-heard.html" class="er-nav-wing">The private room</a></div></nav>') % len(order)
     return '<main id="main" class="er">' + hero + featured + disciplines + library + study + wing + '</main>\n'
 
+def desk_home():
+    """The Clarity Desk landing: inquiry field, three modes, guided questions, subjects and the Clarity Library."""
+    e = lambda t: _hh.escape(t, quote=True)
+    q = json.load(open(os.path.join(SRC, 'desk-home.json'), encoding='utf-8'))
+    modes = [('quick', 'Quick Clarity', 'A short, direct answer'), ('deep', 'Deep Exploration', 'More passages and perspectives'), ('reflect', 'Personal Reflection', 'Start from your own situation')]
+    mh = ''.join('<label class="ch-mode"><input type="radio" name="ch-mode" value="%s"><span><b>%s</b>%s</span></label>' % m for m in modes)
+    cats = ''.join('<details class="ch-cat"%s><summary>%s</summary><div>%s</div></details>' % (' open' if n == 0 else '', e(c['name']), ''.join('<button type="button" data-q="%s">%s</button>' % (e(x), e(x)) for x in c['questions'])) for n, c in enumerate(q['categories']))
+    subs = ''.join('<li><a href="%s">%s</a></li>' % (e(u), e(t)) for t, u in q['subjects'])
+    books = ''.join('<article class="ch-book" data-k="%s"><a href="%s"><img src="%s" alt="%s, book cover" width="400" height="600" loading="lazy" decoding="async"></a><h3><a href="%s">%s</a></h3><p class="ch-by">%s</p><p>%s</p><p class="ch-tags">%s</p></article>' % (
+        e(' '.join([b['title'], b['author'], b['about']] + b['subjects']).lower()), e(b['url']), e(b['cover']), e(b['title']), e(b['url']), e(b['title']), e(b['author']), e(b['about']), e(' · '.join(b['subjects']))) for b in q['books'])
+    return (
+      '<section class="ch" id="ch-top" aria-labelledby="ch-h"><div class="wrap">'
+      '<p class="ch-mast">Clarity Desk</p><h1 id="ch-h">Welcome to the Clarity Desk.</h1>'
+      '<p class="ch-lede">A place for your questions, your curiosity and the things you seek to understand. Every meaningful question deserves thoughtful exploration. Bring what you are trying to understand. Let&rsquo;s find clarity together.</p>'
+      '<form id="ch-form" role="search" autocomplete="off"><label for="ch-q">What would you like clarity on today?</label>'
+      '<div class="ch-field"><textarea id="ch-q" rows="2" maxlength="600" aria-describedby="ch-hint"></textarea><button type="submit">Explore</button></div>'
+      '<p id="ch-hint">Ask a question, explore an idea or find a new perspective. This searches what Soul and Reason has published. Your question stays on your device.</p>'
+      '<fieldset class="ch-modes"><legend>How would you like to explore? <span>(optional)</span></legend>%s</fieldset></form>'
+      '<div id="ch-results" role="region" aria-label="Results" aria-live="polite" hidden></div>'
+      '</div></section>'
+      '<section class="ch-sec" aria-labelledby="ch-s"><div class="wrap"><h2 id="ch-s">Questions to begin with</h2><div class="ch-cats">%s</div></div></section>'
+      '<section class="ch-sec" aria-labelledby="ch-x"><div class="wrap"><h2 id="ch-x">Explore by subject</h2><ul class="ch-subs">%s</ul></div></section>'
+      '<section class="ch-sec" id="clarity-library" aria-labelledby="ch-l"><div class="wrap"><h2 id="ch-l">The Clarity Library</h2><p class="ch-sub">Books by Soul and Reason. Free samples and buying options are on each book&rsquo;s page.</p>'
+      '<label class="ch-find" for="ch-find">Find by title, author or subject<input id="ch-find" type="search"></label><div class="ch-books">%s</div><p id="ch-none" hidden>No book in the Library matches that yet.</p></div></section>'
+    ) % (mh, cats, subs, books)
+
+
 def build_desk():
     desk = sec('clarity-desk')
     for a_, b_ in (('href="#edifying-room"', 'href="be-heard.html#edifying-room"'), ('href="#talk-to-a-person"', 'href="be-heard.html#talk-to-a-person"'), ('href="#tearing-room"', 'href="be-heard.html#edifying-room"')):
@@ -1788,14 +1815,7 @@ def build_desk():
     desk = sub(desk, '<h2 id="cd-title" class="reveal">The Clarity Desk.</h2>', '<h2 id="cd-title" class="sr-only">The Clarity Desk workspace</h2>')
     desk = re.sub(r'<p class="cd-lede reveal">.*?</p>', '<p class="cd-lede">Bring a question, an idea or a situation. Walk a guided path written by Soul and Reason, or, when it is switched on, reason it through with the AI thinking partner.</p>', desk, count=1, flags=re.S)
     desk = desk.replace(' reveal"', '"').replace(' class="reveal"', '')
-    head_ = ('<section class="dk-head" id="top" tabindex="-1"><div class="wrap">'
-        '<nav class="dk-trail" aria-label="Breadcrumb"><a href="index.html">Soul and Reason</a><span aria-hidden="true">/</span><span aria-current="page">Clarity Desk</span></nav>'
-        '<div class="dk-title"><p class="dk-mast"><span class="dk-dot" aria-hidden="true"></span>Clarity Desk</p>'
-        '<h1>Where questions meet understanding.</h1>'
-        '<p class="dk-lede">A space to interrogate ideas, examine perspectives, explore complex subjects and bring greater clarity to the things that matter.</p></div>'
-        '<ol class="dk-flow" aria-label="How a session goes"><li>Ask</li><li>Explore</li><li>Analyse</li><li>Understand</li></ol>'
-        '</div></section>'
-        '<nav class="dk-nav" aria-label="Clarity Desk"><div class="wrap"><a href="#clarity-desk">Workspace</a><a href="#dk-inquiry" data-dk-ai hidden>Ways to begin</a><a href="#dk-how">How it works</a>'
+    head_ = ('<nav class="dk-nav" aria-label="Clarity Desk"><div class="wrap"><a href="#clarity-desk">Workspace</a><a href="#dk-inquiry" data-dk-ai hidden>Ways to begin</a><a href="#dk-how">How it works</a>'
         '<button type="button" class="dk-new" id="dkNew" hidden>New conversation</button><a href="be-heard.html#talk-to-a-person" class="dk-human">Talk to a person</a></div></nav>')
     starters = [('Examine an idea', ['What is the strongest argument against the view that suffering has a purpose, and how might a Christian thinker answer it?', 'Is it possible to be certain of anything? Walk me through the main positions.']),
                 ('Clarify a concept', ['What is the difference between guilt and shame, psychologically and biblically?', 'Explain the difference between knowledge, understanding and wisdom.']),
@@ -1814,7 +1834,7 @@ def build_desk():
         '<div><dt>Language</dt><dd>Write in your own language and the thinking partner replies in it. Your browser can translate the rest of the page.</dd></div>'
         '<div><dt>What it is not</dt><dd>An AI, not a person. Not a pastor, therapist, doctor, lawyer or financial adviser, and not an emergency service. For a human reply, <a href="be-heard.html">the Edifying Room&rsquo;s private room</a> is read by a real person.</dd></div>'
         '</dl></div></section>')
-    return '<main id="main" class="dk">' + head_ + desk + inquiry + how + '</main>\n'
+    return '<main id="main" class="dk">' + desk_home() + head_ + desk + inquiry + how + '</main>\n'
 
 
 # ================================================================= DISCOVERY (subjects, reading pages, articles)
@@ -2434,7 +2454,7 @@ def add_list_cards(html):
 
 
 for k, b in bodies.items():
-    scripts = ('crisis.js', 'speak.js', 'guide.js', 'clarity.js', 'rooms.js') if k == 'desk' else (('rooms.js',) if k == 'edifying' else (('space.js',) if k == 'space' else (('account.js',) if k == 'account' else (('qr.js', 'support-movement.js') if k == 'movement' else (('live-chat.js', 'tr-extras.js') if k == 'tearing' else (('journey.js',) if k == 'journey' else (('today.js', 'living.js') if k == 'index' else (('today.js',) if k == 'daily' else (('the-word.js',) if k.startswith('the-word') else (('scriptures.js',) if k == 'scriptures' else ()))))))))))
+    scripts = ('crisis.js', 'speak.js', 'guide.js', 'clarity.js', 'rooms.js', 'desk-home.js') if k == 'desk' else (('rooms.js',) if k == 'edifying' else (('space.js',) if k == 'space' else (('account.js',) if k == 'account' else (('qr.js', 'support-movement.js') if k == 'movement' else (('live-chat.js', 'tr-extras.js') if k == 'tearing' else (('journey.js',) if k == 'journey' else (('today.js', 'living.js') if k == 'index' else (('today.js',) if k == 'daily' else (('the-word.js',) if k.startswith('the-word') else (('scriptures.js',) if k == 'scriptures' else ()))))))))))
     if k in ('index', 'hundred'): scripts = tuple(scripts) + ('hundred.js',)
     hd = head(k)
     if k == 'index':
@@ -2451,8 +2471,9 @@ if problems:
 
 # ---------------------------------------------------------------- assets
 os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
-open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8').write(base_css + '\n' + new_css + '\n' + open(os.path.join(SRC, 'typography.css'), encoding='utf-8').read() + '\n' + open(os.path.join(SRC, 'hundred.css'), encoding='utf-8').read() + '\n' + open(os.path.join(SRC, 'rooms.css'), encoding='utf-8').read())
+open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8').write(base_css + '\n' + new_css + '\n' + open(os.path.join(SRC, 'typography.css'), encoding='utf-8').read() + '\n' + open(os.path.join(SRC, 'hundred.css'), encoding='utf-8').read() + '\n' + open(os.path.join(SRC, 'desk-home.css'), encoding='utf-8').read() + '\n' + open(os.path.join(SRC, 'rooms.css'), encoding='utf-8').read())
 shutil.copy(os.path.join(SRC, 'clarity.js'), os.path.join(OUT, 'assets', 'clarity.js'))
+shutil.copy(os.path.join(SRC, 'desk-home.js'), os.path.join(OUT, 'assets', 'desk-home.js'))
 shutil.copy(os.path.join(SRC, 'rooms.js'), os.path.join(OUT, 'assets', 'rooms.js'))
 # The old shared support page is gone: its address forwards each part to its own place (old links, bookmarks, emails).
 open(os.path.join(OUT, 'support.html'), 'w', encoding='utf-8').write('''<!DOCTYPE html>
@@ -2572,3 +2593,24 @@ open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write('''<!doctype ht
 ''')
 write_discovery()
 print('built', ', '.join(PAGES[k]['file'] for k in PAGES))
+
+# ---------------------------------------------------------------- Clarity Desk search index (built from what the site has published)
+def _desk_index():
+    out = []
+    plain = lambda t: re.sub(r'\s+', ' ', _hh.unescape(re.sub(r'<[^>]+>', ' ', t))).strip()
+    for c in CAROUSELS:
+        for n, (alt, text) in enumerate(c['slides'], 1):
+            out.append({'t': c['title'], 's': 'Slide %d' % n, 'u': 'read-%s.html' % c['id'], 'x': plain(text), 'k': 'Reading'})
+    for f in sorted(os.listdir(OUT)):
+        if not (f.startswith('subject-') or f in ('philosophy.html', 'human-continuum.html', 'codex.html', 'you.html')): continue
+        h = open(os.path.join(OUT, f), encoding='utf-8').read()
+        title = plain(re.search(r'<title>(.*?)</title>', h, re.S)[1]).split(' \u2014 ')[0]
+        body = re.sub(r'(?s)<(script|style|nav|header|footer)\b.*?</\1>', ' ', (re.search(r'(?s)<main\b.*?</main>', h) or [h])[0])
+        for p in re.findall(r'(?s)<p\b[^>]*>(.*?)</p>', body):
+            p = plain(p)
+            if len(p) > 90: out.append({'t': title, 's': '', 'u': f, 'x': p, 'k': 'Book page' if f in ('codex.html', 'you.html', 'human-continuum.html') else 'Subject'})
+    g = json.load(open(os.path.join(SRC, 'guidance.json'), encoding='utf-8'))
+    paths = [{'id': p['id'], 'title': p['title'], 'x': plain(' '.join([p['title'], p['for'], p['intro']] + p['explain']))} for p in g['paths']]
+    scr = [{'ref': i['ref'], 'x': i['text'], 'th': s_.get('title') or s_.get('theme') or s_.get('name') or ''} for s_ in json.load(open(os.path.join(SRC, 'scriptures.json'), encoding='utf-8'))['sections'] for i in s_['items']]
+    json.dump({'docs': out, 'paths': paths, 'scriptures': scr}, open(os.path.join(OUT, 'assets', 'desk-index.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+_desk_index()
