@@ -41,3 +41,11 @@ test('searches are limited, so a book cannot be copied out quickly', async () =>
   for (let i = 0; i < 11; i++) last = await books.handleBooks({ method: 'POST', headers: { 'x-clarity-client': '1' }, body: { books: 'search', q: 'patience' }, ip: '2.2.2.2' }, { env, fetchImpl });
   assert.strictEqual(last.status, 429);
 });
+
+test('other heading styles are recognised', () => {
+  const body = 'A long enough paragraph about formation and patience in the life of a person. '.repeat(4);
+  const c = (paras) => text.passages(paras).map((p) => p.c);
+  assert.deepStrictEqual(c(['— CHAPTER 1 —', 'The Mirror', body]), ['CHAPTER 1: The Mirror']);
+  assert.deepStrictEqual(c(['2. What Is in Your Hand?', body]), ['Chapter 2. What Is in Your Hand?']);
+  assert.deepStrictEqual(c(['MONTH 2 Emotional Intelligence', body, 'Week 1: Awareness', body]), ['MONTH 2 Emotional Intelligence', 'Month 2, Week 1: Awareness']);
+});

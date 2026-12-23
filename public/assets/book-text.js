@@ -19,17 +19,27 @@
     });
     return out;
   }
-  var HEAD = /^(chapter\s+([0-9]+|[ivxl]+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen)\b.{0,80}|introduction|conclusion|epilogue|prologue|foreword|preface|author.{0,3}s preface|afterword)$/i;
+  var HEAD = /^((?:chapter|part|month|week)\s+([0-9]+|[ivxl]+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen)\b.{0,80}|introduction|conclusion|epilogue|prologue|foreword|preface|author.{0,3}s preface|afterword)$/i;
   // A heading in the contents list is followed by other short lines; a real one is followed by the text.
   function passages(paras) {
-    var out = [], chapter = '', buf = '';
+    var out = [], chapter = '', month = '', buf = '';
     function flush() { if (buf.length > 60) out.push({ c: chapter, x: buf.trim() }); buf = ''; }
+    function bare(t) { return String(t).replace(/^[—–\-\s]+|[—–\-\s]+$/g, ''); }        // "— CHAPTER 1 —"
+    function numbered(t, i) { return t.length < 70 && /^\d{1,2}\.\s+[A-Z]/.test(t) && !/[.:;,]$/.test(t) && (paras[i + 1] || '').length > 200; }
     for (var i = 0; i < paras.length; i++) {
-      var p = paras[i];
-      if (p.length < 100 && HEAD.test(p)) {
-        var next = paras[i + 1] || '', title = next.length < 90 && !HEAD.test(next) && !/[.:;,”"]$/.test(next) ? next : '';
-        var body = paras.slice(i + 1, i + 8).some(function (q) { return q.length > 200; });
-        if (body) { flush(); chapter = /^chapter/i.test(p) && title ? p + ': ' + title : p; if (title && /^chapter/i.test(p)) i++; continue; }
+      var p = bare(paras[i]);
+      if (numbered(p, i)) { flush(); chapter = 'Chapter ' + p; continue; }
+      if (p.length < 110 && HEAD.test(p)) {
+        var next = paras[i + 1] || '', alone = /^(chapter|part|month|week)\s+\S+$/i.test(p);
+        var title = alone && next.length < 90 && !HEAD.test(bare(next)) && !/[.:;,”"]$/.test(next) ? next : '';
+        if (paras.slice(i + 1, i + 8).some(function (q) { return q.length > 200; })) {
+          flush();
+          chapter = title ? p + ': ' + title : p;
+          if (/^month\s/i.test(p)) month = p.match(/^month\s+\S+/i)[0].replace(/^month/i, 'Month');
+          else if (/^week\s/i.test(p) && month) chapter = month + ', ' + chapter;
+          if (title) i++;
+          continue;
+        }
       }
       if (p.length < 40) continue;                     // contents lines, sub-headings, page furniture
       buf += (buf ? ' ' : '') + p;
@@ -59,12 +69,14 @@
     var wanted = terms(q).filter(function (w, i, a) { return a.indexOf(w) === i; }).slice(0, 12);
     if (!wanted.length) return [];
     var need = Math.min(2, wanted.length), per = {};
-    return index.list.map(function (d) {
+    var found = index.list.map(function (d) {
       var s = 0, hit = 0;
       wanted.forEach(function (w) { var f = d.tf[w]; if (!f) return; hit++; s += Math.log(1 + index.list.length / index.df['_' + w]) * (f / (f + 1.2)); });
       return { d: d, s: s * hit / wanted.length, hit: hit };
-    }).filter(function (x) { return x.hit >= need; })
-      .sort(function (a, b) { return b.s - a.s; })
+    });
+    var strict = found.filter(function (x) { return x.hit >= need; });
+    if (!strict.length && wanted.length === 2) strict = found.filter(function (x) { return x.hit; });
+    return strict.sort(function (a, b) { return b.s - a.s; })
       .filter(function (x) { per[x.d.b] = (per[x.d.b] || 0) + 1; return per[x.d.b] <= 2; })
       .slice(0, limit)
       .map(function (x) { return { title: x.d.b, chapter: x.d.c, text: excerpt(x.d.x, wanted, max) }; });
