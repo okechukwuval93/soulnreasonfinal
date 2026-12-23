@@ -3732,6 +3732,9 @@ h3,.wh-card h3,.ah-card h3,.bk-mini h3{font-weight:700}
 .ch-book h3 a{color:var(--ivory)}
 .ch-by,.ch-tags{font-size:12px;opacity:.75;margin:4px 0}
 @media (max-width:760px){.ch{padding-top:136px}}
+/* The desk has its own look: sans headings on its slate background. */
+.dk .ch,.dk .ch-sec{background:transparent}
+.dk .ch h1,.dk .ch-sec h2,.dk .ch-book h3{font-family:var(--body);font-weight:600;letter-spacing:-.02em}
 
 /* ===== Two departments, one institution =====================================================================
    The Edifying Room (data-room="edifying"): a reading room. Warm paper, serif display type, roman-numeral sections,
