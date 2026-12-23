@@ -28,7 +28,7 @@ let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PAS
     const lib = await p.goto(srv.url + '/edifying-room'); void lib;
     ok('library heading and supporting line are the brief\'s words', await p.evaluate(() => /THE EDIFYING ROOM/i.test(document.querySelector('.er-mast').textContent) && /expansion of thought, the refinement of understanding and the edification of the human person/.test(document.querySelector('h1').textContent) && /Where ideas are examined, perspectives are challenged/.test(document.querySelector('.er-lede').textContent)));
     await p.goto(srv.url + '/clarity-desk');
-    ok('desk heading is the brief\'s words', await p.evaluate(() => /Clarity Desk/i.test(document.querySelector('.dk-mast').textContent) && /Where questions meet understanding/.test(document.querySelector('h1').textContent) && /interrogate ideas, examine perspectives/.test(document.querySelector('.dk-lede').textContent)));
+    ok('desk heading is the directive\'s words', await p.evaluate(() => /Welcome to the Clarity Desk/.test(document.querySelector('h1').textContent) && /What would you like clarity on today/.test(document.querySelector('#ch-form label').textContent)));
     await c.close(); }
 
   /* ---- neither sends you to the other; back and forward walk between them ---- */

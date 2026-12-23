@@ -511,6 +511,7 @@
   }
   var back = document.getElementById('cd-ai-back');
   if (back) back.addEventListener('click', function(){ if (aiBox) aiBox.hidden = true; box.hidden = false; render(true); });
+  root.addEventListener('cd:open-path', function(e){ var id = e && e.detail && e.detail.path; if (!PATHS[id]) return; if (aiBox) aiBox.hidden = true; box.hidden = false; go('path', {path:id}); });
   root.addEventListener('cd:open-ai', openAI);   // the workspace's "Ways to begin" questions (rooms.js)
   root.addEventListener('cd:ai', function(e){
     var on = !!(e && e.detail && e.detail.enabled);
