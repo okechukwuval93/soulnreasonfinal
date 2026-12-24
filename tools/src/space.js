@@ -130,7 +130,7 @@
     });
     $('spWordMail').addEventListener('click', function(){
       var st = M.status(); acctSay('spAcctMsg', 'Adding you…');
-      post('/api/subscribe', { email: st.email, lists: ['word'], consent: true, website: '' }).then(function(x){ acctSay('spAcctMsg', x.json && x.json.ok ? 'Done. The Word will be emailed to ' + st.email + ' each morning. Every email has an unsubscribe link.' : ((x.json && x.json.error && x.json.error.message) || 'Could not add you just now.')); });
+      post('/api/subscribe', { email: st.email, lists: ['word'], consent: true, website: '' }).then(function(x){ acctSay('spAcctMsg', x.json && x.json.pending ? 'Almost done. We have emailed a link to ' + st.email + '. Press the button in it to confirm.' : x.json && x.json.ok ? 'Done. The Word will be emailed to ' + st.email + ' each morning. Every email has an unsubscribe link.' : ((x.json && x.json.error && x.json.error.message) || 'Could not add you just now.')); });
     });
     document.addEventListener('sr:member-changed', renderAccount);
   }

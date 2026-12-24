@@ -302,7 +302,7 @@
           .then(function(x){
             clearTimeout(timer);
             if (x.status === 200 && x.json && x.json.ok){
-              say(done(email, lists), true);
+              say(x.json.pending ? "Almost done. We've emailed a link to " + email + '. Press the button in it to confirm. Check your spam folder too.' : done(email, lists), true);
               form.reset(); return;
             }
             var err = x.json && x.json.error, code = err && err.code;

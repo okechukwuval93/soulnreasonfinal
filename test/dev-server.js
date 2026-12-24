@@ -19,7 +19,7 @@ function start(port = 0) {
       res.status = (c) => { res.statusCode = c; return res; }; res.send = (b) => res.end(b); fn(req, res); }); };
     if (u.pathname === '/api/clarity') return wrap(clarity);
     if (u.pathname === '/api/clarity-feedback') return wrap(feedback);
-    if (u.pathname === '/api/subscribe') return wrap(subscribe);
+    if (u.pathname === '/api/subscribe') { req.query = Object.fromEntries(u.searchParams); return wrap(subscribe); }
     if (u.pathname === '/api/tearing-room') return wrap(tearing);
     if (u.pathname === '/api/testimony') return wrap(testimony);
     if (u.pathname === '/api/chat') return wrap(chat);
