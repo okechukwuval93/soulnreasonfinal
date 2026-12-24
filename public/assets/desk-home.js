@@ -1,14 +1,10 @@
 /* Clarity Desk landing: search of what Soul and Reason has published. The site's writing is searched in the browser; the books are searched on our server. Questions are not stored.
-   This is keyword and related-word matching, not AI. */
+   This is keyword and related-word matching from a hand-made list, not AI. */
 (function(){
   var form = document.getElementById('ch-form'); if (!form) return;
   var input = document.getElementById('ch-q'), out = document.getElementById('ch-results');
-  var STOP = ' a an and are as at be been but by can could did do does for from had has have how i if in into is it its me my of on or our should so some something than that the their them there these they this to was we were what when where which who why will with would you your about am im get got make makes sometimes certain handle deal overcome stop keep people person thing things between difference mean means ';
-  var RELATED = [['identity','self','purpose','temperament','becoming'],['decision','choose','choice','judgment','regret','bias'],['mind','thought','thinking','psychology','cognitive'],['emotion','feeling','anger','fear','anxiety'],['meaning','purpose','existence','life'],['wisdom','knowledge','understanding','discernment'],['faith','believe','trust','god','scripture'],['love','relationship','attachment','marriage','family'],['moral','right','wrong','ethics','character','justice'],['change','transformation','renew','growth','habit','pattern'],['greed','covetousness','money','inheritance'],['weary','tired','rest','burnout'],['suffering','pain','grief','loss']];
+  var text = window.SRBookText; // the same word and idea matching the server uses for the books
   var data = null, loading = null;
-  function stem(w){ return w.replace(/(ations?|ingly|ing|edly|ed|ies|es|s|ness|ity|al|ly)$/,function(m){ return m==='ies'?'y':''; }).replace(/e$/,''); }
-  function words(t){ return (String(t).toLowerCase().match(/[a-z']+/g)||[]).filter(function(w){ return w.length>2 && STOP.indexOf(' '+w+' ')<0; }); }
-  function terms(t){ return words(t).map(function(w){ var s=stem(w); return s.length>2?s:w; }); }
   // One letter wrong, missing, extra or swapped.
   function near(a,b){
     if (Math.abs(a.length-b.length)>1) return false;
@@ -18,8 +14,8 @@
   function load(){
     if (loading) return loading;
     loading = fetch('assets/desk-index.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
-      var df = {};
-      function prep(d, text){ d.tf = {}; terms(text).forEach(function(w){ d.tf[w]=(d.tf[w]||0)+1; }); Object.keys(d.tf).forEach(function(w){ df[w]=(df[w]||0)+1; }); }
+      var df = Object.create(null);
+      function prep(d, body){ d.tf = Object.create(null); text.terms(body).forEach(function(w){ d.tf[w]=(d.tf[w]||0)+1; }); Object.keys(d.tf).forEach(function(w){ df[w]=(df[w]||0)+1; }); }
       j.docs.forEach(function(d){ prep(d, d.t+' '+d.t+' '+d.x); });
       j.scriptures.forEach(function(d){ prep(d, d.x+' '+d.th); });
       j.paths.forEach(function(d){ prep(d, d.title+' '+d.x); });
@@ -28,23 +24,20 @@
     return loading;
   }
   function expand(q){
-    var wanted = {};
-    terms(q).forEach(function(w){
+    return text.ideas(text.terms(q).map(function(w){
       var found = w;
       if (!data.df[w] && w.length>4) Object.keys(data.df).some(function(v){ if(near(w,v)){ found=v; return true; } return false; });
-      wanted[found] = {w:1, own:true};
-      RELATED.forEach(function(g){ var s=g.map(stem); if (s.indexOf(found)>=0) s.forEach(function(r){ if(!wanted[r]) wanted[r]={w:0.3, own:false}; }); });
-    });
-    return wanted;
+      return found;
+    }));
   }
-  // A result must share real words with the question; related words only affect the order.
+  // A result must touch two ideas in the question (or the only one). With two ideas, one strong match will do if nothing has both.
   function rank(list, wanted){
-    var own = Object.keys(wanted).filter(function(k){ return wanted[k].own; });
-    return list.map(function(d){
-      var s=0, hit=0;
-      Object.keys(wanted).forEach(function(k){ var f=d.tf[k]; if(!f) return; s += wanted[k].w * Math.log(1+data.n/data.df[k]) * (f/(f+1.2)); if(wanted[k].own) hit++; });
-      return {d:d, s:s*(own.length?0.4+hit/own.length:0), hit:hit};
-    }).filter(function(x){ return x.hit >= Math.min(2, own.length) || (own.length < 3 && x.hit && x.s > 2.2); }).sort(function(a,b){ return b.s-a.s; }).map(function(x){ return x.d; });
+    var df = function(w){ return data.df[w]; };
+    var all = list.map(function(d){ var m = text.match(d.tf, wanted, df, data.n); return {d:d, s:m.s, hit:m.hit, idea:m.idea}; });
+    var need = Math.min(2, wanted.length);
+    var found = all.filter(function(x){ return x.hit && x.hit >= need; });
+    if (!found.length && wanted.length === 2) found = all.filter(function(x){ return x.idea; });
+    return found.sort(function(a,b){ return b.s-a.s; }).map(function(x){ return x.d; });
   }
   function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
   function btn(text, fn, cls){ var b=el('button', cls, text); b.type='button'; b.addEventListener('click', fn); return b; }

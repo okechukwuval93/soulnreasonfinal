@@ -50,3 +50,9 @@ test('other heading styles are recognised', () => {
   assert.deepStrictEqual(c(['2. What Is in Your Hand?', body]), ['Chapter 2. What Is in Your Hand?']);
   assert.deepStrictEqual(c(['MONTH 2 Emotional Intelligence', body, 'Week 1: Awareness', body]), ['MONTH 2 Emotional Intelligence', 'Month 2, Week 1: Awareness']);
 });
+
+test('related words count as the same idea', () => {
+  const index = text.prepare([{ b: 'A', c: '', x: 'Lead a deliberate life, choosing each day what you will give yourself to.' }, { b: 'B', c: '', x: 'The engine of a car needs oil.' }]);
+  assert.deepStrictEqual(text.search(index, 'What does it mean to live intentionally?', 3, 400).map((h) => h.title), ['A']);
+  assert.deepStrictEqual(text.search(index, 'how do I bake bread', 3, 400), []);
+});

@@ -1832,7 +1832,7 @@ def build_desk():
     how = ('<section class="dk-sec" id="dk-how" aria-labelledby="dk-h-h"><div class="wrap">'
         '<h2 id="dk-h-h" class="dk-h">How it works</h2>'
         '<dl class="dk-spec">'
-        '<div><dt>Search</dt><dd>Finds passages that share words with your question, in the site&rsquo;s writing and its books. It can miss things and it does not judge or answer. Questions sent for the book search are not saved; the number of searches from a connection is counted to limit copying.</dd></div>'
+        '<div><dt>Search</dt><dd>Finds passages that use your words or closely related ones (ask about worry and it also looks for anxiety and fear), in the site&rsquo;s writing and its books. It can miss things and it does not judge or answer. Questions sent for the book search are not saved; the number of searches from a connection is counted to limit copying.</dd></div>'
         '<div><dt>Guided paths</dt><dd>Written by Soul and Reason. What you type into them stays on this device unless you choose to save or send it.</dd></div>'
         '<div data-dk-ai hidden><dt>AI thinking partner</dt><dd>An AI, not a person. It asks before it advises, keeps fact, interpretation and speculation apart, and can be wrong. It replies in the language you write in.</dd></div>'
         '<div data-dk-ai hidden><dt>Your conversation</dt><dd>Not saved, by design. It is cleared when you start a new conversation, leave or reload, and after 15 minutes left unattended.</dd></div>'
@@ -2459,7 +2459,7 @@ def add_list_cards(html):
 
 
 for k, b in bodies.items():
-    scripts = ('crisis.js', 'speak.js', 'guide.js', 'clarity.js', 'rooms.js', 'desk-home.js') if k == 'desk' else (('rooms.js',) if k == 'edifying' else (('space.js',) if k == 'space' else (('account.js',) if k == 'account' else (('qr.js', 'support-movement.js') if k == 'movement' else (('live-chat.js', 'tr-extras.js') if k == 'tearing' else (('journey.js',) if k == 'journey' else (('today.js', 'living.js') if k == 'index' else (('today.js',) if k == 'daily' else (('the-word.js',) if k.startswith('the-word') else (('scriptures.js',) if k == 'scriptures' else ()))))))))))
+    scripts = ('crisis.js', 'speak.js', 'guide.js', 'clarity.js', 'rooms.js', 'book-text.js', 'desk-home.js') if k == 'desk' else (('rooms.js',) if k == 'edifying' else (('space.js',) if k == 'space' else (('account.js',) if k == 'account' else (('qr.js', 'support-movement.js') if k == 'movement' else (('live-chat.js', 'tr-extras.js') if k == 'tearing' else (('journey.js',) if k == 'journey' else (('today.js', 'living.js') if k == 'index' else (('today.js',) if k == 'daily' else (('the-word.js',) if k.startswith('the-word') else (('scriptures.js',) if k == 'scriptures' else ()))))))))))
     if k in ('index', 'hundred'): scripts = tuple(scripts) + ('hundred.js',)
     hd = head(k)
     if k == 'index':
