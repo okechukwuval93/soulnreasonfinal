@@ -3478,6 +3478,15 @@ html.ny-lock{overflow:hidden}
   ul.tr-team{display:flex;grid-template-columns:none;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:2px 2px 12px}
   ul.tr-team li.tr-member{flex:0 0 82%;min-width:0;scroll-snap-align:start}}
 
+.tr-u18{font-size:14px;line-height:1.65;border:1px solid rgba(210,181,112,.5);border-radius:10px;padding:12px 14px;margin:0 0 14px;color:#E6E1D6}
+.tr-u18 a{color:#EBD596;text-decoration:underline}
+#tr-safeguard{scroll-margin-top:110px}
+dialog.tr-ask{position:fixed;inset:0;margin:auto;height:fit-content;max-height:calc(100vh - 32px);overflow:auto;width:min(420px,calc(100vw - 32px));border:1px solid rgba(210,181,112,.6);border-radius:14px;padding:24px;background:#0B132B;color:#F4EFE3;line-height:1.65}
+dialog.tr-ask::backdrop{background:rgba(3,9,31,.75)}
+dialog.tr-ask h2{font-size:22px;margin:0 0 10px;color:#F4EFE3}
+dialog.tr-ask p{margin:0 0 16px}
+dialog.tr-ask .btn{display:flex;width:100%;justify-content:center;margin:0 0 10px;min-height:44px}
+
 /* ==========================================================================
    SOUL & REASON — typographic identity and colour clarity (final layer)
    Display: Cormorant Garamond · Reading/interface: Manrope · Detail: JetBrains Mono

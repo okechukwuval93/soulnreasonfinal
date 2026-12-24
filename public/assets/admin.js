@@ -99,6 +99,18 @@
     var hk = location.hash.slice(1); if (TABS.some(function (t) { return t[0] === hk; })) kind = hk;
     stayAwake(); tabs(); load(true);
   }
+  // A new encryption key, made on this device and sent nowhere. The owner copies it into the host's settings.
+  function keyMaker() {
+    var box = el('div'), b = el('button', 'adm-b adm-b-ghost', 'Make a key'); b.type = 'button';
+    b.addEventListener('click', function () {
+      var a = new Uint8Array(32); crypto.getRandomValues(a);
+      var i = el('input', 'adm-input'); i.readOnly = true; i.setAttribute('aria-label', 'New encryption key');
+      i.value = [].map.call(a, function (n) { return (n < 16 ? '0' : '') + n.toString(16); }).join('');
+      box.textContent = ''; box.appendChild(i); box.appendChild(el('span', 'adm-setup-how', 'Copy it into Netlify as TEARING_ROOM_KEY and keep a private copy. Without it, stored requests cannot be read. Do not share it.'));
+      i.focus(); i.select();
+    });
+    box.appendChild(b); return box;
+  }
   function refreshCounts() { return api({ action: 'summary' }).then(function (j) { if (stillIn(j) && j.ok) { counts = j.counts; team = j.team || team; setup = j.setup || setup; tabs(); if (kind === 'overview') overview(); } }); }
   function tabs() {
     var nav = document.getElementById('admTabs'); if (!nav) return; var had = nav.contains(document.activeElement); nav.textContent = '';
@@ -177,7 +189,7 @@
     var ah = el('div', 'adm-panel-head'); ah.appendChild(el('h2', 'adm-panel-h', 'Needs attention'));
     ah.appendChild(btn('All requests', 'adm-b-text', function () { go('requests'); })); att.appendChild(ah);
     var body = el('div', 'adm-panel-body'); body.id = 'admAttentionBody';
-    if (!canDecrypt) body.appendChild(el('p', 'adm-notice', 'Requests are encrypted and the site cannot read them yet. Set TEARING_ROOM_KEY in Vercel (Settings, Environment Variables), then redeploy.'));
+    if (!canDecrypt) body.appendChild(el('p', 'adm-notice', 'Requests are encrypted and the site cannot read them yet. Set TEARING_ROOM_KEY in Netlify (Site configuration, Environment variables), then redeploy.'));
     else body.appendChild(el('p', 'adm-status', 'Loading…'));
     att.appendChild(body); panels.appendChild(att);
     var su = el('div', 'adm-panel'); var sh = el('div', 'adm-panel-head'); sh.appendChild(el('h2', 'adm-panel-h', 'Setup')); su.appendChild(sh);
@@ -190,8 +202,9 @@
      [setup.ai, 'AI thinking partner', setup.ai ? 'On' : 'Off (optional)', 'ANTHROPIC_API_KEY', 'off']].forEach(function (x) {
       var li = el('li', 'adm-setup-item'), dot = el('span', 'adm-dot ' + (x[0] ? 'is-ok' : 'is-' + x[4])); dot.setAttribute('aria-hidden', 'true');
       var t = el('div'); t.appendChild(el('span', 'adm-setup-name', x[1]));
-      if (!x[0]) t.appendChild(el('span', 'adm-setup-how', 'Set ' + x[3] + ' in Vercel, then redeploy.'));
+      if (!x[0]) t.appendChild(el('span', 'adm-setup-how', 'Set ' + x[3] + ' in Netlify, then redeploy.'));
       li.appendChild(dot); li.appendChild(t); li.appendChild(el('span', 'adm-setup-state' + (x[0] ? ' is-ok' : ''), x[2])); ul.appendChild(li);
+      if (x[3] === 'TEARING_ROOM_KEY' && !x[0]) t.appendChild(keyMaker());
     });
     su.appendChild(ul); panels.appendChild(su);
     p.appendChild(panels);
@@ -462,7 +475,7 @@
       body.appendChild(top);
       if (e.setup.length || !e.cron) {
         var miss = e.setup.slice(); if (!e.cron) miss.push('CRON_SECRET');
-        body.appendChild(el('p', 'adm-notice', 'The email cannot be sent until these are set in Vercel (Settings, Environment Variables), followed by a redeploy: ' + miss.join(', ') + '. The website part works without them.'));
+        body.appendChild(el('p', 'adm-notice', 'The email cannot be sent until these are set in Netlify (Site configuration, Environment variables), followed by a redeploy: ' + miss.join(', ') + '. The website part works without them.'));
       }
       var stats = el('div', 'adm-stats');
       [['Eligible subscribers', e.eligible, 'on The Letter list now'], ['Accepted for delivery', e.sent, 'taken by Resend'], ['Failed', e.failed, 'given up after 3 tries'],
