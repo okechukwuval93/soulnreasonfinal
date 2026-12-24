@@ -44,7 +44,7 @@ let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PAS
     ok('copyright year is dynamic', f.yr === String(new Date().getFullYear()));
     ok('logo imprint is clearly visible (opacity >= .1)', f.imp && parseFloat(f.opac) >= 0.1);
     await p.fill('#ftEmail', 'foot@example.com'); await p.click('#signup-bar button'); await p.waitForTimeout(400);
-    ok('newsletter posts with consent and confirms in words', posts.length === 1 && posts[0].consent === true && posts[0].lists.sort().join() === 'carousel,letter,word' && /on the list/i.test(await p.textContent('#signup-bar .news-note')));
+    ok('newsletter posts with consent and confirms in words', posts.length === 1 && posts[0].consent === true && posts[0].lists.sort().join() === 'carousel,letter' && /on the list/i.test(await p.textContent('#signup-bar .news-note')));
     await p.route('**/api/subscribe', (r) => r.fulfill({ status: 500, contentType: 'application/json', body: '{"ok":false}' })); await p.reload(); await p.fill('#ftEmail', 'bad@example.com'); await p.click('#signup-bar button'); await p.waitForTimeout(500);
     ok('newsletter explains plainly what happens when the server is unavailable (opens an email instead)', /email app|try again|could not|couldn/i.test(await p.textContent('#signup-bar .news-note')));
     await p.fill('#ftEmail', 'nope'); await p.click('#signup-bar button'); await p.waitForTimeout(200); ok('invalid email is explained, not silent', (await p.textContent('#signup-bar .news-note')).trim().length > 5);

@@ -471,7 +471,7 @@
       var tb = el('div', 'adm-panel-body'); top.appendChild(tb);
       var chips = el('div', 'adm-chips'); chips.appendChild(chip('Website: ' + site[0], site[1])); chips.appendChild(chip('Email: ' + mail[0], mail[1])); tb.appendChild(chips);
       tb.appendChild(facts([['Starts', c.startLabel], ['Your local time', when(c.start)], ['On the site until', c.endLabel],
-        ['How it starts', 'By itself. The site checks the time on the server, and the email is sent by the scheduled job (it may take up to an hour on the Vercel Hobby plan).']]));
+        ['How it starts', 'By itself. The site checks the time on the server, and the email is sent by the scheduled job (on Netlify it goes out with the morning job on 1 January, about 5:00 AM Lagos time).']]));
       body.appendChild(top);
       if (e.setup.length || !e.cron) {
         var miss = e.setup.slice(); if (!e.cron) miss.push('CRON_SECRET');

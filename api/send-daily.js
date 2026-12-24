@@ -22,7 +22,7 @@ module.exports = async function sendDaily(req, res) {
       out = await handleSendDaily({ method: req.method, headers: h, query: q }, { store });
       // Safe recovery: if the New Year send was cut short (provider trouble, daily quota, time), the daily job carries it on.
       if (!q.to && !q.date && campaign.inRetryWindow(campaign.NY2027, Date.now()) && campaign.cronAuthorised(h, process.env)) {
-        const left = 52000 - (Date.now() - started);
+        const left = (Number(process.env.SEND_LIMIT_MS) || 52000) - (Date.now() - started);
         if (left > 6000) {
           const c = await campaign.handleCron({ method: req.method, headers: h }, { trigger: 'daily', budgetMs: left - 4000, log });
           out.json = { ...out.json, campaign: c.json };
