@@ -144,3 +144,6 @@ main>.er-trail{background:var(--navy-deep);padding-top:clamp(120px,14vw,150px);p
 .dk-spec a{color:var(--sig)}
 @media (max-width:760px){.er-hero,.dk-head{padding-top:128px}.dk-qs,.dk-spec{grid-template-columns:1fr}.dk-spec>div:nth-child(n){padding:18px 0;border-right:0}.dk{background-size:40px 40px}}
 @media (prefers-reduced-motion:reduce){.er-disc,.dk-ask{transition:none}}
+
+/* A shorter shelf on phones: title and kind are enough to choose by. */
+@media (max-width:700px){.er-list{columns:1}.er-item .er-blurb,.er-item .er-subj{display:none}.er-item a{padding:14px 0 16px}.er-item h3{font-size:20px}}

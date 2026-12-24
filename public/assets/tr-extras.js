@@ -19,6 +19,14 @@
     });
   }
 
+  // Arriving from a "Talk to a person" link: show the direct contacts at once. Arriving at a folded section: open it.
+  function arrive() {
+    var id = location.hash.slice(1), t = id && document.getElementById(id);
+    if (id === 'talk-to-a-person') { var d = document.querySelector('[data-choose="direct"]'); if (d && page.getAttribute('data-choice') === '') d.click(); }
+    if (t && t.tagName === 'DETAILS') t.open = true;
+  }
+  window.addEventListener('hashchange', arrive); arrive();
+
   /* ---- testimonies ---- */
   var mount = document.getElementById('tmMount'); if (!mount) return;
   var emailLink = mount.querySelector('a');
