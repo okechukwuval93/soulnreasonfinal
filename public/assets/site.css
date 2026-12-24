@@ -3487,6 +3487,14 @@ dialog.tr-ask h2{font-size:22px;margin:0 0 10px;color:#F4EFE3}
 dialog.tr-ask p{margin:0 0 16px}
 dialog.tr-ask .btn{display:flex;width:100%;justify-content:center;margin:0 0 10px;min-height:44px}
 
+/* Get updates: two plain choices, one under the other, above the email box */
+.news-lists.news-lists--stack{flex-direction:column;max-width:440px;margin:0 auto 26px}
+.news-lists--stack .news-opt{align-items:flex-start;text-align:left;padding:14px 16px;cursor:pointer}
+.news-lists--stack .news-opt input{margin-top:2px}
+.news-lists--stack .news-opt strong{display:block;font-size:15.5px}
+.news-lists--stack .news-opt small{display:block;font-size:14px;line-height:1.5;color:#F4E3E3;margin-top:3px}
+.newsletter .news-fine a{color:inherit;text-decoration:underline}
+
 /* ==========================================================================
    SOUL & REASON — typographic identity and colour clarity (final layer)
    Display: Cormorant Garamond · Reading/interface: Manrope · Detail: JetBrains Mono

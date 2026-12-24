@@ -101,7 +101,7 @@
     { title: 'FAQ', url: 'about.html#faq', desc: 'Frequently asked questions.', tags: 'faq questions answers help' },
     { title: 'Carousel & newsletter sign-up', url: 'join.html#newsletter', desc: 'Each new carousel, and the monthly letter, sent to your inbox.', tags: 'newsletter carousel subscribe email inbox updates sign up' },
     { title: 'Ways to support', url: 'join.html#support', desc: 'Buy the book, spread the word, or partner with us.', tags: 'support give help donate contribute partner ngo' },
-    { title: 'Membership', url: 'join.html#membership', desc: 'What membership will include once accounts open.', tags: 'membership account dashboard join' },
+    { title: 'Membership', url: 'join.html#membership', desc: 'My Space: a free account for your saved slides and reflections.', tags: 'membership account dashboard join' },
     { title: 'Privacy Policy', url: 'legal.html#privacy-policy', desc: 'What data is collected, how it\u2019s used, and your choices.', tags: 'privacy policy data cookies analytics gdpr personal information' },
     { title: 'Terms of Use', url: 'legal.html#terms', desc: 'Terms covering content, purchases, and site use.', tags: 'terms conditions legal use purchases' },
     { title: 'Accessibility Statement', url: 'legal.html#accessibility-statement', desc: 'Our accessibility measures and how to report issues.', tags: 'accessibility statement wcag screen reader keyboard' },
@@ -259,7 +259,15 @@
   // it falls back to opening the visitor's email app with a pre-filled sign-up message.
   (function(){
     var NEWSLETTER_INBOX = 'soulandreason2026@gmail.com';
-    function label(lists){ if (lists.indexOf('word') > -1 && lists.length > 1) return 'The Word every morning, new carousels and the monthly letter'; if (lists.indexOf('word') > -1) return 'The Word by email every morning'; return lists.length === 2 ? 'new carousels and the monthly letter' : (lists[0] === 'letter' ? 'the monthly letter' : 'new carousels'); }
+    function label(lists){
+      var news = lists.indexOf('carousel') > -1 || lists.indexOf('letter') > -1, word = lists.indexOf('word') > -1;
+      return news && word ? 'news, new carousels and The Word each morning' : word ? 'The Word each morning' : 'news and new carousels';
+    }
+    function done(email, lists){
+      var word = lists.indexOf('word') > -1, news = lists.length > (word ? 1 : 0);
+      var when = Date.now() < Date.UTC(2026, 11, 31, 23) ? ' from 1 January 2027' : ' each morning';
+      return "You're on the list, " + email + '.' + (word ? ' The Word will reach you' + when + '.' : '') + (news ? ' We will write when there is something new.' : '');
+    }
     document.querySelectorAll('form[data-signup]').forEach(function(form){
       var scope = form.closest('[data-signup-scope]') || form.parentElement;
       var note = scope.querySelector('.news-note'), btn = form.querySelector('button[type="submit"]');
@@ -269,7 +277,7 @@
       function say(msg, ok){ note.textContent = msg; note.classList.add('show'); note.classList.toggle('ok', !!ok); }
       function chosen(){
         var boxes = scope.querySelectorAll('input[name="lists"]');
-        if (boxes.length) return Array.prototype.map.call(scope.querySelectorAll('input[name="lists"]:checked'), function(i){ return i.value; });
+        if (boxes.length) return Array.prototype.map.call(scope.querySelectorAll('input[name="lists"]:checked'), function(i){ return i.value; }).join(',').split(',').filter(Boolean);
         return (scope.getAttribute('data-lists') || 'carousel').split(',');
       }
       function viaEmail(email, lists){
@@ -294,7 +302,7 @@
           .then(function(x){
             clearTimeout(timer);
             if (x.status === 200 && x.json && x.json.ok){
-              say(lists.indexOf('word') > -1 && lists.length > 1 ? "You're on the list. The Word will be emailed each morning to " + email + ', with new carousels and the monthly letter.' : lists.indexOf('word') > -1 ? "You're subscribed to The Word. Each morning's reading will be emailed to " + email + '.' : "You're on the list. " + (lists.indexOf('carousel') > -1 ? 'The next carousel will come to ' : 'Our next letter will come to ') + email + '.', true);
+              say(x.json.pending ? "Almost done. We've emailed a link to " + email + '. Press the button in it to confirm. Check your spam folder too.' : done(email, lists), true);
               form.reset(); return;
             }
             var err = x.json && x.json.error, code = err && err.code;

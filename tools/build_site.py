@@ -331,7 +331,7 @@ FOOTER_TPL = '''<footer id="contact" class="site-footer">
 </footer>
 <script>(function(){try{if(window.matchMedia('(max-width:820px)').matches){document.querySelectorAll('footer details.footer-col').forEach(function(d){d.removeAttribute('open')})}}catch(e){}})();</script>
 '''
-NEWS = '''<section class="ft-news" id="signup-bar" aria-labelledby="ft-news-h" data-signup-scope data-lists="carousel,letter,word">
+NEWS = '''<section class="ft-news" id="signup-bar" aria-labelledby="ft-news-h" data-signup-scope data-lists="carousel,letter">
       <div class="ftn-copy"><p class="ftn-eyebrow">THE LETTER</p><h2 id="ft-news-h">Thoughts Worth Keeping.</h2><p>Receive carefully considered ideas on life, the mind, the soul and the human experience.</p></div>
       <div class="ftn-form">
         <form class="news-form" data-signup novalidate>
@@ -341,7 +341,7 @@ NEWS = '''<section class="ft-news" id="signup-bar" aria-labelledby="ft-news-h" d
           <div class="news-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         </form>
         <div class="news-note" role="status" aria-live="polite"></div>
-        <p class="news-fine"><strong>No account needed.</strong> New carousels, a monthly letter and The Word each morning. Nothing else, and never shared. Unsubscribe any time. <a href="legal.html#privacy-policy" data-open="privacy-policy">Privacy notice</a></p>
+        <p class="news-fine"><strong>No account needed.</strong> New carousels and our letter, now and then. Never shared, and you can stop any time. Want The Word each morning? <a href="join.html#newsletter">Choose it here</a>. <a href="legal.html#privacy-policy" data-open="privacy-policy">Privacy notice</a></p>
       </div>
     </section>'''
 FOOTER = FOOTER_TPL.replace('@@NEWS@@', NEWS)
@@ -1286,36 +1286,23 @@ def build_about():
 
 # ================================================================= JOIN
 def build_join():
-    belong = '''<section class="belong" id="belong">
-  <img class="logo-imprint" src="assets/img/logo-imprint.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-  <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow">WAYS TO BELONG</div><h2>There's no single door in.</h2><p class="lede">Come in as a reader. Stay as whatever fits.</p></div>
-    <div class="belong-grid reveal">
-      <div class="belong-card"><div class="k">Read</div><h3>Start with Y.O.U.</h3><p>The founding book &mdash; the clearest entry point into the whole philosophy.</p><a class="link" href="books.html">Preview the book &rarr;</a></div>
-      <div class="belong-card"><div class="k">Study</div><h3>Follow the Academy</h3><p>Structured courses when they open, with early word for subscribers.</p><a class="link" href="institution.html#roadmap">See the roadmap &rarr;</a></div>
-      <div class="belong-card"><div class="k">Follow</div><h3>Get the carousel</h3><p>Each new carousel and The Word of the day sent straight to your inbox, and the monthly letter if you want it.</p><a class="link" href="#newsletter">Get it by email &rarr;</a></div>
-      <div class="belong-card"><div class="k">Support</div><h3>Stand with the movement</h3><p>Buy the book, spread the word, or partner with us.</p><a class="link" href="#support">Ways to support &rarr;</a></div>
-    </div>
-  </div>
-</section>'''
     support = sec('support')
     support = sub(support, '<a class="link" href="#book">Get the book', '<a class="link" href="books.html">Get the book')
     support = sub(support, 'Scholarship funding is Phase V on our roadmap. Today, the simplest ways to support Soul &amp; Reason are these.', 'Today, the simplest ways to support Soul &amp; Reason are these. Scholarship funding comes later, in Phase V.')
     support = support.replace('<div class="k">Coming — Phase V</div>', '<div class="k">In preparation</div>')
-    memb = sec('membership')
-    memb_inner = memb[memb.index('<div class="wrap">') + len('<div class="wrap">'):memb.rindex('</div>\n</section>')]
-    memb = f'''<section class="belong tight" id="membership" style="background:var(--navy);">
+    memb = '''<section class="belong tight" id="membership" style="background:var(--navy);">
   <div class="wrap">
-    <details class="fold reveal" id="membership-details">
-      <summary>What membership will include (not open yet)</summary>
-      <div class="fold-body">{memb_inner}</div>
-    </details>
+    <div class="section-head reveal" style="margin-bottom:0;">
+      <div class="eyebrow">MY SPACE</div>
+      <h2>A place of your own.</h2>
+      <p class="lede">A free account keeps your saved slides, your place in each carousel and your reflections. You don't need one to get emails.</p>
+      <p><a class="link" href="space.html">Open My Space &rarr;</a></p>
+    </div>
   </div>
 </section>'''
     body = [page_head('join', 'JOIN', 'Join the <span class="accent">movement</span>.',
-                      'The simplest way in is your email address. Everything else is here when you are ready.',
-                      [('newsletter', 'Get the carousel'), ('paths', 'Find your path'), ('belong', 'Ways to belong'), ('support', 'Support the work'), ('membership', 'Membership')]),
-            newsletter_full(), follow_band(), sec_paths(), belong, support, memb]
+                      'Start with your email. Everything else is here when you are ready.'),
+            newsletter_full(), follow_band(), sec_paths(), support, memb]
     return '<main id="main">' + DIV.join(body) + '</main>\n'
 
 # ================================================================= LEGAL

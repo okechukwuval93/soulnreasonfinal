@@ -28,17 +28,17 @@ const SHOTS = process.env.SHOTS || '/tmp/claude-0/-home-claude/b66c3340-82eb-523
   const note = (page) => page.textContent('#newsNote');
 
   let { page, ctx, errors, csp } = await open({ width: 1280, height: 900 });
-  ok('carousel is pre-selected, letter is not', (await page.isChecked('input[value="carousel"]')) && !(await page.isChecked('input[value="letter"]')));
-  ok('headline asks for the latest carousel', /latest carousel/i.test(await page.textContent('#news-title')));
+  ok('news is pre-selected, the daily email is not', (await page.isChecked('input[value="carousel,letter"]')) && !(await page.isChecked('input[value="word"]')));
+  ok('headline says what the form is', /get updates/i.test(await page.textContent('#news-title')));
   ok('honeypot field is off-screen, hidden from assistive tech and unfocusable', await page.$eval('#newsHp', (e) => e.getBoundingClientRect().right < 0 && e.tabIndex === -1 && e.closest('[aria-hidden="true"]') !== null));
 
   // validation: no network request for a bad email
   let posts = 0; page.on('request', (r) => { if (r.method() === 'POST' && r.url().endsWith('/api/subscribe')) posts++; });
   await page.fill('#newsEmail', 'not-an-email'); await page.click('#newsBtn'); await page.waitForTimeout(200);
   ok('bad email: message, no request sent', /valid email/i.test(await note(page)) && posts === 0 && (await page.getAttribute('#newsEmail', 'aria-invalid')) === 'true');
-  await page.fill('#newsEmail', 'a@b.com'); await page.uncheck('input[value="carousel"]'); await page.click('#newsBtn'); await page.waitForTimeout(200);
+  await page.fill('#newsEmail', 'a@b.com'); await page.uncheck('input[value="carousel,letter"]'); await page.click('#newsBtn'); await page.waitForTimeout(200);
   ok('no list chosen: message, no request sent', /at least one/i.test(await note(page)) && posts === 0);
-  await page.check('input[value="carousel"]');
+  await page.check('input[value="carousel,letter"]');
 
   // slow success so we can see the busy state
   await page.route('**/api/subscribe', async (route) => { await new Promise((r) => setTimeout(r, 500)); route.continue(); });
@@ -50,14 +50,14 @@ const SHOTS = process.env.SHOTS || '/tmp/claude-0/-home-claude/b66c3340-82eb-523
   await page.unroute('**/api/subscribe');
   ok('success message confirms the address', /on the list/.test(await note(page)) && (await note(page)).includes('Reader@Example.com'));
   ok('only one request despite the double click', posts === 1);
-  ok('subscriber saved lower-cased with the chosen list', subs().has('reader@example.com') && JSON.parse(subs().get('reader@example.com')).lists.join() === 'carousel');
+  ok('subscriber saved lower-cased with the chosen list', subs().has('reader@example.com') && JSON.parse(subs().get('reader@example.com')).lists.sort().join() === 'carousel,letter');
   ok('form reset and button restored', (await page.inputValue('#newsEmail')) === '' && (await page.textContent('#newsBtn')) === 'Sign me up' && !(await page.isDisabled('#newsBtn')));
   await page.screenshot({ path: SHOTS + '/signup-desktop.png', clip: { x: 0, y: (await page.$eval('#newsletter', (e) => e.getBoundingClientRect().top + scrollY)) - 0, width: 1280, height: 520 } }).catch(() => {});
 
   // adding the letter later merges onto the same row
-  await page.fill('#newsEmail', 'reader@example.com'); await page.check('input[value="letter"]'); await page.click('#newsBtn');
+  await page.fill('#newsEmail', 'reader@example.com'); await page.check('input[value="word"]'); await page.click('#newsBtn');
   await page.waitForFunction(() => /on the list/i.test(document.getElementById('newsNote').textContent)); await page.waitForTimeout(100);
-  ok('second sign-up merges lists, no duplicate row', subs().size === 1 && JSON.parse(subs().get('reader@example.com')).lists.sort().join() === 'carousel,letter');
+  ok('second sign-up merges lists, no duplicate row', subs().size === 1 && JSON.parse(subs().get('reader@example.com')).lists.sort().join() === 'carousel,letter,word');
 
   // honeypot filled by a bot
   await page.evaluate(() => { document.getElementById('newsHp').value = 'http://spam'; });

@@ -98,7 +98,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
   { const ctx = await b.newContext({ viewport: { width: 1366, height: 768 } }); const page = await ctx.newPage(); let posts = [];
     await page.route('**/api/subscribe', (r) => { posts.push(JSON.parse(r.request().postData())); r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) }); });
     await page.goto(srv.url + '/'); await page.fill('#signup-bar input[type=email]', 'bar@example.com'); await page.click('#signup-bar button'); await page.waitForTimeout(400);
-    ok('home footer newsletter posts email with the carousel, letter and Word lists', posts.length === 1 && posts[0].email === 'bar@example.com' && posts[0].lists.sort().join() === 'carousel,letter,word' && posts[0].consent === true);
+    ok('home footer newsletter posts email with the carousel and letter lists', posts.length === 1 && posts[0].email === 'bar@example.com' && posts[0].lists.sort().join() === 'carousel,letter' && posts[0].consent === true);
     ok('home sign-up bar confirms', /on the list/i.test(await page.textContent('#signup-bar .news-note')));
     const free = await page.$eval('#freeSample', (a) => a.href); ok('free-sample link is prominent on the home page', /\/you\.html#preview$/.test(free));
     await ctx.close(); }
@@ -107,7 +107,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
   { const ctx = await b.newContext(); const page = await ctx.newPage(); let posts = [];
     await page.route('**/api/subscribe', (r) => { posts.push(JSON.parse(r.request().postData())); r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) }); });
     await page.goto(srv.url + '/books.html'); await page.fill('#signup-bar input[type=email]', 'b@example.com'); await page.click('#signup-bar button'); await page.waitForTimeout(300);
-    ok('books page bar signs up for carousel, letter and Word', posts.length === 1 && posts[0].lists.sort().join() === 'carousel,letter,word');
+    ok('books page bar signs up for carousel and letter', posts.length === 1 && posts[0].lists.sort().join() === 'carousel,letter');
     await ctx.close(); }
 
   // ---- search crosses pages

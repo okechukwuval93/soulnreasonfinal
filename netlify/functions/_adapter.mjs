@@ -11,7 +11,9 @@ export function wrap(handler, extraHeaders) {
     let body;
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       const raw = await request.text();
-      if (/json/i.test(headers['content-type'] || '')) { try { body = raw ? JSON.parse(raw) : undefined; } catch (_) { body = raw; } } else body = raw;
+      if (/json/i.test(headers['content-type'] || '')) { try { body = raw ? JSON.parse(raw) : undefined; } catch (_) { body = raw; } }
+      else if (/x-www-form-urlencoded/i.test(headers['content-type'] || '')) body = Object.fromEntries(new URLSearchParams(raw));   // as Vercel does: the unsubscribe button posts a form
+      else body = raw;
     }
     const query = Object.fromEntries(url.searchParams.entries());
     const req = { method: request.method, headers, body, query, url: url.pathname + url.search, socket: { remoteAddress: (context && context.ip) || 'unknown' } };
