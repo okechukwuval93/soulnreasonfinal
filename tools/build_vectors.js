@@ -1,0 +1,24 @@
+// Writes public/assets/desk-vectors.json: the "meaning numbers" for everything in desk-index.json.
+// Run by tools/build_site.py. Does nothing when the index has not changed.
+'use strict';
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const root = path.join(__dirname, '..'), assets = path.join(root, 'public', 'assets'), dir = path.join(assets, 'meaning') + path.sep;
+const M = require(path.join(root, 'lib', 'meaning.js'));
+const raw = fs.readFileSync(path.join(assets, 'desk-index.json'));
+const out = path.join(assets, 'desk-vectors.json');
+const hash = crypto.createHash('sha256').update(raw).digest('hex').slice(0, 16);
+(async () => {
+  try { if (JSON.parse(fs.readFileSync(out, 'utf8')).index === hash) return; } catch (_) {}
+  const ort = require(dir + 'ort.wasm.min.js');
+  ort.env.wasm.numThreads = 1;
+  ort.env.wasm.wasmPaths = require('url').pathToFileURL(dir).href;
+  const session = await ort.InferenceSession.create(new Uint8Array(fs.readFileSync(dir + 'model.onnx')));
+  const embed = M.embedder(ort, session, fs.readFileSync(dir + 'vocab.txt', 'utf8'));
+  const j = JSON.parse(raw), result = { index: hash };
+  for (const [name, text] of [['docs', (d) => d.t + '. ' + d.x], ['scriptures', (d) => d.x], ['paths', (d) => d.title + '. ' + d.x]]) {
+    result[name] = [];
+    for (const d of j[name]) result[name].push(await embed(text(d)));
+  }
+  fs.writeFileSync(out, JSON.stringify(result));
+  console.log('meaning vectors written: ' + (result.docs.length + result.scriptures.length + result.paths.length));
+})().catch((e) => { console.error(e); process.exit(1); });

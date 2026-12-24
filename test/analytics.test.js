@@ -105,6 +105,6 @@ test('the built site: no analytics without an ID, never on private pages, and th
     if (['space.html', 'admin.html', 'counsellor-desk.html'].includes(f)) assert.ok(!/assets\/analytics\.js/.test(h), f);
   }
   const csp = fs.readFileSync(path.join(__dirname, '..', 'netlify.toml'), 'utf8').match(/Content-Security-Policy = "([^"]+)"/)[1];
-  assert.match(csp, /script-src 'self' 'unsafe-inline' https:\/\/www\.googletagmanager\.com;/);
+  assert.match(csp, /script-src 'self' 'unsafe-inline' https:\/\/www\.googletagmanager\.com 'wasm-unsafe-eval';/);
   assert.doesNotMatch(csp, /doubleclick|googleadservices/);
 });

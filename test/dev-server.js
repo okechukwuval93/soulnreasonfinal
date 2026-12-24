@@ -9,7 +9,7 @@ const sendDaily = require('../api/send-daily');
 const PUB = path.join(__dirname, '..', 'public');
 const vercel = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'vercel.json'), 'utf8'));
 const GLOBAL_HEADERS = (vercel.headers.find((h) => h.source === '/(.*)') || { headers: [] }).headers;
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.xml': 'application/xml', '.txt': 'text/plain', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.mp4': 'video/mp4' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.css': 'text/css', '.jpg': 'image/jpeg', '.xml': 'application/xml', '.txt': 'text/plain', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.mp4': 'video/mp4' };
 function start(port = 0) {
   const server = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://x');

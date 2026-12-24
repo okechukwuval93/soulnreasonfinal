@@ -41,18 +41,27 @@
       }).catch(function(e){ $('lb-pick').appendChild(el('li', f.name+': could not be read ('+e.message+')')); }); });
     }, Promise.resolve()).then(function(){ $('lb-send').disabled=!picked.length; say(picked.length?'Check the titles, then press Upload.':'Nothing to upload.'); });
   });
+  // Each passage gets its "meaning numbers" here, so visitors can search by meaning.
+  function prepare(book, embed, title){
+    return book.list.reduce(function(c, p, i){
+      return c.then(function(){
+        if (i % 20 === 0) say('Preparing '+title+' for search by meaning: '+i+' of '+book.list.length+'. Keep this page open.');
+        return embed(title+'. '+p.c+'. '+p.x).then(function(v){ p.v=v; });
+      });
+    }, Promise.resolve());
+  }
   $('lb-send').addEventListener('click', function(){
     var btn=this; btn.disabled=true;
-    picked.reduce(function(chain, book){
+    say('Loading the language model (about 35 MB, first time only)…');
+    SRMeaning.load('assets/meaning/').then(function(embed){ return picked.reduce(function(chain, book){
       return chain.then(function(){
         var title=book.input.value.trim(), id=slug(title), parts=[];
         for (var i=0;i<book.list.length;i+=150) parts.push(book.list.slice(i,i+150));
-        say('Uploading '+title+'…');
-        return parts.reduce(function(c, part, n){ return c.then(function(){ return api({books:'chunk',id:id,n:n,passages:part}); }); }, Promise.resolve())
+        return prepare(book, embed, title).then(function(){ say('Uploading '+title+'…'); return parts.reduce(function(c, part, n){ return c.then(function(){ return api({books:'chunk',id:id,n:n,passages:part}); }); }, Promise.resolve())
           .then(function(){ return api({books:'publish',id:id,title:title,chunks:parts.length}); })
-          .then(function(j){ book.li.appendChild(el('strong','Added: '+j.passages+' passages')); });
+          .then(function(j){ book.li.appendChild(el('strong','Added: '+j.passages+' passages')); }); });
       });
-    }, Promise.resolve()).then(function(){ say('Done.'); list(); }).catch(function(e){ say(e.message); btn.disabled=false; });
+    }, Promise.resolve()); }).then(function(){ say('Done.'); list(); }).catch(function(e){ say(e.message); btn.disabled=false; });
   });
   function list(){
     api({books:'list'}).then(function(j){

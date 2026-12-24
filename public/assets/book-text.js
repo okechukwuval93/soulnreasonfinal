@@ -48,9 +48,77 @@
     flush();
     return out;
   }
-  var STOP = ' a an and are as at be been but by can could did do does for from had has have how i if in into is it its me my of on or our should so some something than that the their them there these they this to was we were what when where which who why will with would you your about am im get got make makes sometimes certain people person thing things between difference mean means ';
+  var STOP = ' a an and are as at be been but by can could did do does for from had has have how i if in into is it its me my of on or our should so some something than that the their them there these they this to was we were what when where which who why will with would your you about am im get got make makes sometimes certain always never really very just feel feels handle deal overcome stop keep people person thing things between difference mean means ';
   function stem(w) { var s = w.replace(/(ations?|ingly|ing|edly|ed|ies|es|s|ness|ity|al|ly)$/, function (m) { return m === 'ies' ? 'y' : ''; }).replace(/e$/, ''); return s.length > 2 ? s : w; }
   function terms(t) { return (String(t).toLowerCase().match(/[a-z]+/g) || []).filter(function (w) { return w.length > 2 && STOP.indexOf(' ' + w + ' ') < 0; }).map(stem); }
+  // Ideas, each written as the words people use for it. A question matches a passage that uses any of them.
+  // This is a hand-made list, not AI: add words here when a fair question finds nothing.
+  var IDEAS = [
+    'intentional intentionally intention deliberate deliberately purposeful purposefully conscious consciously design',
+    'live lives living life lived daily',
+    'purpose calling called destiny assignment meaning meaningful mission vocation',
+    'identity self who becoming worth temperament personality',
+    'decide decides deciding decision decisions choose chooses choosing choice choices judgment',
+    'mind thought thoughts think thinking mindset cognitive psychology renewing',
+    'emotion emotions emotional feeling feelings mood',
+    'anger angry rage temper wrath offended provoked',
+    'fear fears afraid scared anxious anxiety worry worried worries overwhelmed stress stressed',
+    'grief grieving loss lost mourning bereaved died death',
+    'suffering suffer pain painful trial trials affliction hardship wilderness',
+    'lonely loneliness alone isolated isolation forsaken abandoned rejected rejection',
+    'discouraged discouragement despair hopeless hope encouragement',
+    'weary tired tiredness exhausted exhaustion burnout rest sabbath',
+    'pride proud arrogant arrogance ego humble humility',
+    'forgive forgives forgiving forgiveness unforgiveness bitter bitterness resentment grudge offence offense',
+    'guilt guilty shame ashamed condemnation regret',
+    'love loving affection attachment intimacy',
+    'marriage married husband wife spouse family parents children',
+    'relationship relationships friend friends friendship community fellowship',
+    'conflict quarrel disagreement strife reconcile reconciliation',
+    'trust faith believe believing belief confidence',
+    'god lord christ jesus spirit',
+    'pray prays praying prayer prayers intercession',
+    'bible scripture scriptures word',
+    'habit habits pattern patterns routine discipline disciplined consistency practice',
+    'change changing transformation transformed renew renewal growth grow growing mature maturity formation',
+    'wait waiting patience patient delay season seasons',
+    'temptation tempted lust addiction sin sinful',
+    'money wealth greed covetousness inheritance riches financial finances',
+    'work job career labour business profession',
+    'lead leader leaders leadership influence authority servant',
+    'wise wisdom understanding knowledge discernment insight',
+    'truth true honest honesty lie lies deception integrity',
+    'moral morality right wrong ethics ethical character justice conscience',
+    'success succeed achievement accomplishment fruitful legacy',
+    'failure fail failed failing mistake mistakes defeat'
+  ];
+  var groups = {};
+  IDEAS.forEach(function (line) {
+    var g = line.split(' ').map(stem);
+    g.forEach(function (w) { g.forEach(function (o) { (groups[w] = groups[w] || {})[o] = 1; }); });
+  });
+  // One entry for each idea in the question: the word itself counts fully, a related word counts for less.
+  function ideas(words) {
+    var out = [];
+    words.filter(function (w, i, a) { return a.indexOf(w) === i; }).slice(0, 12).forEach(function (w) {
+      if (out.some(function (c) { return groups[w] && groups[c.word] && c.alts[w]; })) return; // "meaning and purpose" is one idea
+      var alts = {};
+      Object.keys(groups[w] || {}).forEach(function (o) { alts[o] = 0.55; });
+      alts[w] = 1;
+      out.push({ word: w, alts: alts });
+    });
+    return out;
+  }
+  // How well one prepared text answers: score, and how many of the question's ideas it touches.
+  function match(tf, wanted, df, n) {
+    var s = 0, hit = 0, idea = false;
+    wanted.forEach(function (c) {
+      var best = 0;
+      Object.keys(c.alts).forEach(function (w) { var f = tf[w]; if (f > 0) best = Math.max(best, c.alts[w] * Math.log(1 + n / df(w)) * (f / (f + 1.2))); });
+      if (best) { hit++; s += best; if (Object.keys(c.alts).length > 1) idea = true; } // idea: matched something on the list, not a stray word
+    });
+    return { s: wanted.length ? s * hit / wanted.length : 0, hit: hit, idea: idea };
+  }
   function prepare(list) {
     var df = {};
     list.forEach(function (d) { d.tf = Object.create(null); terms(d.c + ' ' + d.x).forEach(function (w) { d.tf[w] = (d.tf[w] || 0) + 1; }); Object.keys(d.tf).forEach(function (w) { df['_' + w] = (df['_' + w] || 0) + 1; }); });
@@ -66,20 +134,18 @@
     return cut;
   }
   function search(index, q, limit, max) {
-    var wanted = terms(q).filter(function (w, i, a) { return a.indexOf(w) === i; }).slice(0, 12);
+    var wanted = ideas(terms(q));
     if (!wanted.length) return [];
-    var need = Math.min(2, wanted.length), per = {};
-    var found = index.list.map(function (d) {
-      var s = 0, hit = 0;
-      wanted.forEach(function (w) { var f = d.tf[w]; if (!f) return; hit++; s += Math.log(1 + index.list.length / index.df['_' + w]) * (f / (f + 1.2)); });
-      return { d: d, s: s * hit / wanted.length, hit: hit };
-    });
+    var need = Math.min(2, wanted.length), per = {}, all = [];
+    wanted.forEach(function (c) { all = all.concat(Object.keys(c.alts)); });
+    var df = function (w) { return index.df['_' + w]; };
+    var found = index.list.map(function (d) { var m = match(d.tf, wanted, df, index.list.length); return { d: d, s: m.s, hit: m.hit, idea: m.idea }; });
     var strict = found.filter(function (x) { return x.hit >= need; });
-    if (!strict.length && wanted.length === 2) strict = found.filter(function (x) { return x.hit; });
+    if (!strict.length && wanted.length === 2) strict = found.filter(function (x) { return x.idea; });
     return strict.sort(function (a, b) { return b.s - a.s; })
       .filter(function (x) { per[x.d.b] = (per[x.d.b] || 0) + 1; return per[x.d.b] <= 2; })
       .slice(0, limit)
-      .map(function (x) { return { title: x.d.b, chapter: x.d.c, text: excerpt(x.d.x, wanted, max) }; });
+      .map(function (x) { return { title: x.d.b, chapter: x.d.c, text: excerpt(x.d.x, all, max) }; });
   }
-  return { paragraphs: paragraphs, passages: passages, terms: terms, prepare: prepare, search: search };
+  return { paragraphs: paragraphs, passages: passages, terms: terms, ideas: ideas, match: match, prepare: prepare, search: search };
 });
