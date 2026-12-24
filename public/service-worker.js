@@ -2,7 +2,7 @@
 // - Pages: network-first, falling back to the cached copy of the SAME page, then to the home page.
 // - /api/* and /_vercel/*: never touched by the worker (Clarity Desk conversations are never cached).
 // - Static assets: cache-first with background refresh.
-const CACHE_NAME = "soul-and-reason-v82";
+const CACHE_NAME = "soul-and-reason-v84";
 const PAGES = ["./index.html", "./subjects.html", "./daily.html", "./clarity-desk.html", "./books.html", "./institution.html", "./about.html", "./join.html", "./space.html", "./edifying-room.html", "./be-heard.html", "./the-word.html", "./legal.html"];
 const APP_SHELL = PAGES.concat(["./assets/site.css", "./assets/site.js", "./assets/crisis.js", "./assets/speak.js", "./assets/guide.js", "./assets/clarity.js", "./assets/rooms.js", "./assets/space.js", "./assets/tearing-room.js", "./assets/the-word.js", "./assets/img/brand-mark.png", "./assets/img/emblem.png", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon-32.png"]);
 

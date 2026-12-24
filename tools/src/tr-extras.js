@@ -19,6 +19,38 @@
     });
   }
 
+  // Arriving from a "Talk to a person" link: show the direct contacts at once. Arriving at a folded section: open it.
+  function arrive() {
+    var id = location.hash.slice(1), t = id && document.getElementById(id);
+    if (id === 'talk-to-a-person') { var d = document.querySelector('[data-choose="direct"]'); if (d && page.getAttribute('data-choice') === '') d.click(); }
+    if (t && t.tagName === 'DETAILS') t.open = true;
+  }
+  window.addEventListener('hashchange', arrive); arrive();
+
+  /* ---- anyone under 18 goes through Soul and Reason, not to a counsellor privately ---- */
+  // Asked once per visit and never stored or sent. Without JavaScript the written notice above the team still applies.
+  var adult = false, ORG = 'mailto:soulandreason2026@gmail.com?subject=' + encodeURIComponent('Soul and Reason Edifying Room');
+  page.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('.tr-member .tr-contact a');
+    if (!link || adult || !window.HTMLDialogElement) return;
+    e.preventDefault();
+    var d = el('dialog', 'tr-ask'); d.setAttribute('aria-labelledby', 'trAskH');
+    var h = el('h2', '', 'Are you 18 or older?'); h.id = 'trAskH'; d.appendChild(h);
+    d.appendChild(el('p', '', 'Counsellors’ private numbers and emails are for adults. Your answer is not saved.'));
+    var yes = el('a', 'btn btn-primary', 'Yes, I am 18 or older'); yes.href = link.href; yes.target = link.target; yes.rel = 'noopener';
+    yes.addEventListener('click', function () { adult = true; setTimeout(function () { d.close(); }, 0); });
+    var no = el('button', 'btn btn-ghost', 'No, I am under 18'); no.type = 'button';
+    var cancel = el('button', 'btn btn-ghost', 'Cancel'); cancel.type = 'button'; cancel.addEventListener('click', function () { d.close(); });
+    no.addEventListener('click', function () {
+      d.textContent = ''; var t = el('h2', '', 'Please write to Soul and Reason'); t.id = 'trAskH'; d.appendChild(t);
+      d.appendChild(el('p', '', 'Email the team rather than one counsellor, and tell an adult you trust. If you are in danger now, contact your local emergency services.'));
+      var m = el('a', 'btn btn-primary', 'Email Soul and Reason'); m.href = ORG; d.appendChild(m); d.appendChild(cancel); cancel.textContent = 'Close'; m.focus();
+    });
+    d.appendChild(yes); d.appendChild(no); d.appendChild(cancel);
+    d.addEventListener('close', function () { d.remove(); });
+    document.body.appendChild(d); d.showModal();
+  });
+
   /* ---- testimonies ---- */
   var mount = document.getElementById('tmMount'); if (!mount) return;
   var emailLink = mount.querySelector('a');

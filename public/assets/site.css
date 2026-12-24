@@ -3461,6 +3461,32 @@ html.ny-lock{overflow:hidden}
 .nav-long{display:none}
 @media (min-width:1600px){.nav-long{display:inline}}
 
+/* The private room: contacts first, the reading after. */
+.tr-fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+.tr-fold>summary::-webkit-details-marker{display:none}
+.tr-fold>summary h2{margin:0}
+.tr-fold>summary::after{content:"+";color:#D2B570;font-size:24px}
+.tr-fold[open]>summary::after{content:"\2212"}
+.tr-fold[open]>summary{margin-bottom:14px}
+.tr-fold,#tr-faq,#tr-faq-anchor,#talk-to-a-person,#tr-team{scroll-margin-top:110px}
+#tr-page .tr-faq-all{margin:0 0 22px}
+.tr-quiet{max-width:560px;margin:40px auto 8px;text-align:center;font-family:var(--quote);font-style:italic;color:#D0CCC2;line-height:1.7}
+.tr-quiet p{margin:0 0 16px}
+.tr-quiet .tr-quiet-h{color:#F4EFE3;font-size:19px}
+.tr-swipe{display:none}
+@media (max-width:560px){.tr-swipe{display:block;font-size:13px;color:#D0CCC2;margin:0 0 10px}
+  ul.tr-team{display:flex;grid-template-columns:none;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:2px 2px 12px}
+  ul.tr-team li.tr-member{flex:0 0 82%;min-width:0;scroll-snap-align:start}}
+
+.tr-u18{font-size:14px;line-height:1.65;border:1px solid rgba(210,181,112,.5);border-radius:10px;padding:12px 14px;margin:0 0 14px;color:#E6E1D6}
+.tr-u18 a{color:#EBD596;text-decoration:underline}
+#tr-safeguard{scroll-margin-top:110px}
+dialog.tr-ask{position:fixed;inset:0;margin:auto;height:fit-content;max-height:calc(100vh - 32px);overflow:auto;width:min(420px,calc(100vw - 32px));border:1px solid rgba(210,181,112,.6);border-radius:14px;padding:24px;background:#0B132B;color:#F4EFE3;line-height:1.65}
+dialog.tr-ask::backdrop{background:rgba(3,9,31,.75)}
+dialog.tr-ask h2{font-size:22px;margin:0 0 10px;color:#F4EFE3}
+dialog.tr-ask p{margin:0 0 16px}
+dialog.tr-ask .btn{display:flex;width:100%;justify-content:center;margin:0 0 10px;min-height:44px}
+
 /* ==========================================================================
    SOUL & REASON — typographic identity and colour clarity (final layer)
    Display: Cormorant Garamond · Reading/interface: Manrope · Detail: JetBrains Mono
@@ -3891,3 +3917,6 @@ main>.er-trail{background:var(--navy-deep);padding-top:clamp(120px,14vw,150px);p
 .dk-spec a{color:var(--sig)}
 @media (max-width:760px){.er-hero,.dk-head{padding-top:128px}.dk-qs,.dk-spec{grid-template-columns:1fr}.dk-spec>div:nth-child(n){padding:18px 0;border-right:0}.dk{background-size:40px 40px}}
 @media (prefers-reduced-motion:reduce){.er-disc,.dk-ask{transition:none}}
+
+/* A shorter shelf on phones: title and kind are enough to choose by. */
+@media (max-width:700px){.er-list{columns:1}.er-item .er-blurb,.er-item .er-subj{display:none}.er-item a{padding:14px 0 16px}.er-item h3{font-size:20px}}

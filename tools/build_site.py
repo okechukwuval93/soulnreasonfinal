@@ -1069,39 +1069,18 @@ def build_home():
 
 # ================================================================= SUPPORT
 def _wing_parts():
-    # The private room's request form (the old support page's #edifying-room section) and the direct-contact block.
-    tr = sec('tearing-room').replace('id="tearing-room"', 'id="edifying-room"', 1)
-    faq_m = re.search(r'\s*<div class="tearing-faq reveal">.*?</div>\s*(?=<p class="line reveal">)', tr, re.S)
+    # From the old support page: the questions people ask, and the reflective lines.
+    tr = sec('tearing-room')
+    faq_m = re.search(r'<div class="tearing-faq reveal">.*?</div>\s*(?=<p class="line reveal">)', tr, re.S)
     assert faq_m
-    faq = faq_m.group(0).strip()
-    tr = tr.replace(faq_m.group(0), '\n    ')
+    faq = faq_m.group(0).strip().replace('tearing-faq reveal', 'tearing-faq')
     faq = faq.replace('<a href="#care-team"', '<a href="#tr-team"')
-    # collapsed FAQ + care team after the close block
-    close_end = tr.rindex('</div>\n  </div>\n</section>')
-    team = '''
-    <details class="tr-faq-all reveal" id="tr-faq">
-      <summary>Questions people ask first (6)</summary>
-      ''' + faq + '''
-    </details>
-'''
-    tr = tr[:close_end + len('</div>')] + team + tr[close_end + len('</div>'):]
-    tr = sub(tr, 'href="#contact">Write to us privately', 'href="#talk-to-a-person">Write to us privately')
-    desk = sec('clarity-desk')
-    person = '''<section class="belong tight" id="talk-to-a-person" style="background:var(--navy-raised);">
-  <div class="wrap">
-    <div class="section-head reveal" style="margin-bottom:30px;"><div class="eyebrow">TALK TO A PERSON</div><h2>Reach us directly.</h2></div>
-    <div class="person-block reveal">
-      <h3>A real person reads every message.</h3>
-      <p>WhatsApp is usually the fastest way to reach someone. If you would rather write, email works too. A single line is enough; you do not need to explain everything.</p>
-      <div class="person-actions">
-        <a class="btn btn-primary" href="https://wa.me/2348039776450?text=Hello%20there%2C%20I%27m%20reaching%20out%20to%20you%20from%20Soul%20and%20Reason%20Edifying%20Room" target="_blank" rel="noopener">Message on WhatsApp</a>
-        <a class="btn btn-ghost" href="mailto:soulandreason2026@gmail.com?subject=Soul%20and%20Reason%20Edifying%20Room&amp;body=Hello%20there%2C%20I%27m%20reaching%20out%20to%20you%20from%20Soul%20and%20Reason%20Edifying%20Room">Send an email</a>
-      </div>
-      <p style="margin-top:22px;font-size:13.5px;color:#B9B5AC;"><strong style="color:var(--ivory);font-weight:500;">In danger or crisis right now?</strong> Please contact your local emergency services or a crisis line first. This inbox is not monitored in real time. <a href="legal.html#privacy-policy" data-open="privacy-policy" style="color:var(--gold);border-bottom:1px dotted var(--gold-soft);">How we handle what you send &rarr;</a></p>
-    </div>
-  </div>
-</section>'''
-    return tr, person
+    lines = re.findall(r'<p class="line reveal">(.*?)</p>', tr, re.S)
+    assert len(lines) == 5
+    faq = '<details class="tr-faq-all" id="tr-faq">\n      <summary>Questions people ask first (6)</summary>\n      ' + faq + '\n    </details>'
+    poem = ('<div class="tr-quiet"><p class="tr-quiet-h">Not everything can be reasoned through. Some things have to be felt, and released, before they can be healed.</p>'
+            + ''.join('<p>%s</p>' % x for x in lines) + '</div>')
+    return faq, poem
 
 
 # ================================================================= BOOKS
@@ -1401,7 +1380,7 @@ def build_legal():
                 'You can change your mind at any time with the Analytics choice link at the bottom of every page; choosing No thanks also deletes the _ga cookies.')
     new += '</p><p><strong style="color:var(--ivory);">My Space.</strong> If you do not sign in, the My Space page keeps your saved slides, reading position and any reflections you write <em>only in your own browser</em> (local storage on your device). None of it is sent to Soul and Reason, to the Clarity Desk or to any server, and clearing your browser data removes it. You can export or erase it at any time from the My Space page.'
     new += '</p><p><strong style="color:var(--ivory);">Member accounts (optional).</strong> If you create an account, we store your name, username, email address, your WhatsApp number if you choose to give one (seen only by the Soul and Reason team, never shown publicly), the date you accepted these terms, and a copy of what you keep on My Space and in The Word: saved slides, how far you got in each carousel, reflections and lines you write, the days you have read in stillness and where you stopped. This is what lets you pick up where you left off on another device. Your password is never stored: we keep only a one-way scrypt hash of it, which cannot be turned back into the password. We email you to confirm your address, to reset a forgotten password, when your password or email changes, and if someone tries to register with your address; those emails are sent through Resend. To keep you signed in we use one private cookie (it cannot be read by scripts on the page) for up to 60 days after your last visit, plus a small flag cookie so pages know whether to sync. For each signed-in device we keep the browser and system name (for example "Chrome on Windows") and when it was last active, so you can see and sign out your devices; we do not keep your IP address with your account. If you send an Edifying Room request while signed in, its reference is linked to your account so you can see where it stands; what you wrote stays encrypted. Your reflections are not read by anyone here and are never used to train a model or shown to counsellors or administrators. Counsellor and administrator accounts are approved by an administrator, and changes to accounts (role, suspension, sign-outs) are recorded in an internal audit log with who made them, never with anything you wrote. Your account data is held in our database provider (Upstash). You can download everything in your account from My Space, change your email or password, sign out any device, or delete the account and its data at any time from your account page. If you do nothing, no account exists.'
-    new += '</p><p><strong style="color:var(--ivory);">The Edifying Room.</strong> If the private request form is switched on and you use it, we store your age confirmation, reply email, chosen channel, the optional details you add and your consent record. Those details are encrypted before storage, readable only by authorised members of the receiving team, and kept until the receiving team deletes them. You can ask us to delete your request at any time. They are never used for advertising, profiling or AI training. The form does not save drafts on your device. There is no age limit and visitors are not asked their age. Information may be shared only where needed to protect someone from serious harm or where the law requires it. Email sent to the team is handled in the ordinary way by the email provider.'
+    new += '</p><p><strong style="color:var(--ivory);">The Edifying Room.</strong> If the private request form is switched on and you use it, we store reply email, chosen channel, the optional details you add and your consent record. Those details are encrypted before storage, readable only by authorised members of the receiving team, and kept until the receiving team deletes them. You can ask us to delete your request at any time. They are never used for advertising, profiling or AI training. The form does not save drafts on your device. There is no age limit and visitors are not asked their age. Information may be shared only where needed to protect someone from serious harm or where the law requires it. Email sent to the team is handled in the ordinary way by the email provider.'
     new += ('</p><p><strong style="color:var(--ivory);">Contributions in cryptocurrency (optional).</strong> If you give or sponsor through Support the Movement, we store the coin, network, amount, receiving address and the public transaction reference, '
             'and only if you give them, your name, email and message (or, for a sponsorship, your organisation and proposed amount). We use your email only to send the payment details, the verification result and replies. '
             'Blockchain payments are public by nature: anyone can see the sending and receiving addresses and the amounts, but we never publish names with them. '
@@ -1608,12 +1587,39 @@ def build_tearing():
     _team = render_team(sorted(json.load(open(os.path.join(SRC, 'team.json'), encoding='utf-8')), key=lambda m: m['name'].casefold()), _load_roster())
     head_ = page_head('tearing', 'THE EDIFYING ROOM &middot; THE PRIVATE ROOM', 'A place to be <span class="accent">heard</span>.',
                       'People are received before they are advised. Here is exactly how this works, what it is not, and what is available today.',
-                      [('edifying-room', 'Write a request'), ('tr-what', 'What it is'), ('tr-message', 'Message us'), ('tr-stories', 'Testimonies'), ('tr-chat', 'Live chat'), ('tr-today', 'Available today'), ('tr-privacy', 'Privacy'), ('tr-limits', 'Limits & safety'), ('tr-principles', 'Our principles')])
+                      [('talk-to-a-person', 'Reach us'), ('tr-team', 'The team'), ('tr-faq', 'Common questions'), ('tr-privacy', 'Privacy'), ('tr-limits', 'Limits & safety')])
     body = """<section class="sp tr-page" id="tr-page">
   <div class="wrap">
+
+    <div id="edifying-room">
     <div class="sp-notice"><strong>If you are in immediate danger</strong> or thinking about ending your life, contact your local emergency services or a trusted person now. The Edifying Room is not an emergency service and cannot respond in real time.</div>
     <div class="tr-promise" id="tr-confidential" role="note"><h2>Your confidentiality</h2><p>What you share is confidential. We do not discuss it outside the receiving team, we never use it for advertising or AI training, and we will not share it without your permission unless someone is at risk of serious harm or the law requires it. If that ever happens, we will tell you first wherever we safely can.</p></div>
-    <p class="tr-cta"><a class="btn btn-primary" href="#" data-tearing-room>Enter the Edifying Room</a></p>
+    <div id="talk-to-a-person">
+    <p class="tr-cta"><a class="btn btn-primary" href="#" data-tearing-room>Write a private request</a></p>
+    <p class="sp-fine">If online requests are not open, that button says so and offers email instead. A person reads it; we cannot promise how soon.</p>
+
+    <section class="sp-card" id="tr-message" aria-labelledby="tr-message-h"><h2 id="tr-message-h">Message us</h2>
+      <p class="sp-sub">Who would you like to message? Either way, your message opens with a line saying it comes through the Soul and Reason Edifying Room, so we know where it is from. You can edit or delete that line before you send.</p>
+      <div class="tr-choose" role="group" aria-label="Who would you like to message?">
+        <button type="button" class="btn btn-ghost" data-choose="direct" aria-pressed="false" hidden>Soul and Reason, directly</button>
+        <button type="button" class="btn btn-ghost" data-choose="counsellor" aria-pressed="false" hidden>One of the counsellors</button>
+      </div>
+      <div class="tr-pane" id="tr-direct"><p class="sp-fine"><strong>Soul and Reason, directly.</strong> The team reads these and will pass your message on to the right person.</p>
+        <p><a class="btn btn-primary" href="https://wa.me/2348039776450?text=__WAORG__" target="_blank" rel="noopener">WhatsApp Soul and Reason</a> <a class="btn btn-ghost" href="mailto:soulandreason2026@gmail.com?subject=__SUBJ__&amp;body=__BODYORG__">Email Soul and Reason</a></p></div>
+      <div class="tr-pane" id="tr-counsellor-pane"><p class="sp-fine"><strong>One of the counsellors.</strong> Choose the person you would like to message from <a href="#tr-team">the receiving team</a>. Their WhatsApp and email links are there.</p></div>
+      <p class="sp-fine">You can share whatever you need to, so that you are helped thoroughly. Whatever you send to a counsellor is treated as confidential and is used only to help you. When the private request form is open, it encrypts your request on our side; WhatsApp messages are end-to-end encrypted by WhatsApp, and email is carried by your email provider.</p>
+    </section>
+    </div>
+        __FAQ__
+    </div>
+
+    <section class="sp-card" id="tr-team" aria-labelledby="tr-team-h"><h2 id="tr-team-h">The receiving team</h2>
+      <p class="sp-sub">The Edifying Room is held by the Soul and Reason receiving team: counsellors who serve as one institution, not as separate practitioners. If you write a request through the Edifying Room, a member of the team is assigned to you, and you can ask for someone else at any time without giving a reason. If you prefer to message a particular counsellor yourself, you can choose that in &ldquo;Message us&rdquo; above.</p>
+      <p class="tr-swipe">All the team, in alphabetical order. Swipe sideways to see everyone.</p>
+      <p class="tr-u18"><strong>Under 18?</strong> Please do not message a counsellor privately. <a href="mailto:soulandreason2026@gmail.com?subject=Soul%20and%20Reason%20Edifying%20Room">Email Soul and Reason</a> instead, and tell a parent, guardian or another adult you trust. <a href="#tr-safeguard">Our safeguarding rule</a></p>
+      <ul class="tr-team" tabindex="0" aria-label="The receiving team">__TEAM__</ul>
+      <p class="sp-fine">Members are introduced here as they join the team, and a member&rsquo;s background is added only once it has been confirmed. Some members choose to share an optional direct contact. The WhatsApp links already use the full international form and work from anywhere in the world; if you type a number yourself, add +234 (Nigeria) in place of the leading 0. You are free to share sensitive things privately with the counsellor you message, and it will be kept confidential.</p>
+    </section>
 
     <section class="sp-card" id="tr-what" aria-labelledby="tr-what-h"><h2 id="tr-what-h">What the Edifying Room is</h2>
       <p class="sp-sub">Sometimes what a person carries is hard to explain, and all that is needed first is someone willing to listen. The Edifying Room is a private way to ask a member of the Soul and Reason receiving team to listen to you. It builds people up, not apart. It gives room to put down what you carry, look at what needs attention and move toward clarity.</p>
@@ -1626,22 +1632,21 @@ def build_tearing():
       </ul>
     </section>
 
-    <section class="sp-card" id="tr-message" aria-labelledby="tr-message-h"><h2 id="tr-message-h">Message us</h2>
-      <p class="sp-sub">Who would you like to message? Either way, your message opens with a line saying it comes through the Soul and Reason Edifying Room, so we know where it is from. You can edit or delete that line before you send.</p>
-      <div class="tr-choose" role="group" aria-label="Who would you like to message?">
-        <button type="button" class="btn btn-ghost" data-choose="direct" aria-pressed="false" hidden>Soul and Reason, directly</button>
-        <button type="button" class="btn btn-ghost" data-choose="counsellor" aria-pressed="false" hidden>One of the counsellors</button>
-      </div>
-      <div class="tr-pane" id="tr-direct"><p class="sp-fine"><strong>Soul and Reason, directly.</strong> The team reads these and will pass your message on to the right person.</p>
-        <p><a class="btn btn-primary" href="https://wa.me/2348039776450?text=__WAORG__" target="_blank" rel="noopener">WhatsApp Soul and Reason</a> <a class="btn btn-ghost" href="mailto:soulandreason2026@gmail.com?subject=__SUBJ__&amp;body=__BODYORG__">Email Soul and Reason</a></p></div>
-      <div class="tr-pane" id="tr-counsellor-pane"><p class="sp-fine"><strong>One of the counsellors.</strong> Choose the person you would like to message from <a href="#tr-team">the receiving team</a>. Their WhatsApp and email links are there.</p></div>
-      <p class="sp-fine">You can share whatever you need to, so that you are helped thoroughly. Whatever you send to a counsellor is treated as confidential and is used only to help you. For the strongest protection, the Edifying Room form encrypts your request on our side; WhatsApp messages are end-to-end encrypted by WhatsApp, and email is carried by your email provider.</p>
+    <section class="sp-card" id="tr-safeguard" aria-labelledby="tr-safeguard-h"><h2 id="tr-safeguard-h">Safeguarding: anyone under 18</h2>
+      <ul class="tr-list">
+        <li><strong>Write through Soul and Reason.</strong> Use <a href="mailto:soulandreason2026@gmail.com?subject=Soul%20and%20Reason%20Edifying%20Room">the team&rsquo;s email</a> or the private request form when it is open, not a counsellor&rsquo;s own WhatsApp or email.</li>
+        <li><strong>Have an adult you trust.</strong> Please tell a parent, guardian, teacher or other trusted adult that you are asking for help. If an adult at home is the problem, choose a different safe adult.</li>
+        <li><strong>Counsellors do not carry on privately.</strong> If a counsellor learns that the person writing is under 18, they stop the private conversation and pass it to the Soul and Reason team.</li>
+        <li><strong>No secrets, no private meetings.</strong> A counsellor must never ask a child to keep a secret, ask for photos, give gifts or money, move the conversation to another app, or arrange to meet a child alone.</li>
+        <li><strong>Safety comes first.</strong> If a child may be at risk, the team may contact a parent, guardian or the authorities. Where it is safe to do so, the child is told first.</li>
+        <li><strong>Report a concern.</strong> Anyone can report how a counsellor has behaved by <a href="mailto:soulandreason2026@gmail.com?subject=Safeguarding%20concern">emailing the team</a>. In immediate danger, contact your local emergency services.</li>
+      </ul>
     </section>
 
-    <section class="sp-card" id="tr-team" aria-labelledby="tr-team-h"><h2 id="tr-team-h">The receiving team</h2>
-      <p class="sp-sub">The Edifying Room is held by the Soul and Reason receiving team: counsellors who serve as one institution, not as separate practitioners. If you write a request through the Edifying Room, a member of the team is assigned to you, and you can ask for someone else at any time without giving a reason. If you prefer to message a particular counsellor yourself, you can choose that in &ldquo;Message us&rdquo; above.</p>
-      <ul class="tr-team">__TEAM__</ul>
-      <p class="sp-fine">Members are introduced here as they join the team, and a member&rsquo;s background is added only once it has been confirmed. The Edifying Room is the recommended way to reach us, because it is the only route with the privacy protections described on this page. Some members choose to share an optional direct contact. Their WhatsApp numbers can be reached from anywhere in the world; the WhatsApp links already use the full international form, and if you type a number yourself, add +234 (Nigeria) in place of the leading 0. You are free to share sensitive things privately with the counsellor you message, so that thorough help can be given, and it will be kept confidential. For the strongest protection, the Edifying Room form encrypts your request on our side; WhatsApp messages are end-to-end encrypted by WhatsApp, and email is carried by your email provider.</p>
+    <section class="sp-card" id="tr-chat" aria-labelledby="tr-chat-h"><h2 id="tr-chat-h">Live text chat</h2>
+      <p class="sp-sub" id="chatStatus" role="status" aria-live="polite">Live chat is not open yet. Please email the team. A person reads it.</p>
+      <div id="chatMount" hidden></div>
+      <p class="sp-fine">A live chat is a text conversation with a counsellor who is on duty at that moment. It works by checking for new messages every few seconds, so replies are not instant. It is not an emergency service, and we only show it as available when a counsellor has actually signed in to the desk.</p>
     </section>
 
     <section class="sp-card" id="tr-stories" aria-labelledby="tr-stories-h"><h2 id="tr-stories-h">Testimonies</h2>
@@ -1650,13 +1655,7 @@ def build_tearing():
       <div id="tmMount"><p><a class="btn btn-ghost" href="mailto:soulandreason2026@gmail.com?subject=__SUBJT__&amp;body=__BODYT__">Email your testimony</a></p></div>
     </section>
 
-    <section class="sp-card" id="tr-chat" aria-labelledby="tr-chat-h"><h2 id="tr-chat-h">Live text chat</h2>
-      <p class="sp-sub" id="chatStatus" role="status" aria-live="polite">Live chat is not open yet. Please email the team. A person reads it.</p>
-      <div id="chatMount" hidden></div>
-      <p class="sp-fine">A live chat is a text conversation with a counsellor who is on duty at that moment. It works by checking for new messages every few seconds, so replies are not instant. It is for adults, it is not an emergency service, and we only show it as available when a counsellor has actually signed in to the desk.</p>
-    </section>
-
-    <section class="sp-card" id="tr-today" aria-labelledby="tr-today-h"><h2 id="tr-today-h">What is available today, and what is not</h2>
+    <details class="sp-card tr-fold" id="tr-today" aria-labelledby="tr-today-h"><summary><h2 id="tr-today-h">What is available today, and what is not</h2></summary>
       <p class="sp-sub">We would rather be exact than impressive.</p>
       <div class="tr-table" role="table" aria-label="Availability of each way to reach us">
         <div role="row" class="tr-tr"><span role="cell"><strong>Email to the team</strong></span><span role="cell">Available. A person reads it. We cannot promise a reply time.</span></div>
@@ -1668,30 +1667,30 @@ def build_tearing():
       </div>
       <p class="sp-fine">We do not show anyone as &ldquo;available&rdquo; unless they really are, and we do not promise an immediate response.</p>
       <p class="tr-cta"><a class="btn btn-ghost" href="#" data-tearing-room>Open the Edifying Room</a> <a class="btn btn-ghost" href="mailto:soulandreason2026@gmail.com?subject=Soul%20and%20Reason%20Edifying%20Room">Email the team</a></p>
-    </section>
+    </details>
 
-    <section class="sp-card" id="tr-privacy" aria-labelledby="tr-privacy-h"><h2 id="tr-privacy-h">Privacy, in plain language</h2>
+    <details class="sp-card tr-fold" id="tr-privacy" aria-labelledby="tr-privacy-h"><summary><h2 id="tr-privacy-h">Privacy, in plain language</h2></summary>
       <ul class="tr-list">
-        <li>We ask for as little as possible: an age confirmation, an email address to reply to, and your consent. Everything else is optional, including what you write.</li>
+        <li>We ask for as little as possible: an email address to reply to, and your consent. Everything else is optional, including what you write.</li>
         <li>Requests sent through the form are encrypted before they are stored, are readable only by authorised members of the receiving team, and are kept until the receiving team deletes them; you can ask for yours to be deleted at any time.</li>
         <li>Your words are never used for advertising, marketing profiles, behavioural targeting, staff training without your permission, or training AI models. The site&rsquo;s page-view counter does not read what you type.</li>
         <li>The form does not save drafts on your device and does not put anything in the web address.</li>
         <li>Private counselling content never appears in any public profile, activity or badge. Using the Edifying Room is nobody&rsquo;s business but yours.</li>
         <li>You can ask to see, correct or delete what we hold. See the <a href="legal.html#privacy-policy">privacy notice</a>.</li>
       </ul>
-    </section>
+    </details>
 
-    <section class="sp-card" id="tr-limits" aria-labelledby="tr-limits-h"><h2 id="tr-limits-h">Limits and safety</h2>
+    <details class="sp-card tr-fold" id="tr-limits" aria-labelledby="tr-limits-h"><summary><h2 id="tr-limits-h">Limits and safety</h2></summary>
       <ul class="tr-list">
         <li><strong>Where confidentiality ends.</strong> We keep what you share confidential, but never at the cost of someone&rsquo;s safety. If someone is at risk of serious harm, or the law requires it, we may need to act or share limited information, and we will tell you first wherever we safely can.</li>
         <li><strong>Emergencies.</strong> If you or someone else is in immediate danger, contact your local emergency services. Emergency numbers differ by country, so we do not list one that may not apply to you.</li>
-        <li><strong>Age.</strong> There is no age limit on writing to us or starting a chat, and you are not asked your age. If we learn that someone is a child, the team will take extra care over their safety, and the limits on confidentiality described above apply.</li>
+        <li><strong>Age.</strong> You are not asked your age to write to the team. Anyone under 18 is asked to write through Soul and Reason, not to a counsellor privately: see <a href="#tr-safeguard">our safeguarding rule</a>.</li>
         <li><strong>If something goes wrong.</strong> If a request cannot be saved, we say so plainly and do not let you believe it arrived. You can always email us instead.</li>
         <li><strong>Complaints and reassignment.</strong> You may ask for a different person to receive you, or raise a concern about the service, by email. You will not be pressured or judged for asking.</li>
       </ul>
-    </section>
+    </details>
 
-    <section class="sp-card" id="tr-principles" aria-labelledby="tr-principles-h"><h2 id="tr-principles-h">The standard we hold ourselves to</h2>
+    <details class="sp-card tr-fold" id="tr-principles" aria-labelledby="tr-principles-h"><summary><h2 id="tr-principles-h">The standard we hold ourselves to</h2></summary>
       <ul class="tr-list">
         <li>People are received before they are advised. Listening comes before interpretation, and understanding before recommendation.</li>
         <li>No one is humiliated, judged or pressured into saying more than they want to.</li>
@@ -1699,7 +1698,7 @@ def build_tearing():
         <li>We never exploit vulnerability, ask for gifts, money or favours, move conversations to private channels, promise outcomes, or encourage dependence on any one person.</li>
         <li>You are free to end any conversation at any time, without pressure or guilt.</li>
       </ul>
-    </section>
+    </details>
   </div>
 </section>"""
     body = body.replace("__TEAM__", _team)
@@ -1707,8 +1706,9 @@ def build_tearing():
     body = (body.replace("__WAORG__", _q(_org)).replace("__SUBJ__", _q(TR_SUBJECT)).replace("__BODYORG__", _q(_org + '\n\n'))
                 .replace("__STORIES__", render_stories()).replace("__SUBJT__", _q('Soul and Reason Edifying Room testimony'))
                 .replace("__BODYT__", _q('Sent through the Soul and Reason Edifying Room.\n\nMy testimony:\n\n\nName I am happy to be shown as (or Anonymous):\nCountry (optional):\nNature of the issue I was helped with (optional):\n\nI agree that this may be reviewed and, if approved, published on the Soul and Reason website. I understand I can ask for it to be removed.')))
-    tr, person = _wing_parts()
-    return "<main id=\"main\">" + DIV.join([head_, tr, body, person]) + "</main>\n"
+    faq, poem = _wing_parts()
+    body = body.replace('__FAQ__', faq).replace('  </div>\n</section>', poem + '\n  </div>\n</section>')
+    return "<main id=\"main\">" + DIV.join([head_, body]) + "</main>\n"
 
 # ================================================================= THE EDIFYING ROOM (library) AND THE CLARITY DESK (workspace)
 # Two departments of one institution: the Edifying Room is where people read and learn (edifying-room.html, with its private
