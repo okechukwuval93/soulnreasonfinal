@@ -3732,6 +3732,11 @@ h3,.wh-card h3,.ah-card h3,.bk-mini h3{font-weight:700}
 .ch-by{font-size:12px;opacity:.75;margin:4px 0}
 .ch-all{margin-top:20px}
 .ch-all ul{padding:0 0 12px 18px;line-height:1.9}
+#ch-meaning{font:inherit;font-size:14px;min-height:44px;padding:0 18px;margin-right:8px;background:transparent;color:var(--ivory);border:1px solid var(--gold-soft);border-radius:22px;cursor:pointer}
+#ch-meaning[aria-pressed=true]{border-color:var(--gold);background:var(--navy)}
+#ch-meaning:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ch-mrow{margin-top:14px;font-size:13px;opacity:.9}
+#ch-mstate{margin-top:8px;font-size:14px;color:var(--gold)}
 /* The hero already has a search box, so the workspace does not repeat one. */
 .dk .gd-search{display:none}
 .dk #cd-title{font-family:var(--body);font-weight:600}

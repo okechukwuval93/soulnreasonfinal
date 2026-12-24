@@ -2,6 +2,7 @@
 """Builds the multi-page Soul and Reason site into ../public from tools/src.
 Run:  python3 tools/build_site.py
 """
+import subprocess
 import re, os, sys, json, shutil
 import hundred as H100   # the 100 Scriptures: one data source for the home carousel, the foundational scripture and the library
 CREDIT_HTML = '''<p class="footer-credit" translate="no"><span class="fcr-seal" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><circle class="fcr-circ" cx="32" cy="32" r="30"/><circle class="fcr-circ" cx="32" cy="32" r="17.5"/><g class="fcr-ring"><defs><path id="crArc" d="M32 32m-23.5 0a23.5 23.5 0 1 1 47 0a23.5 23.5 0 1 1 -47 0"/></defs><text><textPath href="#crArc" textLength="145" lengthAdjust="spacing">DESIGNED BY · OKECHUKWU VALENTINE · </textPath></text></g><text class="fcr-mono" x="32" y="38.5">OV</text></svg></span><span class="fcr-txt"><span class="fcr-lab">Designed by</span><em>Okechukwu Valentine</em><svg class="fcr-flo" viewBox="0 0 200 12" aria-hidden="true" focusable="false"><path d="M2 8.5C28 1.5 46 12 78 6.5S138 2 198 7"/></svg></span></p>'''
@@ -1780,6 +1781,8 @@ def build_edifying():
         '<nav class="er-nav" aria-label="The Edifying Room"><div class="wrap"><a href="#er-featured">Featured</a><a href="#er-disciplines">Disciplines</a><a href="#er-library">Library</a><a href="#er-series">Series and study</a><a href="be-heard.html" class="er-nav-wing">The private room</a></div></nav>') % len(order)
     return '<main id="main" class="er">' + hero + featured + disciplines + library + study + wing + '</main>\n'
 
+MEANING_MB = round(sum(os.path.getsize(os.path.join(ROOT, 'public', 'assets', 'meaning', f)) for f in ('model.onnx', 'ort-wasm-simd-threaded.wasm', 'ort.wasm.min.js', 'vocab.txt')) / 1e6)
+
 def desk_home():
     """The Clarity Desk landing, in three parts: the inquiry, starter questions, and the Clarity Library."""
     e = lambda t: _hh.escape(t, quote=True)
@@ -1798,9 +1801,11 @@ def desk_home():
       '<fieldset class="ch-modes"><legend class="sr-only">How would you like to explore? (optional)</legend>%s</fieldset>'
       '<div class="ch-field"><textarea id="ch-q" rows="2" maxlength="600" aria-describedby="ch-say ch-hint"></textarea><button type="submit">Explore</button></div>'
       '<p id="ch-say" aria-live="polite" hidden></p>'
-      '<p id="ch-hint">This is a search, not an AI: it shows passages, it does not write an answer. To search the books your question is sent to our server, where it is not saved.</p></form>'
+      '<p id="ch-hint">It shows passages; it does not write an answer. To search the books by words, your question is sent to our server, where it is not saved.</p>'
+      '<p class="ch-mrow"><button type="button" id="ch-meaning" aria-pressed="false" hidden>Search by meaning</button> <span>Finds passages about the same thing, even in other words. One download of about %d MB, kept on your device. Use Wi-Fi if data is costly.</span></p>'
+      '<p id="ch-mstate" role="status" hidden></p></form>'
       '<div id="ch-results" role="region" aria-label="Results" aria-live="polite" hidden></div>'
-      '</div></section>') % mh
+      '</div></section>') % (mh, MEANING_MB)
     more = (
       '<section class="ch-sec" aria-labelledby="ch-s"><div class="wrap"><h2 id="ch-s">Questions to begin with</h2><div class="ch-cats">%s</div>'
       '<p class="ch-sub">Or read by subject:</p><ul class="ch-subs">%s</ul></div></section>') % (cats, subs)
@@ -1833,6 +1838,7 @@ def build_desk():
         '<h2 id="dk-h-h" class="dk-h">How it works</h2>'
         '<dl class="dk-spec">'
         '<div><dt>Search</dt><dd>Finds passages that use your words or closely related ones (ask about worry and it also looks for anxiety and fear), in the site&rsquo;s writing and its books. It can miss things and it does not judge or answer. Questions sent for the book search are not saved; the number of searches from a connection is counted to limit copying.</dd></div>'
+        '<div><dt>Search by meaning</dt><dd>Optional. A small language model, downloaded once, runs in your browser and compares what passages are about. Your words are not sent: only a list of numbers made from them goes to our server to search the books. It can still miss, and it writes no answers.</dd></div>'
         '<div><dt>Guided paths</dt><dd>Written by Soul and Reason. What you type into them stays on this device unless you choose to save or send it.</dd></div>'
         '<div data-dk-ai hidden><dt>AI thinking partner</dt><dd>An AI, not a person. It asks before it advises, keeps fact, interpretation and speculation apart, and can be wrong. It replies in the language you write in.</dd></div>'
         '<div data-dk-ai hidden><dt>Your conversation</dt><dd>Not saved, by design. It is cleared when you start a new conversation, leave or reload, and after 15 minutes left unattended.</dd></div>'
@@ -2459,7 +2465,7 @@ def add_list_cards(html):
 
 
 for k, b in bodies.items():
-    scripts = ('crisis.js', 'speak.js', 'guide.js', 'clarity.js', 'rooms.js', 'book-text.js', 'desk-home.js') if k == 'desk' else (('rooms.js',) if k == 'edifying' else (('space.js',) if k == 'space' else (('account.js',) if k == 'account' else (('qr.js', 'support-movement.js') if k == 'movement' else (('live-chat.js', 'tr-extras.js') if k == 'tearing' else (('journey.js',) if k == 'journey' else (('today.js', 'living.js') if k == 'index' else (('today.js',) if k == 'daily' else (('the-word.js',) if k.startswith('the-word') else (('scriptures.js',) if k == 'scriptures' else ()))))))))))
+    scripts = ('crisis.js', 'speak.js', 'guide.js', 'clarity.js', 'rooms.js', 'book-text.js', 'meaning.js', 'desk-home.js') if k == 'desk' else (('rooms.js',) if k == 'edifying' else (('space.js',) if k == 'space' else (('account.js',) if k == 'account' else (('qr.js', 'support-movement.js') if k == 'movement' else (('live-chat.js', 'tr-extras.js') if k == 'tearing' else (('journey.js',) if k == 'journey' else (('today.js', 'living.js') if k == 'index' else (('today.js',) if k == 'daily' else (('the-word.js',) if k.startswith('the-word') else (('scriptures.js',) if k == 'scriptures' else ()))))))))))
     if k in ('index', 'hundred'): scripts = tuple(scripts) + ('hundred.js',)
     hd = head(k)
     if k == 'index':
@@ -2564,6 +2570,7 @@ open(os.path.join(OUT, 'counsellor-desk.html'), 'w', encoding='utf-8').write('''
 # Private owner's admin: same rules as the desk above (unlinked, noindex, no tracking).
 _paths = {p['id']: p['title'] for p in json.load(open(os.path.join(SRC, 'guidance.json'), encoding='utf-8'))['paths']}
 shutil.copy(os.path.join(ROOT, 'lib', 'book-text.js'), os.path.join(OUT, 'assets', 'book-text.js'))
+shutil.copy(os.path.join(ROOT, 'lib', 'meaning.js'), os.path.join(OUT, 'assets', 'meaning.js'))
 shutil.copy(os.path.join(SRC, 'admin-books.js'), os.path.join(OUT, 'assets', 'admin-books.js'))
 shutil.copy(os.path.join(SRC, 'admin-books.html'), os.path.join(OUT, 'admin-books.html'))
 _adm = open(os.path.join(SRC, 'admin.js'), encoding='utf-8').read()
@@ -2623,3 +2630,4 @@ def _desk_index():
     scr = [{'ref': i['ref'], 'x': i['text'], 'th': s_.get('title') or s_.get('theme') or s_.get('name') or ''} for s_ in json.load(open(os.path.join(SRC, 'scriptures.json'), encoding='utf-8'))['sections'] for i in s_['items']]
     json.dump({'docs': out, 'paths': paths, 'scriptures': scr}, open(os.path.join(OUT, 'assets', 'desk-index.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 _desk_index()
+subprocess.run(['node', os.path.join(ROOT, 'tools', 'build_vectors.js')], check=True)  # no-op unless the index changed

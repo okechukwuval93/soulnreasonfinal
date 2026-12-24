@@ -1,0 +1,5 @@
+Files used by the Clarity Desk "Search by meaning" option. They run in the visitor's browser.
+- model.onnx, vocab.txt: all-MiniLM-L6-v2 (sentence-transformers; ONNX export by Xenova), Apache License 2.0.
+  Taken from the npm package @maycombhq/embed-model 2.0.0-beta.1, then reduced to 8-bit here.
+  Original model.onnx sha256 759c3cd2b7fe7e93933ad23c4c9181b7396442a2ed746ec7c1d46192c469c46e
+- ort*: ONNX Runtime Web 1.22.0, MIT License, Copyright (c) Microsoft Corporation.

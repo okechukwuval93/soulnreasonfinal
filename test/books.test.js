@@ -56,3 +56,28 @@ test('related words count as the same idea', () => {
   assert.deepStrictEqual(text.search(index, 'What does it mean to live intentionally?', 3, 400).map((h) => h.title), ['A']);
   assert.deepStrictEqual(text.search(index, 'how do I bake bread', 3, 400), []);
 });
+
+test('search by meaning: numbers in, nearest short excerpts out, no words needed', async () => {
+  books._reset();
+  const meaning = require('../lib/meaning');
+  const axis = (i) => { const v = new Float32Array(384); v[i] = 1; return meaning.pack(v); };
+  const db = createExec();
+  const fetchImpl = async (u, o) => ({ ok: true, json: async () => JSON.parse(o.body).map((c) => db.exec(c)) });
+  const call = (body) => books.handleBooks({ method: 'POST', headers: { 'x-clarity-client': '1', 'x-admin-key': env.ADMIN_KEY }, body, ip: '3.3.3.3' }, { env, fetchImpl });
+  await call({ books: 'chunk', id: 'two', n: 0, passages: [{ c: 'One', x: long, v: axis(0) }, { c: 'Two', x: long, v: axis(1) }] });
+  await call({ books: 'publish', id: 'two', title: 'Two', chunks: 1 });
+  const found = (await call({ books: 'meaning', v: axis(1) })).json;
+  assert.strictEqual(found.ready, true);
+  assert.deepStrictEqual(found.hits.map((h) => h.chapter), ['Two']);
+  assert.ok(found.hits[0].text.length <= 401);
+  assert.deepStrictEqual((await call({ books: 'meaning', v: axis(5) })).json.hits, []);
+  assert.deepStrictEqual((await call({ books: 'meaning', v: 'rubbish' })).json.hits, []);
+});
+
+test('the meaning numbers on the site match the current search index', () => {
+  const fs = require('fs'), crypto = require('crypto');
+  const raw = fs.readFileSync(__dirname + '/../public/assets/desk-index.json');
+  const v = JSON.parse(fs.readFileSync(__dirname + '/../public/assets/desk-vectors.json', 'utf8'));
+  assert.strictEqual(v.index, crypto.createHash('sha256').update(raw).digest('hex').slice(0, 16));
+  assert.strictEqual(v.docs.length, JSON.parse(raw).docs.length);
+});

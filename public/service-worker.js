@@ -13,7 +13,7 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))));
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && !k.startsWith("sr-meaning")).map((k) => caches.delete(k)))));
   self.clients.claim();
 });
 
@@ -22,7 +22,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/_vercel/") || url.pathname.includes("/assets/intro/") || url.pathname.endsWith("/latest.json") || /\.(mp4|webm)$/.test(url.pathname) || req.headers.has("range") || req.destination === "video") return; // bypass entirely (Safari needs real 206 range answers for video)
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/_vercel/") || url.pathname.includes("/assets/intro/") || url.pathname.includes("/assets/meaning/") || url.pathname.endsWith("/latest.json") || /\.(mp4|webm)$/.test(url.pathname) || req.headers.has("range") || req.destination === "video") return; // bypass entirely (Safari needs real 206 range answers for video)
 
   const isPage = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
   if (isPage) {

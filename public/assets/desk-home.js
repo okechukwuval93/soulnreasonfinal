@@ -5,6 +5,32 @@
   var input = document.getElementById('ch-q'), out = document.getElementById('ch-results');
   var text = window.SRBookText; // the same word and idea matching the server uses for the books
   var data = null, loading = null;
+  // "Search by meaning": chosen by the visitor, because it downloads a model (then kept on the device).
+  var M = window.SRMeaning, embed = null, meaningOn = false, vectors = null;
+  var toggle = document.getElementById('ch-meaning'), note = document.getElementById('ch-mstate');
+  function store(v){ try { if (v) localStorage.setItem('sr_meaning','1'); else localStorage.removeItem('sr_meaning'); } catch(e){} }
+  function stored(){ try { return localStorage.getItem('sr_meaning')==='1'; } catch(e){ return false; } }
+  function tell(t){ note.textContent=t; note.hidden=!t; }
+  function loadVectors(){
+    return load().then(function(){
+      if (vectors) return;
+      return fetch('assets/desk-vectors.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+        ['docs','scriptures','paths'].forEach(function(k){ if (j[k].length!==data[k].length) throw 0; j[k].forEach(function(v,i){ data[k][i].v=M.unpack(v); }); });
+        vectors = true;
+      });
+    });
+  }
+  function turnOn(){
+    meaningOn = true; toggle.setAttribute('aria-pressed','true'); toggle.textContent='Search by meaning: on';
+    tell('Getting the model ready…');
+    return Promise.all([M.load('assets/meaning/', function(n,of){ if(meaningOn && !embed) tell('Getting the model ready: '+n+' of '+of+' parts. The first time can take a few minutes.'); }), loadVectors()])
+      .then(function(r){ embed=r[0]; if(!meaningOn) return; store(true); tell('Ready. Your words stay on this device; only numbers made from them are sent to search the books.'); if(!out.hidden) submit(); })
+      .catch(function(){ turnOff(); tell('Search by meaning could not start on this device or connection. The ordinary search still works.'); if(!out.hidden) submit(); });
+  }
+  function turnOff(){ meaningOn=false; store(false); toggle.setAttribute('aria-pressed','false'); toggle.textContent='Search by meaning'; tell(''); }
+  function byMeaning(list, v){
+    return list.map(function(d){ return {d:d, s:M.near(v,d.v)}; }).filter(function(x){ return x.s>=M.CLOSE; }).sort(function(a,b){ return b.s-a.s; }).map(function(x){ return x.d; });
+  }
   // One letter wrong, missing, extra or swapped.
   function near(a,b){
     if (Math.abs(a.length-b.length)>1) return false;
@@ -59,13 +85,15 @@
       out.appendChild(a); return;
     }
     out.appendChild(el('p',null,'Searching…'));
-    load().then(function(){
+    var useMeaning = meaningOn && embed && vectors;
+    load().then(function(){ return useMeaning ? embed(q) : null; }).then(function(packed){
       if (mine!==seq) return;
       out.textContent='';
-      var m=mode(), wanted=expand(q), seen={}, deep = m==='deep';
-      var docs = rank(data.docs, wanted).filter(function(d){ seen[d.u]=(seen[d.u]||0)+1; return seen[d.u]<=(deep?2:1); }).slice(0, deep?8:(m==='quick'?2:4));
-      var scr = rank(data.scriptures, wanted).slice(0, deep?4:(m==='quick'?1:2));
-      var paths = rank(data.paths, wanted).slice(0,3);
+      var m=mode(), wanted=packed ? null : expand(q), v=packed ? M.unpack(packed) : null, seen={}, deep = m==='deep';
+      function find(list){ return packed ? byMeaning(list, v) : rank(list, wanted); }
+      var docs = find(data.docs).filter(function(d){ seen[d.u]=(seen[d.u]||0)+1; return seen[d.u]<=(deep?2:1); }).slice(0, deep?8:(m==='quick'?2:4));
+      var scr = find(data.scriptures).slice(0, deep?4:(m==='quick'?1:2));
+      var paths = find(data.paths).slice(0,3);
       function pathBlock(){
         if(!paths.length) return;
         out.appendChild(el('h3',null,'Guided reflection'));
@@ -89,9 +117,9 @@
         }
         if (m!=='reflect') pathBlock();
       }
-      var books=el('div'); out.appendChild(books);
+      var books=el('div'); out.insertBefore(books, packed ? out.firstChild : null); // by meaning, the books are the strongest matches: show them first
       function nothing(){ if (empty) books.appendChild(el('p','ch-none','I found nothing that answers this. Try other words, begin with a question below, or ask a person.')); }
-      if (m==='reflect') nothing(); else fromBooks(q, m, books, mine, nothing);
+      if (m==='reflect') nothing(); else fromBooks(q, packed, m, books, mine, nothing);
       var root=document.getElementById('clarity-desk');
       out.appendChild(el('h3',null,'Go further'));
       var row=el('div','ch-row');
@@ -102,8 +130,9 @@
     }).catch(function(){ out.textContent=''; out.appendChild(el('p',null,'Search could not load. Check your connection and press Explore again. The guided paths below still work.')); });
   }
   // The books are searched on our server: their text is private, so only short excerpts come back.
-  function fromBooks(q, m, box, mine, nothing){
-    var key = m+'|'+q.toLowerCase();
+  function fromBooks(q, packed, m, box, mine, nothing){
+    var key = m+'|'+(packed ? 'm' : 'w')+'|'+q.toLowerCase();
+    var ask = packed ? {books:'meaning', v:packed, mode:m} : {books:'search', q:q, mode:m};
     function render(hits){
       if (mine!==seq) return;
       box.textContent='';
@@ -118,9 +147,10 @@
     if (seenBooks[key]) return render(seenBooks[key]);
     box.appendChild(el('p','ch-src','Searching the books…'));
     function failed(msg){ if (mine!==seq) return; box.textContent=''; nothing(); if (msg) box.appendChild(el('p','ch-src',msg)); }
-    fetch('/api/clarity', {method:'POST', headers:{'content-type':'application/json','x-clarity-client':'1'}, body:JSON.stringify({books:'search', q:q, mode:m})})
+    fetch('/api/clarity', {method:'POST', headers:{'content-type':'application/json','x-clarity-client':'1'}, body:JSON.stringify(ask)})
       .then(function(r){ return r.json().then(function(j){ return {s:r.status, j:j}; }); })
       .then(function(r){
+        if (r.j && r.j.ok && r.j.ready===false) return failed('The books are not yet prepared for search by meaning. Turn it off to search them by words.');
         if (r.j && r.j.ok){ seenBooks[key]=r.j.hits; return render(r.j.hits); }
         if (r.s===429) return failed('You have reached the limit for book searches for now. Please try again later.');
         failed(r.s===503 ? '' : 'The books could not be searched just now.');
@@ -139,6 +169,11 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-q]'), function(b){
     b.addEventListener('click', function(){ input.value=b.getAttribute('data-q'); submit(); reveal(); });
   });
+  if (toggle && M && window.WebAssembly && window.BigInt64Array){
+    toggle.hidden=false;
+    toggle.addEventListener('click', function(){ if (meaningOn){ turnOff(); if(!out.hidden) submit(); } else turnOn(); });
+    if (stored()) input.addEventListener('focus', function(){ if(!meaningOn) turnOn(); });
+  }
   // The titles the server can search. Shown only if it answers with some.
   var all=document.getElementById('ch-all');
   if (all && window.IntersectionObserver){
