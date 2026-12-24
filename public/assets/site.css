@@ -3698,15 +3698,14 @@ h3,.wh-card h3,.ah-card h3,.bk-mini h3{font-weight:700}
 .ch-field textarea{flex:1 1 260px;min-width:0;font:inherit;font-size:17px;padding:16px;background:var(--navy);color:var(--ivory);border:1px solid var(--gold-soft);border-radius:2px;resize:vertical}
 .ch-field button,.ch-btn{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;min-height:48px;padding:0 26px;background:var(--crimson);color:var(--ivory);border:1px solid var(--crimson);border-radius:2px;cursor:pointer}
 #ch-hint,.ch-sub{font-size:14px;margin-top:10px;opacity:.85}
-.ch-modes{border:0;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.ch-modes legend{font-size:14px;margin-bottom:8px}
+.ch-modes{border:0;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px}
 .ch-mode{position:relative;cursor:pointer}
 .ch-mode input{position:absolute;opacity:0}
-.ch-mode span{display:block;height:100%;padding:12px 14px;border:1px solid var(--line);font-size:13px}
-.ch-mode b{display:block;font-size:15px}
+.ch-mode span{display:flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;font-size:14px}
 .ch-mode input:checked+span{border-color:var(--gold);background:var(--navy)}
 .ch-mode input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
-#ch-results{margin-top:30px;border-top:1px solid var(--line);padding-top:8px}
+#ch-say{font-size:14px;margin-top:8px;color:var(--gold)}
+#ch-results{scroll-margin-top:130px;margin-top:30px;border-top:1px solid var(--line);padding-top:8px}
 #ch-results h3{font-size:14px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:24px 0 8px}
 .ch-hit{padding:14px 0;border-bottom:1px solid var(--line)}
 .ch-hit a{color:var(--ivory);text-decoration:underline;text-underline-offset:3px}
@@ -3722,15 +3721,20 @@ h3,.wh-card h3,.ah-card h3,.bk-mini h3{font-weight:700}
 .ch-cat{border:1px solid var(--line);padding:4px 14px}
 .ch-cat summary{cursor:pointer;padding:12px 0;font-size:17px}
 .ch-cat div{display:grid;gap:8px;padding-bottom:12px}
-.ch-subs{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.ch-subs a{display:block;padding:12px 18px;border:1px solid var(--line);color:var(--ivory)}
-.ch-find{display:block;font-size:14px;margin:16px 0}
-.ch-find input{display:block;width:100%;max-width:420px;margin-top:6px;font:inherit;padding:12px;background:var(--navy);color:var(--ivory);border:1px solid var(--line)}
-.ch-books{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}
+.ch-subs{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ch-subs a{display:block;padding:10px 14px;border:1px solid var(--line);color:var(--ivory);font-size:14px}
+#ch-top,#clarity-library,#dk-how{scroll-margin-top:110px}
+.ch-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:16px}
+.ch-book{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start;font-size:14px;line-height:1.6}
 .ch-book img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
-.ch-book h3{font-size:19px;margin-top:10px;color:var(--ivory)}
+.ch-book h3{font-size:18px;color:var(--ivory)}
 .ch-book h3 a{color:var(--ivory)}
-.ch-by,.ch-tags{font-size:12px;opacity:.75;margin:4px 0}
+.ch-by{font-size:12px;opacity:.75;margin:4px 0}
+.ch-all{margin-top:20px}
+.ch-all ul{padding:0 0 12px 18px;line-height:1.9}
+/* The hero already has a search box, so the workspace does not repeat one. */
+.dk .gd-search{display:none}
+.dk #cd-title{font-family:var(--body);font-weight:600}
 @media (max-width:760px){.ch{padding-top:136px}}
 /* The desk has its own look: sans headings on its slate background. */
 .dk .ch,.dk .ch-sec{background:transparent}

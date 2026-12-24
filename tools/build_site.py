@@ -1781,41 +1781,45 @@ def build_edifying():
     return '<main id="main" class="er">' + hero + featured + disciplines + library + study + wing + '</main>\n'
 
 def desk_home():
-    """The Clarity Desk landing: inquiry field, three modes, guided questions, subjects and the Clarity Library."""
+    """The Clarity Desk landing, in three parts: the inquiry, starter questions, and the Clarity Library."""
     e = lambda t: _hh.escape(t, quote=True)
     q = json.load(open(os.path.join(SRC, 'desk-home.json'), encoding='utf-8'))
-    modes = [('quick', 'Quick Clarity', 'A short, direct answer'), ('deep', 'Deep Exploration', 'More passages and perspectives'), ('reflect', 'Personal Reflection', 'Start from your own situation')]
-    mh = ''.join('<label class="ch-mode"><input type="radio" name="ch-mode" value="%s"><span><b>%s</b>%s</span></label>' % m for m in modes)
-    cats = ''.join('<details class="ch-cat"%s><summary>%s</summary><div>%s</div></details>' % (' open' if n == 0 else '', e(c['name']), ''.join('<button type="button" data-q="%s">%s</button>' % (e(x), e(x)) for x in c['questions'])) for n, c in enumerate(q['categories']))
+    modes = [('quick', 'Quick', 'The closest few passages'), ('deep', 'Deep', 'More passages, and longer ones'), ('reflect', 'Reflective', 'Guided paths first. The books are not searched and your words stay on this device')]
+    mh = ''.join('<label class="ch-mode"><input type="radio" name="ch-mode" value="%s" data-say="%s"><span>%s</span></label>' % (v, e(d), t) for v, t, d in modes)
+    cats = ''.join('<details class="ch-cat"><summary>%s</summary><div>%s</div></details>' % (e(c['name']), ''.join('<button type="button" data-q="%s">%s</button>' % (e(x), e(x)) for x in c['questions'])) for c in q['categories'])
     subs = ''.join('<li><a href="%s">%s</a></li>' % (e(u), e(t)) for t, u in q['subjects'])
-    books = ''.join('<article class="ch-book" data-k="%s"><a href="%s"><img src="%s" alt="%s, book cover" width="400" height="600" loading="lazy" decoding="async"></a><h3><a href="%s">%s</a></h3><p class="ch-by">%s</p><p>%s</p><p class="ch-tags">%s</p></article>' % (
-        e(' '.join([b['title'], b['author'], b['about']] + b['subjects']).lower()), e(b['url']), e(b['cover']), e(b['title']), e(b['url']), e(b['title']), e(b['author']), e(b['about']), e(' · '.join(b['subjects']))) for b in q['books'])
-    return (
+    books = ''.join('<article class="ch-book"><a href="%s" tabindex="-1" aria-hidden="true"><img src="%s" alt="" width="400" height="600" loading="lazy" decoding="async"></a><div><h3><a href="%s">%s</a></h3><p class="ch-by">%s</p><p>%s</p></div></article>' % (
+        e(b['url']), e(b['cover']), e(b['url']), e(b['title']), e(b['author']), e(b['about'])) for b in q['books'])
+    top = (
       '<section class="ch" id="ch-top" aria-labelledby="ch-h"><div class="wrap">'
       '<p class="ch-mast">Clarity Desk</p><h1 id="ch-h">Welcome to the Clarity Desk.</h1>'
-      '<p class="ch-lede">A place for your questions, your curiosity and the things you seek to understand. Every meaningful question deserves thoughtful exploration. Bring what you are trying to understand. Let&rsquo;s find clarity together.</p>'
+      '<p class="ch-lede">Bring what you are trying to understand. Search what Soul and Reason has published, including its books, or walk a guided path.</p>'
       '<form id="ch-form" role="search" autocomplete="off"><label for="ch-q">What would you like clarity on today?</label>'
-      '<div class="ch-field"><textarea id="ch-q" rows="2" maxlength="600" aria-describedby="ch-hint"></textarea><button type="submit">Explore</button></div>'
-      '<p id="ch-hint">Ask a question, explore an idea or find a new perspective. This searches what Soul and Reason has published, including its books. Your question is sent to our server for the search and is not saved.</p>'
-      '<fieldset class="ch-modes"><legend>How would you like to explore? <span>(optional)</span></legend>%s</fieldset></form>'
+      '<fieldset class="ch-modes"><legend class="sr-only">How would you like to explore? (optional)</legend>%s</fieldset>'
+      '<div class="ch-field"><textarea id="ch-q" rows="2" maxlength="600" aria-describedby="ch-say ch-hint"></textarea><button type="submit">Explore</button></div>'
+      '<p id="ch-say" aria-live="polite" hidden></p>'
+      '<p id="ch-hint">This is a search, not an AI: it shows passages, it does not write an answer. To search the books your question is sent to our server, where it is not saved.</p></form>'
       '<div id="ch-results" role="region" aria-label="Results" aria-live="polite" hidden></div>'
-      '</div></section>'
-      '<section class="ch-sec" aria-labelledby="ch-s"><div class="wrap"><h2 id="ch-s">Questions to begin with</h2><div class="ch-cats">%s</div></div></section>'
-      '<section class="ch-sec" aria-labelledby="ch-x"><div class="wrap"><h2 id="ch-x">Explore by subject</h2><ul class="ch-subs">%s</ul></div></section>'
-      '<section class="ch-sec" id="clarity-library" aria-labelledby="ch-l"><div class="wrap"><h2 id="ch-l">The Clarity Library</h2><p class="ch-sub">Books by Soul and Reason. Free samples and buying options are on each book&rsquo;s page.</p>'
-      '<label class="ch-find" for="ch-find">Find by title, author or subject<input id="ch-find" type="search"></label><div class="ch-books">%s</div><p id="ch-none" hidden>No book in the Library matches that yet.</p></div></section>'
-    ) % (mh, cats, subs, books)
+      '</div></section>') % mh
+    more = (
+      '<section class="ch-sec" aria-labelledby="ch-s"><div class="wrap"><h2 id="ch-s">Questions to begin with</h2><div class="ch-cats">%s</div>'
+      '<p class="ch-sub">Or read by subject:</p><ul class="ch-subs">%s</ul></div></section>') % (cats, subs)
+    library = (
+      '<section class="ch-sec" id="clarity-library" aria-labelledby="ch-l"><div class="wrap"><h2 id="ch-l">The Clarity Library</h2><p class="ch-sub">Free samples and buying options are on each book&rsquo;s page.</p>'
+      '<div class="ch-books">%s</div>'
+      '<details class="ch-cat ch-all" id="ch-all" hidden><summary>Every book the search covers</summary><ul></ul></details></div></section>') % books
+    return top, more, library
 
 
 def build_desk():
     desk = sec('clarity-desk')
     for a_, b_ in (('href="#edifying-room"', 'href="be-heard.html#edifying-room"'), ('href="#talk-to-a-person"', 'href="be-heard.html#talk-to-a-person"'), ('href="#tearing-room"', 'href="be-heard.html#edifying-room"')):
         desk = desk.replace(a_, b_)
-    desk = sub(desk, '<p class="eyebrow reveal">Guided reflection</p>', '<p class="eyebrow">The workspace</p>')
-    desk = sub(desk, '<h2 id="cd-title" class="reveal">The Clarity Desk.</h2>', '<h2 id="cd-title" class="sr-only">The Clarity Desk workspace</h2>')
-    desk = re.sub(r'<p class="cd-lede reveal">.*?</p>', '<p class="cd-lede">Bring a question, an idea or a situation. Walk a guided path written by Soul and Reason, or, when it is switched on, reason it through with the AI thinking partner.</p>', desk, count=1, flags=re.S)
+    desk = sub(desk, '<p class="eyebrow reveal">Guided reflection</p>', '<p class="eyebrow">Guided paths</p>')
+    desk = sub(desk, '<h2 id="cd-title" class="reveal">The Clarity Desk.</h2>', '<h2 id="cd-title">Work it through</h2>')
+    desk = re.sub(r'<p class="cd-lede reveal">.*?</p>', '<p class="cd-lede">Step-by-step reflections written by Soul and Reason, for when a search is not enough.</p>', desk, count=1, flags=re.S)
     desk = desk.replace(' reveal"', '"').replace(' class="reveal"', '')
-    head_ = ('<nav class="dk-nav" aria-label="Clarity Desk"><div class="wrap"><a href="#clarity-desk">Workspace</a><a href="#dk-inquiry" data-dk-ai hidden>Ways to begin</a><a href="#dk-how">How it works</a>'
+    head_ = ('<nav class="dk-nav" aria-label="Clarity Desk"><div class="wrap"><a href="#ch-top">Ask</a><a href="#clarity-desk">Guided paths</a><a href="#dk-inquiry" data-dk-ai hidden>Ways to begin</a><a href="#clarity-library">Books</a><a href="#dk-how">How it works</a>'
         '<button type="button" class="dk-new" id="dkNew" hidden>New conversation</button><a href="be-heard.html#talk-to-a-person" class="dk-human">Talk to a person</a></div></nav>')
     starters = [('Examine an idea', ['What is the strongest argument against the view that suffering has a purpose, and how might a Christian thinker answer it?', 'Is it possible to be certain of anything? Walk me through the main positions.']),
                 ('Clarify a concept', ['What is the difference between guilt and shame, psychologically and biblically?', 'Explain the difference between knowledge, understanding and wisdom.']),
@@ -1828,13 +1832,14 @@ def build_desk():
     how = ('<section class="dk-sec" id="dk-how" aria-labelledby="dk-h-h"><div class="wrap">'
         '<h2 id="dk-h-h" class="dk-h">How it works</h2>'
         '<dl class="dk-spec">'
-        '<div><dt>Two modes</dt><dd>Guided paths are written by Soul and Reason and work at any time, with nothing you type leaving this page. The AI thinking partner opens only when the service is switched on, and says so plainly.</dd></div>'
-        '<div><dt>How it reasons</dt><dd>It asks before it advises, keeps established fact, interpretation and speculation apart, and says when it is unsure. It does not invent Scripture, sources or studies.</dd></div>'
-        '<div><dt>Your conversation</dt><dd>Not saved, by design. There is no conversation history: it is cleared when you start a new conversation, leave or reload, and after 15 minutes left unattended.</dd></div>'
-        '<div><dt>Language</dt><dd>Write in your own language and the thinking partner replies in it. Your browser can translate the rest of the page.</dd></div>'
-        '<div><dt>What it is not</dt><dd>An AI, not a person. Not a pastor, therapist, doctor, lawyer or financial adviser, and not an emergency service. For a human reply, <a href="be-heard.html">the Edifying Room&rsquo;s private room</a> is read by a real person.</dd></div>'
+        '<div><dt>Search</dt><dd>Finds passages that share words with your question, in the site&rsquo;s writing and its books. It can miss things and it does not judge or answer. Questions sent for the book search are not saved; the number of searches from a connection is counted to limit copying.</dd></div>'
+        '<div><dt>Guided paths</dt><dd>Written by Soul and Reason. What you type into them stays on this device unless you choose to save or send it.</dd></div>'
+        '<div data-dk-ai hidden><dt>AI thinking partner</dt><dd>An AI, not a person. It asks before it advises, keeps fact, interpretation and speculation apart, and can be wrong. It replies in the language you write in.</dd></div>'
+        '<div data-dk-ai hidden><dt>Your conversation</dt><dd>Not saved, by design. It is cleared when you start a new conversation, leave or reload, and after 15 minutes left unattended.</dd></div>'
+        '<div><dt>What it is not</dt><dd>Not a pastor, therapist, doctor, lawyer or financial adviser, and not an emergency service. For a human reply, <a href="be-heard.html">the Edifying Room&rsquo;s private room</a> is read by a real person.</dd></div>'
         '</dl></div></section>')
-    return '<main id="main" class="dk">' + desk_home() + head_ + desk + inquiry + how + '</main>\n'
+    top, more, library = desk_home()
+    return '<main id="main" class="dk">' + top + head_ + more + desk + inquiry + library + how + '</main>\n'
 
 
 # ================================================================= DISCOVERY (subjects, reading pages, articles)
@@ -2611,6 +2616,7 @@ def _desk_index():
         body = re.sub(r'(?s)<(script|style|nav|header|footer)\b.*?</\1>', ' ', (re.search(r'(?s)<main\b.*?</main>', h) or [h])[0])
         for p in re.findall(r'(?s)<p\b[^>]*>(.*?)</p>', body):
             p = plain(p)
+            if re.search(r'(?i)payhip|selar|checkout|download|digital (copy|file)|tap (the arrows|a )|straight reading|^explore ', p): continue  # shop wording, not writing
             if len(p) > 90: out.append({'t': title, 's': '', 'u': f, 'x': p, 'k': 'Book page' if f in ('codex.html', 'you.html', 'human-continuum.html') else 'Subject'})
     g = json.load(open(os.path.join(SRC, 'guidance.json'), encoding='utf-8'))
     paths = [{'id': p['id'], 'title': p['title'], 'x': plain(' '.join([p['title'], p['for'], p['intro']] + p['explain']))} for p in g['paths']]

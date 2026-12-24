@@ -84,6 +84,7 @@
     var acts = el('div', 'adm-bar-acts');
     var site = el('a', 'adm-b adm-b-ghost', 'View site'); site.href = 'index.html';
     acts.appendChild(site);
+    var bk = el('a', 'adm-b adm-b-ghost', 'Books'); bk.href = 'admin-books.html'; acts.appendChild(bk);
     acts.appendChild(btn('Refresh', 'adm-b-ghost', function () { refreshCounts(); load(true); }));
     if (via === 'account') {
       if (me) acts.appendChild(el('span', 'adm-me', me));

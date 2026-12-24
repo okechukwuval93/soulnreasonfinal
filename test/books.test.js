@@ -30,6 +30,7 @@ test('only the owner can upload; visitors get short cited excerpts', async () =>
   assert.strictEqual(found.json.hits[0].title, 'Cave Book');
   assert.ok(found.json.hits[0].text.length <= 402);
   assert.deepStrictEqual((await call({ books: 'search', q: 'car engine repair' })).json.hits, []);
+  assert.deepStrictEqual((await call({ books: 'titles' })).json, { ok: true, titles: ['Cave Book'] });
   await call({ books: 'remove', id: 'cave' }, owner);
   assert.deepStrictEqual((await call({ books: 'search', q: 'patience in the wilderness' })).json.hits, []);
 });
