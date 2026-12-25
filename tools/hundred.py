@@ -63,7 +63,6 @@ def foundation(level='h2', extra=''):
     <{level} class="fd-h" id="fd-h">The Foundational Scripture of Soul &amp; Reason</{level}>
     <p class="fd-ref"><span>Romans 12:2</span> <span class="fd-sep" aria-hidden="true">&mdash;</span> <span>KJV</span></p>
     <blockquote class="fd-text" translate="no" lang="en">{_q(f['text'])}</blockquote>
-    <p class="fd-more"><a href="{PAGE}#s-{f['n']}">Its place in the 100 Scriptures</a></p>
   </div>
 </section>
 '''
