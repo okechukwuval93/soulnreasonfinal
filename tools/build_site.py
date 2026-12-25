@@ -2108,6 +2108,14 @@ def _rd_tools(it):
             '<button type="button" class="rd-btn" data-copy data-url="%s">Copy link</button></span>'
             '<span class="rd-copied" role="status" aria-live="polite"></span></div>') % (_read_mins(it), url, _hh.escape(_plain(it['title'])), wa, url)
 
+def _headed(texts):
+    """A carousel written as "Label: text" slides reads as headed paragraphs. The words are unchanged."""
+    pat = re.compile(r'^([A-Z][^:.?!\u201c"]{2,58}):\s+(.+)$', re.S)
+    found = [pat.match(t) for t in texts]
+    if sum(bool(m) for m in found) < 3:
+        return texts
+    return ['<span class="rd-lb">%s</span> %s' % (m.group(1), m.group(2)) if m else t for t, m in zip(texts, found)]
+
 def build_read_page(it):
     key = 'read-' + it['id']
     inf = _series()[1].get(it['id'])
@@ -2121,7 +2129,7 @@ def build_read_page(it):
     if it['kind'] == 'carousel':
         c = it['c']; n = it['n']
         w, h = (1440, 1080) if c.get('ratio') == 'landscape' else ((1080, 1350) if c.get('ratio') == 'portrait' else (1080, 1080))
-        text = ''.join('<li id="s%d">%s</li>' % (i, t) for i, (_, t) in enumerate(c['slides'], 1))
+        text = ''.join('<li id="s%d">%s</li>' % (i, t) for i, t in enumerate(_headed([t for _, t in c['slides']]), 1))
         slides = ''.join('<figure class="rd-fig"><img src="assets/carousel/%s/slide-%02d.jpg" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"><figcaption>Slide %d of %d</figcaption></figure>' % (it['id'], i, alt, w, h, i, n) for i, (alt, _) in enumerate(c['slides'], 1))
         main = '''<section class="belong tight rd-body"><div class="wrap rd-wrap">%s%s
   <h2 class="rd-h2">The full text</h2><ol class="rd-text">%s</ol>
@@ -2497,7 +2505,7 @@ if problems:
 
 # ---------------------------------------------------------------- assets
 os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
-open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8').write(base_css + '\n' + new_css + '\n' + open(os.path.join(SRC, 'typography.css'), encoding='utf-8').read() + '\n' + open(os.path.join(SRC, 'hundred.css'), encoding='utf-8').read() + '\n' + open(os.path.join(SRC, 'desk-home.css'), encoding='utf-8').read() + '\n' + open(os.path.join(SRC, 'rooms.css'), encoding='utf-8').read())
+open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8').write(base_css + '\n' + new_css + '\n' + open(os.path.join(SRC, 'typography.css'), encoding='utf-8').read() + '\n' + open(os.path.join(SRC, 'hundred.css'), encoding='utf-8').read() + '\n' + open(os.path.join(SRC, 'desk-home.css'), encoding='utf-8').read() + '\n' + open(os.path.join(SRC, 'rooms.css'), encoding='utf-8').read() + '\n' + open(os.path.join(SRC, 'polish.css'), encoding='utf-8').read())
 shutil.copy(os.path.join(SRC, 'clarity.js'), os.path.join(OUT, 'assets', 'clarity.js'))
 shutil.copy(os.path.join(SRC, 'desk-home.js'), os.path.join(OUT, 'assets', 'desk-home.js'))
 shutil.copy(os.path.join(SRC, 'rooms.js'), os.path.join(OUT, 'assets', 'rooms.js'))
@@ -2653,3 +2661,25 @@ def _desk_index():
     json.dump({'docs': out, 'paths': paths, 'scriptures': scr}, open(os.path.join(OUT, 'assets', 'desk-index.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 _desk_index()
 subprocess.run(['node', os.path.join(ROOT, 'tools', 'build_vectors.js')], check=True)  # no-op unless the index changed
+
+# ---------------------------------------------------------------- section labels read as words, not capitals
+def _label_case():
+    minor = {'a', 'an', 'and', 'at', 'by', 'for', 'from', 'in', 'of', 'on', 'the', 'to'}
+    roman = re.compile(r'^[IVXL]+$')
+    def words(t):
+        out = []
+        for i, w in enumerate(t.split(' ')):
+            ent = w.startswith('&') and w.endswith(';')
+            out.append(w if ent or roman.match(w) else w.lower() if i and w.lower() in minor else w[:1] + w[1:].lower())
+        return ' '.join(out)
+    pat = re.compile(r'(<(\w+) class="(?:eyebrow|ch-mast)[^"]*"[^>]*>)([^<]+)(</\2>)')
+    shout = lambda t: (lambda s: s == s.upper())(re.sub(r'&\w+;', '', t))
+    fix = lambda m: m[1] + (words(m[3]) if shout(m[3]) else m[3]) + m[4]
+    for f in os.listdir(OUT):
+        if f.endswith('.html'):
+            path = os.path.join(OUT, f)
+            html = open(path, encoding='utf-8').read()
+            new = pat.sub(fix, html)
+            if new != html:
+                open(path, 'w', encoding='utf-8').write(new)
+_label_case()

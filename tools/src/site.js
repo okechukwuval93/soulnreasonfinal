@@ -626,3 +626,26 @@
 
 // A link such as edifying-room.html#carry-hurt opens that card.
 (function(){ var open = function(){ if (!/^#carry-[a-z-]+$/.test(location.hash)) return; var d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({ block: 'start' }); } }; open(); window.addEventListener('hashchange', open); })();
+
+// The founding scripture is lit word by word as the reader scrolls to it. Without script, or for anyone who asks for
+// less motion, it is simply shown. Words once lit stay lit.
+(function(){
+  var q = document.querySelector('.foundation:not(.fd-compact) .fd-text');
+  if (!q || !window.requestAnimationFrame || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  if (q.getBoundingClientRect().top < innerHeight * 0.6) return;
+  var spans = [], words = q.textContent.split(/(\s+)/);
+  q.textContent = '';
+  words.forEach(function (w) { if (!w.trim()) return q.appendChild(document.createTextNode(w)); var s = document.createElement('span'); s.textContent = w; spans.push(s); q.appendChild(s); });
+  q.classList.add('fd-lit');
+  var lit = 0, waiting = false;
+  function light(){
+    waiting = false;
+    var t = q.getBoundingClientRect().top, share = (innerHeight * 0.92 - t) / (innerHeight * 0.55);
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) share = 1;
+    var n = Math.min(spans.length, Math.max(lit, Math.ceil(share * spans.length)));
+    while (lit < n) spans[lit++].classList.add('on');
+    if (lit === spans.length) removeEventListener('scroll', soon);
+  }
+  function soon(){ if (!waiting) { waiting = true; requestAnimationFrame(light); } }
+  addEventListener('scroll', soon, { passive: true }); light();
+})();
