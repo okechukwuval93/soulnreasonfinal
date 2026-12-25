@@ -20,8 +20,8 @@ const MSG = "Hello there, I'm reaching out to you from Soul and Reason Edifying 
     ok(name + ': the support strip has direct WhatsApp / email links with the same message', await p.evaluate((m) => [...document.querySelectorAll('#reach-strip a[href]')].filter((a) => /wa\.me|mailto/.test(a.href)).every((a) => decodeURIComponent(a.href).includes(m)), MSG));
     ok(name + ': no sideways scroll, no page errors', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && p.errors.length === 0); await c.close();
   }
-  { const c = await b.newContext({ javaScriptEnabled: false }); const p = await c.newPage(); await p.goto(srv.url + '/'); ok('without JavaScript the button still goes to the counsellors page', (await p.getAttribute('#heroReach', 'href')) === 'be-heard.html#tr-team'); await c.close(); }
-  for (const f of ['be-heard.html', 'index.html']) { const h = fs.readFileSync(path.join(__dirname, '..', 'public', f), 'utf8'); const links = [...h.matchAll(/href="((?:https:\/\/wa\.me\/\d+\?text=|mailto:[^"]*body=)[^"]*)"/g)].map((m) => decodeURIComponent(m[1].replace(/&amp;/g, '&')));
+  { const c = await b.newContext({ javaScriptEnabled: false }); const p = await c.newPage(); await p.goto(srv.url + '/'); ok('without JavaScript the button still goes to the counsellors page', (await p.getAttribute('#heroReach', 'href')) === 'edifying-room.html#tr-team'); await c.close(); }
+  for (const f of ['edifying-room.html', 'index.html']) { const h = fs.readFileSync(path.join(__dirname, '..', 'public', f), 'utf8'); const links = [...h.matchAll(/href="((?:https:\/\/wa\.me\/\d+\?text=|mailto:[^"]*body=)[^"]*)"/g)].map((m) => decodeURIComponent(m[1].replace(/&amp;/g, '&')));
     ok(f + ': every counsellor WhatsApp / email link carries the custom message', links.length > 0 && links.every((l) => l.includes(MSG) || /testimony/i.test(l))); }
   await b.close(); srv.server.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

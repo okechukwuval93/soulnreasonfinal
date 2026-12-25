@@ -28,7 +28,7 @@ test('only the owner can upload; visitors get short cited excerpts', async () =>
   assert.strictEqual((await call({ books: 'publish', id: 'cave', title: 'Cave Book', chunks: 1 }, owner)).status, 200);
   const found = await call({ books: 'search', q: 'patience in the wilderness' });
   assert.strictEqual(found.json.hits[0].title, 'Cave Book');
-  assert.ok(found.json.hits[0].text.length <= 402);
+  assert.ok(found.json.hits[0].text.length <= 1601 && found.json.hits[0].text.includes('crown to wear'));
   assert.deepStrictEqual((await call({ books: 'search', q: 'car engine repair' })).json.hits, []);
   assert.deepStrictEqual((await call({ books: 'titles' })).json, { ok: true, titles: ['Cave Book'] });
   await call({ books: 'remove', id: 'cave' }, owner);
@@ -69,7 +69,7 @@ test('search by meaning: numbers in, nearest short excerpts out, no words needed
   const found = (await call({ books: 'meaning', v: axis(1) })).json;
   assert.strictEqual(found.ready, true);
   assert.deepStrictEqual(found.hits.map((h) => h.chapter), ['Two']);
-  assert.ok(found.hits[0].text.length <= 401);
+  assert.ok(found.hits[0].text.length <= 1601);
   assert.deepStrictEqual((await call({ books: 'meaning', v: axis(5) })).json.hits, []);
   assert.deepStrictEqual((await call({ books: 'meaning', v: 'rubbish' })).json.hits, []);
 });
@@ -80,4 +80,32 @@ test('the meaning numbers on the site match the current search index', () => {
   const v = JSON.parse(fs.readFileSync(__dirname + '/../public/assets/desk-vectors.json', 'utf8'));
   assert.strictEqual(v.index, crypto.createHash('sha256').update(raw).digest('hex').slice(0, 16));
   assert.strictEqual(v.docs.length, JSON.parse(raw).docs.length);
+});
+
+test('a written answer exists only with a key, uses only the passages, and is capped', async () => {
+  books._reset();
+  const db = createExec();
+  const sent = [];
+  const fetchImpl = async (u, o) => {
+    if (String(u).endsWith('/v1/messages')) { sent.push(JSON.parse(o.body)); return { ok: true, json: async () => ({ content: [{ type: 'text', text: 'Patience forms a leader [1].' }] }) }; }
+    return { ok: true, json: async () => JSON.parse(o.body).map((c) => db.exec(c)) };
+  };
+  const call = (e, body, extra = {}, ip = '3.3.3.3') => books.handleBooks({ method: 'POST', headers: { 'x-clarity-client': '1', ...extra }, body, ip }, { env: e, fetchImpl });
+  const owner = { 'x-admin-key': env.ADMIN_KEY };
+  await call(env, { books: 'chunk', id: 'cave', n: 0, passages: text.passages(text.paragraphs(xml)) }, owner);
+  await call(env, { books: 'publish', id: 'cave', title: 'Cave Book', chunks: 1 }, owner);
+  const ask = { books: 'answer', q: 'patience in the wilderness' };
+  assert.strictEqual((await call(env, { books: 'search', q: ask.q })).json.ai, false);
+  assert.strictEqual((await call(env, ask)).status, 503);
+  assert.strictEqual(sent.length, 0);
+  const on = { ...env, ANTHROPIC_API_KEY: 'test-key' };
+  assert.strictEqual((await call(on, { books: 'search', q: ask.q })).json.ai, true);
+  assert.strictEqual(sent.length, 0);   // searching alone sends nothing to the AI
+  const r = await call(on, ask);
+  assert.strictEqual(r.json.answer, 'Patience forms a leader [1].');
+  assert.deepStrictEqual(r.json.sources, [{ title: 'Cave Book', chapter: 'Chapter 1: The Cave' }]);
+  assert.match(JSON.stringify(sent[0].messages), /crown to wear/);
+  let last;
+  for (let i = 0; i < 8; i++) last = await call({ ...on, LIB_AI_PER_DAY: '3' }, ask);
+  assert.strictEqual(last.status, 429);
 });

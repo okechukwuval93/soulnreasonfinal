@@ -1,13 +1,18 @@
 /* The Edifying Room (library) and the Clarity Desk (workspace): small helpers for each, nothing shared between them.
-   Library: the discipline filter, and old private-room links (#tr-..., #edifying-room) forwarded to be-heard.html.
+   Library: the discipline filter, and old private-room links (#tr-..., #edifying-room) forwarded to edifying-room.html.
    Desk: "Ways to begin" questions and "New conversation", shown only while the AI thinking partner is really switched on. */
 (function () {
   'use strict';
   var room = document.body.getAttribute('data-room'), page = document.body.getAttribute('data-page');
 
   if (page === 'edifying') {
-    var h = location.hash;
-    if (/^#(tr-[a-z-]+|edifying-room|tearing-room|talk-to-a-person)$/.test(h)) { location.replace('be-heard.html' + (h === '#tearing-room' ? '#edifying-room' : h)); return; }
+    var forward = function () {
+      var h = location.hash;
+      if (!/^#(tr-[a-z-]+|edifying-room|tearing-room|talk-to-a-person)$/.test(h)) return false;
+      location.replace('edifying-room.html' + (h === '#tearing-room' ? '#edifying-room' : h)); return true;
+    };
+    if (forward()) return;
+    window.addEventListener('hashchange', forward);
     var chipsBox = document.querySelector('.er-chips'), list = document.getElementById('erList'), count = document.getElementById('erCount');
     if (!chipsBox || !list) return;
     var chips = [].slice.call(chipsBox.querySelectorAll('.er-chip')), items = [].slice.call(list.children);

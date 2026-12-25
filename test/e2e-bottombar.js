@@ -36,13 +36,13 @@ let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PAS
   await p.tap('.bottombar a[data-bb-account]'); await p.waitForURL(/join\.html/); await settle();
   await is('Get updates', 'tap the third button (Get updates)', true);
   await p.goBack(); await settle(); await is('Clarity Desk', 'back from the third page', true);
-  for (const [path, label, cur] of [['/clarity-desk.html', 'Clarity Desk', true], ['/clarity-desk', 'Clarity Desk', true], ['/edifying-room.html', 'Edifying Room', true], ['/edifying-room', 'Edifying Room', true], ['/be-heard.html', 'Edifying Room', true], ['/be-heard.html#tr-team', 'Edifying Room', true], ['/read-the-becoming.html', 'Edifying Room', false], ['/join.html', 'Get updates', true], ['/about.html', 'Edifying Room', false]]) {
+  for (const [path, label, cur] of [['/clarity-desk.html', 'Clarity Desk', true], ['/clarity-desk', 'Clarity Desk', true], ['/edifying-room.html', 'Edifying Room', true], ['/edifying-room', 'Edifying Room', true], ['/edifying-room.html', 'Edifying Room', true], ['/edifying-room.html#tr-team', 'Edifying Room', true], ['/read-the-becoming.html', 'Edifying Room', false], ['/join.html', 'Get updates', true], ['/about.html', 'Edifying Room', false]]) {
     const q = await b.newPage({ viewport: { width: 390, height: 844 } }); await q.goto(srv.url + path); await q.waitForTimeout(1900);
     const s = await q.evaluate(() => { const on = [...document.querySelectorAll('.bottombar a.bb-primary')]; return { n: on.length, label: on[0] && on[0].textContent.trim(), cur: [...document.querySelectorAll('.bottombar a[aria-current]')].length }; });
     ok('opened directly: ' + path + ' → ' + label, s.n === 1 && s.label === label && (cur ? s.cur === 1 : s.cur === 0)); await q.close();
   }
   // Old links to the shared page still land in the right place.
-  for (const [from, to] of [['/support.html#clarity-desk', /clarity-desk\.html$/], ['/support.html#edifying-room', /be-heard\.html#edifying-room$/], ['/support.html', /be-heard\.html$/]]) {
+  for (const [from, to] of [['/support.html#clarity-desk', /clarity-desk\.html$/], ['/support.html#edifying-room', /edifying-room\.html#edifying-room$/], ['/support.html', /edifying-room\.html$/]]) {
     const q = await b.newPage({ viewport: { width: 390, height: 844 } }); await q.goto(srv.url + from); await q.waitForURL(to, { timeout: 5000 }).catch(() => {});
     ok('old link ' + from + ' forwards to ' + to.source.replace(/\\/g, ''), to.test(q.url())); await q.close();
   }

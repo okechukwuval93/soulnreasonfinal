@@ -4,7 +4,8 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const dev = require('./dev-server');
 const PUB = path.join(__dirname, '..', 'public');
-const PAGES = ['index', 'daily', 'clarity-desk', 'books', 'institution', 'about', 'join', 'space', 'edifying-room', 'be-heard', 'scriptures', 'legal'];
+const GUIDED = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tools', 'src', 'guidance.json'), 'utf8')).paths.map((p) => p.id));
+const PAGES = ['index', 'daily', 'clarity-desk', 'books', 'institution', 'about', 'join', 'space', 'library', 'edifying-room', 'scriptures', 'legal'];
 let pass = 0, fail = 0; const failed = [];
 const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++; failed.push(n); console.log('FAIL', n); } };
 
@@ -26,6 +27,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
       if (file === '' ) { if (frag && frag !== 'top' && !ids[p].has(frag)) broken.push(p + ' -> #' + frag); continue; }
       if (!fs.existsSync(path.join(PUB, file))) { broken.push(p + ' -> ' + file); continue; }
       const t = file.replace('.html', '');
+      if (frag && t === 'clarity-desk' && frag.startsWith('path-') && GUIDED.has(frag.slice(5))) continue;   // opened by script
       if (frag && ids[t] && !ids[t].has(frag) && frag !== 'top') broken.push(p + ' -> ' + u);
     }
   }
@@ -74,7 +76,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
     ok('mobile: Get support button stays visible in the header', m.sup <= 390 && m.burger === 'block');
     ok('mobile: no horizontal overflow', m.sw <= m.cw);
     await page.click('#menuToggle'); await page.waitForTimeout(500);
-    ok('mobile: menu lists the six groups, Explore the Movement and Get support', (await page.$$eval('#mobilePanel .mobile-panel-links > a, #mobilePanel .mobile-panel-links > details > summary', (as) => as.map((a) => a.textContent.trim()))).slice(0, 8).join() === 'Home,About,Philosophy,The Journal,Books & Publications,Academy,Explore the Movement,Get support');
+    ok('mobile: menu lists the six groups, Explore the Movement and the Edifying Room', (await page.$$eval('#mobilePanel .mobile-panel-links > a, #mobilePanel .mobile-panel-links > details > summary', (as) => as.map((a) => a.textContent.trim()))).slice(0, 8).join() === 'Home,About,Philosophy,The Journal,Books & Publications,Academy,Explore the Movement,Edifying Room: get support');
     await page.keyboard.press('Escape');
     await page.goto(srv.url + '/clarity-desk.html', { waitUntil: 'load' });
     ok('mobile bottom bar is present on inner pages too', (await page.$$('.bottombar a')).length === 3);
@@ -86,11 +88,11 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
     ok('"Find your path" scrolls to the path chooser', (await page.evaluate(() => location.hash)) === '#paths');
     await page.goto(srv.url + '/'); await page.click('#heroSecondary'); await page.waitForURL(/#subjects$/);
     ok('hero secondary action scrolls to the six subjects', await page.isVisible('#subjects'));
-    await page.goto(srv.url + '/'); await page.click('.hero-more a >> nth=1'); await page.waitForURL(/be-heard\.html#edifying-room/);
+    await page.goto(srv.url + '/'); await page.click('.hero-more a >> nth=1'); await page.waitForURL(/edifying-room\.html#edifying-room/);
     ok('"Enter the Edifying Room" (for someone carrying something heavy) lands on the request form in its private room', await page.isVisible('#edifying-room'));
     await page.goto(srv.url + '/'); await page.click('.nav-explore'); await page.waitForURL(/join\.html$/);
     ok('Explore the Movement opens the Join page', (await page.title()).startsWith('Join'));
-    await page.goto(srv.url + '/be-heard.html');
+    await page.goto(srv.url + '/edifying-room.html');
     ok('Edifying Room FAQ is collapsed and the care team follows the request form on the same page', !(await page.$eval('#tr-faq', (e) => e.open)) && (await page.evaluate(() => !!(document.getElementById('edifying-room').compareDocumentPosition(document.getElementById('tr-team')) & Node.DOCUMENT_POSITION_FOLLOWING))));
     await ctx.close(); }
 
@@ -113,8 +115,8 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
   // ---- search crosses pages
   { const ctx = await b.newContext({ viewport: { width: 1366, height: 768 } }); const page = await ctx.newPage();
     await page.goto(srv.url + '/'); await page.click('#navSearchToggle'); await page.fill('#navSearchInput', 'tearing'); await page.waitForTimeout(200);
-    ok('search result links to the right page', (await page.$eval('#navSearchResults a', (a) => a.getAttribute('href'))) === 'be-heard.html');
-    await page.keyboard.press('Enter'); await page.waitForURL(/be-heard\.html$/);
+    ok('search result links to the right page', (await page.$eval('#navSearchResults a', (a) => a.getAttribute('href'))) === 'edifying-room.html');
+    await page.keyboard.press('Enter'); await page.waitForURL(/edifying-room\.html$/);
     ok('search Enter navigates', true); await ctx.close(); }
 
 

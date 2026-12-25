@@ -3495,6 +3495,22 @@ dialog.tr-ask .btn{display:flex;width:100%;justify-content:center;margin:0 0 10p
 .news-lists--stack .news-opt small{display:block;font-size:14px;line-height:1.5;color:#F4E3E3;margin-top:3px}
 .newsletter .news-fine a{color:inherit;text-decoration:underline}
 
+/* The Edifying Room: what are you carrying? */
+.er2{margin:28px 0 34px}
+.er2-h{font-size:clamp(24px,4vw,32px);margin:0 0 8px}
+.er2-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;align-items:start;margin-top:18px}
+.er2-item{border:1px solid rgba(210,181,112,.35);border-radius:8px}
+.er2-item>summary{cursor:pointer;padding:15px 16px;font-size:16.5px;list-style:none}
+.er2-item>summary::-webkit-details-marker{display:none}
+.er2-item[open]{grid-column:1/-1;background:rgba(248,246,242,.04);border-color:var(--gold)}
+.er2-item[open]>summary{color:var(--gold)}
+.er2-in{padding:0 16px 18px;max-width:640px}
+.er2-k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:18px 0 6px}
+.er2 blockquote{margin:0;font-size:19px;line-height:1.6;font-family:var(--serif)}
+.er2 blockquote cite{display:block;font-size:14px;font-style:normal;margin-top:6px;opacity:.8}
+.er2-go{display:flex;flex-wrap:wrap;gap:10px}
+.er2-other{margin-top:16px}
+
 /* ==========================================================================
    SOUL & REASON — typographic identity and colour clarity (final layer)
    Display: Cormorant Garamond · Reading/interface: Manrope · Detail: JetBrains Mono
@@ -3778,6 +3794,13 @@ h3,.wh-card h3,.ah-card h3,.bk-mini h3{font-weight:700}
 /* The desk has its own look: sans headings on its slate background. */
 .dk .ch,.dk .ch-sec{background:transparent}
 .dk .ch h1,.dk .ch-sec h2,.dk .ch-book h3{font-family:var(--body);font-weight:600;letter-spacing:-.02em}
+
+.ch-bookhit h4{margin:0 0 8px;font-size:18px;color:var(--gold)}
+.ch-bookhit .ch-src{display:block;margin-top:14px}
+.ch-bookhit p{line-height:1.75}
+.ch-answer{border:1px solid var(--gold-soft);border-radius:4px;padding:18px;margin:0 0 22px}
+.ch-answer p{line-height:1.75}
+.ch-cites{font-size:14px;padding-left:20px}
 
 /* ===== Two departments, one institution =====================================================================
    The Edifying Room (data-room="edifying"): a reading room. Warm paper, serif display type, roman-numeral sections,

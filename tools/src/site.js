@@ -36,10 +36,10 @@
   // everything lives on this one page. Add an entry here whenever a new
   // section/anchor is added to the site.
   const SEARCH_INDEX = [
-    { title: 'The Edifying Room', url: 'edifying-room.html', desc: 'The library: essays, reflections and series across the six disciplines, and a private room to be heard.', tags: 'edifying room library read essays reflections philosophy psychology study' },
-    { title: 'Be heard: the private room', url: 'be-heard.html', desc: 'Write privately to the Soul and Reason receiving team. A real person reads it.', tags: 'edifying room private room tearing support prayer pain grief heal talk counsellor counselor' },
+    { title: 'The Reading Room', url: 'library.html', desc: 'The library: essays, reflections and series across the six disciplines.', tags: 'edifying room library read essays reflections philosophy psychology study' },
+    { title: 'The Edifying Room: be heard', url: 'edifying-room.html', desc: 'Write privately to the Soul and Reason receiving team. A real person reads it.', tags: 'edifying room private room tearing support prayer pain grief heal talk counsellor counselor' },
     { title: 'Clarity Desk', url: 'clarity-desk.html', desc: 'Where questions meet understanding: guided paths and an AI thinking partner to reason a question through.', tags: 'ai chat clarity desk question inquiry idea plan decision assistant thinking' },
-    { title: 'Talk to a person', url: 'be-heard.html#talk-to-a-person', desc: 'WhatsApp or email, read by a real person.', tags: 'contact whatsapp email person help reach' },
+    { title: 'Talk to a person', url: 'edifying-room.html#talk-to-a-person', desc: 'WhatsApp or email, read by a real person.', tags: 'contact whatsapp email person help reach' },
     { title: 'Y.O.U. \u2014 the book', url: 'books.html#book', desc: 'Okechukwu Valentine\u2019s book on identity, purpose, and potential, with a free sample.', tags: 'book you buy purchase read sample identity purpose potential' },
     { title: 'The Word: a reading for every day', url: 'the-word.html', desc: 'One reading a day from 2027 into 2029: scripture, reflection, practical response and prayer. Twelve monthly volumes, each with its own theme.', tags: 'Daily reading' },
     { title: 'The Word, January 2027: The Nature of God', url: 'the-word-january.html', desc: 'One reading a day for January 2027. January 2027 opens the three-year journey of THE WORD. Its 31 readings examine the nature of God and the.', tags: 'Daily reading' },
@@ -534,6 +534,8 @@
 })();
 
 /* The Edifying Room's old address (#tearing-room) still works */
+// Old links to the library's sections now that the Edifying Room is the counselling room.
+(function(){ var go = function(){ if (/edifying-room(\.html)?$/.test(location.pathname) && /^#er-/.test(location.hash)) location.replace('library.html' + location.hash); else if (/edifying-room(\.html)?$/.test(location.pathname) && location.hash === '#tearing-room') location.replace(location.pathname + location.search + '#edifying-room'); }; go(); window.addEventListener('hashchange', go); })();
 (function(){ if (location.hash === '#tearing-room') { try { history.replaceState(null, '', location.pathname + location.search + '#edifying-room'); } catch (e) {} var t = document.getElementById('edifying-room'); if (t && t.scrollIntoView) t.scrollIntoView(); } })();
 
 /* Section links (#tr-team, #clarity-desk ...): the browser jumps before the announcement bar, images and the desk have settled,

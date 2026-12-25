@@ -56,3 +56,10 @@
 /* The desk has its own look: sans headings on its slate background. */
 .dk .ch,.dk .ch-sec{background:transparent}
 .dk .ch h1,.dk .ch-sec h2,.dk .ch-book h3{font-family:var(--body);font-weight:600;letter-spacing:-.02em}
+
+.ch-bookhit h4{margin:0 0 8px;font-size:18px;color:var(--gold)}
+.ch-bookhit .ch-src{display:block;margin-top:14px}
+.ch-bookhit p{line-height:1.75}
+.ch-answer{border:1px solid var(--gold-soft);border-radius:4px;padding:18px;margin:0 0 22px}
+.ch-answer p{line-height:1.75}
+.ch-cites{font-size:14px;padding-left:20px}

@@ -16,9 +16,9 @@
     box.appendChild(el('span', 'gd-badge', 'Curated guidance from Soul and Reason'));
     var p = el('p', null, 'The guided paths could not open. Please reload the page. You can still ');
     p.setAttribute('role', 'alert'); p.style.marginTop = '14px';
-    p.appendChild(link('be-heard.html#edifying-room', 'write to a real person in the Edifying Room'));
+    p.appendChild(link('edifying-room.html#edifying-room', 'write to a real person in the Edifying Room'));
     p.appendChild(document.createTextNode(', or '));
-    p.appendChild(link('be-heard.html#talk-to-a-person', 'reach the team directly'));
+    p.appendChild(link('edifying-room.html#talk-to-a-person', 'reach the team directly'));
     p.appendChild(document.createTextNode('.'));
     box.appendChild(p);
   }
@@ -164,8 +164,8 @@
     }
     var more = el('p', 'gd-sub'); more.style.marginTop = '18px';
     more.appendChild(document.createTextNode('Prefer another way? '));
-    more.appendChild(link('be-heard.html#talk-to-a-person', 'Reach us directly')); more.appendChild(document.createTextNode(' by WhatsApp or email, or use the '));
-    more.appendChild(link('be-heard.html#edifying-room', 'Edifying Room')); more.appendChild(document.createTextNode('.'));
+    more.appendChild(link('edifying-room.html#talk-to-a-person', 'Reach us directly')); more.appendChild(document.createTextNode(' by WhatsApp or email, or use the '));
+    more.appendChild(link('edifying-room.html#edifying-room', 'Edifying Room')); more.appendChild(document.createTextNode('.'));
     box.appendChild(more);
     if (!window.SRSpeak) nav([['Back', leaveHuman]]);
   }
@@ -310,8 +310,8 @@
     box.appendChild(heading('Before anything else'));
     box.appendChild(crisisBlock(st.crisis));
     var p = el('p', null, 'When you are ready, you can '); p.style.marginTop = '16px';
-    p.appendChild(link('be-heard.html#edifying-room', 'write to a real person in the Edifying Room')); p.appendChild(document.createTextNode(' or '));
-    p.appendChild(link('be-heard.html#talk-to-a-person', 'reach the team directly')); p.appendChild(document.createTextNode('.'));
+    p.appendChild(link('edifying-room.html#edifying-room', 'write to a real person in the Edifying Room')); p.appendChild(document.createTextNode(' or '));
+    p.appendChild(link('edifying-room.html#talk-to-a-person', 'reach the team directly')); p.appendChild(document.createTextNode('.'));
     box.appendChild(p);
     nav([['Return to the path', function(){ st.crisis = null; st.step = 2; render(true); }], ['Speak to someone', function(){ st.crisis = null; speak(x.id); }, 'cd-btn'], ['Start over and clear', clearAll]]);
   }
@@ -497,8 +497,8 @@
     box.appendChild(heading('Before anything else'));
     box.appendChild(crisisBlock(st.crisis));
     var p = el('p', null, 'When you are ready, you can '); p.style.marginTop = '16px';
-    p.appendChild(link('be-heard.html#edifying-room', 'write to a real person in the Edifying Room')); p.appendChild(document.createTextNode(' or '));
-    p.appendChild(link('be-heard.html#talk-to-a-person', 'reach the team directly')); p.appendChild(document.createTextNode('.'));
+    p.appendChild(link('edifying-room.html#edifying-room', 'write to a real person in the Edifying Room')); p.appendChild(document.createTextNode(' or '));
+    p.appendChild(link('edifying-room.html#talk-to-a-person', 'reach the team directly')); p.appendChild(document.createTextNode('.'));
     box.appendChild(p);
     nav([['Go back', function(){ st.crisis = null; go(st.back || 'home'); }], ['Speak to someone', function(){ st.crisis = null; speak(null); }, 'cd-btn'], ['Start over and clear', clearAll]]);
   }
