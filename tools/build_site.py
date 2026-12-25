@@ -1001,18 +1001,23 @@ def build_home():
   </div>
 </section>
 '''
+    paths = json.load(open(os.path.join(SRC, 'guidance.json'), encoding='utf-8'))['paths']
+    first = ['overwhelm', 'hurt', 'weary', 'far-from-god', 'decision', 'relationships', 'purpose', 'meaning']
+    assert set(first) <= {x['id'] for x in paths}
+    chip = lambda x: '<li><a href="edifying-room.html#carry-%s">%s</a></li>' % (x['id'], _hh.escape(x['title']))
+    by_id = {x['id']: x for x in paths}
+    chips = ''.join(chip(by_id[i]) for i in first)
+    rest = [chip(x) for x in paths if x['id'] not in first]
     hub = '''<section class="belong tight" id="support-hub" style="background:var(--navy-raised);">
   <div class="wrap">
     <div class="section-head reveal">
       <div class="eyebrow">THE EDIFYING ROOM</div>
-      <h2>If you are carrying something, start here.</h2>
-      <p class="lede">A spiritual and mental support space to help renew your mind and keep your soul right again. Choose the kind of help that fits tonight.</p>
+      <h2>What are you carrying?</h2>
+      <p class="lede">Choose the nearest one. You will get a verse to stand on, a question, one step, and a way to reach a person. Choosing sends nothing to anyone.</p>
     </div>
-    <div class="hub reveal">
-      <div class="hub-card human"><div class="k">A real person</div><h3>Be heard</h3><p>Write privately. A member of the Soul and Reason team reads it personally &mdash; no bot, no queue. One line is enough.</p><a class="go" href="edifying-room.html#edifying-room">Write to the team</a></div>
-      <div class="hub-card"><div class="k">Guided and curated</div><h3>Clarity Desk</h3><p>Bring one situation. A guided path asks the questions that matter and gives Scripture and practical next steps you can copy and keep.</p><a class="go" href="clarity-desk.html">Open the Clarity Desk</a></div>
-      <div class="hub-card"><div class="k">Talk now</div><h3>Reach us directly</h3><p>WhatsApp is usually the fastest way to reach someone. Email works too. Every message is read by a person.</p><a class="go" href="edifying-room.html#talk-to-a-person">Contact options</a></div>
-    </div>
+    <ul class="carry-chips reveal">@@CHIPS@@</ul>
+    <details class="carry-more reveal"><summary>@@N@@ more</summary><ul class="carry-chips">@@REST@@</ul></details>
+    <p class="carry-own reveal">None of these? <a href="edifying-room.html#edifying-room">Say it in your own words to the team</a>, or <a href="clarity-desk.html">search the books at the Clarity Desk</a>.</p>
     <div class="reach-strip reveal" id="reach-strip"><div><div class="k">Prefer to message a counsellor directly?</div><p>One message is enough. It opens with a short hello already written for you.</p></div>
       <div class="reach-btns"><a class="btn btn-primary" href="%(wa)s" target="_blank" rel="noopener">WhatsApp a counsellor</a><a class="btn btn-ghost" href="%(em)s">Email a counsellor</a><a class="link" href="edifying-room.html#tr-team">Meet the counsellors</a></div></div>
     <p class="crisis-note reveal"><strong>In danger or crisis right now?</strong> Please contact your local emergency services or a crisis line first. Our inbox is not monitored in real time, and the Clarity Desk offers guided reflection, not emergency help.</p>
@@ -1037,7 +1042,7 @@ def build_home():
   </div>
 </section>
 '''
-    hub = hub % REACH
+    hub = (hub % REACH).replace('@@CHIPS@@', chips).replace('@@REST@@', ''.join(rest)).replace('@@N@@', str(len(rest)))
     closing = '''<section class="sec-closing" id="about-strip" aria-labelledby="cl-h">
   <div class="wrap">
     <p class="cl-eyebrow reveal">WHERE THE MIND MEETS THE SOUL</p>
@@ -1060,7 +1065,7 @@ def build_home():
   </div>
 </section>
 '''
-    body = hero + DIV + H100.foundation() + DIV.join(['', living_section(), RESUME, today_section(True), build_subjects_home(), books, hub, more, closing]) + REACH_SHEET + '</main>\n'
+    body = hero + DIV + H100.foundation() + DIV.join(['', hub, living_section(), RESUME, today_section(True), build_subjects_home(), books, more, closing]) + REACH_SHEET + '</main>\n'
 
     body = body.replace('@@HV100@@', H100.hero_verse())
     return body.replace('@@PILLARS@@', ''.join('<a href="subject-%s.html">%s</a>' % (v, k) for k, v in SUBJ_FOR_NAME.items()))

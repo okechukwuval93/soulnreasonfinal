@@ -623,3 +623,6 @@
   var h0 = location.hash.slice(1); if (h0 && sectionsHere(pageOf(location.pathname)).indexOf(h0) >= 0) { forced = h0; forcedUntil = Date.now() + 2500; }
   sync();
 })();
+
+// A link such as edifying-room.html#carry-hurt opens that card.
+(function(){ var open = function(){ if (!/^#carry-[a-z-]+$/.test(location.hash)) return; var d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({ block: 'start' }); } }; open(); window.addEventListener('hashchange', open); })();

@@ -3511,6 +3511,18 @@ dialog.tr-ask .btn{display:flex;width:100%;justify-content:center;margin:0 0 10p
 .er2-go{display:flex;flex-wrap:wrap;gap:10px}
 .er2-other{margin-top:16px}
 
+/* Home: "What are you carrying?" */
+.carry-chips{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.carry-chips a{display:flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid rgba(210,181,112,.38);border-radius:999px;font-family:var(--serif);font-size:18px;line-height:1.25;color:var(--ivory);text-decoration:none}
+.carry-chips a:hover,.carry-chips a:focus-visible{border-color:var(--gold);background:rgba(210,181,112,.1)}
+.carry-own{text-align:center;margin:0 0 28px;color:#D9D5CC}
+.carry-own a{color:var(--gold);text-decoration:underline}
+@media (max-width:600px){#subjects .sj-grid{grid-template-columns:1fr 1fr;gap:10px}#subjects .sj-card{padding:16px 14px;gap:6px}#subjects .sj-card h3{font-size:19px}#subjects .sj-card .sj-q{display:none}#subjects .sj-card .go{display:none}}
+.carry-more{text-align:center;margin:0 0 18px}
+.carry-more summary{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.carry-more ul{margin-top:12px}
+@media (max-width:600px){.carry-chips{gap:8px}.carry-chips a{font-size:16.5px;padding:6px 14px}}
+
 /* ==========================================================================
    SOUL & REASON — typographic identity and colour clarity (final layer)
    Display: Cormorant Garamond · Reading/interface: Manrope · Detail: JetBrains Mono
