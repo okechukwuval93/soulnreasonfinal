@@ -75,3 +75,13 @@ test('needs the key, a subject, and an https link; a test goes to one address on
   assert.strictEqual(t.calls[0][0].subject, '[Test] Hello');
   await t.close();
 });
+
+test('the Christmas email can carry the picture and, when asked, reach the daily-reading people too', async () => {
+  const t = await rig(PEOPLE);
+  const r = await t.api({ ...MSG, picture: 'christmas', everyone: '1' });
+  assert.strictEqual(r.json.status, 'sent', JSON.stringify(r.json));
+  assert.deepStrictEqual(t.sentTo(), ['a@x.com', 'b@x.com', 'c@x.com', 'd@x.com']);
+  assert.ok(t.calls[0][0].html.includes('src="https://www.soulandreason.org/assets/img/christmas-2026.jpg"'));
+  assert.strictEqual((await t.api({ ...MSG, id: 'abcdef0123456780', picture: 'nope' })).status, 400);
+  await t.close();
+});

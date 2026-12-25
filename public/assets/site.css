@@ -4026,3 +4026,25 @@ main>.er-trail{background:var(--navy-deep);padding-top:clamp(120px,14vw,150px);p
 .subnav a{font-family:var(--font-body);text-transform:none;letter-spacing:.01em;font-size:14px;font-weight:600}
 .er2-list .er2-item>summary{font-size:19px !important}
 .dk .eyebrow{font-family:var(--font-display);font-size:1.2rem;letter-spacing:.01em}
+
+/* Christmas 2026 (hidden by script after 6:00 pm Lagos on 31 December) */
+.xmas{background:radial-gradient(90% 80% at 30% 30%,#4A0F1B 0%,#1A0A1C 55%,#070D1E 100%);color:var(--ivory);padding:100px 20px 48px;scroll-margin-top:0}
+.xmas[hidden]{display:none}
+.xmas-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:56px;align-items:center}
+.xmas-card{display:block;width:100%;height:auto;background:#fff;border:1px solid rgba(235,213,150,.6);border-radius:4px;box-shadow:0 34px 70px -30px rgba(0,0,0,.85)}
+.xmas h2{font-family:var(--serif,"Cormorant Garamond",Georgia,serif);font-size:clamp(30px,3.6vw,46px);line-height:1.12;margin:0 0 16px;color:var(--ivory)}
+.xmas p{margin:0;max-width:42ch;line-height:1.7;color:#E4DCCB}
+.xmas-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
+.xmas-save{color:var(--gold-bright,#EBD596);text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+.xmas .xmas-said{font-size:14px;margin-top:12px}
+body.has-banner .xmas{padding-top:140px}
+@media (max-width:820px){
+  .xmas{padding:84px 14px 40px;text-align:center}
+  .xmas-in{grid-template-columns:1fr;gap:24px;max-width:560px}
+  .xmas h2{font-size:28px}
+  .xmas p{margin:0 auto}
+  .xmas-ctas{justify-content:center;margin-top:20px}
+}
+.latest-bar.is-xmas{background:#6E1220}
+.latest-bar.is-xmas .lb-dot{background:var(--gold-bright,#EBD596)}
+@media (max-width:700px){.latest-bar.is-xmas .lb-link::after{content:"Open \2192"}}

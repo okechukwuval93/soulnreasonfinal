@@ -328,6 +328,36 @@
   }
 
 
+  // Christmas 2026: everything seasonal switches itself off at 6:00 pm Lagos time on 31 December.
+  var XMAS_END = Date.parse('2026-12-31T18:00:00+01:00'), XMAS_ON = Date.now() < XMAS_END;
+  (function(){
+    if (!XMAS_ON) return;
+    var sec = document.getElementById('christmas'), bar = document.getElementById('latestBar'), key = 'sr-xmas-2026';
+    function layout(){ try { document.dispatchEvent(new Event('sr:layout')); } catch (e) {} }
+    function drop(){ if (bar && bar.classList.contains('is-xmas')) { bar.hidden = true; document.body.classList.remove('has-banner'); layout(); } }
+    setTimeout(function(){ if (sec) sec.hidden = true; drop(); }, XMAS_END - Date.now());
+    // Away from the homepage, a slim bar points to the greeting.
+    var closed = false; try { closed = localStorage.getItem(key) === 'closed'; } catch (e) {}
+    if (bar && !sec && !closed) {
+      var ll = document.getElementById('latestLink'); ll.href = 'index.html#christmas'; ll.removeAttribute('target'); ll.removeAttribute('rel');
+      document.getElementById('latestLabel').textContent = 'Merry Christmas';
+      document.getElementById('latestText').textContent = 'A greeting from Soul and Reason';
+      ll.querySelector('.lb-go').textContent = 'Open \u2192';
+      bar.classList.add('is-xmas'); bar.hidden = false; document.body.classList.add('has-banner'); layout();
+      document.getElementById('latestClose').addEventListener('click', function(){ drop(); try { localStorage.setItem(key, 'closed'); } catch (e) {} });
+    }
+    if (!sec) return;
+    if (location.hash === '#christmas') sec.scrollIntoView();
+    var btn = document.getElementById('xmasShare'), said = document.getElementById('xmasSaid'), file = null;
+    var text = 'Merry Christmas from Soul and Reason. https://www.soulandreason.org';
+    if (window.File && window.fetch) fetch('assets/img/christmas-2026.jpg').then(function(r){ return r.ok ? r.blob() : null; }).then(function(b){ if (b) file = new File([b], 'merry-christmas-soul-and-reason.jpg', { type: 'image/jpeg' }); }).catch(function(){});
+    btn.addEventListener('click', function(){
+      var data = file && navigator.canShare && navigator.canShare({ files: [file] }) ? { files: [file], text: text } : { text: text };
+      if (navigator.share) { navigator.share(data).catch(function(e){ if (e && e.name !== 'AbortError') said.textContent = 'Sharing did not open. Save the picture and send it from your phone.'; }); return; }
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    });
+  })();
+
   // "New carousel on TikTok" notice. The owner edits assets/latest.json when a new carousel is posted.
   // Nothing here talks to TikTok; it only reads our own file, so it can never show something that was not set.
   (function(){
@@ -347,7 +377,7 @@
         document.getElementById('latestCardTitle').textContent = label;
         document.getElementById('latestCardText').textContent = text;
       }
-      if (dismissed) return;
+      if (dismissed || XMAS_ON) return;
       var ll = document.getElementById('latestLink'); ll.href = url;
       if (local) { ll.removeAttribute('target'); ll.removeAttribute('rel'); var go = ll.querySelector('.lb-go'); if (go) go.textContent = 'Read \u2192'; }
       document.getElementById('latestLabel').textContent = label;

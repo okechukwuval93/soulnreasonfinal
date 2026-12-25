@@ -962,7 +962,22 @@ def sec_insights():
 RESUME = '<section class="resume" id="resumeSlot" aria-label="Continue where you left off" hidden><div class="wrap"><p><span class="rs-k">Continue where you left off</span><a class="rs-t-a" href="the-word.html"><span class="rs-t"></span> &rarr;</a><button type="button" class="rs-x" aria-label="Forget my place">&times;</button></p></div></section>'
 
 def build_home():
-    hero = '''<main id="main"><section class="hero" id="top" tabindex="-1">
+    hero = '''<main id="main"><section class="xmas" id="christmas" aria-labelledby="xmas-h" hidden>
+  <div class="xmas-in">
+    <img class="xmas-card" src="assets/img/christmas-2026.jpg" width="1200" height="1200" decoding="async" alt="Merry Christmas from Soul and Reason. &ldquo;Christmas is not merely the celebration of a birth; it is the revelation of divine love, the intersection of eternity and time, and the profound declaration that humanity was worth heaven&rsquo;s pursuit.&rdquo;">
+    <div class="xmas-copy">
+      <h2 id="xmas-h">A blessed Christmas to you and your household</h2>
+      <p>Pass the greeting on to someone who needs to hear that they were worth pursuing.</p>
+      <div class="xmas-ctas">
+        <button type="button" class="btn btn-primary" id="xmasShare">Share this greeting</button>
+        <a class="xmas-save" href="assets/img/christmas-2026.jpg" download="Merry Christmas from Soul and Reason.jpg">Save the picture</a>
+      </div>
+      <p class="xmas-said" id="xmasSaid" role="status"></p>
+    </div>
+  </div>
+</section>
+<script>if(Date.now()<Date.parse(\'2026-12-31T18:00:00+01:00\'))document.getElementById(\'christmas\').hidden=false;</script>
+<section class="hero" id="top" tabindex="-1">
   <div class="threshold" id="threshold" aria-hidden="true"><div class="th-light"></div><div class="th-css"><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas></canvas></div>
   <div class="hero-content">
     <h1 class="hero-title">Where the Mind<br>Meets the <span class="accent">Soul</span></h1>

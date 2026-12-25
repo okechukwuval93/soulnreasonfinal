@@ -10,7 +10,7 @@
     requests: 'People who asked the Edifying Room or the Clarity Desk for a conversation. Confidential: reply from a private device and share only with the receiving team.',
     testimonies: 'Nothing here is public. To publish one, check with the sender where needed, copy its entry into tools/src/testimonies.json and rebuild the site.',
     subscribers: 'Email addresses signed up through the site, and what each one asked to receive.',
-    send: 'Write a message and send it to everyone who chose news or the letter. People who only get The Word are not included.',
+    send: 'Write a message and send it to everyone who chose news or the letter. People who only get The Word are not included, unless you tick the box for the Christmas greeting.',
     accounts: 'Everyone with an account. Change roles, approve counsellors, suspend or close accounts, and sign people out. Reflections and progress are private and never shown here.',
     audit: 'Who did what with accounts and requests, newest first. Content, passwords and messages are never recorded.',
     feedback: 'Ratings and comments left on the Clarity Desk. Conversations are never stored.',
@@ -480,20 +480,41 @@
       box.appendChild(tField('Message', f.message, 'mlMessage', 'Plain words. Leave a blank line between paragraphs. Links starting with https:// become clickable. The unsubscribe links are added for you.'));
       box.appendChild(tField('Button words (optional)', f.linkLabel, 'mlLabel'));
       box.appendChild(tField('Button link (optional)', f.linkUrl, 'mlUrl'));
-      var words = function (action, extra) { var b = { action: action }; Object.keys(f).forEach(function (k) { b[k] = f[k].value; }); for (var k in extra) b[k] = extra[k]; return b; };
+      var tick = function (key, label) {
+        var l = el('label', 'adm-fine'), c = tInput('checkbox'); c.className = ''; c.checked = !!draft[key]; l.appendChild(c); l.appendChild(document.createTextNode(' ' + label));
+        c.addEventListener('change', function () { draft[key] = c.checked ? (key === 'picture' ? 'christmas' : '1') : ''; delete draft.id; keepDraft(); count(); });
+        var row = el('div', 'adm-tfield'); row.appendChild(l); box.appendChild(row); return c;
+      };
+      var count = function () {
+        var t = draft.everyone ? j.everyone : j.audience; n = t; people = t + (t === 1 ? ' person' : ' people');
+        if (go) { go.textContent = '2. Send to ' + people; go.disabled = !t || !!j.setup.length; ch.firstChild.textContent = 'Write to ' + people; }
+      };
+      var go;
+      if (Date.now() < Date.parse('2026-12-31T18:00:00+01:00')) {
+        tick('picture', 'Put the Christmas picture at the top of the email');
+        tick('everyone', 'Also send to people who only asked for The Word (' + j.everyone + ' in all)');
+        box.insertBefore(btn('Fill in the Christmas greeting', 'adm-b-ghost', function () {
+          var site = 'https://www.soulandreason.org';
+          draft = { subject: 'Merry Christmas from Soul and Reason',
+            message: 'Dear friend,\n\nMerry Christmas.\n\n“Christmas is not merely the celebration of a birth; it is the revelation of divine love, the intersection of eternity and time, and the profound declaration that humanity was worth heaven’s pursuit.”\n\nMay you know this season that you are loved and worth pursuing. We wish you and your household joy and peace.\n\nSoul and Reason',
+            linkLabel: 'Visit Soul and Reason', linkUrl: site + '/#christmas', picture: 'christmas', everyone: '1' };
+          keepDraft(); sendView();
+        }), box.firstChild);
+      }
+      var words = function (action, extra) { var b = { action: action, picture: draft.picture || '', everyone: draft.everyone || '' }; Object.keys(f).forEach(function (k) { b[k] = f[k].value; }); for (var k in extra) b[k] = extra[k]; return b; };
       var to = tInput('email', { autocomplete: 'email', placeholder: 'you@example.com' });
       box.appendChild(tField('1. Send yourself a test first', to, 'mlTo'));
       var test = btn('Send test', 'adm-b-ghost', function (b) {
         b.disabled = true; tSay(say, 'Sending a test…');
         api(words('mail_test', { to: to.value })).then(function (r) { if (!stillIn(r)) return; b.disabled = false; tSay(say, r.ok ? 'Test sent to ' + to.value.trim() + '. Read it before you send to everyone.' : why(r), !r.ok); });
       });
-      var go = btn('2. Send to ' + people, 'adm-b-primary', function (b) {
+      go = btn('2. Send to ' + people, 'adm-b-primary', function (b) {
         if (!f.subject.value.trim() || !f.message.value.trim()) { tSay(say, 'Write a subject and a message first.', true); return; }
         if (!window.confirm('Send “' + f.subject.value.trim() + '” to ' + people + ' now? A sent email cannot be taken back.')) return;
         if (!draft.id) { draft.id = newId(); keepDraft(); }
         b.disabled = test.disabled = true; carry(words('mail_send', { id: draft.id }), say, function () { b.disabled = test.disabled = false; });
       });
-      go.disabled = !n || !!j.setup.length; test.disabled = !!j.setup.length;
+      count(); test.disabled = !!j.setup.length;
       box.appendChild(test); box.appendChild(document.createTextNode(' ')); box.appendChild(go);
       var say = tReply(box); if (note) tSay(say, note.text, note.bad);
       body.appendChild(card);

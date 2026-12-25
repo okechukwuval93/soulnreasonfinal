@@ -12,7 +12,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
 (async () => {
   process.env.ANTHROPIC_API_KEY = ''; process.env.UPSTASH_REDIS_REST_URL = '';
   const srv = await dev.start(); const b = await chromium.launch();
-  { const _nc = b.newContext.bind(b); b.newContext = async (o) => { const c = await _nc(o); await c.addInitScript(() => { if (!window.__introTest) try { sessionStorage.setItem('sr_intro','1'); } catch (e) {} }); return c; }; }
+  { const _nc = b.newContext.bind(b); b.newContext = async (o) => { const c = await _nc(o); await c.addInitScript(() => { const pd = Date.parse; Date.parse = (s) => (s === '2026-12-31T18:00:00+01:00' ? 0 : pd(s)); /* the Christmas greeting is tested in e2e-christmas.js */ if (!window.__introTest) try { sessionStorage.setItem('sr_intro','1'); } catch (e) {} }); return c; }; }
 
 
   // ---- static checks on the files
