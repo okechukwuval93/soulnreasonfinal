@@ -4,12 +4,13 @@
   'use strict';
   var root = document.getElementById('admin'); if (!root) return;
   var STORE = 'sr_admin', IDLE_MS = 20 * 60000, key = '', via = '', me = '', kind = 'overview', items = [], next = null, counts = {}, hideHandled = true, turn = 0, idle = null, team = [], setup = {}, canDecrypt = true;
-  var TABS = [['overview', 'Overview'], ['requests', 'Requests'], ['testimonies', 'Testimonies'], ['accounts', 'Accounts'], ['subscribers', 'Subscribers'], ['feedback', 'Feedback'], ['treasury', 'Treasury'], ['campaigns', 'Campaigns'], ['audit', 'Audit log']];
+  var TABS = [['overview', 'Overview'], ['requests', 'Requests'], ['testimonies', 'Testimonies'], ['accounts', 'Accounts'], ['subscribers', 'Subscribers'], ['send', 'Send email'], ['feedback', 'Feedback'], ['treasury', 'Treasury'], ['campaigns', 'Campaigns'], ['audit', 'Audit log']];
   var ABOUT = {
     overview: 'What needs your attention across the site, and what is switched on.',
     requests: 'People who asked the Edifying Room or the Clarity Desk for a conversation. Confidential: reply from a private device and share only with the receiving team.',
     testimonies: 'Nothing here is public. To publish one, check with the sender where needed, copy its entry into tools/src/testimonies.json and rebuild the site.',
     subscribers: 'Email addresses signed up through the site, and what each one asked to receive.',
+    send: 'Write a message and send it to everyone who chose news or the letter. People who only get The Word are not included.',
     accounts: 'Everyone with an account. Change roles, approve counsellors, suspend or close accounts, and sign people out. Reflections and progress are private and never shown here.',
     audit: 'Who did what with accounts and requests, newest first. Content, passwords and messages are never recorded.',
     feedback: 'Ratings and comments left on the Clarity Desk. Conversations are never stored.',
@@ -131,6 +132,7 @@
     if (kind === 'audit') return auditView(fresh);
     if (kind === 'treasury') { if (fresh) TV.sum = null; return treasuryView(); }
     if (kind === 'campaigns') return campaignsView();
+    if (kind === 'send') return sendView();
     var mine = ++turn, asked = kind;
     if (asked === 'overview') { items = []; next = null; overview(); if (!canDecrypt) return Promise.resolve(); asked = 'requests'; }
     if (fresh && kind !== 'overview') { items = []; next = null; draw('Loading…'); }
@@ -424,7 +426,7 @@
     card.appendChild(acts); card.appendChild(note);
     return card;
   }
-  var AUDIT = { campaign_test_sent: 'sent a campaign test email', campaign_send_resumed: 'sent the campaign email to those waiting', register: 'created an account', verify_email: 'confirmed their email', password_reset: 'reset their password', password_change: 'changed their password', email_change: 'changed their email',
+  var AUDIT = { mail_test_sent: 'sent a test of a news email', mail_sent: 'sent a news email', campaign_test_sent: 'sent a campaign test email', campaign_send_resumed: 'sent the campaign email to those waiting', register: 'created an account', verify_email: 'confirmed their email', password_reset: 'reset their password', password_change: 'changed their password', email_change: 'changed their email',
     sign_out_everywhere: 'signed out everywhere', sign_out_others: 'signed out other devices', account_delete: 'deleted their account', counsellor_apply: 'asked to join the care team',
     role: 'changed the role of', status: 'changed the status of', revoke_sessions: 'signed out every device of', application_declined: 'declined the application of',
     marked_handled: 'marked as handled', marked_open: 'marked as not handled', assigned: 'assigned', unassigned: 'unassigned', deleted: 'deleted', subscriber_removed: 'removed a subscriber', request_handled: 'answered' };
@@ -448,6 +450,77 @@
       });
       t.appendChild(tb); wrap.appendChild(t); p.appendChild(wrap);
       if (next != null) p.appendChild(btn('Load more', 'adm-b-ghost adm-more', function (b) { b.disabled = true; auditView(false); }));
+    });
+  }
+
+  /* ---------- send email: write to the news list (lib/broadcast.js) ---------- */
+  var DRAFT_KEY = 'sr-admin-draft', draft = {};
+  try { draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY)) || {}; } catch (e) {}
+  function keepDraft() { try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch (e) {} }
+  function newId() { var a = new Uint8Array(12); window.crypto.getRandomValues(a); return [].map.call(a, function (n) { return (n < 16 ? '0' : '') + n.toString(16); }).join(''); }
+  function sendView(note) {
+    var p = document.getElementById('admPanel'); if (!p) return; var mine = ++turn;
+    p.textContent = '';
+    var head = el('div', 'adm-head'), h = el('h1', 'adm-h', 'Send email'); h.id = 'admH'; head.appendChild(h);
+    head.appendChild(el('p', 'adm-muted', ABOUT.send)); p.appendChild(head);
+    if (focusHead) { focusHead = false; h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    var body = el('div', 'adm-tbody'); p.appendChild(body); body.appendChild(el('p', 'adm-status', 'Loading…'));
+    return api({ action: 'mail_summary' }).then(function (j) {
+      if (mine !== turn || !stillIn(j)) return; body.textContent = '';
+      if (!j.ok) { body.appendChild(el('p', 'adm-err', why(j))); return; }
+      var n = j.audience, people = n + (n === 1 ? ' person' : ' people');
+      if (j.setup.length) body.appendChild(el('p', 'adm-err', 'Nothing can be sent yet. Set these in Netlify, then redeploy: ' + j.setup.join(', ') + '.'));
+      var card = el('div', 'adm-panel'), ch = el('div', 'adm-panel-head'); ch.appendChild(el('h2', 'adm-panel-h', 'Write to ' + people)); card.appendChild(ch);
+      var box = el('div', 'adm-panel-body'); card.appendChild(box);
+      var f = { subject: tInput('text', { maxlength: 150 }), message: tInput('textarea', { maxlength: 4000, rows: 10 }),
+        linkLabel: tInput('text', { maxlength: 40, placeholder: 'Read it now' }), linkUrl: tInput('url', { maxlength: 500, placeholder: 'https://…' }) };
+      f.subject.spellcheck = f.message.spellcheck = f.linkLabel.spellcheck = true;
+      Object.keys(f).forEach(function (k) { f[k].value = draft[k] || ''; f[k].addEventListener('input', function () { draft[k] = f[k].value; delete draft.id; keepDraft(); }); });
+      box.appendChild(tField('Subject', f.subject, 'mlSubject'));
+      box.appendChild(tField('Message', f.message, 'mlMessage', 'Plain words. Leave a blank line between paragraphs. Links starting with https:// become clickable. The unsubscribe links are added for you.'));
+      box.appendChild(tField('Button words (optional)', f.linkLabel, 'mlLabel'));
+      box.appendChild(tField('Button link (optional)', f.linkUrl, 'mlUrl'));
+      var words = function (action, extra) { var b = { action: action }; Object.keys(f).forEach(function (k) { b[k] = f[k].value; }); for (var k in extra) b[k] = extra[k]; return b; };
+      var to = tInput('email', { autocomplete: 'email', placeholder: 'you@example.com' });
+      box.appendChild(tField('1. Send yourself a test first', to, 'mlTo'));
+      var test = btn('Send test', 'adm-b-ghost', function (b) {
+        b.disabled = true; tSay(say, 'Sending a test…');
+        api(words('mail_test', { to: to.value })).then(function (r) { if (!stillIn(r)) return; b.disabled = false; tSay(say, r.ok ? 'Test sent to ' + to.value.trim() + '. Read it before you send to everyone.' : why(r), !r.ok); });
+      });
+      var go = btn('2. Send to ' + people, 'adm-b-primary', function (b) {
+        if (!f.subject.value.trim() || !f.message.value.trim()) { tSay(say, 'Write a subject and a message first.', true); return; }
+        if (!window.confirm('Send “' + f.subject.value.trim() + '” to ' + people + ' now? A sent email cannot be taken back.')) return;
+        if (!draft.id) { draft.id = newId(); keepDraft(); }
+        b.disabled = test.disabled = true; carry(words('mail_send', { id: draft.id }), say, function () { b.disabled = test.disabled = false; });
+      });
+      go.disabled = !n || !!j.setup.length; test.disabled = !!j.setup.length;
+      box.appendChild(test); box.appendChild(document.createTextNode(' ')); box.appendChild(go);
+      var say = tReply(box); if (note) tSay(say, note.text, note.bad);
+      body.appendChild(card);
+      if (j.history.length) {
+        var past = el('div', 'adm-panel'), ph = el('div', 'adm-panel-head'); ph.appendChild(el('h2', 'adm-panel-h', 'Sent before')); past.appendChild(ph);
+        var list = el('div', 'adm-panel-body'); past.appendChild(list);
+        j.history.forEach(function (x) {
+          var row = el('div', 'adm-tfield'); row.appendChild(el('strong', '', x.subject));
+          row.appendChild(el('p', 'adm-fine', when(x.at) + ' · sent to ' + x.sent + (x.remaining ? ' · ' + x.remaining + ' still waiting' : '') + (x.refused ? ' · ' + x.refused + ' refused' : '') + (x.problem ? ' · last problem: ' + x.problem : '')));
+          if (x.status !== 'sent') row.appendChild(btn('Continue sending', 'adm-b-ghost', function (b) { b.disabled = true; carry({ action: 'mail_continue', id: x.id }, say, function () { b.disabled = false; }); }));
+          list.appendChild(row);
+        });
+        body.appendChild(past);
+      }
+    });
+  }
+  // The server sends for a few seconds at a time; keep asking until everyone has it or something stops it.
+  function carry(body, say, release) {
+    tSay(say, 'Sending… keep this page open.');
+    api(body).then(function (r) {
+      if (!stillIn(r)) return;
+      if (!r.ok) { release(); tSay(say, why(r), true); return; }
+      if (r.stopped === 'time' && r.remaining) { stayAwake(); tSay(say, 'Sent ' + r.sent + ', ' + r.remaining + ' to go…'); carry({ action: 'mail_continue', id: r.id }, say, release); return; }
+      var note = r.remaining ? { bad: true, text: 'Sent to ' + r.sent + '. ' + r.remaining + ' still waiting' + (r.stopped === 'quota' ? ' because the email service’s limit is reached. Press “Continue sending” tomorrow.' : '. Press “Continue sending” to try again.') }
+        : { text: 'Done. Sent to ' + r.sent + (r.refused ? '; ' + r.refused + ' addresses were refused.' : '.') };
+      if (!r.remaining) { draft = {}; keepDraft(); }
+      if (kind === 'send') sendView(note);
     });
   }
 
