@@ -63,3 +63,6 @@
 .ch-answer{border:1px solid var(--gold-soft);border-radius:4px;padding:18px;margin:0 0 22px}
 .ch-answer p{line-height:1.75}
 .ch-cites{font-size:14px;padding-left:20px}
+.ch-verse{font-family:var(--serif);font-style:italic;font-size:19px}
+.ch-reading summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:var(--gold);text-decoration:underline}
+.ch-reading h5{margin:18px 0 6px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}

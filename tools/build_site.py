@@ -1017,7 +1017,7 @@ def build_home():
     </div>
     <ul class="carry-chips reveal">@@CHIPS@@</ul>
     <details class="carry-more reveal"><summary>@@N@@ more</summary><ul class="carry-chips">@@REST@@</ul></details>
-    <p class="carry-own reveal">None of these? <a href="edifying-room.html#edifying-room">Say it in your own words to the team</a>, or <a href="clarity-desk.html">search the books at the Clarity Desk</a>.</p>
+    <p class="carry-own reveal">None of these? <a href="edifying-room.html#edifying-room">Say it in your own words to the team</a>, or <a href="clarity-desk.html">search the books and daily readings at the Clarity Desk</a>.</p>
     <div class="reach-strip reveal" id="reach-strip"><div><div class="k">Prefer to message a counsellor directly?</div><p>One message is enough. It opens with a short hello already written for you.</p></div>
       <div class="reach-btns"><a class="btn btn-primary" href="%(wa)s" target="_blank" rel="noopener">WhatsApp a counsellor</a><a class="btn btn-ghost" href="%(em)s">Email a counsellor</a><a class="link" href="edifying-room.html#tr-team">Meet the counsellors</a></div></div>
     <p class="crisis-note reveal"><strong>In danger or crisis right now?</strong> Please contact your local emergency services or a crisis line first. Our inbox is not monitored in real time, and the Clarity Desk offers guided reflection, not emergency help.</p>
@@ -1811,12 +1811,12 @@ def desk_home():
     top = (
       '<section class="ch" id="ch-top" aria-labelledby="ch-h"><div class="wrap">'
       '<p class="ch-mast">Clarity Desk</p><h1 id="ch-h">Welcome to the Clarity Desk.</h1>'
-      '<p class="ch-lede">Bring what you are trying to understand, and search the books of Soul and Reason for it. Or walk a guided path.</p>'
+      '<p class="ch-lede">Bring what you are trying to understand, and search the books of Soul and Reason, with the daily readings of The Word beside them. Or walk a guided path.</p>'
       '<form id="ch-form" role="search" autocomplete="off"><label for="ch-q">What would you like clarity on today?</label>'
       '<fieldset class="ch-modes"><legend class="sr-only">How would you like to explore? (optional)</legend>%s</fieldset>'
       '<div class="ch-field"><textarea id="ch-q" rows="2" maxlength="600" aria-describedby="ch-say ch-hint"></textarea><button type="submit">Explore</button></div>'
       '<p id="ch-say" aria-live="polite" hidden></p>'
-      '<p id="ch-hint">It searches the books only. Your question is sent to our server, where it is not saved.</p>'
+      '<p id="ch-hint">It searches the books and the daily readings. Your question is sent to our server, where it is not saved.</p>'
       '<p class="ch-mrow"><button type="button" id="ch-meaning" aria-pressed="false" hidden>Search by meaning</button> <span>Finds passages about the same thing, even in other words. One download of about %d MB, kept on your device. Use Wi-Fi if data is costly.</span></p>'
       '<p id="ch-mstate" role="status" hidden></p></form>'
       '<div id="ch-results" role="region" aria-label="Results" aria-live="polite" hidden></div>'
@@ -1852,8 +1852,8 @@ def build_desk():
     how = ('<section class="dk-sec" id="dk-how" aria-labelledby="dk-h-h"><div class="wrap">'
         '<h2 id="dk-h-h" class="dk-h">How it works</h2>'
         '<dl class="dk-spec">'
-        '<div><dt>Search</dt><dd>Finds passages in the books that use your words or closely related ones (ask about worry and it also looks for anxiety and fear). It searches the books only, and it can miss things. Your question is not saved; the number of searches from a connection is counted to limit copying. Where a button offers to answer from the books, an AI writes that answer from the passages shown, and can be wrong.</dd></div>'
-        '<div><dt>Search by meaning</dt><dd>Optional. A small language model, downloaded once, runs in your browser and compares what passages are about. Your words are not sent: only a list of numbers made from them goes to our server to search the books. It can still miss, and it writes nothing itself.</dd></div>'
+        '<div><dt>Search</dt><dd>Finds passages in the books that use your words or closely related ones (ask about worry and it also looks for anxiety and fear). It searches the books and, as support, all 1,096 daily readings of The Word, shown in full even before their day. It can miss things. Your question is not saved; the number of searches from a connection is counted to limit copying. Where a button offers to answer from the books, an AI writes that answer from the passages shown, and can be wrong.</dd></div>'
+        '<div><dt>Search by meaning</dt><dd>Optional. A small language model, downloaded once, runs in your browser and compares what passages are about. Your words are not sent: only a list of numbers made from them goes to our server to search the books and readings. It can still miss, and it writes nothing itself.</dd></div>'
         '<div><dt>Guided paths</dt><dd>Written by Soul and Reason. What you type into them stays on this device unless you choose to save or send it.</dd></div>'
         '<div data-dk-ai hidden><dt>AI thinking partner</dt><dd>An AI, not a person. It asks before it advises, keeps fact, interpretation and speculation apart, and can be wrong. It replies in the language you write in.</dd></div>'
         '<div data-dk-ai hidden><dt>Your conversation</dt><dd>Not saved, by design. It is cleared when you start a new conversation, leave or reload, and after 15 minutes left unattended.</dd></div>'

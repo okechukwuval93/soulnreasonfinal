@@ -103,9 +103,28 @@ test('a written answer exists only with a key, uses only the passages, and is ca
   assert.strictEqual(sent.length, 0);   // searching alone sends nothing to the AI
   const r = await call(on, ask);
   assert.strictEqual(r.json.answer, 'Patience forms a leader [1].');
-  assert.deepStrictEqual(r.json.sources, [{ title: 'Cave Book', chapter: 'Chapter 1: The Cave' }]);
+  assert.deepStrictEqual(r.json.sources[0], { title: 'Cave Book', chapter: 'Chapter 1: The Cave' });
+  assert.ok(r.json.sources.slice(1).every((x) => x.title === 'The Word'));   // daily readings come after the books
   assert.match(JSON.stringify(sent[0].messages), /crown to wear/);
   let last;
   for (let i = 0; i < 8; i++) last = await call({ ...on, LIB_AI_PER_DAY: '3' }, ask);
   assert.strictEqual(last.status, 429);
+});
+
+test('the daily readings support the books: all 1,096 days, in full, kept apart', async () => {
+  books._reset();
+  const db = createExec();
+  const fetchImpl = async (u, o) => ({ ok: true, json: async () => JSON.parse(o.body).map((c) => db.exec(c)) });
+  const daily = require('../lib/daily');
+  assert.strictEqual(daily.DAYS.length, 1096);
+  const r = (await books.handleBooks({ method: 'POST', headers: { 'x-clarity-client': '1' }, body: { books: 'search', q: 'forgive someone who hurt me' }, ip: '4.4.4.4' }, { env, fetchImpl })).json;
+  assert.deepStrictEqual(r.hits, []);   // no books stored in this test
+  assert.ok(r.daily.length >= 1 && r.daily.length <= 3);
+  assert.ok(r.daily[0].verse && r.daily[0].sections.some((s) => s[0] === 'Prayer'));
+  assert.ok(daily.byWords('Romans 12:2', 3).every((d) => /Romans 12:1/.test(d.ref)));   // a reference finds its own verse
+  assert.deepStrictEqual(daily.byWords('Psalm 23:1', 3), []);   // and nothing unrelated when there is no reading on it
+  assert.match(r.daily[0].page, /^the-word-[a-z]+(-20\d\d)?\.html#day-\d+$/);
+  assert.strictEqual(require('../lib/word-vectors.json').stamp, daily.stamp());   // vectors match the readings
+  const byMeaning = daily.byMeaning(require('../lib/meaning').unpack(require('../lib/word-vectors.json').days[800]), 3);
+  assert.strictEqual(byMeaning[0].day, 801);
 });
