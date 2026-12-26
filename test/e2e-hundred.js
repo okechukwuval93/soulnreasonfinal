@@ -33,7 +33,9 @@ const D = JSON.parse(fs.readFileSync(path.join(root, 'tools/src/hundred.json'), 
     await c.clock.install({ time: new Date('2026-12-22T10:00:00Z') }); await c.clock.pauseAt(new Date('2026-12-22T10:00:01Z'));   // frozen: time moves only when the test moves it
     await p.goto(srv.url + '/'); await p.waitForSelector('#heroVerse .hv-ctl:not([hidden])');
     let s = await at(p);
-    ok('the carousel opens on scripture 1, Genesis 2:7, with its theme and the whole text', s.i === 0 && s.ref === 'Genesis 2:7' && /I \u00b7 The Nature of the Human Soul/.test(s.cat) && /became a living soul\.\u201D$/.test(s.text));
+    ok('the carousel opens on the scripture for today, with a greeting', s.i === Math.floor(Date.UTC(2026, 11, 22) / 86400000) % 101 && /A word for today/.test(await p.textContent('#hvGreet')));
+    await p.evaluate(() => document.getElementById('heroVerse')._carousel.go(0)); await c.clock.fastForward(500); s = await at(p);
+    ok('scripture 1 is Genesis 2:7, with its theme and the whole text', s.i === 0 && s.ref === 'Genesis 2:7' && /I \u00b7 The Nature of the Human Soul/.test(s.cat) && /became a living soul\.\u201D$/.test(s.text));
     ok('no visible "1 / 101" counter (it is kept for screen readers only)', await p.evaluate(() => !/\b\d+ \/ 101\b/.test(document.getElementById('heroVerse').innerText) && getComputedStyle(document.getElementById('hvPos')).position === 'absolute'));
     const fd = await p.evaluate(() => ({ h: document.querySelector('#foundation .fd-h').textContent, ref: document.querySelector('#foundation .fd-ref').textContent.replace(/\s+/g, ' ').trim(), t: document.querySelector('#foundation .fd-text').textContent, after: document.getElementById('top').compareDocumentPosition(document.getElementById('foundation')) & 4, btn: document.querySelectorAll('#foundation button').length, tt: getComputedStyle(document.querySelector('#foundation .fd-h')).textTransform }));
     ok('the foundational scripture has its own section after the hero: heading, "Romans 12:2 \u2014 KJV", and the verse', /^The Foundational Scripture of Soul & Reason$/.test(fd.h) && fd.tt === 'none' && fd.ref === 'Romans 12:2 \u2014 KJV' && fd.t === '\u201C' + I[10].text + '\u201D' && fd.after && fd.btn === 0);
@@ -100,7 +102,7 @@ const D = JSON.parse(fs.readFileSync(path.join(root, 'tools/src/hundred.json'), 
     const { c, p } = await mk({ width: 1280, height: 900 }, { reducedMotion: 'reduce' });
     await c.clock.install({ time: new Date('2026-12-22T10:00:00Z') }); await c.clock.pauseAt(new Date('2026-12-22T10:00:01Z'));   // frozen: time moves only when the test moves it
     await p.goto(srv.url + '/'); await p.waitForSelector('#heroVerse .hv-ctl:not([hidden])');
-    await p.click('#hvNext'); ok('reduced motion: the next scripture appears at once, without the fade', (await at(p)).i === 1 && await p.evaluate(() => !document.getElementById('heroVerse').classList.contains('hv-leaving') && getComputedStyle(document.getElementById('hvText')).transitionDuration.split(',').every((d) => parseFloat(d) < 0.01)));
+    await p.click('#hvNext'); ok('reduced motion: the next scripture appears at once, without the fade', (await at(p)).i === (Math.floor(Date.UTC(2026, 11, 22) / 86400000) + 1) % 101 && await p.evaluate(() => !document.getElementById('heroVerse').classList.contains('hv-leaving') && getComputedStyle(document.getElementById('hvText')).transitionDuration.split(',').every((d) => parseFloat(d) < 0.01)));
     await c.close();
   }
 
