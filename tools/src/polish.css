@@ -233,7 +233,7 @@ body[data-page="index"] #about-strip .btn-ghost{border:0;background:none;box-sha
 /* ---------- the quick doors: a clean white bar; the room you are in opens into a dark pill with its name ---------- */
 @media (max-width:900px){
   nav.bottombar{display:flex;align-items:center;justify-content:space-between;gap:2px;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:10px;border:1px solid rgba(255,255,255,.75) !important;border-radius:26px;
-    background:linear-gradient(180deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.70) 55%,rgba(244,246,255,.78) 100%) rgba(255,255,255,.74) !important;-webkit-backdrop-filter:blur(20px) saturate(180%) !important;backdrop-filter:blur(20px) saturate(180%) !important;
+    background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.48) 55%,rgba(244,246,255,.56) 100%) !important;background-color:transparent !important;-webkit-backdrop-filter:blur(7px) saturate(180%) !important;backdrop-filter:blur(7px) saturate(180%) !important;
     box-shadow:0 14px 34px -12px rgba(5,10,34,.55),0 2px 8px rgba(5,10,34,.18),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(11,27,82,.10)}
   nav.bottombar a{flex:1 1 0;min-width:44px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;min-height:52px;padding:0;border:0;border-radius:999px;background:transparent;color:#0B1B52;text-transform:none}
   nav.bottombar a svg,nav.bottombar a.bb-space svg{flex:none;width:25px;height:25px;color:#0B1B52}
@@ -252,3 +252,4 @@ body[data-page="index"] #about-strip .btn-ghost{border:0;background:none;box-sha
 }
 @media (max-width:340px){nav.bottombar{left:6px;right:6px;padding:6px}nav.bottombar a{min-width:40px}nav.bottombar a.bb-primary{gap:7px;padding:0 12px 0 6px}}
 @media (max-width:300px){nav.bottombar{left:4px;right:4px;padding:5px;gap:0}nav.bottombar a{min-width:34px}nav.bottombar a.bb-primary{gap:5px;padding:0 9px 0 5px}nav.bottombar a.bb-primary svg,nav.bottombar a.bb-primary.bb-space svg,nav.bottombar a.bb-primary.bb-desk svg{width:30px;height:30px;padding:6px}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){@media (max-width:900px){nav.bottombar{background-color:rgba(255,255,255,.9) !important}}}
