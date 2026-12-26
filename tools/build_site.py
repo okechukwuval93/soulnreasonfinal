@@ -404,12 +404,12 @@ def newsletter_full():
     s = sub(s, '<form class="news-form" id="newsForm" novalidate>', '<form class="news-form" id="newsForm" data-signup novalidate>')
     return s
 
-def inprep(title, sub_text, items, sid='in-preparation'):
+def inprep(title, sub_text, items, sid='in-preparation', eyebrow='IN PREPARATION'):
     cards = ''.join(f'<div class="ip"><h3>{t}</h3>' + (f'<p>{d}</p>' if d else '') + '</div>' for t, d in items)
     return f'''<section class="belong tight" id="{sid}" style="background:var(--navy-raised);">
   <div class="wrap">
     <div class="section-head reveal" style="margin-bottom:28px;">
-      <div class="eyebrow">IN PREPARATION</div>
+      <div class="eyebrow">{eyebrow}</div>
       <h2>{title}</h2>
     </div>
     <p class="inprep-sub reveal">{sub_text}</p>
@@ -1156,35 +1156,38 @@ def continuum_section(sid):
 def build_books():
     book = sec('book')
     book = sub(book, 'Several more titles by Okechukwu Valentine are print-ready and awaiting a release date — more depth from the same voice, coming soon.',
-               'More titles by Okechukwu Valentine are being prepared.')
+               'Ten more titles by Okechukwu Valentine are ready, not yet released. <a href="#in-preparation" style="color:#7A1E1E;border-bottom:1px dotted #7A1E1E;">See them &rarr;</a>')
     inside = sec('inside-you')
     inside = sub(inside, ' and in the <a href="#journal" style="color:var(--crimson);border-bottom:1px dotted var(--crimson);">Journal</a>', '')
     inside = sub(inside, 'href="#academy"', 'href="institution.html#academy"')
     reviews = sec('reviews')
     titles = ["God's Plan for Revival", 'The Soul', 'The Essence of Manhood', 'The Dragon Within', 'The Unseen Battle', 'You Are the Poem', 'Dying to Live', 'The Lord Is My Shepherd', 'Bedlam in Adullam', 'The Sling']
-    shelf = inprep('More from the same voice.',
-                   'More titles by Okechukwu Valentine are being prepared. Join the list and you will hear when one is released.',
-                   [])
+    shelf = inprep('Ten more books are ready.',
+                   'Written and ready, but not yet released. Join the list and you will hear when each one is released.',
+                   [(t.replace("'", '&#39;'), 'Ready, not yet released') for t in titles], eyebrow='NOT YET RELEASED')
     avail = '''<section class="belong tight" id="bibliography" style="background:var(--navy);">
   <div class="wrap">
     <div class="section-head reveal"><div class="eyebrow">THE BIBLIOGRAPHY</div><h2>Books by Okechukwu Valentine.</h2>
       <p class="lede">Writing on identity, formation, faith and what it means to be human.</p></div>
     <div class="reveal">
-      <span class="label" style="color:var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">Available now</span>
+      <span class="label" style="color:var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">Now in stores</span>
       <div class="belong-card" style="margin-top:16px;background:var(--navy-raised);border:1px solid var(--line);padding:30px 24px;max-width:640px;">
-        <div class="k">Published</div><h3>Y.O.U.</h3>
+        <div class="k">Now in stores</div><h3>Y.O.U.</h3>
         <p>A profound guide to identity, purpose, and self-discovery, helping readers understand who they are, why they exist, and how to live intentionally according to God's design.</p>
-        <a class="link" href="you.html">Read more &rarr;</a>
+        <p><strong>You can now get a copy. Order yours today.</strong></p>
+        <a class="link" href="you.html">Order your copy &rarr;</a>
       </div>
       <div class="belong-card" style="margin-top:16px;background:var(--navy-raised);border:1px solid var(--line);padding:30px 24px;max-width:640px;">
-        <div class="k">Published</div><h3>The Mind Declutter Codex</h3>
+        <div class="k">Now in stores</div><h3>The Mind Declutter Codex</h3>
         <p>A twelve-month, Scripture-anchored journey from inner noise to lasting legacy: one question, one practice and anchor Scriptures for every month. $12.</p>
-        <a class="link" href="codex.html">Read more &rarr;</a>
+        <p><strong>You can now get a copy. Order yours today.</strong></p>
+        <a class="link" href="codex.html">Order your copy &rarr;</a>
       </div>
       <div class="belong-card" style="margin-top:16px;background:var(--navy-raised);border:1px solid var(--line);padding:30px 24px;max-width:640px;">
-        <div class="k">Published</div><h3>The Human Continuum</h3>
+        <div class="k">Now in stores</div><h3>The Human Continuum</h3>
         <p>A clear, honest study of what it means to be human: five parts, twenty chapters and sixty reflective questions on human existence, formation and transformation. $6.</p>
-        <a class="link" href="human-continuum.html">Read more &rarr;</a>
+        <p><strong>You can now get a copy. Order yours today.</strong></p>
+        <a class="link" href="human-continuum.html">Order your copy &rarr;</a>
       </div>
     </div>
   </div>
@@ -1197,8 +1200,8 @@ def build_books():
   </div>
 </section>'''
     body = [page_head('books', 'BOOKS', 'Books by Okechukwu <span class="accent">Valentine</span>.',
-                      'Y.O.U., The Mind Declutter Codex and The Human Continuum are available now, each with a free sample.',
-                      [('book', 'Y.O.U.'), ('codex-book', 'The Codex'), ('continuum-book', 'The Continuum'), ('inside-you', 'Inside the book'), ('reviews', 'Reviews'), ('bibliography', 'All books'), ('in-preparation', 'In preparation')]),
+                      'Y.O.U., The Mind Declutter Codex and The Human Continuum are in stores now: order your copy today. Each has a free sample.',
+                      [('book', 'Y.O.U.'), ('codex-book', 'The Codex'), ('continuum-book', 'The Continuum'), ('inside-you', 'Inside the book'), ('reviews', 'Reviews'), ('bibliography', 'All books'), ('in-preparation', 'Not yet released')]),
             book, codex_section('codex-book', True), continuum_section('continuum-book'), inside, reviews, avail, store_html, shelf]
     reviews_removed = ''
     return '<main id="main">' + DIV.join(body) + '</main>\n' 
@@ -1740,6 +1743,37 @@ def _put_trail(html, k):
     if m: return html[:m.end()] + t.replace('class="er-trail"', 'class="er-trail er-trail-in"').replace('<div class="wrap">', '', 1).replace('</div></nav>', '</nav>', 1) + html[m.end():]
     return html.replace('<main id="main">', '<main id="main">' + t, 1)
 
+def room_lines():
+    import urllib.parse as _u
+    """Short lines from the thirteen books, for the Reading Room."""
+    e = lambda t: _hh.escape(t, quote=True)
+    L = json.load(open(os.path.join(SRC, 'room-lines.json'), encoding='utf-8'))
+    js = open(os.path.join(SRC, 'room-lines.js'), encoding='utf-8').read()
+    themes = ['Identity', 'Purpose', 'Wisdom', 'Faith', 'Healing', 'Strength', 'Rest', 'Formation']
+    first = L[0]
+    stores = {'Y.O.U.': 'you.html', 'The Mind Declutter Codex': 'codex.html', 'The Human Continuum': 'human-continuum.html'}
+    def get_book(b):
+        if b in stores:
+            return '<a href="%s">Order your copy</a>' % stores[b]
+        return '<a href="mailto:soulandreason2026@gmail.com?subject=%s">Ask for this book</a>' % _u.quote('I would like the book: ' + b)
+    today = ('<section class="rl rl-today" id="er-today" aria-labelledby="rl-t"><div class="wrap"><h2 id="rl-t">A line for today</h2>'
+        '<blockquote id="rlQ" aria-live="polite">%s</blockquote><p class="rl-src" id="rlS">%s</p>'
+        '<div class="rl-btns"><button type="button" class="btn btn-primary" id="rlNext">Another line</button>'
+        '<button type="button" class="btn btn-ghost" id="rlShare">Share this line</button><span id="rlSay" role="status"></span></div></div></section>') % (e(first['q']), e(first['b']) + ' &middot; ' + get_book(first['b']))
+    chips = ''.join('<button type="button" class="rl-chip" data-t="%s" aria-pressed="%s">%s</button>' % (t, 'true' if i == 0 else 'false', t) for i, t in enumerate(themes))
+    cards = ''.join('<figure class="rl-card" data-t="%s"%s><p>%s</p><cite>%s</cite></figure>' % (x['t'], '' if x['t'] == themes[0] else ' hidden', e(x['q']), e(x['b']) + ' &middot; ' + get_book(x['b'])) for x in L)
+    by_theme = ('<section class="rl" id="er-lines" aria-labelledby="rl-l"><div class="wrap"><h2 id="rl-l">From the thirteen books</h2>'
+        '<p class="rl-sub">Lines by Okechukwu Valentine. Choose what you are thinking about. If a line stays with you, ask for the book it came from.</p>'
+        '<div class="rl-chips" role="group" aria-label="Theme">%s</div><div class="rl-grid">%s</div></div></section>') % (chips, cards)
+    picks = [('Identity', 'The Dragon Within'), ('Purpose', 'The Sling'), ('Wisdom', 'The Mind Declutter Codex'), ('Healing', 'The Soul'), ('Formation', 'Bedlam in Adullam'), ('Strength', 'Dying to Live'), ('Rest', 'The Lord Is My Shepherd')]
+    days = ''.join('<li class="rl-day"><p>%s<small>%s &middot; %s</small></p><button type="button" aria-pressed="false">Mark as read</button></li>' % (e(x['q']), t, e(b))
+                   for t, b in picks for x in [next(y for y in L if y['b'] == b and y['t'] == t)])
+    trail = ('<section class="rl" id="er-seven" aria-labelledby="rl-s"><div class="wrap"><h2 id="rl-s">Seven lines, seven days</h2>'
+        '<p class="rl-sub">Take one a day. Read it, think about where it touches your life, then mark it.</p>'
+        '<ol class="rl-days">%s</ol><p class="rl-sub" id="rlCount" role="status"></p></div></section>') % days
+    data = json.dumps(L, ensure_ascii=False).replace('<', '\\u003c')
+    return today + by_theme + trail + '<script type="application/json" id="rlData">%s</script><script>%s</script>' % (data, js)
+
 def build_edifying():
     arts = [it for it in ITEMS.values() if it['kind'] == 'article']; cars = [it for it in ITEMS.values() if it['kind'] == 'carousel']
     feat = [ITEMS[k] for k in ('when-the-lord-is-your-shepherd', 'information-and-wisdom', 'temperament-not-destiny') if k in ITEMS]
@@ -1790,8 +1824,8 @@ def build_edifying():
         '<p class="er-lede">Reflections and essays in six subjects, each with its full text, and series to follow from beginning to end.</p>'
         '<dl class="er-facts"><div><dt>Pieces to read</dt><dd>%d</dd></div><div><dt>Disciplines</dt><dd>6</dd></div><div><dt>Daily readings</dt><dd>1,096</dd></div></dl>'
         '</div></section>'
-        '<nav class="er-nav" aria-label="The Reading Room"><div class="wrap"><a href="#er-featured">Featured</a><a href="#er-disciplines">Disciplines</a><a href="#er-library">Library</a><a href="#er-series">Series and study</a><a href="edifying-room.html">The Edifying Room</a></div></nav>') % len(order)
-    return '<main id="main" class="er">' + hero + featured + disciplines + library + study + wing + '</main>\n'
+        '<nav class="er-nav" aria-label="The Reading Room"><div class="wrap"><a href="#er-today">Today</a><a href="#er-lines">From the books</a><a href="#er-featured">Featured</a><a href="#er-disciplines">Disciplines</a><a href="#er-library">Library</a><a href="#er-series">Series and study</a><a href="edifying-room.html">The Edifying Room</a></div></nav>') % len(order)
+    return '<main id="main" class="er">' + hero + room_lines() + featured + disciplines + library + study + wing + '</main>\n'
 
 MEANING_MB = round(sum(os.path.getsize(os.path.join(ROOT, 'public', 'assets', 'meaning', f)) for f in ('model.onnx', 'ort-wasm-simd-threaded.wasm', 'ort.wasm.min.js', 'vocab.txt')) / 1e6)
 
