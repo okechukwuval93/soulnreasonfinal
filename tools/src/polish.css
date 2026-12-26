@@ -149,3 +149,17 @@ body.has-banner .xmas{padding-top:140px}
   .bottombar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
   .bottombar a span{white-space:nowrap;font-size:clamp(8.5px,2.6vw,11px) !important;letter-spacing:0 !important}
 }
+
+/* ---------- counsellor cards: one frame, three bands (greeting, portrait, name plate); nothing overlaps or leaves the card ---------- */
+ul.tr-team .trm-stage{aspect-ratio:20/27;border:1px solid rgba(235,213,150,.35)}
+ul.tr-team .trm-stage .trm-pill{position:absolute;left:7cqw;right:5cqw;top:6cqw;max-width:none;display:flex;align-items:center;gap:1.8cqw;margin:0;padding:0;background:none;outline:0;border-radius:0;color:#EBD596;font-weight:600;line-height:1.2}
+ul.tr-team .trm-stage .trm-pill,ul.tr-team .trm-stage .trm-pill *{font-size:max(9.5px,3.6cqw) !important}
+ul.tr-team .trm-stage .trm-pill span{display:block;white-space:nowrap;margin:0;color:inherit}
+ul.tr-team .trm-stage .trm-pill svg{width:4.6cqw;height:4.6cqw;min-width:12px;min-height:12px}
+ul.tr-team .trm-stage .trm-hello{position:absolute;left:7cqw;right:5cqw;top:15cqw;width:auto;margin:0;line-height:1.1;z-index:3}
+ul.tr-team .trm-stage .trm-hello span{display:block;font-size:max(13px,6cqw) !important;font-weight:500;color:#D3DCFF;letter-spacing:0;margin:0}
+ul.tr-team .trm-stage .trm-hello b{display:block;font-size:var(--fs,11cqw);font-weight:700;color:#fff;white-space:nowrap}
+ul.tr-team .trm-stage .trm-photo{width:76cqw;height:95cqw;right:-3cqw;bottom:0}
+ul.tr-team .trm-stage .trm-chip{left:4cqw;right:4cqw;bottom:4cqw;max-width:none;display:block;text-align:center;padding:3.2cqw 3cqw;border-radius:4.5cqw;background:rgba(6,16,56,.93) !important;border:1px solid rgba(235,213,150,.55) !important}
+ul.tr-team .trm-stage .trm-chip strong{font-size:max(11.5px,4.6cqw) !important;line-height:1.25;letter-spacing:.04em;text-wrap:balance;overflow-wrap:normal}
+ul.tr-team .trm-stage .trm-chip span{display:block;margin:1cqw 0 0;font-size:max(9.5px,3.2cqw) !important;letter-spacing:.22em;color:#EBD596}
