@@ -229,3 +229,20 @@ body[data-page="index"] #about-strip .btn-ghost{border:0;background:none;box-sha
 .rd-body .rd-text li:first-child::first-letter,.wd-sec:nth-of-type(2) p:first-of-type::first-letter{float:left;font-family:var(--serif);font-weight:600;font-size:3.4em;line-height:.86;padding:.06em .1em 0 0;color:#7A1E1E}
 .wd-verse{margin-top:34px;margin-bottom:42px}
 .wd-sec p{line-height:1.8}
+
+/* ---------- the quick doors as a floating dock: navy glass, a gold edge, names in ordinary letters ---------- */
+@media (max-width:900px){
+  nav.bottombar{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding:6px;gap:4px;border:1px solid rgba(235,213,150,.7) !important;border-radius:22px;
+    background:linear-gradient(180deg,#132163 0%,#0A1442 100%) !important;box-shadow:0 14px 34px -10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.10)}
+  nav.bottombar a{position:relative;min-height:54px;gap:5px;border-radius:16px;color:#E9E4D6;text-transform:none}
+  nav.bottombar a span{font-family:var(--body) !important;font-size:clamp(9px,2.85vw,11.5px) !important;font-weight:600;letter-spacing:0 !important;text-transform:none}
+  nav.bottombar a svg{width:21px;height:21px;color:#EBD596}
+  nav.bottombar a svg path{stroke-width:1.6}
+  nav.bottombar a.bb-primary{background:linear-gradient(180deg,#B8242A 0%,#861A22 100%) #A11E26 !important;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 14px -6px rgba(184,36,42,.8)}
+  nav.bottombar a.bb-primary svg{color:#fff}
+  nav.bottombar a:active{transform:scale(.97)}
+  nav.bottombar a:focus-visible{outline:2px solid #EBD596;outline-offset:-3px}
+  body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  .back-to-top{bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media (max-width:300px){nav.bottombar{left:4px;right:4px;padding:4px;gap:2px}nav.bottombar a span{font-size:8px !important}}
