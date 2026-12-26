@@ -1269,7 +1269,7 @@ def build_about():
     faq = sub(faq, 'Yes — the Journal is meant to grow beyond one voice. Reach out through the contact link in the footer with a sample of your work.',
               'Yes. Reach out through the contact link in the footer with a sample of your work and we will tell you honestly whether it fits.')
     faq = sub(faq, 'Primarily through book sales and founding member support. As the Academy and Research Institute launch, course fees and scholarships will follow.',
-              'Primarily through book sales. People can also give or sponsor a programme. See <a href="join.html#support" style="color:var(--gold);">ways to support</a>.')
+              'Primarily through book sales, and in part by partners and NGOs worldwide who share the vision. See <a href="join.html#support" style="color:var(--gold);">ways to support</a>.')
     team = '''<section class="roadmap tight" id="care-team">
   <div class="wrap">
     <div class="section-head reveal" style="margin-bottom:26px;"><div class="eyebrow">WHO'S BEHIND SOUL AND REASON</div><h2>The Care Team</h2></div>
