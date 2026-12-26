@@ -2470,7 +2470,7 @@ html[dir="rtl"] .wd-q{left:50%}
 body.reach-open{overflow:hidden}
 
 /* ================= Also here ================= */
-.ah-grid{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
+.ah-grid{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
 @media (max-width:1000px){.ah-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.ah-grid{grid-template-columns:1fr}}
 .ah-card{display:flex;flex-direction:column;padding:26px 22px;background:rgba(255,255,255,.03);border:1px solid rgba(235,213,150,.22);border-radius:3px;text-decoration:none;color:inherit;transition:border-color .3s,transform .3s,background .3s}

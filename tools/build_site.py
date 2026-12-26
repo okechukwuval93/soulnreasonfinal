@@ -54,7 +54,7 @@ PAGES = {
  'edifying':    dict(file='library.html', title='The Reading Room — Soul and Reason', desc='The Reading Room of Soul and Reason: reflections and essays across philosophy, psychology, metaphysics, spirituality, ethics and Scripture, with series to follow.'),
  'desk':        dict(file='clarity-desk.html', title='Clarity Desk — Soul and Reason', desc='Clarity Desk: a workspace to interrogate ideas, examine perspectives and think a question through, with guided paths written by Soul and Reason.'),
  'books':       dict(file='books.html',       title='Books — Soul and Reason', desc='Y.O.U., The Mind Declutter Codex and The Human Continuum by Okechukwu Valentine, each with a free sample.'),
- 'institution': dict(file='institution.html', title='The Institution — Soul and Reason', desc='Publishing House, Academy, Research Institute: the phases being built, and an honest account of what exists today.'),
+ 'institution': dict(file='institution.html', title='The Institution — Soul and Reason', desc='What Soul and Reason has open today, and what is planned.'),
  'about':       dict(file='about.html',       title='About — Soul and Reason', desc='The philosophy, mission and founder behind Soul and Reason: where the mind meets the soul.'),
  'join':        dict(file='join.html',         title='Join — Soul and Reason', desc='Get each new carousel in your inbox, find your place, support the work or become a partner.'),
  'space':       dict(file='space.html',       title='My Space — Soul and Reason', desc='Your private corner of Soul and Reason: saved slides, where you left off, and reflections that stay on your own device. No account needed.'),
@@ -200,8 +200,6 @@ def nav(key):
         mparts.append(f'<details class="mp-group"><summary>{label}</summary><a href="{href}" class="mp-all"{cur}>Overview</a>{mlis}</details>')
     parts.insert(1, f'<a href="edifying-room.html"{active(["tearing"])} class="nav-room">Edifying Room</a>')
     parts.insert(2, f'<a href="clarity-desk.html"{active(["desk"])} class="nav-desk">Clarity Desk</a>')
-    parts.append(f'<a href="institution.html#academy"{active(["institution"])} class="nav-academy">Academy</a>')
-    mparts.append('<a href="institution.html#academy" class="mp-top">Academy</a>')
     links = '\n    '.join(parts)
     mlinks = '\n    '.join(mparts)
     sup_cur = ' aria-current="page"' if key == 'tearing' else ''
@@ -282,7 +280,6 @@ FOOTER_TPL = '''<footer id="contact" class="site-footer">
       </details>
       <details class="footer-col" open>
         <summary><h4 role="heading" aria-level="2">Discover</h4></summary>
-        <a href="institution.html#academy">Soul and Reason Academy</a>
         <a href="subjects.html">The six subjects</a>
         <a href="the-word.html">The Word, daily</a>
         <a href="daily.html#latest-carousel">Carousels</a>
@@ -925,12 +922,11 @@ def sec_paths():
   <div class="wrap">
     <div class="section-head reveal">
       <div class="eyebrow">START HERE</div>
-      <h2>Five kinds of people find their way here.</h2>
+      <h2>Four kinds of people find their way here.</h2>
       <p class="lede">Tell us which one is you, and skip straight to what matters.</p>
     </div>
-    <div class="belong-grid reveal pl-list" data-count="5">
+    <div class="belong-grid reveal pl-list" data-count="4">
       <a class="path-card" href="books.html"><div class="k">Readers</div><h3>New to Soul &amp; Reason</h3><p>Start with Y.O.U. &mdash; the clearest door into everything else.</p><span class="go">Start with the book &rarr;</span></a>
-      <a class="path-card" href="institution.html#academy"><div class="k">Students</div><h3>Want structured learning</h3><p>See where the Academy stands and how to get in early.</p><span class="go">See the Academy &rarr;</span></a>
       <a class="path-card" href="about.html#framework"><div class="k">Researchers &amp; Educators</div><h3>Working in this field already</h3><p>Read the framework behind everything we build.</p><span class="go">Read the framework &rarr;</span></a>
       <a class="path-card" href="about.html#philosophy"><div class="k">Churches &amp; Organizations</div><h3>Considering Soul &amp; Reason for your community</h3><p>See the six disciplines and the thinking behind them.</p><span class="go">See the pillars &rarr;</span></a>
       <a class="path-card" href="join.html#support"><div class="k">Partners &amp; Supporters</div><h3>Want to help build this</h3><p>Become a partner, or support the work one copy at a time.</p><span class="go">Ways to support &rarr;</span></a>
@@ -1077,7 +1073,6 @@ def build_home():
     <div class="ah-grid reveal">
       <a class="ah-card" href="daily.html#insights"><div class="k">Insights</div><h3>Reflections to read slowly</h3><p>Verse by verse, idea by idea, each with its full text.</p><span class="go">Read the reflections &rarr;</span></a>
       <a class="ah-card" href="about.html#the-idea"><div class="k">The idea</div><h3>Reason builds. Soul gives it life.</h3><p>How questions of mind and soul are read together here.</p><span class="go">Read the idea &rarr;</span></a>
-      <a class="ah-card" href="institution.html#academy"><div class="k">The Academy</div><h3>Being built in the open</h3><p>Not open yet. See the shape it is taking and its honest status.</p><span class="go">See the Academy &rarr;</span></a>
       <a class="ah-card" href="clarity-desk.html"><div class="k">The Clarity Desk</div><h3>Guided paths</h3><p>Written guidance for one situation at a time. It is not a therapist, doctor or pastor.</p><span class="go">Open the Clarity Desk &rarr;</span></a>
     </div>
   </div>
@@ -1161,15 +1156,15 @@ def continuum_section(sid):
 def build_books():
     book = sec('book')
     book = sub(book, 'Several more titles by Okechukwu Valentine are print-ready and awaiting a release date — more depth from the same voice, coming soon.',
-               'Several more titles by Okechukwu Valentine are print-ready and awaiting a release date. <a href="#in-preparation" style="color:#7A1E1E;border-bottom:1px dotted #7A1E1E;">See the shelf &rarr;</a>')
+               'More titles by Okechukwu Valentine are being prepared.')
     inside = sec('inside-you')
     inside = sub(inside, ' and in the <a href="#journal" style="color:var(--crimson);border-bottom:1px dotted var(--crimson);">Journal</a>', '')
     inside = sub(inside, 'href="#academy"', 'href="institution.html#academy"')
     reviews = sec('reviews')
     titles = ["God's Plan for Revival", 'The Soul', 'The Essence of Manhood', 'The Dragon Within', 'The Unseen Battle', 'You Are the Poem', 'Dying to Live', 'The Lord Is My Shepherd', 'Bedlam in Adullam', 'The Sling']
     shelf = inprep('More from the same voice.',
-                   'Several more titles by Okechukwu Valentine are print-ready and awaiting a release date. Join the list and you will hear first when one is released.',
-                   [(t.replace("'", '&#39;'), '') for t in titles])
+                   'More titles by Okechukwu Valentine are being prepared. Join the list and you will hear when one is released.',
+                   [])
     avail = '''<section class="belong tight" id="bibliography" style="background:var(--navy);">
   <div class="wrap">
     <div class="section-head reveal"><div class="eyebrow">THE BIBLIOGRAPHY</div><h2>Books by Okechukwu Valentine.</h2>
@@ -1202,7 +1197,7 @@ def build_books():
   </div>
 </section>'''
     body = [page_head('books', 'BOOKS', 'Books by Okechukwu <span class="accent">Valentine</span>.',
-                      'Y.O.U., The Mind Declutter Codex and The Human Continuum are available now, each with a free sample. More titles are print-ready and waiting on a release date.',
+                      'Y.O.U., The Mind Declutter Codex and The Human Continuum are available now, each with a free sample.',
                       [('book', 'Y.O.U.'), ('codex-book', 'The Codex'), ('continuum-book', 'The Continuum'), ('inside-you', 'Inside the book'), ('reviews', 'Reviews'), ('bibliography', 'All books'), ('in-preparation', 'In preparation')]),
             book, codex_section('codex-book', True), continuum_section('continuum-book'), inside, reviews, avail, store_html, shelf]
     reviews_removed = ''
@@ -1215,40 +1210,25 @@ def build_institution():
     houses = sub(houses, '<a class="inst-row" href="#library">', '<a class="inst-row" href="#in-preparation">')
     houses = sub(houses, 'A growing collection of texts, essays, and primary sources.', 'Texts, essays, and primary sources, once there is a collection to catalogue.')
     houses = sub(houses, '<a class="inst-row" href="#belong">', '<a class="inst-row" href="join.html">')
-    academy = sec('academy'); research = sec('research'); institutes = sec('institutes')
-    roadmap = '''<section class="roadmap" id="roadmap">
+    houses = re.sub(r'<a class="inst-row" href="#(?:academy|research|in-preparation)">.*?</a>\s*', '', houses, flags=re.S)
+    houses = sub(houses, '<h2>Five houses, one foundation.</h2>', '<h2>What is open today.</h2>')
+    houses = sub(houses, 'Each part is planned to open when it is ready, one at a time.', 'Publishing and a community of readers. Each new part will be added here when it opens.')
+    houses = re.sub(r'<span class="codex">05</span>', '<span class="codex">02</span>', houses)
+    planned = '''<section class="belong tight" id="roadmap" style="background:var(--navy-raised);">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div class="eyebrow">THE ROAD AHEAD</div>
-      <h2>The order of the work.</h2>
-      <p class="lede">Soul &amp; Reason is a movement first and an institution under construction, one phase at a time. Everything below is the intended path &mdash; two phases are under way, the rest are still ahead.</p>
+    <div class="section-head reveal" style="margin-bottom:0;">
+      <div class="eyebrow">LATER</div>
+      <h2>What is planned.</h2>
+      <p class="lede" id="academy">An Academy for structured study. It is not open yet.</p>
+      <p class="lede" id="research">A Research Institute for careful, readable scholarship. It is not open yet.</p>
+      <p><a class="link" href="join.html#newsletter">Be told when something opens &rarr;</a></p>
     </div>
-    <div class="roadmap-line reveal">
-      <div class="road-step done"><div class="phase">PHASE I</div><h3>Movement <span class="rs-tag">Under way</span></h3><p>The philosophy, the pillars, the first readers. Foundation laid in 2018.</p></div>
-      <div class="road-step done"><div class="phase">PHASE II</div><h3>Publishing House <span class="rs-tag">Under way</span></h3><p>Three books are published; further titles are in preparation.</p></div>
-      <div class="road-step"><div class="phase">PHASE III</div><h3>Academy</h3><p>Ten schools of structured courses, from philosophy and psychology to leadership and faith.</p></div>
-      <div class="road-step"><div class="phase">PHASE IV</div><h3>Research Institute</h3><p>A ten-institute think tank and archive spanning philosophy, theology, ethics, and society.</p></div>
-      <div class="road-step"><div class="phase">PHASE V</div><h3>Scholarship Programs</h3><p>Funding serious study for people who couldn't otherwise afford it.</p></div>
-      <div class="road-step"><div class="phase">PHASE VI</div><h3>Annual Global Conference</h3><p>One gathering a year for the whole community.</p></div>
-      <div class="road-step"><div class="phase">PHASE VII</div><h3>Physical Campus &amp; International Centres</h3><p>A permanent home, and outposts wherever the community grows.</p></div>
-      <div class="road-step"><div class="phase">PHASE VIII</div><h3>A Global Intellectual Community</h3><p>Readers, students and fellows working together across countries.</p></div>
-    </div>
-    <p class="longview reveal"><strong>The long view.</strong> By 2035, the Academy matures into a full institution of learning, with faculties, structured degrees and a physical campus. By 2050, institutes and fellows across continents produce serious, accessible scholarship. These are aims, not promises of a date.</p>
   </div>
 </section>'''
-    shelf = inprep('What does not exist yet.',
-                   'None of the following is open today. They are listed so you can see the shape of what is coming, without guessing what is real.',
-                   [('The Academy', 'Ten schools and structured learning paths. Phase III.'),
-                    ('Featured research', 'Papers and reports will appear once the Research Institute opens.'),
-                    ('Research fellows', 'No fellows have been appointed yet, so there is no roster to show.'),
-                    ('Research archive', 'A searchable archive, once there is something to search.'),
-                    ('Events', 'Conferences, seminars and roundtables, once there are fellows and finished work.'),
-                    ('Scholarships', 'Funding for serious study. Phase V.'),
-                    ('Member accounts', 'Live: a personal My Space that follows you across devices, and signed-in counsellor desks. Community spaces come later.')])
-    body = [page_head('institution', 'THE BECOMING', 'Five houses, <span class="accent">one</span> foundation.',
-                      'This page is the roadmap, not the product. What is open today is The Word, the books, the carousels and the support spaces; everything else here is still becoming, and is marked that way.',
-                      [('institutions', 'Houses'), ('academy', 'Academy'), ('research', 'Research'), ('roadmap', 'Road ahead'), ('in-preparation', 'In preparation')]),
-            houses, academy, research, institutes, roadmap, shelf]
+    body = [page_head('institution', 'THE INSTITUTION', 'What Soul and Reason is <span class="accent">building</span>.',
+                      'Open today: The Word, the books, the illustrated series and the support spaces. Soul and Reason began its foundation in 2018.',
+                      [('institutions', 'Open today'), ('roadmap', 'Planned')]),
+            houses, planned]
     out = DIV.join(body)
     return '<main id="main">' + out + '</main>\n'
 
@@ -1289,7 +1269,7 @@ def build_about():
     faq = sub(faq, 'Yes — the Journal is meant to grow beyond one voice. Reach out through the contact link in the footer with a sample of your work.',
               'Yes. Reach out through the contact link in the footer with a sample of your work and we will tell you honestly whether it fits.')
     faq = sub(faq, 'Primarily through book sales and founding member support. As the Academy and Research Institute launch, course fees and scholarships will follow.',
-              'Primarily through book sales, and in part by partners and NGOs worldwide who share the vision. As the Academy and Research Institute launch, course fees and scholarships will follow. See <a href="join.html#support" style="color:var(--gold);">ways to support</a>.')
+              'Primarily through book sales. People can also give or sponsor a programme. See <a href="join.html#support" style="color:var(--gold);">ways to support</a>.')
     team = '''<section class="roadmap tight" id="care-team">
   <div class="wrap">
     <div class="section-head reveal" style="margin-bottom:26px;"><div class="eyebrow">WHO'S BEHIND SOUL AND REASON</div><h2>The Care Team</h2></div>
@@ -1958,8 +1938,8 @@ def build_idea():
     </div>
     <div class="ledger reveal" aria-label="What exists today and what is being built">
       <div><h3>Open today</h3><ul><li><a href="books.html">Three books: Y.O.U., The Mind Declutter Codex and The Human Continuum</a></li><li><a href="subjects.html">The reading library, with a text version of every piece</a></li><li><a href="the-word.html">The Word, a reading for every day</a></li><li><a href="space.html">My Space, private on your device</a></li></ul></div>
-      <div><h3>In preparation</h3><ul><li><a href="institution.html#academy">The Academy</a></li><li><a href="institution.html#research">The Research Institute</a></li><li><a href="books.html#in-preparation">Further books</a></li></ul></div>
-      <p class="ledger-note"><a href="institution.html">See the institution and its roadmap, with honest status for each part &rarr;</a></p>
+      <div><h3>In preparation</h3><ul><li><a href="institution.html#academy">The Academy</a></li><li><a href="institution.html#research">The Research Institute</a></li></ul></div>
+      <p class="ledger-note"><a href="institution.html">See what is open and what is planned &rarr;</a></p>
     </div>
   </div>
 </section>
@@ -2021,18 +2001,12 @@ def human_continuum_section():
       <p class="hc-lede">Each pillar asks its own question. The Human Continuum is the claim that a person cannot be understood by any one of them alone, and that the six belong together.</p>
       <ul class="hc-ring" aria-label="The six pillars of Soul and Reason, joined by the Human Continuum">%(pill)s</ul>
     </div>
-    <div class="hc-cols hc-two-up reveal">
+    <div class="hc-cols reveal">
       <div class="hc-col">
         <h3>In The Becoming</h3>
         <p>The Becoming describes how a person changes. The Continuum is the ground it stands on: growth is real, connected, and never guaranteed. It informs the framework and does not replace it. The book names four movements, and says a person can be in more than one at once.</p>
         <ul class="hc-moves">%(mv)s</ul>
         <p class="hc-link"><a href="read-the-becoming.html">Read about The Becoming &rarr;</a></p>
-      </div>
-      <div class="hc-col">
-        <h3>In The Academy</h3>
-        <p>The Academy&rsquo;s educational philosophy is shaped by the same view of the person. It informs how teaching is understood and does not replace the Academy&rsquo;s own aims. The book puts the educational question this way:</p>
-        <blockquote class="hc-q"><p>How are knowledge, judgment and character cultivated?</p></blockquote>
-        <p class="hc-link"><a href="institution.html#academy">About The Academy &rarr;</a></p>
       </div>
     </div>
     <div class="hc-prin reveal">
