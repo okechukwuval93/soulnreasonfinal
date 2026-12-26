@@ -1064,9 +1064,8 @@ def build_home():
     <h2 id="cl-h" class="reveal">The Human Experience Is Too Vast to Be Understood in Fragments.</h2>
     <p class="cl-text reveal">We think, feel, believe, question, choose, struggle, relate and search for meaning. Yet the dimensions that constitute our humanity are often examined in isolation.</p>
     <p class="cl-text reveal">Soul &amp; Reason exists to bring these dimensions into meaningful conversation.</p>
-    <p class="cl-text reveal">It is an intellectual and spiritual movement dedicated to the integrated understanding, development and edification of the human person. Through philosophy, psychology, morality, metaphysics, spirituality and biblical thought, we explore the questions that shape human existence, examine the convictions that inform our lives, and pursue the wisdom necessary for meaningful transformation.</p>
+    <p class="cl-text reveal">It is an intellectual and spiritual institution dedicated to the integrated understanding, development and edification of the human person. Through philosophy, psychology, morality, metaphysics, spirituality and biblical thought, we explore the questions that shape human existence, examine the convictions that inform our lives, and pursue the wisdom necessary for meaningful transformation.</p>
     <p class="cl-text reveal">We believe that understanding oneself requires more than information; that spiritual conviction should welcome understanding; that intellectual freedom carries responsibility; and that genuine development must extend beyond what we know to encompass who we become.</p>
-    <p class="cl-text reveal">This is the work. This is the pursuit. This is Soul &amp; Reason.</p>
     <p class="cl-sign reveal">Where the mind meets the soul.</p>
     <p class="cl-ctas reveal"><a class="btn btn-primary" href="subjects.html">Explore the six subjects</a><a class="btn btn-ghost" href="about.html">About Soul and Reason</a><a class="link" href="institution.html">The institution</a></p>
   </div>
