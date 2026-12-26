@@ -200,6 +200,7 @@ def nav(key):
         mparts.append(f'<details class="mp-group"><summary>{label}</summary><a href="{href}" class="mp-all"{cur}>Overview</a>{mlis}</details>')
     parts.insert(1, f'<a href="edifying-room.html"{active(["tearing"])} class="nav-room">Edifying Room</a>')
     parts.insert(2, f'<a href="clarity-desk.html"{active(["desk"])} class="nav-desk">Clarity Desk</a>')
+    parts.insert(3, f'<a href="library.html"{active(["edifying"])} class="nav-read">Reading Room</a>')
     links = '\n    '.join(parts)
     mlinks = '\n    '.join(mparts)
     sup_cur = ' aria-current="page"' if key == 'tearing' else ''
@@ -239,19 +240,22 @@ def nav(key):
 </div>
 '''
 
+ICON_BOOK = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.500 5-2 8-1.500v-13c-3-.5-6 0-8 1.500zm0 0v13"/></svg>'
+
 def bottombar(key):
     # The red highlight (bb-primary) marks where the visitor is. It is set here for the page being built (so it is right before any
     # script runs) and kept in step by site.js: on the support page it follows the section on screen; it also follows taps,
     # back/forward, refreshes, direct links and the account swap of the third button. Anywhere else, the Edifying Room keeps it.
     # data-bb-match: the pages (and page#section) each button stands for; without it, the button's own href decides.
-    on = {'join': 2, 'space': 2, 'desk': 1}.get(key, 0)
+    on = {'edifying': 1, 'desk': 2, 'join': 3, 'space': 3}.get(key, 0)
     def a(i, href, icon, label, match='', extra=''):
         return (f'<a href="{href}" class="{"bb-primary" if i == on else ""}"{" aria-current=\"page\"" if i == on and key in ("join", "space", "edifying", "tearing", "desk") else ""}'
                 f'{f" data-bb-match=\"{match}\"" if match else ""}{extra}>{icon}<span>{label}</span></a>')
     return ('<nav class="bottombar" aria-label="Quick actions">'
             + a(0, 'edifying-room.html', ICON_HEART, 'Edifying Room', match='edifying-room')
-            + a(1, 'clarity-desk.html', ICON_CHAT, 'Clarity Desk', match='clarity-desk')
-            + a(2, 'join.html#newsletter', ICON_MAIL, 'Get updates', extra=' data-bb-account')   # signed in: My Space, or Desk for the care team (member.js)
+            + a(1, 'library.html', ICON_BOOK, 'Reading Room', match='library')
+            + a(2, 'clarity-desk.html', ICON_CHAT, 'Clarity Desk', match='clarity-desk')
+            + a(3, 'join.html#newsletter', ICON_MAIL, 'Get updates', extra=' data-bb-account')   # signed in: My Space, or Desk for the care team (member.js)
             + '</nav>\n')
 
 FOOTER_TPL = '''<footer id="contact" class="site-footer">

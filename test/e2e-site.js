@@ -58,7 +58,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
       const r = (s) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(), cs = getComputedStyle(e); return { shown: cs.display !== 'none' && b.width > 0, top: b.top, bottom: b.bottom, right: b.right }; };
       return { links: [...document.querySelectorAll('nav.links > a, nav.links .dd-top')].map((a) => a.textContent.trim()), navShown: r('nav.links'), support: r('.nav-explore'), burger: r('#menuToggle'), brand: r('.brand'), pCta: r('#heroPrimary'), sCta: r('#heroSecondary'), bb: r('.bottombar'), sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth };
     });
-    ok(`${w}px: eight-item nav (two rooms first) + Explore the Movement button visible, no hamburger`, vis.links.join() === 'Home,Edifying Room,Clarity Desk,About,Philosophy,The Journal,Books & Publications' && vis.navShown.shown && vis.support.shown && !vis.burger.shown);
+    ok(`${w}px: nine-item nav (three doors first) + Explore the Movement button visible, no hamburger`, vis.links.join() === 'Home,Edifying Room,Clarity Desk,Reading Room,About,Philosophy,The Journal,Books & Publications' && vis.navShown.shown && vis.support.shown && !vis.burger.shown);
     ok(`${w}px: nav items do not collide with brand or button`, vis.navShown.shown && (await page.evaluate(() => { const a = document.querySelector('.brand').getBoundingClientRect().right, n = document.querySelector('nav.links').getBoundingClientRect(), s = document.querySelector('.nav-right').getBoundingClientRect(); return n.left > a && n.right < s.left; })));
     ok(`${w}x${h}: hero primary + secondary CTA are above the fold`, vis.pCta.bottom < h && vis.sCta.bottom < h && vis.pCta.top > 0);
     ok(`${w}px: bottom bar hidden on desktop`, !vis.bb.shown);
@@ -70,7 +70,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
   { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); const page = await ctx.newPage();
     await page.goto(srv.url + '/', { waitUntil: 'load' });
     const m = await page.evaluate(() => ({ bb: [...document.querySelectorAll('.bottombar a')].map((a) => ({ t: a.textContent.trim(), h: a.getAttribute('href'), height: a.getBoundingClientRect().height })), pc: document.getElementById('heroPrimary').getBoundingClientRect().bottom, sc: document.getElementById('heroSecondary').getBoundingClientRect().bottom, burger: getComputedStyle(document.getElementById('menuToggle')).display, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, sup: document.querySelector('.nav-support').getBoundingClientRect().right }));
-    ok('mobile: bottom bar has Edifying Room, Clarity Desk, Get updates', m.bb.map((x) => x.t).join() === 'Edifying Room,Clarity Desk,Get updates' && m.bb[0].h === 'edifying-room.html' && m.bb[1].h === 'clarity-desk.html');
+    ok('mobile: bottom bar has Edifying Room, Reading Room, Clarity Desk, Get updates', m.bb.map((x) => x.t).join() === 'Edifying Room,Reading Room,Clarity Desk,Get updates' && m.bb[0].h === 'edifying-room.html' && m.bb[1].h === 'library.html' && m.bb[2].h === 'clarity-desk.html');
     ok('mobile: bottom bar tap targets >= 44px', m.bb.every((x) => x.height >= 44));
     ok('mobile: both hero CTAs above the fold', m.pc < 844 && m.sc < 844 - 60);
     ok('mobile: Get support button stays visible in the header', m.sup <= 390 && m.burger === 'block');
@@ -79,7 +79,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
     ok('mobile: menu lists the groups, Explore the Movement and the Edifying Room', (await page.$$eval('#mobilePanel .mobile-panel-links > a, #mobilePanel .mobile-panel-links > details > summary', (as) => as.map((a) => a.textContent.trim()))).slice(0, 7).join() === 'Home,About,Philosophy,The Journal,Books & Publications,Explore the Movement,Edifying Room: get support');
     await page.keyboard.press('Escape');
     await page.goto(srv.url + '/clarity-desk.html', { waitUntil: 'load' });
-    ok('mobile bottom bar is present on inner pages too', (await page.$$('.bottombar a')).length === 3);
+    ok('mobile bottom bar is present on inner pages too', (await page.$$('.bottombar a')).length === 4);
     await ctx.close(); }
 
   // ---- hero links go to the right place
