@@ -230,19 +230,24 @@ body[data-page="index"] #about-strip .btn-ghost{border:0;background:none;box-sha
 .wd-verse{margin-top:34px;margin-bottom:42px}
 .wd-sec p{line-height:1.8}
 
-/* ---------- the quick doors as a floating dock: navy glass, a gold edge, names in ordinary letters ---------- */
+/* ---------- the quick doors: the foot of the page, in the site's own voice. Navy, a fine double gold rule, serif names,
+   and a crimson bookmark ribbon marking the room you are in ---------- */
 @media (max-width:900px){
-  nav.bottombar{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding:6px;gap:4px;border:1px solid rgba(235,213,150,.7) !important;border-radius:22px;
-    background:linear-gradient(180deg,#132163 0%,#0A1442 100%) !important;box-shadow:0 14px 34px -10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.10)}
-  nav.bottombar a{position:relative;min-height:54px;gap:5px;border-radius:16px;color:#E9E4D6;text-transform:none}
-  nav.bottombar a span{font-family:var(--body) !important;font-size:clamp(9px,2.85vw,11.5px) !important;font-weight:600;letter-spacing:0 !important;text-transform:none}
-  nav.bottombar a svg{width:21px;height:21px;color:#EBD596}
-  nav.bottombar a svg path{stroke-width:1.6}
-  nav.bottombar a.bb-primary{background:linear-gradient(180deg,#B8242A 0%,#861A22 100%) #A11E26 !important;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 14px -6px rgba(184,36,42,.8)}
+  nav.bottombar{left:0;right:0;bottom:0;padding:0 6px calc(env(safe-area-inset-bottom) + 4px);gap:0;border:0 !important;border-radius:0;
+    background:linear-gradient(180deg,#0E1A4E 0%,#070D2A 100%) !important;box-shadow:0 -14px 30px -16px rgba(0,0,0,.75)}
+  nav.bottombar::before,nav.bottombar::after{content:"";position:absolute;left:0;right:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,#EBD596 18%,#EBD596 82%,transparent)}
+  nav.bottombar::before{top:0}
+  nav.bottombar::after{top:3px;opacity:.38}
+  nav.bottombar a{position:relative;justify-content:flex-start;min-height:68px;padding:13px 1px 9px;gap:6px;border-radius:0;color:#F3EEDF;text-transform:none;background:transparent}
+  nav.bottombar a svg{width:22px;height:22px;color:#EBD596}
+  nav.bottombar a svg path{stroke-width:1.35}
+  nav.bottombar a span{font-family:var(--serif) !important;font-size:clamp(11px,3.75vw,15.5px) !important;font-weight:700;letter-spacing:.01em !important;line-height:1.1;text-transform:none}
+  nav.bottombar a.bb-primary{background:linear-gradient(180deg,#B3222A 0%,#8C1A23 100%) #9E1D26 !important;color:#fff;box-shadow:none;
+    clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 7px),0 100%)}
   nav.bottombar a.bb-primary svg{color:#fff}
-  nav.bottombar a:active{transform:scale(.97)}
-  nav.bottombar a:focus-visible{outline:2px solid #EBD596;outline-offset:-3px}
-  body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
-  .back-to-top{bottom:calc(96px + env(safe-area-inset-bottom))}
+  nav.bottombar a:active{opacity:.82}
+  nav.bottombar a:focus-visible{outline:2px solid #EBD596;outline-offset:-9px}
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .back-to-top{bottom:calc(84px + env(safe-area-inset-bottom))}
 }
-@media (max-width:300px){nav.bottombar{left:4px;right:4px;padding:4px;gap:2px}nav.bottombar a span{font-size:8px !important}}
+@media (max-width:300px){nav.bottombar{padding-left:2px;padding-right:2px}nav.bottombar a span{font-size:10px !important}}
