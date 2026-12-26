@@ -1548,16 +1548,16 @@ def render_team(team, roster):
             links.append('<a href="mailto:%s?subject=%s&amp;body=%s">Email</a>' % (_h.escape(c['email'], quote=True), _q(TR_SUBJECT), _q(hello + '\n\n')))
         if links:
             contact = '<span class="tr-contact">' + ''.join(links) + '</span>'
-        words = m['name'].split(); longest = max(len(w) for w in words)
-        fs = min(11.5, round(50 / (longest * 0.6), 1))   # headline size in container-width units, so long names still fit beside the photo
+        first_w = m.get('greet') or m['name'].split()[0]   # 'greet' is what the person likes to be called
+        fs = min(12.5, round(82 / (len(first_w) * 0.62), 1))   # first name in container-width units, always on one line
         mic = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 14a3 3 0 0 0 3-3V7a3 3 0 0 0-6 0v4a3 3 0 0 0 3 3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg>'
         nm = e('name')
         out.append('<li class="tr-member"><div class="trm-stage">'
-                   '<h3 class="trm-hello" style="--fs:%scqw" aria-hidden="true">Hello,<br>I&rsquo;m %s.</h3>'
-                   '<span class="trm-pill">%s<span>Soul and Reason<br>Edifying Room</span></span>'
+                   '<span class="trm-pill">%s<span>Soul and Reason Edifying Room</span></span>'
+                   '<h3 class="trm-hello" style="--fs:%scqw" aria-hidden="true"><span>Hello, I&rsquo;m</span><b>%s.</b></h3>'
                    '<div class="trm-photo"><img src="%s" alt="%s" width="294" height="364" loading="lazy" decoding="async"></div>'
-                   '<div class="trm-chip"><img src="%s" alt="" width="44" height="44" loading="lazy" decoding="async"><div><strong>%s</strong><span>COUNSELLOR</span></div></div>'
-                   '</div><div class="trm-foot">%s</div></li>' % (fs, nm, mic, e('photo').replace('assets/team/', 'assets/team/cut/').rsplit('.', 1)[0] + '.webp', e('alt'), e('photo'), nm, contact))
+                   '<div class="trm-chip"><div><strong>%s</strong><span>COUNSELLOR</span></div></div>'
+                   '</div><div class="trm-foot">%s</div></li>' % (mic, fs, _h.escape(first_w), e('photo').replace('assets/team/', 'assets/team/cut/').rsplit('.', 1)[0] + '.webp', e('alt'), nm, contact))
     return ''.join(out)
 
 def render_stories():
@@ -2714,3 +2714,16 @@ def _label_case():
             if new != html:
                 open(path, 'w', encoding='utf-8').write(new)
 _label_case()
+
+# ---------------------------------------------------------------- phones keep old copies of styles and scripts: name each build's own
+def _stamp_assets():
+    import hashlib
+    stamp = {n: hashlib.sha1(open(os.path.join(OUT, 'assets', n), 'rb').read()).hexdigest()[:8] for n in ('site.css', 'site.js')}
+    for f in os.listdir(OUT):
+        if not f.endswith('.html'): continue
+        path = os.path.join(OUT, f)
+        html = open(path, encoding='utf-8').read()
+        new = re.sub(r'((?:href|src)="/?assets/(site\.(?:css|js)))(?:\?v=\w+)?"', lambda m: m[1] + '?v=' + stamp[m[2]] + '"', html)
+        if new != html:
+            open(path, 'w', encoding='utf-8').write(new)
+_stamp_assets()
