@@ -4215,3 +4215,4 @@ body[data-page="index"] #about-strip .btn-ghost{border:0;background:none;box-sha
   .back-to-top{bottom:calc(106px + env(safe-area-inset-bottom))}
 }
 @media (max-width:340px){nav.bottombar{left:6px;right:6px;padding:6px}nav.bottombar a{min-width:40px}nav.bottombar a.bb-primary{gap:7px;padding:0 12px 0 6px}}
+@media (max-width:300px){nav.bottombar{left:4px;right:4px;padding:5px;gap:0}nav.bottombar a{min-width:34px}nav.bottombar a.bb-primary{gap:5px;padding:0 9px 0 5px}nav.bottombar a.bb-primary svg,nav.bottombar a.bb-primary.bb-space svg,nav.bottombar a.bb-primary.bb-desk svg{width:30px;height:30px;padding:6px}}
