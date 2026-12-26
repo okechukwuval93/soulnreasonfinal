@@ -1743,6 +1743,31 @@ def _put_trail(html, k):
     if m: return html[:m.end()] + t.replace('class="er-trail"', 'class="er-trail er-trail-in"').replace('<div class="wrap">', '', 1).replace('</div></nav>', '</nav>', 1) + html[m.end():]
     return html.replace('<main id="main">', '<main id="main">' + t, 1)
 
+def room_lines():
+    """Short lines from the thirteen books, for the Reading Room."""
+    e = lambda t: _hh.escape(t, quote=True)
+    L = json.load(open(os.path.join(SRC, 'room-lines.json'), encoding='utf-8'))
+    js = open(os.path.join(SRC, 'room-lines.js'), encoding='utf-8').read()
+    themes = ['Identity', 'Purpose', 'Wisdom', 'Faith', 'Healing', 'Strength', 'Rest', 'Formation']
+    first = L[0]
+    today = ('<section class="rl rl-today" id="er-today" aria-labelledby="rl-t"><div class="wrap"><h2 id="rl-t">A line for today</h2>'
+        '<blockquote id="rlQ" aria-live="polite">%s</blockquote><p class="rl-src" id="rlS">%s</p>'
+        '<div class="rl-btns"><button type="button" class="btn btn-primary" id="rlNext">Another line</button>'
+        '<button type="button" class="btn btn-ghost" id="rlShare">Share this line</button><span id="rlSay" role="status"></span></div></div></section>') % (e(first['q']), e(first['b']))
+    chips = ''.join('<button type="button" class="rl-chip" data-t="%s" aria-pressed="%s">%s</button>' % (t, 'true' if i == 0 else 'false', t) for i, t in enumerate(themes))
+    cards = ''.join('<figure class="rl-card" data-t="%s"%s><p>%s</p><cite>%s</cite></figure>' % (x['t'], '' if x['t'] == themes[0] else ' hidden', e(x['q']), e(x['b'])) for x in L)
+    by_theme = ('<section class="rl" id="er-lines" aria-labelledby="rl-l"><div class="wrap"><h2 id="rl-l">From the thirteen books</h2>'
+        '<p class="rl-sub">Lines by Okechukwu Valentine. Choose what you are thinking about.</p>'
+        '<div class="rl-chips" role="group" aria-label="Theme">%s</div><div class="rl-grid">%s</div></div></section>') % (chips, cards)
+    picks = [('Identity', 'The Dragon Within'), ('Purpose', 'The Sling'), ('Wisdom', 'The Mind Declutter Codex'), ('Healing', 'The Soul'), ('Formation', 'Bedlam in Adullam'), ('Strength', 'Dying to Live'), ('Rest', 'The Lord Is My Shepherd')]
+    days = ''.join('<li class="rl-day"><p>%s<small>%s &middot; %s</small></p><button type="button" aria-pressed="false">Mark as read</button></li>' % (e(x['q']), t, e(b))
+                   for t, b in picks for x in [next(y for y in L if y['b'] == b and y['t'] == t)])
+    trail = ('<section class="rl" id="er-seven" aria-labelledby="rl-s"><div class="wrap"><h2 id="rl-s">Seven lines, seven days</h2>'
+        '<p class="rl-sub">Take one a day. Read it, think about where it touches your life, then mark it.</p>'
+        '<ol class="rl-days">%s</ol><p class="rl-sub" id="rlCount" role="status"></p></div></section>') % days
+    data = json.dumps(L, ensure_ascii=False).replace('<', '\\u003c')
+    return today + by_theme + trail + '<script type="application/json" id="rlData">%s</script><script>%s</script>' % (data, js)
+
 def build_edifying():
     arts = [it for it in ITEMS.values() if it['kind'] == 'article']; cars = [it for it in ITEMS.values() if it['kind'] == 'carousel']
     feat = [ITEMS[k] for k in ('when-the-lord-is-your-shepherd', 'information-and-wisdom', 'temperament-not-destiny') if k in ITEMS]
@@ -1793,8 +1818,8 @@ def build_edifying():
         '<p class="er-lede">Reflections and essays in six subjects, each with its full text, and series to follow from beginning to end.</p>'
         '<dl class="er-facts"><div><dt>Pieces to read</dt><dd>%d</dd></div><div><dt>Disciplines</dt><dd>6</dd></div><div><dt>Daily readings</dt><dd>1,096</dd></div></dl>'
         '</div></section>'
-        '<nav class="er-nav" aria-label="The Reading Room"><div class="wrap"><a href="#er-featured">Featured</a><a href="#er-disciplines">Disciplines</a><a href="#er-library">Library</a><a href="#er-series">Series and study</a><a href="edifying-room.html">The Edifying Room</a></div></nav>') % len(order)
-    return '<main id="main" class="er">' + hero + featured + disciplines + library + study + wing + '</main>\n'
+        '<nav class="er-nav" aria-label="The Reading Room"><div class="wrap"><a href="#er-today">Today</a><a href="#er-lines">From the books</a><a href="#er-featured">Featured</a><a href="#er-disciplines">Disciplines</a><a href="#er-library">Library</a><a href="#er-series">Series and study</a><a href="edifying-room.html">The Edifying Room</a></div></nav>') % len(order)
+    return '<main id="main" class="er">' + hero + room_lines() + featured + disciplines + library + study + wing + '</main>\n'
 
 MEANING_MB = round(sum(os.path.getsize(os.path.join(ROOT, 'public', 'assets', 'meaning', f)) for f in ('model.onnx', 'ort-wasm-simd-threaded.wasm', 'ort.wasm.min.js', 'vocab.txt')) / 1e6)
 

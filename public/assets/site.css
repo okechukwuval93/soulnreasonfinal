@@ -4056,3 +4056,41 @@ body.has-banner .xmas{padding-top:140px}
 @media (max-width:700px){.sj-study dl{grid-template-columns:1fr}}
 
 .sec-closing .cl-sign{font-family:var(--serif,"Cormorant Garamond",Georgia,serif);font-style:italic;font-size:clamp(22px,2.4vw,28px);color:var(--gold-bright,#EBD596);text-align:center;margin:28px auto 0}
+
+/* ---------- The Reading Room: lines from the books ---------- */
+.rl{padding:56px 0;border-bottom:1px solid var(--line)}
+.rl .wrap{max-width:980px}
+.rl h2{margin:0 0 10px}
+.rl-sub{margin:0 0 26px;max-width:60ch;opacity:.82}
+.rl-today{text-align:left}
+.rl-today blockquote{margin:14px 0 18px;font-family:var(--serif,Georgia,serif);font-size:clamp(27px,5vw,44px);line-height:1.28;max-width:24ch}
+.rl-src{margin:0 0 22px;font-size:14px;color:var(--gold)}
+.rl-src a{color:inherit;text-decoration:underline}
+.rl-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.rl-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.rl-chip,.rl-day button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:none;color:inherit;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.rl-chip[aria-pressed="true"],.rl-day button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#0B132B}
+.rl-grid{columns:2;column-gap:18px}
+.rl-card{break-inside:avoid;margin:0 0 18px;padding:22px 24px;border-left:3px solid var(--crimson);background:var(--navy-raised)}
+.rl-card[hidden]{display:none}
+.rl-card p{margin:0 0 10px;font-family:var(--serif,Georgia,serif);font-size:20px;line-height:1.45}
+.rl-card cite{font-style:normal;font-size:13px;color:var(--gold)}
+.rl-days{list-style:none;margin:0;padding:0;counter-reset:rl}
+.rl-day{counter-increment:rl;display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.rl-day::before{content:counter(rl);font-family:var(--serif,Georgia,serif);font-size:30px;color:var(--gold)}
+.rl-day p{margin:0;font-size:17px;line-height:1.5}
+.rl-day small{display:block;margin-top:4px;opacity:.7}
+@media(max-width:700px){.rl-grid{columns:1}.rl-day{grid-template-columns:36px 1fr}.rl-day button{grid-column:2;justify-self:start}}
+/* the Reading Room is a light page: dark ink, crimson accents, visible edges */
+.er .rl{border-bottom-color:#0B132B1f}
+.er .rl-src,.er .rl-day::before{color:#7A1E1E}
+.er .rl-card{background:#fff;color:#1F1C17;box-shadow:0 1px 0 #0B132B14}
+.er .rl-card p{color:#1F1C17}
+.er .rl-card cite{color:#7A1E1E}
+.er .rl-chip,.er .rl-day button{border-color:#0B132B4d;color:#1F1C17}
+.er .rl-chip[aria-pressed="true"],.er .rl-day button[aria-pressed="true"]{background:#0B132B;border-color:#0B132B;color:#fff}
+.er .rl-day{border-top-color:#0B132B1f}
+.er .rl-btns .btn{min-height:48px}
+.er .rl-btns .btn-primary{background:#7A1E1E;border-color:#7A1E1E;color:#fff}
+.er .rl-btns .btn-ghost{background:none;border-color:#0B132B66;color:#1F1C17}
+.er .rl-today blockquote{font-size:clamp(25px,4.6vw,42px)}
