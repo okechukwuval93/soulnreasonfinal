@@ -43,7 +43,7 @@ const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
   ok('privacy text discloses analytics', /Vercel Web Analytics/.test(html.legal) && !/runs no analytics/.test(html.legal));
   const hero = (html.index.match(/class="hero-sub">([\s\S]*?)<\/p>/) || [])[1].replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ');
   ok('home hero paragraph is about 40 words (<= 45)', hero.trim().split(/\s+/).length <= 45);
-  ok('full hero text and six pillars live on About', /whole person is renewed/.test(html.about) && ['Philosophy of life', 'Human psychology', 'Metaphysics', 'Spirituality', 'Morality', 'Biblical integration'].every((t) => html.about.includes(t)));
+  ok('full hero text and six pillars live on About', /What is a person\? How is character formed\?/.test(html.about) && ['Philosophy of life', 'Human psychology', 'Metaphysics', 'Spirituality', 'Morality', 'Biblical integration'].every((t) => html.about.includes(t)));
   const sw = fs.readFileSync(path.join(PUB, 'service-worker.js'), 'utf8');
   ok('service worker precaches all pages and never touches /api or /_vercel', PAGES.filter((p) => p !== 'scriptures').every((p) => sw.includes(p + '.html')) && /\/api\//.test(sw) && /\/_vercel\//.test(sw));
   ok('manifest starts at index.html', JSON.parse(fs.readFileSync(path.join(PUB, 'manifest.webmanifest'), 'utf8')).start_url === './index.html');

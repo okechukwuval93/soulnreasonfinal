@@ -51,14 +51,14 @@ base_css = re.sub(r'/\* =+\s*PRODUCTION NOTES.*?=+ \*/', '', base_css, flags=re.
 PAGES = {
  'index':       dict(file='index.html',       title='Soul and Reason — Where the Mind Meets the Soul', desc='Where the Mind Meets the Soul: philosophy, psychology and Scripture together, with a private Edifying Room, a reflective Clarity Desk and the book Y.O.U.'),
  'daily':       dict(file='daily.html',       title='Insights, news and carousels — Soul and Reason', desc='Today\'s reading of The Word, what is new, and every swipeable carousel with its reading series and a text version of each slide.'),
- 'edifying':    dict(file='library.html', title='The Reading Room — Soul and Reason', desc='The Reading Room: a library for the expansion of thought. Reflections and essays across philosophy, psychology, metaphysics, spirituality, ethics and Scripture, with series to follow.'),
- 'desk':        dict(file='clarity-desk.html', title='Clarity Desk — Soul and Reason', desc='Clarity Desk: where questions meet understanding. A workspace to interrogate ideas, examine perspectives and think a question through, with guided paths written by Soul and Reason.'),
- 'books':       dict(file='books.html',       title='Books — Soul and Reason', desc='Y.O.U. by Okechukwu Valentine, available now with a free sample, and the titles in preparation.'),
+ 'edifying':    dict(file='library.html', title='The Reading Room — Soul and Reason', desc='The Reading Room of Soul and Reason: reflections and essays across philosophy, psychology, metaphysics, spirituality, ethics and Scripture, with series to follow.'),
+ 'desk':        dict(file='clarity-desk.html', title='Clarity Desk — Soul and Reason', desc='Clarity Desk: a workspace to interrogate ideas, examine perspectives and think a question through, with guided paths written by Soul and Reason.'),
+ 'books':       dict(file='books.html',       title='Books — Soul and Reason', desc='Y.O.U., The Mind Declutter Codex and The Human Continuum by Okechukwu Valentine, each with a free sample.'),
  'institution': dict(file='institution.html', title='The Institution — Soul and Reason', desc='Publishing House, Academy, Research Institute: the phases being built, and an honest account of what exists today.'),
  'about':       dict(file='about.html',       title='About — Soul and Reason', desc='The philosophy, mission and founder behind Soul and Reason: where the mind meets the soul.'),
- 'join':        dict(file='join.html',         title='Join — Soul and Reason', desc='Get each new carousel in your inbox, find your place, support the work or partner with the movement.'),
+ 'join':        dict(file='join.html',         title='Join — Soul and Reason', desc='Get each new carousel in your inbox, find your place, support the work or become a partner.'),
  'space':       dict(file='space.html',       title='My Space — Soul and Reason', desc='Your private corner of Soul and Reason: saved slides, where you left off, and reflections that stay on your own device. No account needed.'),
- 'tearing':     dict(file='edifying-room.html', title='The Edifying Room — Soul and Reason', desc='Come as you are, leave built up. A private place to be heard, understood and strengthened by the Soul and Reason team.'),
+ 'tearing':     dict(file='edifying-room.html', title='The Edifying Room — Soul and Reason', desc='The Edifying Room: write privately to the Soul and Reason receiving team, for listening, reflective guidance and spiritual support.'),
  'hundred':     dict(file='the-100-scriptures.html', title='The 100 Scriptures — Soul and Reason', desc='The foundational scripture of Soul and Reason, Romans 12:2, and the 100 Scriptures: passages in ten themes from the nature of the soul to eternity, quoted in full from the King James Version, with search.'),
  'scriptures':  dict(file='scriptures.html',  title='The 300 Scriptures — Soul and Reason', desc='Three hundred passages for the formation of mind and soul, in ten themes, quoted in full from the King James Version.'),
  'account':     dict(file='account.html',     title='Your account — Soul and Reason', desc='Sign in to Soul and Reason, create an account, or reset your password.'),
@@ -91,7 +91,7 @@ def head(key, extra_desc=None):
     d = (extra_desc or p['desc']).replace('"', '&quot;')
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": "Soul and Reason", "alternateName": "Soul & Reason",
           "url": SITE + '/', "slogan": "Where the Mind Meets the Soul",
-          "description": "An institution devoted to wisdom, philosophy, psychology, biblical integration, leadership, and human flourishing through publishing, education, and research.",
+          "description": "A Christian intellectual, educational and spiritual institution concerned with the understanding and formation of the human person.",
           "founder": {"@type": "Person", "name": "Okechukwu Valentine"},
           "@id": SITE + '/#organization', "logo": SITE + '/icon-512.png', "image": SITE + '/assets/img/og-banner.jpg',
           "email": "soulandreason2026@gmail.com",
@@ -99,7 +99,7 @@ def head(key, extra_desc=None):
     if key == 'index':  # tells Google the site's name for search results
         ld = {"@context": "https://schema.org", "@graph": [dict((k, v) for k, v in ld.items() if k != '@context'),
               {"@type": "WebSite", "@id": SITE + '/#website', "url": SITE + '/', "name": "Soul and Reason", "alternateName": ["Soul & Reason", "Soul and Reason Institution"],
-               "description": "Where the Mind Meets the Soul: philosophy, psychology and Scripture together.", "inLanguage": "en", "publisher": {"@id": SITE + '/#organization'}}]}
+               "description": "Philosophy, psychology, morality, metaphysics, spirituality and Scripture, read in relation to one another.", "inLanguage": "en", "publisher": {"@id": SITE + '/#organization'}}]}
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -162,7 +162,7 @@ def _menus():
             ('about.html', 'About Soul and Reason', 'Who we are and why'),
             ('about.html#philosophy', 'Our Philosophy', 'The six pillars'),
             ('about.html#about-founder', 'The Founder', 'Okechukwu Valentine'),
-            ('institution.html', 'The Institution', 'The five houses, honestly staged'),
+            ('institution.html', 'The Institution', 'What is open and what is planned'),
             ('about.html#faq', 'Questions', 'Plain answers'),
             ('support-the-movement.html', 'Support the Movement', 'Donate or sponsor a programme')]),
         ('philosophy', 'Philosophy', 'subjects.html', ['subjects'] + ['subject-' + x['id'] for x in SUBJECTS], [
@@ -264,7 +264,7 @@ FOOTER_TPL = '''<footer id="contact" class="site-footer">
       <div class="footer-brand ft-brand">
         <img src="assets/img/emblem.png" alt="Soul and Reason" loading="lazy" decoding="async" width="398" height="400">
         <span class="fb-word">SOUL <em>and</em> REASON</span>
-        <p class="fb-state">An intellectual and spiritual space devoted to the pursuit of clarity, wisdom, understanding and human transformation.</p>
+        <p class="fb-state">An institution of thought and formation, Christian in its foundation, concerned with understanding the whole person.</p>
         <div class="ft-social" role="group" aria-label="Social platforms">@@SOCIAL@@</div>
         <nav class="ft-dash" aria-label="Dashboards">
           <a href="space.html" class="fd-space"><span class="fd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><span class="fd-txt"><span class="fd-t">My Space</span><span class="fd-s">Your saved reading and reflections</span></span></a>
@@ -932,8 +932,8 @@ def sec_paths():
       <a class="path-card" href="books.html"><div class="k">Readers</div><h3>New to Soul &amp; Reason</h3><p>Start with Y.O.U. &mdash; the clearest door into everything else.</p><span class="go">Start with the book &rarr;</span></a>
       <a class="path-card" href="institution.html#academy"><div class="k">Students</div><h3>Want structured learning</h3><p>See where the Academy stands and how to get in early.</p><span class="go">See the Academy &rarr;</span></a>
       <a class="path-card" href="about.html#framework"><div class="k">Researchers &amp; Educators</div><h3>Working in this field already</h3><p>Read the framework behind everything we build.</p><span class="go">Read the framework &rarr;</span></a>
-      <a class="path-card" href="about.html#philosophy"><div class="k">Churches &amp; Organizations</div><h3>Considering Soul &amp; Reason for your community</h3><p>See the pillars and the philosophy that shape everything we make.</p><span class="go">See the pillars &rarr;</span></a>
-      <a class="path-card" href="join.html#support"><div class="k">Partners &amp; Supporters</div><h3>Want to help build this</h3><p>Partner with the movement, or support it one copy at a time.</p><span class="go">Ways to support &rarr;</span></a>
+      <a class="path-card" href="about.html#philosophy"><div class="k">Churches &amp; Organizations</div><h3>Considering Soul &amp; Reason for your community</h3><p>See the six disciplines and the thinking behind them.</p><span class="go">See the pillars &rarr;</span></a>
+      <a class="path-card" href="join.html#support"><div class="k">Partners &amp; Supporters</div><h3>Want to help build this</h3><p>Become a partner, or support the work one copy at a time.</p><span class="go">Ways to support &rarr;</span></a>
     </div>
   </div>
 </section>
@@ -981,7 +981,7 @@ def build_home():
   <div class="threshold" id="threshold" aria-hidden="true"><div class="th-light"></div><div class="th-css"><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas></canvas></div>
   <div class="hero-content">
     <h1 class="hero-title">Where the Mind<br>Meets the <span class="accent">Soul</span></h1>
-    <p class="hero-sub">What is real? Who am I? What is right? Soul and Reason answers the questions we carry into every decision &mdash; philosophy, psychology, metaphysics, spirituality, morality and Scripture meeting in one place, so the whole person is renewed.</p>
+    <p class="hero-sub">A Christian institution of thought and formation. Through philosophy, psychology, morality, metaphysics, spirituality and Scripture, Soul and Reason examines what a person is, how a person is formed, and how a life may be well lived.</p>
     <div class="hero-ctas">
       <a href="join.html#paths" class="btn btn-primary" id="heroPrimary">Find your path</a>
       <a href="edifying-room.html#tr-team" class="btn btn-reach" data-reach id="heroReach"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg>Reach out to a counsellor</a>
@@ -1042,7 +1042,7 @@ def build_home():
     academy = '''<section class="sec-graphite" id="academy-hint" aria-labelledby="ac-h">
   <div class="wrap ac-wrap">
     <div class="reveal"><div class="eyebrow">BECOMING &middot; THE ACADEMY</div><h2 id="ac-h">An institution of learning, being built in the open.</h2>
-    <p>The Academy is Phase III on our roadmap, meant to feel like a university, a library and a mentorship programme at once, not a checklist of video lessons. It is not open yet. Meanwhile, the books, carousels and readings on this site are where the learning begins.</p>
+    <p>The Academy is Phase III on our roadmap, planned as structured study with reading, reflection and mentoring. It is not open yet. Meanwhile, the books, carousels and readings on this site are where the learning begins.</p>
     <p class="ac-links"><a class="btn btn-ghost" href="institution.html#academy">See the shape it is taking</a><a class="link" href="institution.html">The five houses</a></p></div>
     <ul class="ac-ideals reveal" aria-label="What the Academy is for"><li>Think clearly</li><li>Live wisely</li><li>Lead faithfully</li><li>Serve effectively</li></ul>
   </div>
@@ -1060,10 +1060,10 @@ def build_home():
     hub = (hub % REACH).replace('@@CHIPS@@', chips).replace('@@REST@@', ''.join(rest)).replace('@@N@@', str(len(rest)))
     closing = '''<section class="sec-closing" id="about-strip" aria-labelledby="cl-h">
   <div class="wrap">
-    <p class="cl-eyebrow reveal">WHERE THE MIND MEETS THE SOUL</p>
-    <h2 id="cl-h" class="reveal">Knowledge without wisdom becomes dangerous. Faith without understanding becomes fragile. Reason without God becomes incomplete.</h2>
-    <p class="cl-cite reveal">The governing philosophy of Okechukwu Valentine</p>
-    <p class="cl-text reveal">Soul and Reason began as a question born of imbalance and became a quest for balance: one answer, drawn from six pillars, for the totality of the human being. It is a movement first, and an institution under construction. You are welcome here.</p>
+    <p class="cl-eyebrow reveal">WHAT SOUL AND REASON IS FOR</p>
+    <h2 id="cl-h" class="reveal">A person cannot be understood through one kind of question alone.</h2>
+    <p class="cl-text reveal">Psychology can help explain why we act as we do, and still leave open whether we ought to. Argument can test a belief without telling us how to live with it. Soul and Reason puts these questions beside one another, keeps each discipline&rsquo;s method distinct, and reads them in the light of Scripture.</p>
+    <p class="cl-text reveal">It does this through readings, essays and illustrated series, books, a daily reading of the Word, the Clarity Desk and private support in the Edifying Room. Other parts of the institution are still being built, and are marked as such.</p>
     <p class="cl-ctas reveal"><a class="btn btn-primary" href="subjects.html">Explore the six subjects</a><a class="btn btn-ghost" href="about.html">About Soul and Reason</a><a class="link" href="institution.html">The institution</a></p>
   </div>
 </section>
@@ -1073,9 +1073,9 @@ def build_home():
     <div class="section-head reveal"><div class="eyebrow">ALSO HERE</div><h2 id="ah-h">More to explore, each in its own place.</h2></div>
     <div class="ah-grid reveal">
       <a class="ah-card" href="daily.html#insights"><div class="k">Insights</div><h3>Reflections to read slowly</h3><p>Verse by verse, idea by idea, each with its full text.</p><span class="go">Read the reflections &rarr;</span></a>
-      <a class="ah-card" href="about.html#the-idea"><div class="k">The idea</div><h3>Reason builds. Soul gives it life.</h3><p>Why the mind and the soul were never meant to be separated.</p><span class="go">Read the idea &rarr;</span></a>
+      <a class="ah-card" href="about.html#the-idea"><div class="k">The idea</div><h3>Reason builds. Soul gives it life.</h3><p>How questions of mind and soul are read together here.</p><span class="go">Read the idea &rarr;</span></a>
       <a class="ah-card" href="institution.html#academy"><div class="k">The Academy</div><h3>Being built in the open</h3><p>Not open yet. See the shape it is taking and its honest status.</p><span class="go">See the Academy &rarr;</span></a>
-      <a class="ah-card" href="clarity-desk.html"><div class="k">The Clarity Desk</div><h3>Guided paths, honestly labelled</h3><p>Curated guidance for one situation at a time. Not a therapist, doctor or pastor.</p><span class="go">Open the Clarity Desk &rarr;</span></a>
+      <a class="ah-card" href="clarity-desk.html"><div class="k">The Clarity Desk</div><h3>Guided paths</h3><p>Written guidance for one situation at a time. It is not a therapist, doctor or pastor.</p><span class="go">Open the Clarity Desk &rarr;</span></a>
     </div>
   </div>
 </section>
@@ -1096,8 +1096,7 @@ def _wing_parts():
     lines = re.findall(r'<p class="line reveal">(.*?)</p>', tr, re.S)
     assert len(lines) == 5
     faq = '<details class="tr-faq-all" id="tr-faq">\n      <summary>Questions people ask first (6)</summary>\n      ' + faq + '\n    </details>'
-    poem = ('<div class="tr-quiet"><p class="tr-quiet-h">Not everything can be reasoned through. Some things have to be felt, and released, before they can be healed.</p>'
-            + ''.join('<p>%s</p>' % x for x in lines) + '</div>')
+    poem = '<div class="tr-quiet"><p class="tr-quiet-h">Some things are hard to put into words. You may begin wherever you can, and say only as much as you wish.</p></div>'
     return faq, poem
 
 
@@ -1166,12 +1165,12 @@ def build_books():
     reviews = sec('reviews')
     titles = ["God's Plan for Revival", 'The Soul', 'The Essence of Manhood', 'The Dragon Within', 'The Unseen Battle', 'You Are the Poem', 'Dying to Live', 'The Lord Is My Shepherd', 'Bedlam in Adullam', 'The Sling']
     shelf = inprep('More from the same voice.',
-                   'Several more titles by Okechukwu Valentine are print-ready and awaiting a release date. Each continues the Soul and Reason mission of cultivating wisdom, character and spiritual maturity. Join the list and you will hear first when one is released.',
+                   'Several more titles by Okechukwu Valentine are print-ready and awaiting a release date. Join the list and you will hear first when one is released.',
                    [(t.replace("'", '&#39;'), '') for t in titles])
     avail = '''<section class="belong tight" id="bibliography" style="background:var(--navy);">
   <div class="wrap">
     <div class="section-head reveal"><div class="eyebrow">THE BIBLIOGRAPHY</div><h2>Books by Okechukwu Valentine.</h2>
-      <p class="lede">The writings of Okechukwu Valentine reflect a lifelong pursuit of wisdom, biblical truth, philosophy, psychology, and human transformation. Each work is designed to challenge the mind, strengthen the soul, and inspire purposeful living.</p></div>
+      <p class="lede">Writing on identity, formation, faith and what it means to be human.</p></div>
     <div class="reveal">
       <span class="label" style="color:var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">Available now</span>
       <div class="belong-card" style="margin-top:16px;background:var(--navy-raised);border:1px solid var(--line);padding:30px 24px;max-width:640px;">
@@ -1199,7 +1198,7 @@ def build_books():
     <p class="pb-actions"><a class="btn btn-primary" href="https://payhip.com/okechukwuvalentine" target="_blank" rel="noopener">Visit the Payhip store<span class="sr-only"> (opens in a new tab)</span> &#8599;</a><a class="btn btn-primary" href="https://selar.com/m/okechukwu-valentine1" target="_blank" rel="noopener">Visit the Selar store<span class="sr-only"> (opens in a new tab)</span> &#8599;</a><a class="link" href="legal.html#terms">Purchase terms</a></p>
   </div>
 </section>'''
-    body = [page_head('books', 'BOOKS', 'Books that ask the <span class="accent">real</span> questions.',
+    body = [page_head('books', 'BOOKS', 'Books by Okechukwu <span class="accent">Valentine</span>.',
                       'Y.O.U., The Mind Declutter Codex and The Human Continuum are available now, each with a free sample. More titles are print-ready and waiting on a release date.',
                       [('book', 'Y.O.U.'), ('codex-book', 'The Codex'), ('continuum-book', 'The Continuum'), ('inside-you', 'Inside the book'), ('reviews', 'Reviews'), ('bibliography', 'All books'), ('in-preparation', 'In preparation')]),
             book, codex_section('codex-book', True), continuum_section('continuum-book'), inside, reviews, avail, store_html, shelf]
@@ -1218,20 +1217,20 @@ def build_institution():
   <div class="wrap">
     <div class="section-head reveal">
       <div class="eyebrow">THE ROAD AHEAD</div>
-      <h2>Built to outlast us.</h2>
+      <h2>The order of the work.</h2>
       <p class="lede">Soul &amp; Reason is a movement first and an institution under construction, one phase at a time. Everything below is the intended path &mdash; two phases are under way, the rest are still ahead.</p>
     </div>
     <div class="roadmap-line reveal">
       <div class="road-step done"><div class="phase">PHASE I</div><h3>Movement <span class="rs-tag">Under way</span></h3><p>The philosophy, the pillars, the first readers. Foundation laid in 2018.</p></div>
-      <div class="road-step done"><div class="phase">PHASE II</div><h3>Publishing House <span class="rs-tag">Under way</span></h3><p>Y.O.U. is published; the books that follow it are in preparation.</p></div>
+      <div class="road-step done"><div class="phase">PHASE II</div><h3>Publishing House <span class="rs-tag">Under way</span></h3><p>Three books are published; further titles are in preparation.</p></div>
       <div class="road-step"><div class="phase">PHASE III</div><h3>Academy</h3><p>Ten schools of structured courses, from philosophy and psychology to leadership and faith.</p></div>
       <div class="road-step"><div class="phase">PHASE IV</div><h3>Research Institute</h3><p>A ten-institute think tank and archive spanning philosophy, theology, ethics, and society.</p></div>
       <div class="road-step"><div class="phase">PHASE V</div><h3>Scholarship Programs</h3><p>Funding serious study for people who couldn't otherwise afford it.</p></div>
       <div class="road-step"><div class="phase">PHASE VI</div><h3>Annual Global Conference</h3><p>One gathering a year for the whole community.</p></div>
       <div class="road-step"><div class="phase">PHASE VII</div><h3>Physical Campus &amp; International Centres</h3><p>A permanent home, and outposts wherever the community grows.</p></div>
-      <div class="road-step"><div class="phase">PHASE VIII</div><h3>A Global Intellectual Community</h3><p>Not a following. A network of people building the same thing, together.</p></div>
+      <div class="road-step"><div class="phase">PHASE VIII</div><h3>A Global Intellectual Community</h3><p>Readers, students and fellows working together across countries.</p></div>
     </div>
-    <p class="longview reveal"><strong>The long view.</strong> By 2035, the Academy matures into a full institution of learning, with faculties, structured degrees and a physical campus. By 2050, institutes and fellows across continents produce scholarship that shapes how a generation thinks, believes and lives. These are aims, not promises of a date.</p>
+    <p class="longview reveal"><strong>The long view.</strong> By 2035, the Academy matures into a full institution of learning, with faculties, structured degrees and a physical campus. By 2050, institutes and fellows across continents produce serious, accessible scholarship. These are aims, not promises of a date.</p>
   </div>
 </section>'''
     shelf = inprep('What does not exist yet.',
@@ -1258,8 +1257,8 @@ def build_about():
     <div class="mark-grid">
     <div class="belong-copy">
     <div class="about-text reveal">
-      <p>What is real? Who am I? What is right, and who gets to decide? These aren't academic questions &mdash; they're the ones we carry into every decision, every heartbreak, every quiet hour we can't explain. Soul and Reason exists to answer them together, not apart: a philosophy of life tested by reason, a psychology that takes the human mind seriously, a metaphysics unafraid of what lies beneath appearances, a spirituality rooted in Scripture rather than sentiment, a morality examined rather than assumed.</p>
-      <p>Here, faith is never set aside for intellect, and intellect is never silenced by faith &mdash; they meet, and the whole person is renewed.</p>
+      <p>What is a person? How is character formed? What can be known, and what is taken on trust? What makes an act right? These questions arise in ordinary life, in a decision, a loss or a change of mind. Soul and Reason is an educational and spiritual institution that studies them through philosophy, psychology, morality, metaphysics, spirituality and biblical integration.</p>
+      <p>Its foundation is Christian. That foundation does not excuse a claim from examination, and questions from outside it are taken seriously.</p>
     </div>
     <div class="pillar-chips reveal"><span>Philosophy of life</span><span>Human psychology</span><span>Metaphysics</span><span>Spirituality</span><span>Morality</span><span>Biblical integration</span></div>
     </div>
@@ -1318,7 +1317,7 @@ def build_join():
     </div>
   </div>
 </section>'''
-    body = [page_head('join', 'JOIN', 'Join the <span class="accent">movement</span>.',
+    body = [page_head('join', 'JOIN', 'Join <span class="accent">Soul and Reason</span>.',
                       'Start with your email. Everything else is here when you are ready.'),
             newsletter_full(), follow_band(), sec_paths(), support, memb]
     return '<main id="main">' + DIV.join(body) + '</main>\n'
@@ -1567,7 +1566,7 @@ def render_team(team, roster):
                    '<h3 class="trm-hello" style="--fs:%scqw" aria-hidden="true">Hello,<br>I&rsquo;m %s.</h3>'
                    '<span class="trm-pill">%s<span>Soul and Reason<br>Edifying Room</span></span>'
                    '<div class="trm-photo"><img src="%s" alt="%s" width="294" height="364" loading="lazy" decoding="async"></div>'
-                   '<div class="trm-chip"><img src="%s" alt="" width="44" height="44" loading="lazy" decoding="async"><div><strong>%s</strong><span>COUNSELOR</span></div></div>'
+                   '<div class="trm-chip"><img src="%s" alt="" width="44" height="44" loading="lazy" decoding="async"><div><strong>%s</strong><span>COUNSELLOR</span></div></div>'
                    '</div><div class="trm-foot">%s</div></li>' % (fs, nm, mic, e('photo').replace('assets/team/', 'assets/team/cut/').rsplit('.', 1)[0] + '.webp', e('alt'), e('photo'), nm, contact))
     return ''.join(out)
 
@@ -1636,7 +1635,7 @@ def build_tearing():
       <div class="tr-pane" id="tr-direct"><p class="sp-fine"><strong>Soul and Reason, directly.</strong> The team reads these and will pass your message on to the right person.</p>
         <p><a class="btn btn-primary" href="https://wa.me/2348039776450?text=__WAORG__" target="_blank" rel="noopener">WhatsApp Soul and Reason</a> <a class="btn btn-ghost" href="mailto:soulandreason2026@gmail.com?subject=__SUBJ__&amp;body=__BODYORG__">Email Soul and Reason</a></p></div>
       <div class="tr-pane" id="tr-counsellor-pane"><p class="sp-fine"><strong>One of the counsellors.</strong> Choose the person you would like to message from <a href="#tr-team">the receiving team</a>. Their WhatsApp and email links are there.</p></div>
-      <p class="sp-fine">You can share whatever you need to, so that you are helped thoroughly. Whatever you send to a counsellor is treated as confidential and is used only to help you. When the private request form is open, it encrypts your request on our side; WhatsApp messages are end-to-end encrypted by WhatsApp, and email is carried by your email provider.</p>
+      <p class="sp-fine">You can share whatever you need to, so that the person receiving you can understand. Whatever you send to a counsellor is treated as confidential and is used only to help you. When the private request form is open, it encrypts your request on our side; WhatsApp messages are end-to-end encrypted by WhatsApp, and email is carried by your email provider.</p>
     </section>
     </div>
         __FAQ__
@@ -1783,9 +1782,9 @@ def build_edifying():
         '<button type="button" class="er-chip" aria-pressed="false" data-f="%s">%s <span>%d</span></button>' % (x['id'], x['name'], len(x['items'])) for x in SUBJECTS if x['items'])
     library = ('<section class="er-sec" id="er-library" aria-labelledby="er-l-h"><div class="wrap">'
         '<header class="er-sec-h"><span class="er-num" aria-hidden="true">III</span><div><p class="er-k">The library</p><h2 id="er-l-h">Essays, reflections and illustrated series</h2>'
-        '<p class="er-intro">%d essays and %d illustrated series, each with its full text. Choose a discipline to narrow the shelf.</p></div></header>'
+        '<p class="er-intro">%s%d illustrated series, each with its full text. Choose a discipline to narrow the shelf.</p></div></header>'
         '<div class="er-chips" role="group" aria-label="Filter by discipline" hidden>%s</div><p class="er-count sr-only" id="erCount" role="status" aria-live="polite"></p>'
-        '<ol class="er-list" id="erList">%s</ol></div></section>') % (len(arts), len(cars), chips, rows)
+        '<ol class="er-list" id="erList">%s</ol></div></section>') % ('%d essays and ' % len(arts) if arts else '', len(cars), chips, rows)
     ser = __import__('json').load(open(os.path.join(SRC, 'series.json'), encoding='utf-8'))
     series_cards = ''.join('<a class="er-study" href="read-%s.html"><p class="er-meta">Reading series &middot; %d parts</p><h3>%s</h3><p>%s</p><span class="er-go">Begin at part one</span></a>' % (
         g['items'][0], len(g['items']), _hh.escape(g['title']), _clip(g['blurb'], 150)) for g in ser)
@@ -1804,8 +1803,8 @@ def build_edifying():
     hero = ('<section class="er-hero" id="top" tabindex="-1"><div class="wrap">'
         '<nav class="er-trail er-trail-in" aria-label="Breadcrumb"><a href="index.html">Soul and Reason</a><span aria-hidden="true">/</span><span aria-current="page">The Reading Room</span></nav>'
         '<p class="er-mast">The Reading Room</p>'
-        '<h1>An environment for the expansion of thought, the refinement of understanding and the edification of the human person.</h1>'
-        '<p class="er-lede">Where ideas are examined, perspectives are challenged, knowledge is cultivated and understanding finds deeper expression.</p>'
+        '<h1>Reading for people who want to think a question through.</h1>'
+        '<p class="er-lede">Reflections and essays in six subjects, each with its full text, and series to follow from beginning to end.</p>'
         '<dl class="er-facts"><div><dt>Pieces to read</dt><dd>%d</dd></div><div><dt>Disciplines</dt><dd>6</dd></div><div><dt>Daily readings</dt><dd>1,096</dd></div></dl>'
         '</div></section>'
         '<nav class="er-nav" aria-label="The Reading Room"><div class="wrap"><a href="#er-featured">Featured</a><a href="#er-disciplines">Disciplines</a><a href="#er-library">Library</a><a href="#er-series">Series and study</a><a href="edifying-room.html">The Edifying Room</a></div></nav>') % len(order)
@@ -1944,7 +1943,7 @@ def build_idea():
     <div class="section-head reveal">
       <div class="eyebrow">THE IDEA</div>
       <h2 id="idea-h">Reason builds the structure. Soul gives it a life to hold.</h2>
-      <p class="lede">Soul and Reason began as a question born of imbalance, and became a quest for balance. We think the mind and the soul were never meant to be separated, so we read philosophy, psychology, morality, metaphysics, spirituality and Scripture together, until six pillars became one answer.</p>
+      <p class="lede">Reason without attention to the inner life can become cold; conviction without examination can become careless. So Soul and Reason reads six disciplines alongside one another, letting each ask its own questions.</p>
     </div>
     <div class="idea-trio reveal" role="list">
       <div class="idea-pane idea-soul" role="listitem"><div class="k">Soul &middot; the human dimension</div><h3>Warmth, conscience, purpose</h3><p>Compassion, depth and meaning: what makes a person more than an argument.</p></div>
@@ -2093,6 +2092,8 @@ def build_subject_page(s):
     else:
         body = '<section class="belong tight"><div class="wrap"><div class="inprep-note reveal"><h2>In preparation</h2><p>Nothing has been published in this subject yet, and we would rather say so than fill the page. The first pieces will appear here as soon as they are ready. In the meantime, the questions of this subject are close to the ones in <a href="subject-philosophy-of-life.html">Philosophy of Life</a> and <a href="subject-spirituality.html">Spirituality</a>.</p><p><a class="btn btn-ghost" href="join.html#newsletter">Be told when it is published</a></p></div></div></section>'
     extra = ''
+    study = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in zip(('What it examines', 'Why it matters', 'Questions it asks', 'With the other five'), s['study']))
+    body = '<section class="belong tight sj-study" aria-label="About this subject"><div class="wrap"><dl class="reveal">%s</dl></div></section>' % study + body
     others = ''.join('<a class="sj-card sj-mini" href="subject-%s.html"><h3>%s</h3><p class="sj-q">%s</p></a>' % (o['id'], o['name'], o['question']) for o in SUBJECTS if o['id'] != s['id'])
     idx = _SUBJ_IDS.index(s['id']) + 1
     return page_head(key, 'SUBJECT %d OF %d' % (idx, len(SUBJECTS)), s['name'], '<em>%s</em> %s' % (s['question'], s['blurb'])) + body + extra + word_path([s['id']]) + '<section class="belong tight" aria-label="Other subjects"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">OTHER SUBJECTS</div></div><div class="sj-grid sj-grid-mini reveal">%s</div><a class="more-link reveal" href="subjects.html">All subjects and reading pathways &rarr;</a></div></section>' % others

@@ -39,7 +39,7 @@ let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PAS
     await p.goto(srv.url + '/about.html');
     const f = await p.evaluate(() => ({ cols: [...document.querySelectorAll('footer .footer-col summary')].map((s) => s.textContent.trim()), h: document.querySelector('#ft-news-h').textContent, motto: !!document.querySelector('.ft-motto'), yr: document.querySelector('[data-year]').textContent, state: document.querySelector('.fb-state').textContent, imp: !!document.querySelector('footer .logo-imprint'), opac: getComputedStyle(document.querySelector('footer .logo-imprint')).opacity }));
     ok('footer has Explore, Discover, Connect and Legal', f.cols.join() === 'Explore,Discover,Connect,Legal');
-    ok('footer carries the brand statement and supporting statement (the tagline closes the footer once, not twice)', /pursuit of clarity, wisdom, understanding and human transformation/.test(f.state));
+    ok('footer carries the brand statement and supporting statement (the tagline closes the footer once, not twice)', /institution of thought and formation, Christian in its foundation/.test(f.state));
     ok('newsletter headline is as specified and the footer no longer carries the tagline line', f.h === 'Thoughts Worth Keeping.' && !f.motto);
     ok('copyright year is dynamic', f.yr === String(new Date().getFullYear()));
     ok('logo imprint is clearly visible (opacity >= .1)', f.imp && parseFloat(f.opac) >= 0.1);
