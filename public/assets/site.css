@@ -4128,3 +4128,45 @@ ul.tr-team .trm-stage .trm-photo{width:76cqw;height:95cqw;right:-3cqw;bottom:0}
 ul.tr-team .trm-stage .trm-chip{left:4cqw;right:4cqw;bottom:4cqw;max-width:none;display:block;text-align:center;padding:3.2cqw 3cqw;border-radius:4.5cqw;background:rgba(6,16,56,.93) !important;border:1px solid rgba(235,213,150,.55) !important}
 ul.tr-team .trm-stage .trm-chip strong{font-size:max(11.5px,4.6cqw) !important;line-height:1.25;letter-spacing:.04em;text-wrap:balance;overflow-wrap:normal}
 ul.tr-team .trm-stage .trm-chip span{display:block;margin:1cqw 0 0;font-size:max(9.5px,3.2cqw) !important;letter-spacing:.22em;color:#EBD596}
+
+/* ---------- homepage: one rhythm, one main button per section, shorter ---------- */
+body[data-page="index"] #support-hub,body[data-page="index"] #subjects,body[data-page="index"] #books-hint,body[data-page="index"] #also-here,body[data-page="index"] #about-strip{padding-top:clamp(44px,6vw,80px);padding-bottom:clamp(44px,6vw,80px)}
+/* a fine gold rule opens each section, like the head of a chapter */
+body[data-page="index"] :is(#support-hub,#living,#today,#subjects,#books-hint,#also-here,#about-strip){position:relative}
+body[data-page="index"] :is(#support-hub,#living,#today,#subjects,#books-hint,#also-here,#about-strip)::after{content:"";position:absolute;top:0;left:50%;width:min(160px,40%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#EBD596,transparent)}
+body[data-page="index"] #reach-strip .btn-ghost{border:0;background:none;box-shadow:none;text-decoration:underline;text-underline-offset:4px;padding-left:4px;padding-right:4px}
+body[data-page="index"] #books-hint .bk-actions .btn-price{border:0;background:none;box-shadow:none;padding:0 4px;text-decoration:underline;text-underline-offset:4px}
+body[data-page="index"] #about-strip .btn-ghost{border:0;background:none;box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:700px){
+  body[data-page="index"] .section-head h2,body[data-page="index"] #living h2,body[data-page="index"] #about-strip h2{font-size:clamp(27px,7.6vw,32px);line-height:1.18}
+  body[data-page="index"] .section-head{margin-bottom:22px}
+  body[data-page="index"] .section-head .lede{font-size:16px;line-height:1.6}
+  /* help: the chips sit close together */
+  body[data-page="index"] #support-hub .carry-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  body[data-page="index"] #support-hub .carry-chips a{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;min-height:52px;padding:8px 10px;font-size:14px;line-height:1.3}
+  /* the living word: a short band, not a second showpiece */
+  body[data-page="index"] #living{padding-top:40px;padding-bottom:40px}
+  body[data-page="index"] #living .lv-clock{display:none}
+  /* today: a smaller window */
+  body[data-page="index"] #today .ws-arch{max-height:240px}
+  /* subjects: six tidy tiles */
+  body[data-page="index"] #subjects .sj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  body[data-page="index"] #subjects .sj-card{padding:16px 14px;min-height:96px}
+  body[data-page="index"] #subjects .sj-card :is(.sj-q,.go,.codex){display:none}
+  body[data-page="index"] #subjects .sj-card h3{font-size:18px;line-height:1.25;margin:0 0 6px}
+  /* books: cover beside its title, one button */
+  body[data-page="index"] #books-hint .bk-duo{display:grid;grid-template-columns:1fr;gap:14px}
+  body[data-page="index"] #books-hint .bk-mini{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:start;padding:16px;text-align:left}
+  body[data-page="index"] #books-hint .bk-cover,body[data-page="index"] #books-hint .bk-cover img{width:92px;max-width:92px;height:auto;margin:0}
+  body[data-page="index"] #books-hint .bk-mini h3{font-size:19px;line-height:1.25;margin:4px 0 6px}
+  body[data-page="index"] #books-hint .bk-mini p{font-size:14.5px;line-height:1.5;margin-bottom:10px}
+  body[data-page="index"] #books-hint .bk-actions{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0}
+  body[data-page="index"] #books-hint .bk-actions .btn-primary{width:100%;min-height:44px;padding:8px 10px}
+  body[data-page="index"] #books-hint .bk-actions a{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+  /* more to explore: three quiet lines */
+  body[data-page="index"] #also-here .ah-grid{grid-template-columns:1fr;gap:10px}
+  body[data-page="index"] #also-here .ah-card{padding:16px 18px;min-height:0}
+  body[data-page="index"] #also-here .ah-card :is(p,.go){display:none}
+  body[data-page="index"] #also-here .ah-card h3{font-size:19px;margin:4px 0 0}
+  body[data-page="index"] #about-strip .cl-text{font-size:16px;line-height:1.7;margin-bottom:14px}
+}
