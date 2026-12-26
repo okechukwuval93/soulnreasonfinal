@@ -1744,20 +1744,26 @@ def _put_trail(html, k):
     return html.replace('<main id="main">', '<main id="main">' + t, 1)
 
 def room_lines():
+    import urllib.parse as _u
     """Short lines from the thirteen books, for the Reading Room."""
     e = lambda t: _hh.escape(t, quote=True)
     L = json.load(open(os.path.join(SRC, 'room-lines.json'), encoding='utf-8'))
     js = open(os.path.join(SRC, 'room-lines.js'), encoding='utf-8').read()
     themes = ['Identity', 'Purpose', 'Wisdom', 'Faith', 'Healing', 'Strength', 'Rest', 'Formation']
     first = L[0]
+    stores = {'Y.O.U.': 'you.html', 'The Mind Declutter Codex': 'codex.html', 'The Human Continuum': 'human-continuum.html'}
+    def get_book(b):
+        if b in stores:
+            return '<a href="%s">Order your copy</a>' % stores[b]
+        return '<a href="mailto:soulandreason2026@gmail.com?subject=%s">Ask for this book</a>' % _u.quote('I would like the book: ' + b)
     today = ('<section class="rl rl-today" id="er-today" aria-labelledby="rl-t"><div class="wrap"><h2 id="rl-t">A line for today</h2>'
         '<blockquote id="rlQ" aria-live="polite">%s</blockquote><p class="rl-src" id="rlS">%s</p>'
         '<div class="rl-btns"><button type="button" class="btn btn-primary" id="rlNext">Another line</button>'
-        '<button type="button" class="btn btn-ghost" id="rlShare">Share this line</button><span id="rlSay" role="status"></span></div></div></section>') % (e(first['q']), e(first['b']))
+        '<button type="button" class="btn btn-ghost" id="rlShare">Share this line</button><span id="rlSay" role="status"></span></div></div></section>') % (e(first['q']), e(first['b']) + ' &middot; ' + get_book(first['b']))
     chips = ''.join('<button type="button" class="rl-chip" data-t="%s" aria-pressed="%s">%s</button>' % (t, 'true' if i == 0 else 'false', t) for i, t in enumerate(themes))
-    cards = ''.join('<figure class="rl-card" data-t="%s"%s><p>%s</p><cite>%s</cite></figure>' % (x['t'], '' if x['t'] == themes[0] else ' hidden', e(x['q']), e(x['b'])) for x in L)
+    cards = ''.join('<figure class="rl-card" data-t="%s"%s><p>%s</p><cite>%s</cite></figure>' % (x['t'], '' if x['t'] == themes[0] else ' hidden', e(x['q']), e(x['b']) + ' &middot; ' + get_book(x['b'])) for x in L)
     by_theme = ('<section class="rl" id="er-lines" aria-labelledby="rl-l"><div class="wrap"><h2 id="rl-l">From the thirteen books</h2>'
-        '<p class="rl-sub">Lines by Okechukwu Valentine. Choose what you are thinking about.</p>'
+        '<p class="rl-sub">Lines by Okechukwu Valentine. Choose what you are thinking about. If a line stays with you, ask for the book it came from.</p>'
         '<div class="rl-chips" role="group" aria-label="Theme">%s</div><div class="rl-grid">%s</div></div></section>') % (chips, cards)
     picks = [('Identity', 'The Dragon Within'), ('Purpose', 'The Sling'), ('Wisdom', 'The Mind Declutter Codex'), ('Healing', 'The Soul'), ('Formation', 'Bedlam in Adullam'), ('Strength', 'Dying to Live'), ('Rest', 'The Lord Is My Shepherd')]
     days = ''.join('<li class="rl-day"><p>%s<small>%s &middot; %s</small></p><button type="button" aria-pressed="false">Mark as read</button></li>' % (e(x['q']), t, e(b))

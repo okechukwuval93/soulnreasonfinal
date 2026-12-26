@@ -9,9 +9,10 @@
   function source(el, b) {
     el.textContent = '';
     el.appendChild(document.createTextNode(b + ' \u00b7 '));
-    var a = document.createElement(STORE[b] ? 'a' : 'span');
-    if (STORE[b]) a.href = STORE[b];
-    a.textContent = STORE[b] ? 'Order your copy' : 'Ready, not yet released';
+    if (!STORE[b]) el.appendChild(document.createTextNode('Ready, not yet released \u00b7 '));
+    var a = document.createElement('a');
+    a.href = STORE[b] || 'mailto:soulandreason2026@gmail.com?subject=' + encodeURIComponent('I would like the book: ' + b);
+    a.textContent = STORE[b] ? 'Order your copy' : 'Ask for this book';
     el.appendChild(a);
   }
   function show(i) { at = i; $('#rlQ').textContent = L[i].q; source($('#rlS'), L[i].b); $('#rlSay').textContent = ''; }

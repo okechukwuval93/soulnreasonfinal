@@ -4094,3 +4094,4 @@ body.has-banner .xmas{padding-top:140px}
 .er .rl-btns .btn-primary{background:#7A1E1E;border-color:#7A1E1E;color:#fff}
 .er .rl-btns .btn-ghost{background:none;border-color:#0B132B66;color:#1F1C17}
 .er .rl-today blockquote{font-size:clamp(25px,4.6vw,42px)}
+.er .rl-card cite a{color:inherit;text-decoration:underline;display:inline-block;padding:6px 0}
