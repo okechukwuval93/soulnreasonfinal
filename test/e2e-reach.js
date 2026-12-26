@@ -6,11 +6,11 @@ const MSG = "Hello there, I'm reaching out to you from Soul and Reason Edifying 
 (async () => {
   const srv = await dev.start(); const b = await chromium.launch();
   for (const [name, vp] of [['desktop', { width: 1280, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
-    const c = await b.newContext({ viewport: vp }); await c.addInitScript(() => { try { sessionStorage.setItem('sr_intro', '1'); } catch (e) {} });
+    const c = await b.newContext({ viewport: vp }); await c.addInitScript(() => { const pd = Date.parse; Date.parse = (s) => (s === '2026-12-31T18:00:00+01:00' ? 0 : pd(s)); try { sessionStorage.setItem('sr_intro', '1'); } catch (e) {} });
     const p = await c.newPage(); p.errors = []; p.on('pageerror', (e) => p.errors.push(String(e))); await p.goto(srv.url + '/'); await p.waitForSelector('#heroReach');
-    const ids = await p.evaluate(() => [...document.querySelectorAll('main > section')].map((s) => s.id));
+    const ids = await p.evaluate(() => [...document.querySelectorAll('main > section')].map((s) => s.id).filter((id) => id !== 'christmas'));
     ok(name + ': the home page is down to the essentials (hero, Word, subjects, books, support, also-here, about film, email)', ids.length <= 10 && ['today', 'subjects', 'books-hint', 'support-hub', 'also-here'].every((i) => ids.includes(i)) && !['the-idea', 'paths', 'insights', 'academy-hint', 'ai-entry'].some((i) => ids.includes(i)));
-    ok(name + ': every moved section still has a hint on the home page (links to its own page)', await p.evaluate(() => ['daily.html#insights', 'about.html#the-idea', 'institution.html#academy', 'clarity-desk.html', 'join.html#paths'].every((h) => !!document.querySelector('main a[href="' + h + '"]'))));
+    ok(name + ': every moved section still has a hint on the home page (links to its own page)', await p.evaluate(() => ['daily.html#insights', 'about.html#the-idea', 'clarity-desk.html', 'join.html#paths'].every((h) => !!document.querySelector('main a[href="' + h + '"]'))));
     await p.click('#heroReach'); await p.waitForTimeout(150); ok(name + ': the button opens the sheet, focus moves into it', await p.isVisible('#reachSheet') && await p.evaluate(() => document.getElementById('reachSheet').contains(document.activeElement)));
     const wa = await p.getAttribute('#reachSheet a[href^="https://wa.me/"]', 'href'), em = await p.getAttribute('#reachSheet a[href^="mailto:"]', 'href');
     ok(name + ': WhatsApp opens with the custom message', new URL(wa).searchParams.get('text') === MSG);

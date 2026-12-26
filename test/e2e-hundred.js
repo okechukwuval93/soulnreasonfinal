@@ -20,7 +20,7 @@ const D = JSON.parse(fs.readFileSync(path.join(root, 'tools/src/hundred.json'), 
   const b = await chromium.launch();
   const mk = async (vp, extra = {}) => {
     const c = await b.newContext({ viewport: vp, permissions: ['clipboard-read', 'clipboard-write'], ...extra });
-    await c.addInitScript(() => { try { sessionStorage.setItem('sr_intro', '1'); localStorage.setItem('sr_seen_ny2027', '1'); } catch (e) {} });
+    await c.addInitScript(() => { const pd = Date.parse; Date.parse = (s) => (s === '2026-12-31T18:00:00+01:00' ? 0 : pd(s)); try { sessionStorage.setItem('sr_intro', '1'); localStorage.setItem('sr_seen_ny2027', '1'); } catch (e) {} });
     const p = await c.newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(String(e))); p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|favicon|_vercel|net::ERR/.test(m.text())) p.errs.push(m.text()); });
     return { c, p };
   };

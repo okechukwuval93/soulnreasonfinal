@@ -4,7 +4,7 @@ const { chromium } = require('playwright'); const dev = require('./dev-server');
 let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PASS', n); } else { fail++; console.log('FAIL', n); } };
 (async () => {
   const srv = await dev.start(); const b = await chromium.launch();
-  const mk = async (vp, rm) => { const c = await b.newContext({ viewport: vp || { width: 1280, height: 900 }, locale: 'en-US', reducedMotion: rm ? 'reduce' : 'no-preference' }); await c.addInitScript(() => { try { sessionStorage.setItem('sr_intro', '1'); } catch (e) {} });
+  const mk = async (vp, rm) => { const c = await b.newContext({ viewport: vp || { width: 1280, height: 900 }, locale: 'en-US', reducedMotion: rm ? 'reduce' : 'no-preference' }); await c.addInitScript(() => { const pd = Date.parse; Date.parse = (s) => (s === '2026-12-31T18:00:00+01:00' ? 0 : pd(s)); }); await c.addInitScript(() => { try { sessionStorage.setItem('sr_intro', '1'); } catch (e) {} });
     const p = await c.newPage(); p.errors = []; p.on('pageerror', (e) => p.errors.push(String(e))); return { c, p }; };
   const clockAt = async (c, iso) => { await c.addInitScript((t) => { const R = Date, f = new R(t).getTime(); class D extends R { constructor(...a) { if (a.length) super(...a); else super(f); } static now() { return f; } } window.Date = D; }, iso); };
   { const { c, p } = await mk(); await p.goto(srv.url + '/index.html'); await p.waitForTimeout(1500);

@@ -16,6 +16,12 @@
    "consciousness",
    "reality",
    "space"
+  ],
+  "study": [
+   "The questions under ordinary choices: what is worth wanting, what makes a life good, how to meet change, loss and success.",
+   "Everyone lives by some answer to these, whether or not it has ever been examined.",
+   "What is a life well lived? What is wisdom, and how does it differ from knowing a great deal? What should a person give time to?",
+   "It leans on psychology to be honest about how people actually choose, and on morality to ask whether what they choose is good."
   ]
  },
  {
@@ -31,6 +37,12 @@
    "the-nature-of-reality",
    "consciousness",
    "reality"
+  ],
+  "study": [
+   "How people perceive, remember, feel, decide and change, including the errors the mind makes without noticing.",
+   "We cannot correct what we do not see, and much of what moves us is easy to miss from the inside.",
+   "Why do we hold on to beliefs against the evidence? How far is temperament fixed? What helps a habit change?",
+   "It describes what people do. Whether they should is a question it passes to morality. It is not clinical treatment."
   ]
  },
  {
@@ -43,13 +55,19 @@
    "where-love-lives",
    "salt-and-light",
    "the-crowd-is-not-always-right"
+  ],
+  "study": [
+   "What we owe one another: right and wrong, motive and consequence, duty, justice, love and integrity.",
+   "Decisions about money, family, work and truth affect other people, and good intentions do not settle them.",
+   "What is right, and what does it cost? Can a good end justify a wrong means? What do we do when duties collide?",
+   "It draws on philosophy for argument, on psychology for the ways we excuse ourselves, and on Scripture for its account of righteousness."
   ]
  },
  {
   "id": "metaphysics",
   "name": "Metaphysics",
   "question": "What is real?",
-  "blurb": "Being, meaning, the seen and the unseen. The first pieces in this subject are still in preparation.",
+  "blurb": "Being and reality, mind and matter, time, space, infinity and consciousness.",
   "items": [
    "the-nature-of-reality",
    "time-and-reality",
@@ -57,6 +75,12 @@
    "consciousness",
    "reality",
    "space"
+  ],
+  "study": [
+   "What exists and what it is like to exist: reality and appearance, mind and matter, time, space, infinity and consciousness.",
+   "What we take to be real shapes what we think a person is, and what we think is possible.",
+   "Is mind more than matter? Does time exist without an observer? How is appearance related to what is there?",
+   "It proceeds by argument, and many of its questions remain open. It gives spirituality and philosophy their ground without settling them."
   ]
  },
  {
@@ -70,6 +94,12 @@
    "spiritual-roles",
    "the-plunder",
    "the-plunder-greed"
+  ],
+  "study": [
+   "How a person lives before God: prayer, rest, obedience, trust, gratitude and the dry seasons.",
+   "Belief that never reaches conduct, attention or hope changes very little.",
+   "How does a person listen for direction? What does rest mean? How is faith kept when nothing is felt?",
+   "It is a matter of conviction and practice. Psychology can inform it and cannot replace it, and it does not replace medical care."
   ]
  },
  {
@@ -95,6 +125,12 @@
    "consciousness",
    "reality",
    "space"
+  ],
+  "study": [
+   "Scripture read carefully alongside the other five: its people, passages and patterns, in their context.",
+   "The institution’s foundation is Christian, and a foundation should be read with care, not quoted in passing.",
+   "What does this passage say, and what does it not say? What does it show about a person that the other disciplines can test or deepen?",
+   "It speaks to all five without turning them into proof texts. Conclusions of faith are named as such."
   ]
  }
 ]

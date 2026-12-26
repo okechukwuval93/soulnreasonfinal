@@ -26,7 +26,7 @@ let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PAS
       await p.reload(); ok(path + ' survives a refresh', new URL(p.url()).pathname === (path.includes('be-heard') ? '/edifying-room.html' : path) && (await room(p)).room === want);
     }
     const lib = await p.goto(srv.url + '/library'); void lib;
-    ok('library heading and supporting line are the brief\'s words', await p.evaluate(() => /THE READING ROOM/i.test(document.querySelector('.er-mast').textContent) && /expansion of thought, the refinement of understanding and the edification of the human person/.test(document.querySelector('h1').textContent) && /Where ideas are examined, perspectives are challenged/.test(document.querySelector('.er-lede').textContent)));
+    ok('library heading and supporting line are the brief\'s words', await p.evaluate(() => /THE READING ROOM/i.test(document.querySelector('.er-mast').textContent) && /Reading for people who want to think a question through/.test(document.querySelector('h1').textContent) && /Reflections and essays in six subjects/.test(document.querySelector('.er-lede').textContent)));
     await p.goto(srv.url + '/clarity-desk');
     ok('desk heading is the directive\'s words', await p.evaluate(() => /Welcome to the Clarity Desk/.test(document.querySelector('h1').textContent) && /What would you like clarity on today/.test(document.querySelector('#ch-form label').textContent)));
     await c.close(); }

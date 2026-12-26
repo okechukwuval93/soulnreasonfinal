@@ -6,7 +6,7 @@ let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PAS
   const srv = await dev.start(); const b = await chromium.launch();
   const mk = async (w = 1366, h = 900, opts = {}) => { const c = await b.newContext(Object.assign({ viewport: { width: w, height: h } }, opts)); await c.addInitScript(() => { try { sessionStorage.setItem('sr_intro_seen', '1'); localStorage.setItem('sr_intro_seen', '1'); } catch (e) {} }); const p = await c.newPage(); p.errors = []; p.on('pageerror', (e) => p.errors.push(e.message)); return { c, p }; };
   { const { c, p } = await mk(); await p.goto(srv.url + '/books.html'); await p.waitForTimeout(500);
-    ok('top-level nav is Home, Edifying Room, Clarity Desk, About, Philosophy, The Journal, Books & Publications, Academy', (await p.$$eval('nav.links > a, nav.links .dd-top', (a) => a.map((x) => x.textContent.trim()))).join() === 'Home,Edifying Room,Clarity Desk,About,Philosophy,The Journal,Books & Publications,Academy');
+    ok('top-level nav is Home, Edifying Room, Clarity Desk, About, Philosophy, The Journal, Books & Publications', (await p.$$eval('nav.links > a, nav.links .dd-top', (a) => a.map((x) => x.textContent.trim()))).join() === 'Home,Edifying Room,Clarity Desk,About,Philosophy,The Journal,Books & Publications');
     ok('primary call to action is Explore the Movement and goes to Join', await p.evaluate(() => { const a = document.querySelector('.nav-explore'); return a.textContent.trim() === 'Explore the Movement' && a.getAttribute('href') === 'join.html'; }));
     ok('Books & Publications is the active page indicator', await p.evaluate(() => document.querySelector('nav.links [aria-current="page"]').textContent.trim() === 'Books & Publications'));
     const btn = p.locator('.dd:nth-of-type(1) .dd-btn'); ok('dropdown is closed by default (aria-expanded=false, panel hidden)', (await btn.getAttribute('aria-expanded')) === 'false' && !(await p.isVisible('#dd-about')));
@@ -39,7 +39,7 @@ let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; console.log('PAS
     await p.goto(srv.url + '/about.html');
     const f = await p.evaluate(() => ({ cols: [...document.querySelectorAll('footer .footer-col summary')].map((s) => s.textContent.trim()), h: document.querySelector('#ft-news-h').textContent, motto: !!document.querySelector('.ft-motto'), yr: document.querySelector('[data-year]').textContent, state: document.querySelector('.fb-state').textContent, imp: !!document.querySelector('footer .logo-imprint'), opac: getComputedStyle(document.querySelector('footer .logo-imprint')).opacity }));
     ok('footer has Explore, Discover, Connect and Legal', f.cols.join() === 'Explore,Discover,Connect,Legal');
-    ok('footer carries the brand statement and supporting statement (the tagline closes the footer once, not twice)', /pursuit of clarity, wisdom, understanding and human transformation/.test(f.state));
+    ok('footer carries the brand statement and supporting statement (the tagline closes the footer once, not twice)', /institution of thought and formation, Christian in its foundation/.test(f.state));
     ok('newsletter headline is as specified and the footer no longer carries the tagline line', f.h === 'Thoughts Worth Keeping.' && !f.motto);
     ok('copyright year is dynamic', f.yr === String(new Date().getFullYear()));
     ok('logo imprint is clearly visible (opacity >= .1)', f.imp && parseFloat(f.opac) >= 0.1);

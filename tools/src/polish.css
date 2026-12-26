@@ -83,3 +83,11 @@ body.has-banner .xmas{padding-top:140px}
 .latest-bar.is-xmas{background:#6E1220}
 .latest-bar.is-xmas .lb-dot{background:var(--gold-bright,#EBD596)}
 @media (max-width:700px){.latest-bar.is-xmas .lb-link::after{content:"Open \2192"}}
+
+/* What each subject studies */
+.sj-study dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px;max-width:960px;margin:0 auto}
+.sj-study dt{font:600 21px/1.3 var(--serif,"Cormorant Garamond",Georgia,serif);color:var(--gold-bright,#EBD596);margin-bottom:8px}
+.sj-study dd{margin:0;line-height:1.75;color:#D9D5CC}
+@media (max-width:700px){.sj-study dl{grid-template-columns:1fr}}
+
+.sec-closing .cl-sign{font-family:var(--serif,"Cormorant Garamond",Georgia,serif);font-style:italic;font-size:clamp(22px,2.4vw,28px);color:var(--gold-bright,#EBD596);text-align:center;margin:28px auto 0}
