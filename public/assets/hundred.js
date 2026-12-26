@@ -45,12 +45,19 @@
     var PLAY = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9.3-5.8a.8.8 0 0 0 0-1.4L5.2 1.5A.8.8 0 0 0 4 2.2z" fill="currentColor"/></svg>';
     var i = 0, held = false, inView = true, left = dwell(0), startedAt = 0, timer = 0, swap = 0;
 
+    // The signature moment: the site opens on today's scripture, greeted and lit for the visitor's own time of day.
+    var now = new Date(), hour = now.getHours();
+    var today = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000) % V.length;
+    var when = hour >= 5 && hour < 12 ? 'morning' : hour >= 12 && hour < 17 ? 'afternoon' : hour >= 17 && hour < 21 ? 'evening' : 'night';
+    var hello = when === 'night' ? 'Peace tonight' : 'Good ' + when;
+    var greet = document.createElement('p'); greet.className = 'hv-greet'; greet.id = 'hvGreet'; hv.insertBefore(greet, hv.firstChild); hv.setAttribute('data-time', when);
     function lenClass(t) { var n = t.length; return n <= 170 ? 's' : n <= 360 ? 'm' : n <= 640 ? 'l' : 'xl'; }
     function paint(k) {
       var v = V[k];
       q.textContent = '\u201C' + v[2] + '\u201D'; q.setAttribute('data-len', lenClass(v[2]));
       ref.textContent = v[1]; cat.textContent = C[v[3]]; pos.textContent = ', scripture ' + v[0] + ' of ' + V.length;
       all.href = PAGE + '#s-' + v[0]; stage.scrollTop = 0;
+      greet.textContent = hello + (k === today ? '. A word for today.' : '.');
       stage.classList.toggle('hv-scroll', stage.scrollHeight > stage.clientHeight + 2);
       stage.tabIndex = stage.classList.contains('hv-scroll') ? 0 : -1;
     }
@@ -89,7 +96,7 @@
     hv.querySelector('.hv-ctl').hidden = false; hv.querySelector('.hv-act').hidden = false;
     q.setAttribute('aria-live', 'off');
     stage.setAttribute('aria-label', 'Scripture text');
-    reserve(); paint(0); restartBar();
+    reserve(); i = today; left = dwell(i); paint(i); restartBar(); hv.classList.add('hv-dawn');
     var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { reserve(); }, 150); });
 
     pauseBtn.addEventListener('click', function () {

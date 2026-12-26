@@ -205,3 +205,27 @@ body[data-page="index"] #about-strip .btn-ghost{border:0;background:none;box-sha
   body[data-page="index"] #also-here .ah-card h3{font-size:19px;margin:4px 0 0}
   body[data-page="index"] #about-strip .cl-text{font-size:16px;line-height:1.7;margin-bottom:14px}
 }
+
+/* ---------- the signature moment: today's scripture, lit for the time of day ---------- */
+#heroVerse[data-time]{position:relative;isolation:isolate;--hv-glow:235,213,150}
+#heroVerse[data-time="morning"]{--hv-glow:255,196,128}
+#heroVerse[data-time="afternoon"]{--hv-glow:235,213,150}
+#heroVerse[data-time="evening"]{--hv-glow:214,120,96}
+#heroVerse[data-time="night"]{--hv-glow:120,150,235}
+#heroVerse[data-time]::before{content:"";position:absolute;inset:-30px -12px;z-index:-1;pointer-events:none;background:radial-gradient(60% 55% at 50% 42%,rgba(var(--hv-glow),.17),transparent 72%)}
+.hv-greet{margin:0 0 10px;font-family:var(--serif);font-style:italic;font-size:18px;color:#EBD596;text-align:center}
+@media (prefers-reduced-motion:no-preference){#heroVerse.hv-dawn{animation:hv-dawn 1.8s ease-out both}@keyframes hv-dawn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+
+/* ---------- reading pages like a well-made book ---------- */
+.rd-body .rd-wrap,.sj-study>.wrap{max-width:760px}
+.rd-body .rd-wrap{background:#FAF6EA;color:#1B2238;border-radius:3px;border-top:3px solid #8A6A22;padding:clamp(26px,6vw,60px) clamp(20px,6vw,60px);box-shadow:0 30px 60px -34px rgba(0,0,0,.7)}
+.rd-body .rd-wrap :is(.rd-h2,.rd-time,.rd-copied){color:#1B2238}
+.rd-body .rd-wrap :is(.rd-btn,.rd-chips a){color:#1B2238;border-color:#1b22384d;background:none}
+.rd-body .rd-h2{text-align:center;font-family:var(--serif)}
+.rd-body .rd-h2::after{content:"";display:block;width:90px;height:1px;margin:14px auto 26px;background:#8A6A22}
+.rd-body .rd-text{list-style:none;margin:0;padding:0}
+.rd-body .rd-text li{font-family:var(--serif);font-size:20px;line-height:1.75;color:#1B2238;margin:0 0 1.1em;padding:0;border:0;background:none}
+.rd-body .rd-text li::marker{content:""}
+.rd-body .rd-text li:first-child::first-letter,.wd-sec:nth-of-type(2) p:first-of-type::first-letter{float:left;font-family:var(--serif);font-weight:600;font-size:3.4em;line-height:.86;padding:.06em .1em 0 0;color:#7A1E1E}
+.wd-verse{margin-top:34px;margin-bottom:42px}
+.wd-sec p{line-height:1.8}
