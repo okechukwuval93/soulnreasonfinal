@@ -2714,3 +2714,16 @@ def _label_case():
             if new != html:
                 open(path, 'w', encoding='utf-8').write(new)
 _label_case()
+
+# ---------------------------------------------------------------- phones keep old copies of styles and scripts: name each build's own
+def _stamp_assets():
+    import hashlib
+    stamp = {n: hashlib.sha1(open(os.path.join(OUT, 'assets', n), 'rb').read()).hexdigest()[:8] for n in ('site.css', 'site.js')}
+    for f in os.listdir(OUT):
+        if not f.endswith('.html'): continue
+        path = os.path.join(OUT, f)
+        html = open(path, encoding='utf-8').read()
+        new = re.sub(r'((?:href|src)="/?assets/(site\.(?:css|js)))(?:\?v=\w+)?"', lambda m: m[1] + '?v=' + stamp[m[2]] + '"', html)
+        if new != html:
+            open(path, 'w', encoding='utf-8').write(new)
+_stamp_assets()

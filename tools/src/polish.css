@@ -143,3 +143,9 @@ body.has-banner .xmas{padding-top:140px}
   header.site-nav nav.links>a,header.site-nav nav.links .dd-top{letter-spacing:.02em;font-size:11px}
   header.site-nav .nav-explore{padding-left:10px;padding-right:10px;letter-spacing:.02em}
 }
+
+/* the four quick doors always sit in one row, each name on one line */
+@media (max-width:900px){
+  .bottombar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  .bottombar a span{white-space:nowrap;font-size:clamp(8.5px,2.6vw,11px) !important;letter-spacing:0 !important}
+}
