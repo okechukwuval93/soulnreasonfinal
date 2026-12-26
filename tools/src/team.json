@@ -23,7 +23,7 @@
   },
   {
     "id": "okechukwu-valentine",
-    "name": "Okechukwu Valentine",
+    "name": "Okechukwu Valentine", "greet": "Valentine",
     "role": "Receiving team · Counsellor",
     "photo": "assets/team/okechukwu-valentine.jpg",
     "alt": "Portrait of Okechukwu Valentine",

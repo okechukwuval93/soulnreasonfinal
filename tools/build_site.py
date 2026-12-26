@@ -1548,7 +1548,7 @@ def render_team(team, roster):
             links.append('<a href="mailto:%s?subject=%s&amp;body=%s">Email</a>' % (_h.escape(c['email'], quote=True), _q(TR_SUBJECT), _q(hello + '\n\n')))
         if links:
             contact = '<span class="tr-contact">' + ''.join(links) + '</span>'
-        first_w = m['name'].split()[0]
+        first_w = m.get('greet') or m['name'].split()[0]   # 'greet' is what the person likes to be called
         fs = min(12.5, round(82 / (len(first_w) * 0.62), 1))   # first name in container-width units, always on one line
         mic = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 14a3 3 0 0 0 3-3V7a3 3 0 0 0-6 0v4a3 3 0 0 0 3 3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg>'
         nm = e('name')
