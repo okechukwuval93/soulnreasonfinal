@@ -404,12 +404,12 @@ def newsletter_full():
     s = sub(s, '<form class="news-form" id="newsForm" novalidate>', '<form class="news-form" id="newsForm" data-signup novalidate>')
     return s
 
-def inprep(title, sub_text, items, sid='in-preparation'):
+def inprep(title, sub_text, items, sid='in-preparation', eyebrow='IN PREPARATION'):
     cards = ''.join(f'<div class="ip"><h3>{t}</h3>' + (f'<p>{d}</p>' if d else '') + '</div>' for t, d in items)
     return f'''<section class="belong tight" id="{sid}" style="background:var(--navy-raised);">
   <div class="wrap">
     <div class="section-head reveal" style="margin-bottom:28px;">
-      <div class="eyebrow">IN PREPARATION</div>
+      <div class="eyebrow">{eyebrow}</div>
       <h2>{title}</h2>
     </div>
     <p class="inprep-sub reveal">{sub_text}</p>
@@ -1156,35 +1156,38 @@ def continuum_section(sid):
 def build_books():
     book = sec('book')
     book = sub(book, 'Several more titles by Okechukwu Valentine are print-ready and awaiting a release date — more depth from the same voice, coming soon.',
-               'More titles by Okechukwu Valentine are being prepared.')
+               'Ten more titles by Okechukwu Valentine are ready, not yet released. <a href="#in-preparation" style="color:#7A1E1E;border-bottom:1px dotted #7A1E1E;">See them &rarr;</a>')
     inside = sec('inside-you')
     inside = sub(inside, ' and in the <a href="#journal" style="color:var(--crimson);border-bottom:1px dotted var(--crimson);">Journal</a>', '')
     inside = sub(inside, 'href="#academy"', 'href="institution.html#academy"')
     reviews = sec('reviews')
     titles = ["God's Plan for Revival", 'The Soul', 'The Essence of Manhood', 'The Dragon Within', 'The Unseen Battle', 'You Are the Poem', 'Dying to Live', 'The Lord Is My Shepherd', 'Bedlam in Adullam', 'The Sling']
-    shelf = inprep('More from the same voice.',
-                   'More titles by Okechukwu Valentine are being prepared. Join the list and you will hear when one is released.',
-                   [])
+    shelf = inprep('Ten more books are ready.',
+                   'Written and ready, but not yet released. Join the list and you will hear when each one is released.',
+                   [(t.replace("'", '&#39;'), 'Ready, not yet released') for t in titles], eyebrow='NOT YET RELEASED')
     avail = '''<section class="belong tight" id="bibliography" style="background:var(--navy);">
   <div class="wrap">
     <div class="section-head reveal"><div class="eyebrow">THE BIBLIOGRAPHY</div><h2>Books by Okechukwu Valentine.</h2>
       <p class="lede">Writing on identity, formation, faith and what it means to be human.</p></div>
     <div class="reveal">
-      <span class="label" style="color:var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">Available now</span>
+      <span class="label" style="color:var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">Now in stores</span>
       <div class="belong-card" style="margin-top:16px;background:var(--navy-raised);border:1px solid var(--line);padding:30px 24px;max-width:640px;">
-        <div class="k">Published</div><h3>Y.O.U.</h3>
+        <div class="k">Now in stores</div><h3>Y.O.U.</h3>
         <p>A profound guide to identity, purpose, and self-discovery, helping readers understand who they are, why they exist, and how to live intentionally according to God's design.</p>
-        <a class="link" href="you.html">Read more &rarr;</a>
+        <p><strong>You can now get a copy. Order yours today.</strong></p>
+        <a class="link" href="you.html">Order your copy &rarr;</a>
       </div>
       <div class="belong-card" style="margin-top:16px;background:var(--navy-raised);border:1px solid var(--line);padding:30px 24px;max-width:640px;">
-        <div class="k">Published</div><h3>The Mind Declutter Codex</h3>
+        <div class="k">Now in stores</div><h3>The Mind Declutter Codex</h3>
         <p>A twelve-month, Scripture-anchored journey from inner noise to lasting legacy: one question, one practice and anchor Scriptures for every month. $12.</p>
-        <a class="link" href="codex.html">Read more &rarr;</a>
+        <p><strong>You can now get a copy. Order yours today.</strong></p>
+        <a class="link" href="codex.html">Order your copy &rarr;</a>
       </div>
       <div class="belong-card" style="margin-top:16px;background:var(--navy-raised);border:1px solid var(--line);padding:30px 24px;max-width:640px;">
-        <div class="k">Published</div><h3>The Human Continuum</h3>
+        <div class="k">Now in stores</div><h3>The Human Continuum</h3>
         <p>A clear, honest study of what it means to be human: five parts, twenty chapters and sixty reflective questions on human existence, formation and transformation. $6.</p>
-        <a class="link" href="human-continuum.html">Read more &rarr;</a>
+        <p><strong>You can now get a copy. Order yours today.</strong></p>
+        <a class="link" href="human-continuum.html">Order your copy &rarr;</a>
       </div>
     </div>
   </div>
@@ -1197,8 +1200,8 @@ def build_books():
   </div>
 </section>'''
     body = [page_head('books', 'BOOKS', 'Books by Okechukwu <span class="accent">Valentine</span>.',
-                      'Y.O.U., The Mind Declutter Codex and The Human Continuum are available now, each with a free sample.',
-                      [('book', 'Y.O.U.'), ('codex-book', 'The Codex'), ('continuum-book', 'The Continuum'), ('inside-you', 'Inside the book'), ('reviews', 'Reviews'), ('bibliography', 'All books'), ('in-preparation', 'In preparation')]),
+                      'Y.O.U., The Mind Declutter Codex and The Human Continuum are in stores now: order your copy today. Each has a free sample.',
+                      [('book', 'Y.O.U.'), ('codex-book', 'The Codex'), ('continuum-book', 'The Continuum'), ('inside-you', 'Inside the book'), ('reviews', 'Reviews'), ('bibliography', 'All books'), ('in-preparation', 'Not yet released')]),
             book, codex_section('codex-book', True), continuum_section('continuum-book'), inside, reviews, avail, store_html, shelf]
     reviews_removed = ''
     return '<main id="main">' + DIV.join(body) + '</main>\n' 
